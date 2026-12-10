@@ -1,0 +1,228 @@
+{
+  "is_sample": true,
+  "updated_at": "2026-12-10T06:30:00+09:00",
+  "last_checked_at": "2026-12-10T06:30:00+09:00",
+  "sync_mode": "incremental",
+  "stats": {
+    "total_categories": 4,
+    "total_subcategories": 6,
+    "total_items": 6,
+    "new_items": 3,
+    "high_items": 3,
+    "scanned_rooms": 5,
+    "active_rooms": 5
+  },
+  "daily_brief": [
+    "[샘플] 반도체·AI 인프라: 차세대 HBM 패키징 수율 및 빅테크 CAPEX 상향 신호가 2개 리서치 채널에서 동시 포착되었습니다.",
+    "[샘플] 매크로: 미국 고용 지표 둔화 조짐에 따라 연준 금리 인하 경로 재조정 논의가 확산되고 있습니다.",
+    "[샘플] 정책: 글로벌 관세 시나리오별 국내 수출 업종 영향 분석 리포트가 공유되었습니다."
+  ],
+  "tree": [
+    {
+      "id": "macro",
+      "label": "매크로·거시경제",
+      "children": [
+        {
+          "id": "macro-rates",
+          "label": "금리·환율·중앙은행",
+          "items": [
+            {
+              "id": "sample-macro-01",
+              "title": "미국 고용 지표 둔화와 연준 금리 경로 재평가",
+              "summary": "비농업 고용 서프라이즈 둔화와 임금 상승률 안정이 확인되며 채권 시장이 내년 추가 인하 가능성을 선반영하기 시작했습니다.",
+              "bullets": [
+                "미 국채 10년물 금리 장중 8bp 하락, 달러 인덱스 약세 전환",
+                "단기 인플레이션 기대치 안정 여부가 다음 FOMC 점도표 핵심 변수"
+              ],
+              "importance": "high",
+              "tags": ["FOMC", "미국금리", "환율", "고용지표"],
+              "date": "2026-12-10",
+              "added_at": "2026-12-10T06:30:00+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001000001",
+                  "room_name": "글로벌 매크로 데스크 (샘플)",
+                  "room_type": "channel",
+                  "excerpt": "고용 둔화 확인 후 채권 금리가 빠르게 반응. 연준 위원들의 매파적 발언 수위 변화 주목 필요.",
+                  "link": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sector",
+      "label": "산업·섹터",
+      "children": [
+        {
+          "id": "sector-semi",
+          "label": "반도체·HBM·AI 인프라",
+          "items": [
+            {
+              "id": "sample-semi-01",
+              "title": "하이퍼스케일러 내년 AI 서버 CAPEX 가이던스 상향",
+              "summary": "북미 주요 클라우드 3사의 AI 데이터센터 투자 계획이 시장 컨센서스 대비 12~15% 상향되며 HBM 및 전력 인프라 밸류체인 수혜가 부각되고 있습니다.",
+              "bullets": [
+                "차세대 GPU 출하 확대에 따른 고대역폭 메모리 공급 타이트 지속",
+                "데이터센터 액침냉각·변압기 리드타임 여전히 18개월 이상 유지"
+              ],
+              "importance": "high",
+              "tags": ["AI인프라", "HBM", "CAPEX", "전력기기"],
+              "date": "2026-12-10",
+              "added_at": "2026-12-10T06:30:00+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001000002",
+                  "room_name": "반도체·IT 리서치방 (샘플)",
+                  "room_type": "channel",
+                  "excerpt": "클라우드 3사 CAPEX 컨센서스 상향 조정, HBM 및 패키징 장비 수주 가시성 확대.",
+                  "link": null
+                },
+                {
+                  "room_id": "-1001000003",
+                  "room_name": "시장 토론 그룹 (샘플)",
+                  "room_type": "group",
+                  "excerpt": "전력기기랑 냉각 쪽도 같이 봐야 한다는 의견 다수 공유됨.",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "sample-semi-02",
+              "title": "온디바이스 AI PC 출하량 점진적 회복 시그널",
+              "summary": "기업용 PC 교체 주기가 도래하면서 NPU 탑재 노트북 비중이 분기 대비 확대되는 흐름이 확인되었습니다.",
+              "bullets": [
+                "ASP 상승 효과로 부품사 마진 개선 기대",
+                "대중 소비자 수요는 내년 상반기 신모델 출시 이후 확인 필요"
+              ],
+              "importance": "medium",
+              "tags": ["온디바이스AI", "PC교체주기"],
+              "date": "2026-12-08",
+              "added_at": "2026-12-08T06:30:00+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001000002",
+                  "room_name": "반도체·IT 리서치방 (샘플)",
+                  "room_type": "channel",
+                  "excerpt": "기업용 IT 예산 집행 재개로 AI PC 비중이 예상보다 빠르게 올라오는 중.",
+                  "link": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sector-bio",
+          "label": "바이오·헬스케어",
+          "items": [
+            {
+              "id": "sample-bio-01",
+              "title": "글로벌 학회 앞두고 ADC·비만치료제 파이프라인 주목",
+              "summary": "주요 국제 종양학회 초록 공개를 앞두고 국내외 ADC 및 차세대 대사질환 파이프라인 기술이전 기대감이 높아지고 있습니다.",
+              "bullets": [
+                "임상 1/2상 중간 데이터 발표 일정 체크 필요",
+                "빅파마 현금 보유량 확대에 따른 딜 사이클 가속"
+              ],
+              "importance": "medium",
+              "tags": ["ADC", "비만치료제", "기술이전"],
+              "date": "2026-12-09",
+              "added_at": "2026-12-09T06:30:00+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001000004",
+                  "room_name": "바이오 클리핑 (샘플)",
+                  "room_type": "channel",
+                  "excerpt": "학회 초록 공개 일정 정리 및 주요 모니터링 파이프라인 리스트 공유.",
+                  "link": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "policy",
+      "label": "정책·지정학",
+      "children": [
+        {
+          "id": "policy-trade",
+          "label": "관세·통상·수출 규제",
+          "items": [
+            {
+              "id": "sample-policy-01",
+              "title": "미국 관세 시나리오별 국내 수출 업종 민감도 점검",
+              "summary": "현지 생산 거점 보유 여부와 가격 전가력에 따라 자동차·가전·2차전지 업종 간 영향 차별화가 뚜렷할 것으로 분석됩니다.",
+              "bullets": [
+                "북미 현지 공장 가동률이 높은 기업은 상대적 방어력 확보",
+                "멕시코 경유 수출 비중이 높은 부품사는 시나리오별 점검 필요"
+              ],
+              "importance": "high",
+              "tags": ["관세", "수출업종", "북미현지화"],
+              "date": "2026-12-10",
+              "added_at": "2026-12-10T06:30:00+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001000001",
+                  "room_name": "글로벌 매크로 데스크 (샘플)",
+                  "room_type": "channel",
+                  "excerpt": "관세 시나리오별 업종 영향표 요약 — 현지 생산 비중이 핵심 분기점.",
+                  "link": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "general",
+      "label": "기타·인사이트",
+      "children": [
+        {
+          "id": "general-memo",
+          "label": "개인 메모·스크랩",
+          "items": [
+            {
+              "id": "sample-memo-01",
+              "title": "분기 실적 시즌 체크리스트 정리",
+              "summary": "실적 발표 전 컨센서스 변화 추이와 가이던스 톤 변화를 우선 확인하는 개인 체크리스트 메모입니다.",
+              "bullets": [
+                "매출 성장률보다 영업이익률 추세 및 재고 회전율 우선 점검",
+                "컨퍼런스콜 Q&A에서 경영진이 반복 언급하는 병목 키워드 기록"
+              ],
+              "importance": "low",
+              "tags": ["체크리스트", "실적시즌"],
+              "date": "2026-12-07",
+              "added_at": "2026-12-07T06:30:00+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "999999999",
+                  "room_name": "저장된 메시지 (샘플)",
+                  "room_type": "user",
+                  "excerpt": "실적 시즌 체크리스트: 마진 추세, 재고, 가이던스 톤.",
+                  "link": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "rooms_index": [
+    { "id": "-1001000001", "name": "글로벌 매크로 데스크 (샘플)", "type": "channel", "item_count": 2, "new_count": 2 },
+    { "id": "-1001000002", "name": "반도체·IT 리서치방 (샘플)", "type": "channel", "item_count": 2, "new_count": 1 },
+    { "id": "-1001000003", "name": "시장 토론 그룹 (샘플)", "type": "group", "item_count": 1, "new_count": 1 },
+    { "id": "-1001000004", "name": "바이오 클리핑 (샘플)", "type": "channel", "item_count": 1, "new_count": 0 },
+    { "id": "999999999", "name": "저장된 메시지 (샘플)", "type": "user", "item_count": 1, "new_count": 0 }
+  ]
+}
