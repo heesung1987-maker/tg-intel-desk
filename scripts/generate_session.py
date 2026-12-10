@@ -5,6 +5,7 @@
 
 import asyncio
 import os
+import subprocess
 from telethon import TelegramClient
 from telethon.sessions import StringSession
 
@@ -35,6 +36,13 @@ async def main() -> None:
         print("=" * 60)
         print(session_str)
         print("=" * 60)
+        print(f"[확인] 길이: {len(session_str)}자 / 시작 문자: '{session_str[:1]}'")
+
+        try:
+            subprocess.run(["clip"], input=session_str, text=True, check=True)
+            print("✅ 클립보드에 자동 복사되었습니다! GitHub Secret [TG_SESSION]에 바로 Ctrl+V로 붙여넣으세요.")
+        except Exception:
+            print("※ 클립보드 자동 복사 실패 — 위 문자열을 줄바꿈 없이 한 줄로 복사해 주세요.")
 
 
 if __name__ == "__main__":

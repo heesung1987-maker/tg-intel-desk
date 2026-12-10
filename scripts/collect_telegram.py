@@ -194,8 +194,8 @@ async def collect_messages(
                         continue
 
                     # 메시지 길이가 너무 긴 리포트 원문은 핵심 구간 보존
-                    if len(cleaned) > 2500:
-                        cleaned = cleaned[:2500] + " ...[truncated]"
+                    if len(cleaned) > 1200:
+                        cleaned = cleaned[:1200] + " ...[truncated]"
 
                     kst_dt = (msg_date_utc or datetime.now(timezone.utc)).astimezone(KST)
                     messages_out.append(

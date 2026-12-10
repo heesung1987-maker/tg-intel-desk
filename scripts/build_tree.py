@@ -17,8 +17,8 @@ from google import genai
 from google.genai import types
 
 KST = timezone(timedelta(hours=9))
-DEFAULT_MODEL = "gemini-2.5-flash"
-MAX_BATCH_CHARS = 28000
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
+MAX_BATCH_CHARS = 120000
 
 
 def slugify(text: str) -> str:
@@ -156,7 +156,7 @@ def call_gemini_extract(
 {batch_text}
 """
 
-    for attempt in range(3):
+    for attempt in range(4):
         try:
             response = client.models.generate_content(
                 model=model_name,
@@ -172,9 +172,15 @@ def call_gemini_extract(
                 return items
             return []
         except Exception as exc:
-            print(f"[경고] Gemini 호출 실패 (시도 {attempt + 1}/3): {exc}")
-            if attempt < 2:
-                time.sleep(3 * (attempt + 1))
+            err_msg = str(exc)
+            if any(code in err_msg for code in ("404", "NOT_FOUND", "401", "403", "API_KEY_INVALID")):
+                raise RuntimeError(f"Gemini API 치명적 오류 (모델 또는 키 확인 필요): {err_msg}") from exc
+
+            is_rate_limit = "429" in err_msg or "RESOURCE_EXHAUSTED" in err_msg
+            wait_sec = (15 * (attempt + 1)) if is_rate_limit else (4 * (attempt + 1))
+            print(f"[경고] Gemini 호출 실패 (시도 {attempt + 1}/4, {wait_sec}초 대기): {exc}")
+            if attempt < 3:
+                time.sleep(wait_sec)
     return []
 
 
@@ -463,6 +469,8 @@ def build_updated_intel(
         batch_text = format_batch_for_prompt(batch)
         items = call_gemini_extract(client, model_name, taxonomy_text, batch_text)
         extracted_items.extend(items)
+        if idx < len(batches):
+            time.sleep(1.5)
 
     merged_tree, added_count = merge_items_into_tree(
         existing_tree=existing_tree,
