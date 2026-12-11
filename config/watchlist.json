@@ -1,0 +1,88 @@
+{
+  "assets": [
+    {
+      "id": "ust-10y",
+      "label": "UST 10Y",
+      "group": "Rates",
+      "axis": "rates",
+      "aliases": ["미국채 10년", "미 10년물", "미 국채 10년", "UST 10Y", "10년물 금리", "미국 10년", "10Y 금리", "US10Y"]
+    },
+    {
+      "id": "ust-2y",
+      "label": "UST 2Y",
+      "group": "Rates",
+      "axis": "rates",
+      "aliases": ["미국채 2년", "미 2년물", "미 국채 2년", "UST 2Y", "미국 2년", "US2Y"]
+    },
+    {
+      "id": "ust-curve",
+      "label": "커브·텀프리미엄",
+      "group": "Rates",
+      "axis": "curve",
+      "aliases": ["2s10s", "10s30s", "장단기 금리차", "스티프닝", "플래트닝", "텀프리미엄", "term premium", "베어 스티프닝", "불 스티프닝", "커브"]
+    },
+    {
+      "id": "ktb",
+      "label": "KTB (국고채)",
+      "group": "Rates",
+      "axis": "rates",
+      "aliases": ["국고채", "KTB", "국고 3년", "국고 10년", "국고 30년", "국채선물", "외국인 국채", "WGBI", "한은 채권", "원화채"]
+    },
+    {
+      "id": "jgb-bund",
+      "label": "JGB · Bund",
+      "group": "Rates",
+      "axis": "rates",
+      "aliases": ["JGB", "일본 국채", "일본채", "분트", "Bund", "독일 국채", "길트", "Gilt", "영국 국채"]
+    },
+    {
+      "id": "usdkrw",
+      "label": "USD/KRW",
+      "group": "FX",
+      "axis": "fx",
+      "aliases": ["원/달러", "원달러", "USD/KRW", "USDKRW", "원화 약세", "원화 강세", "국민연금 환헤지", "외환당국", "서학개미 환전"]
+    },
+    {
+      "id": "dxy",
+      "label": "DXY (달러)",
+      "group": "FX",
+      "axis": "fx",
+      "aliases": ["달러 인덱스", "달러인덱스", "DXY", "강달러", "약달러", "달러 강세", "달러 약세"]
+    },
+    {
+      "id": "usdjpy",
+      "label": "USD/JPY (엔화)",
+      "group": "FX",
+      "axis": "fx",
+      "aliases": ["엔/달러", "엔달러", "USD/JPY", "USDJPY", "엔화", "엔저", "엔고", "엔 캐리", "엔캐리"]
+    },
+    {
+      "id": "eur-cnh",
+      "label": "EUR · CNH",
+      "group": "FX",
+      "axis": "fx",
+      "aliases": ["유로화", "EUR/USD", "EURUSD", "위안화", "USD/CNH", "USDCNH", "CNY", "인민은행 고시환율"]
+    },
+    {
+      "id": "central-banks",
+      "label": "Fed · BOK · BOJ",
+      "group": "Policy",
+      "axis": "policy",
+      "aliases": ["FOMC", "연준", "파월", "금통위", "한국은행", "한은", "BOJ", "일본은행", "우에다", "ECB", "금리 인하", "금리 동결", "금리 인상"]
+    },
+    {
+      "id": "liquidity-credit",
+      "label": "유동성·크레딧·스왑",
+      "group": "Credit/Liq",
+      "axis": "rates",
+      "aliases": ["TGA", "RRP", "역레포", "SOFR", "레포", "QT", "크레딧 스프레드", "하이일드", "HY", "IRS", "CRS", "스왑베이시스", "국채 입찰", "국채발행"]
+    },
+    {
+      "id": "inflation-labor",
+      "label": "CPI · PCE · 고용",
+      "group": "Macro",
+      "axis": "macro",
+      "aliases": ["CPI", "PCE", "근원물가", "인플레이션", "비농업고용", "NFP", "실업률", "임금상승률", "고용보고서", "ISM"]
+    }
+  ]
+}
