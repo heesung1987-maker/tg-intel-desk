@@ -3,7 +3,7 @@
   "include_types": {
     "channel": true,
     "group": true,
-    "user": true
+    "user": false
   },
   "exclude_dialog_ids": [
     777000
@@ -13,8 +13,8 @@
     "SpamBot",
     "BotFather"
   ],
-  "initial_lookback_days": 7,
-  "max_messages_per_room": 80,
+  "initial_lookback_days": 3,
+  "max_messages_per_room": 40,
   "min_message_length": 15,
   "seed_categories": [
     {
