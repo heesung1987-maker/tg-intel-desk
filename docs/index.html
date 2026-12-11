@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TG Intel Desk — 텔레그램 시장정보 트리 대시보드</title>
+  <title>TG Intel Desk — Macro · Rates · FX 리서치 데스크</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- 상단 헤더 -->
   <header class="topbar">
     <div class="topbar-left">
       <button id="mobileMenuBtn" class="icon-btn mobile-only" aria-label="트리 메뉴 열기" title="트리 메뉴">
@@ -30,7 +29,7 @@
         <input
           id="searchInput"
           type="search"
-          placeholder="키워드, 종목명, 태그, 대화방 검색... (단축키 /)"
+          placeholder="금리, 환율, 자산, 하우스, 태그 검색... (단축키 /)"
           autocomplete="off"
         />
         <button id="clearSearchBtn" class="clear-btn hidden" title="검색 초기화">✕</button>
@@ -41,7 +40,7 @@
       <button id="themeToggleBtn" class="btn btn-ghost" title="라이트/다크 테마 전환">
         <span id="themeIcon">☀️</span>
       </button>
-      <button id="settingsBtn" class="btn btn-ghost" title="GitHub 연동 및 대화방 설정">
+      <button id="settingsBtn" class="btn btn-ghost" title="GitHub 연동 및 리서치 설정">
         ⚙️ <span class="hide-sm">설정</span>
       </button>
       <button id="updateBtn" class="btn btn-primary">
@@ -51,12 +50,10 @@
     </div>
   </header>
 
-  <!-- 샘플 데이터 안내 배너 -->
   <div id="sampleBanner" class="sample-banner hidden">
     <span>🧪 현재 <strong>미리보기 샘플 데이터</strong>가 표시되고 있습니다. GitHub Secrets 등록 후 우측 상단 <strong>[지금 업데이트]</strong>를 실행하면 실제 텔레그램 데이터로 자동 교체됩니다.</span>
   </div>
 
-  <!-- 실시간 업데이트 진행 상태 바 -->
   <div id="progressBar" class="progress-banner hidden">
     <div class="progress-content">
       <span class="spinner"></span>
@@ -68,9 +65,7 @@
     </div>
   </div>
 
-  <!-- 메인 레이아웃 -->
   <div class="layout">
-    <!-- 좌측 트리 사이드바 -->
     <aside id="sidebar" class="sidebar">
       <div class="sidebar-header">
         <div class="segmented">
@@ -91,12 +86,9 @@
       <nav id="treeNav" class="tree-nav" aria-label="정보 트리 탐색"></nav>
     </aside>
 
-    <!-- 모바일 사이드바 백드롭 -->
     <div id="sidebarBackdrop" class="backdrop hidden"></div>
 
-    <!-- 우측 메인 콘텐츠 -->
     <main class="main">
-      <!-- KPI 통계 스트립 -->
       <section class="stats-grid" aria-label="요약 지표">
         <div class="stat-card">
           <span class="stat-label">누적 인사이트</span>
@@ -107,66 +99,127 @@
           <strong id="statNewItems" class="stat-value">-</strong>
         </div>
         <div class="stat-card accent-rose">
-          <span class="stat-label">핵심(High) 이슈</span>
+          <span class="stat-label">Tier 0/1 핵심</span>
           <strong id="statHighItems" class="stat-value">-</strong>
         </div>
         <div class="stat-card accent-cyan">
-          <span class="stat-label">스캔 대화방</span>
+          <span class="stat-label">Thesis Delta</span>
           <strong id="statRooms" class="stat-value">-</strong>
         </div>
       </section>
 
-      <!-- 오늘의 핵심 브리핑 -->
-      <section id="briefSection" class="brief-card hidden">
-        <div class="brief-header">
-          <div class="brief-title">
-            <span class="brief-badge">BRIEF</span>
-            <h2>최근 업데이트 핵심 브리핑</h2>
+      <nav class="desk-tabs" aria-label="리서치 데스크 뷰">
+        <button class="desk-tab active" data-view="feed">📋 인사이트 피드</button>
+        <button class="desk-tab" data-view="signals">📡 FICC 시그널</button>
+        <button class="desk-tab" data-view="weekly">📑 주간 딥다이브</button>
+        <button class="desk-tab" data-view="qa">💬 리서치 Q&amp;A</button>
+      </nav>
+
+      <div id="viewFeed" class="desk-view">
+        <section id="briefSection" class="brief-card hidden">
+          <div class="brief-header">
+            <div class="brief-title">
+              <span class="brief-badge">FICC BRIEF</span>
+              <h2>최근 업데이트 핵심 브리핑</h2>
+            </div>
+            <button id="toggleBriefBtn" class="link-btn">접기</button>
           </div>
-          <button id="toggleBriefBtn" class="link-btn">접기</button>
+          <ul id="briefList" class="brief-list"></ul>
+        </section>
+
+        <section id="watchlistStrip" class="watchlist-strip hidden" aria-label="채권·FX 관심 자산 필터"></section>
+
+        <section class="filter-bar">
+          <div class="breadcrumb-wrap">
+            <span id="breadcrumb" class="breadcrumb">전체 인사이트</span>
+            <span id="resultCount" class="result-count">0건</span>
+          </div>
+
+          <div class="filters">
+            <select id="tierFilter" class="select-input" aria-label="채널 티어 필터">
+              <option value="all">전체 티어</option>
+              <option value="t1">⭐ T0(R&amp;R) + T1 핵심</option>
+              <option value="t2">T2 이상 (매크로)</option>
+            </select>
+
+            <select id="periodFilter" class="select-input" aria-label="기간 필터">
+              <option value="all">전체 기간</option>
+              <option value="1">오늘 / 최근 24시간</option>
+              <option value="7">최근 7일</option>
+              <option value="30">최근 30일</option>
+            </select>
+
+            <select id="importanceFilter" class="select-input" aria-label="중요도 필터">
+              <option value="all">중요도 전체</option>
+              <option value="high">🔴 High만 보기</option>
+              <option value="medium">🟡 Medium 이상</option>
+            </select>
+
+            <label class="toggle-chip">
+              <input id="onlyNewFilter" type="checkbox" />
+              <span>NEW만</span>
+            </label>
+
+            <label class="toggle-chip">
+              <input id="onlyDeltaFilter" type="checkbox" />
+              <span>DELTA만</span>
+            </label>
+
+            <select id="sortSelect" class="select-input" aria-label="정렬 기준">
+              <option value="date">최신순</option>
+              <option value="tier">티어 우선순</option>
+              <option value="importance">중요도순</option>
+            </select>
+          </div>
+        </section>
+
+        <section id="cardsContainer" class="cards-container"></section>
+      </div>
+
+      <div id="viewSignals" class="desk-view hidden">
+        <div id="signalsContainer" class="signals-container"></div>
+      </div>
+
+      <div id="viewWeekly" class="desk-view hidden">
+        <div class="weekly-toolbar">
+          <h2 class="section-heading">📑 주간 매크로 · 금리 · FX 딥다이브</h2>
+          <select id="weeklySelect" class="select-input hidden" aria-label="주차 선택"></select>
         </div>
-        <ul id="briefList" class="brief-list"></ul>
-      </section>
+        <div id="weeklyContainer" class="weekly-container"></div>
+      </div>
 
-      <!-- 브레드크럼 + 필터 바 -->
-      <section class="filter-bar">
-        <div class="breadcrumb-wrap">
-          <span id="breadcrumb" class="breadcrumb">전체 인사이트</span>
-          <span id="resultCount" class="result-count">0건</span>
-        </div>
+      <div id="viewQa" class="desk-view hidden">
+        <section class="qa-panel">
+          <div class="qa-header">
+            <h2>💬 누적 아카이브 리서치 Q&amp;A</h2>
+            <p class="modal-desc">
+              현재 대시보드에 축적된 Tier 0~3 매크로·금리·FX 인사이트에서 관련 항목을 자동 선별해 Gemini가 근거 출처와 함께 답변합니다.
+            </p>
+          </div>
 
-        <div class="filters">
-          <select id="periodFilter" class="select-input" aria-label="기간 필터">
-            <option value="all">전체 기간</option>
-            <option value="1">오늘 / 최근 24시간</option>
-            <option value="7">최근 7일</option>
-            <option value="30">최근 30일</option>
-          </select>
+          <div class="qa-chips">
+            <button class="qa-chip" data-qa="최근 Tier 1 채권 애널리스트들의 UST 10Y와 국고채(KTB) 금리·커브 뷰 차이를 하우스별로 비교해줘">🏦 하우스별 UST·KTB 뷰 비교</button>
+            <button class="qa-chip" data-qa="이번 주 USD/KRW와 USD/JPY 환율에 대한 핵심 논점과 외환수급·개입 리스크를 정리해줘">💱 USD/KRW · 엔화 핵심 논점</button>
+            <button class="qa-chip" data-qa="이번 주차 R&R 방에서 매크로, 금리, FX 관점으로 꼭 체크해야 할 핵심만 5줄로 압축해줘">📌 최신 R&amp;R FICC 핵심 5줄</button>
+            <button class="qa-chip" data-qa="최근 7일간 기존 시장 컨센서스 대비 논리가 바뀐 Thesis Delta 이슈들을 중요도 순으로 정리해줘">🔄 최근 Thesis Delta 정리</button>
+          </div>
 
-          <select id="importanceFilter" class="select-input" aria-label="중요도 필터">
-            <option value="all">중요도 전체</option>
-            <option value="high">🔴 High만 보기</option>
-            <option value="medium">🟡 Medium 이상</option>
-          </select>
+          <div class="qa-input-row">
+            <input id="qaInput" type="text" class="qa-input" placeholder="질문을 입력하세요 (예: 최근 연준 금리 경로와 텀프리미엄에 대한 하우스별 시각은?)" />
+            <button id="qaSubmitBtn" class="btn btn-primary">질문하기</button>
+          </div>
 
-          <label class="toggle-chip">
-            <input id="onlyNewFilter" type="checkbox" />
-            <span>NEW만</span>
-          </label>
+          <div id="qaKeyWarning" class="warning-box hidden" style="margin-top:12px;">
+            <strong>⚠️ Q&amp;A용 Gemini API 키가 설정되지 않았습니다.</strong>
+            <p>우측 상단 [⚙️ 설정]에서 본인 Gemini API 키를 브라우저에 1회 저장하면 별도 서버 없이 바로 질의할 수 있습니다.</p>
+          </div>
 
-          <select id="sortSelect" class="select-input" aria-label="정렬 기준">
-            <option value="date">최신순</option>
-            <option value="importance">중요도순</option>
-          </select>
-        </div>
-      </section>
-
-      <!-- 인사이트 카드 목록 -->
-      <section id="cardsContainer" class="cards-container"></section>
+          <div id="qaResult" class="qa-result hidden"></div>
+        </section>
+      </div>
     </main>
   </div>
 
-  <!-- 지금 업데이트 모달 -->
   <div id="updateModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="updateModalTitle">
     <div class="modal-card">
       <div class="modal-header">
@@ -175,15 +228,15 @@
       </div>
       <div class="modal-body">
         <p class="modal-desc">
-          GitHub Actions 클라우드 서버에서 텔레그램 모든 방의 최신 내용을 수집하고 Gemini AI가 트리 구조로 자동 정리합니다. (약 1~2분 소요)
+          GitHub Actions 클라우드 서버에서 텔레그램 최신 내용을 티어별로 수집하고 FICC 트리·시그널을 자동 갱신합니다. (약 1~3분 소요)
         </p>
 
         <div class="radio-group">
           <label class="radio-card">
-            <input type="radio" name="syncOption" value="incremental:7" checked />
+            <input type="radio" name="syncOption" value="incremental:3" checked />
             <div>
               <strong>신규 메시지만 증분 수집 (추천)</strong>
-              <span>마지막 동기화 이후 새로 올라온 메시지만 빠르게 반영합니다.</span>
+              <span>마지막 동기화 이후 새 메시지 + 최신 R&amp;R 방 전체를 빠르게 반영합니다.</span>
             </div>
           </label>
           <label class="radio-card">
@@ -217,18 +270,17 @@
     </div>
   </div>
 
-  <!-- 설정 모달 -->
   <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
     <div class="modal-card modal-wide">
       <div class="modal-header">
-        <h3 id="settingsModalTitle">⚙️ 대시보드 연동 및 대화방 설정</h3>
+        <h3 id="settingsModalTitle">⚙️ 대시보드 연동 및 리서치 설정</h3>
         <button class="icon-btn small close-modal" data-close="settingsModal">✕</button>
       </div>
       <div class="modal-body">
         <div class="settings-section">
           <h4>GitHub Actions 원클릭 트리거 설정</h4>
           <p class="modal-desc">
-            입력한 토큰은 이 브라우저(<code>localStorage</code>)에만 저장되며 코드나 서버로 전송되지 않습니다.
+            입력한 키는 이 브라우저(<code>localStorage</code>)에만 저장되며 코드나 서버로 전송되지 않습니다.
             Fine-grained PAT 생성 시 <strong>Actions: Read and write</strong> 권한만 부여하세요.
           </p>
 
@@ -249,7 +301,18 @@
           </label>
         </div>
 
-        <div class="settings-section">
+        <div class="settings-section" style="margin-top:16px;">
+          <h4>리서치 Q&amp;A용 Gemini API Key (선택)</h4>
+          <p class="modal-desc">
+            [💬 리서치 Q&amp;A] 탭에서 누적 아카이브에 직접 질문할 때만 브라우저에서 Gemini API로 직접 호출됩니다.
+          </p>
+          <label class="form-field">
+            <span>Gemini API Key</span>
+            <input id="cfgGeminiKey" type="password" placeholder="AIza..." autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="settings-section" style="margin-top:16px;">
           <h4>스캔된 텔레그램 대화방 목록 (제외 ID 복사 도우미)</h4>
           <p class="modal-desc">
             수집에서 제외하고 싶은 방이 있다면 ID를 복사해 저장소의 <code>config/sources.json</code> → <code>exclude_dialog_ids</code>에 추가하세요.
@@ -258,7 +321,7 @@
         </div>
       </div>
       <div class="modal-footer">
-        <button id="clearPatBtn" class="btn btn-ghost danger-text">토큰 삭제</button>
+        <button id="clearPatBtn" class="btn btn-ghost danger-text">저장된 키 삭제</button>
         <div class="modal-footer-right">
           <button class="btn btn-ghost close-modal" data-close="settingsModal">닫기</button>
           <button id="saveSettingsBtn" class="btn btn-primary">저장</button>
