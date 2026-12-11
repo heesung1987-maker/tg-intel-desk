@@ -69,7 +69,8 @@ jobs:
             git commit -m "chore: update telegram ficc intel & signals [skip ci]"
             git push
           fi
-            - name: Publish R&R-free public desk
+
+      - name: Publish R&R-free public desk
         env:
           PUBLIC_REPO_TOKEN: ${{ secrets.PUBLIC_REPO_TOKEN }}
         run: |
