@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T13:15:53.180423+09:00",
+  "generated_at": "2026-12-11T14:35:54.862942+09:00",
   "window_days": 7,
   "watchlist": [
     {
@@ -218,7 +218,7 @@
       "label": "Fed · BOK · BOJ",
       "group": "Policy",
       "axis": "policy",
-      "item_count_7d": 105,
+      "item_count_7d": 110,
       "prev_count_7d": 0,
       "unique_rooms": 79,
       "tier1_rooms": [
@@ -229,43 +229,101 @@
         "NH 리서치[투자전략]",
         "[DAOL퀀트 김경훈] 탑다운 전략"
       ],
-      "weighted_score": 183,
+      "weighted_score": 193,
       "stance_counts": {
+        "hawkish_rates_up": 34,
         "dovish_rates_down": 7,
-        "hawkish_rates_up": 33,
-        "usd_bull": 12,
+        "usd_bull": 14,
         "flattener": 3,
         "usd_bear": 1
       },
       "top_items": [
         {
-          "id": "it-20261211-8bb53bdfe5",
-          "title": "CPI 발표 후 11월 미국 Core PCE 물가 상승률 추정치 하향",
+          "id": "it-20261211-cceabe52bb",
+          "title": "가디 아이젠코트 이스라엘 신임 총리 취임과 네타냐후 시대 종막",
           "date": "2026-12-11",
-          "tier": "tier0",
-          "stance": "dovish_rates_down",
-          "room": "리앤리 12월 2주차 (26년)"
-        },
-        {
-          "id": "it-20261210-a290b09e2c",
-          "title": "프랑스 RN, 사회보장 예산 불신임안 불참 시사",
-          "date": "2026-12-10",
           "tier": "tier0",
           "stance": "neutral",
           "room": "리앤리 12월 2주차 (26년)"
         },
         {
-          "id": "it-20261210-0fe4ff8dc5",
-          "title": "12월 FOMC 결과 및 점도표(SEP) 분석",
+          "id": "it-20261211-f9802278a6",
+          "title": "호주 연방예산안(MYEFO) 발표 및 AUNZ 전망 반영 예정",
+          "date": "2026-12-11",
+          "tier": "tier0",
+          "stance": "neutral",
+          "room": "리앤리 12월 2주차 (26년)"
+        },
+        {
+          "id": "it-20261210-69a1bb5a71",
+          "title": "12월 FOMC 결과 및 파월 의장 기자회견 분석",
           "date": "2026-12-10",
           "tier": "tier0",
           "stance": "hawkish_rates_up",
           "room": "리앤리 12월 2주차 (26년)"
         },
         {
-          "id": "it-20261210-958188c341",
-          "title": "미 연준(Fed) 워시(Warsh) 의장 기자회견 주요 발언",
+          "id": "it-20261210-6cc7fff54b",
+          "title": "스위스 국립은행(SNB) 통화정책 전망 및 CH 파트 예고",
           "date": "2026-12-10",
+          "tier": "tier0",
+          "stance": "neutral",
+          "room": "리앤리 12월 2주차 (26년)"
+        }
+      ]
+    },
+    {
+      "asset_id": "inflation-labor",
+      "label": "CPI · PCE · 고용",
+      "group": "Macro",
+      "axis": "macro",
+      "item_count_7d": 63,
+      "prev_count_7d": 0,
+      "unique_rooms": 52,
+      "tier1_rooms": [
+        "KB 채권 - 임재균&박문현&이정욱🙂",
+        "LS증권 리서치센터 매크로",
+        "Macro History Archive",
+        "NH 리서치[투자전략]",
+        "[DAOL퀀트 김경훈] 탑다운 전략",
+        "[미래에셋증권 시황] 김석환, 김주연"
+      ],
+      "weighted_score": 119,
+      "stance_counts": {
+        "usd_bull": 4,
+        "hawkish_rates_up": 24,
+        "dovish_rates_down": 3,
+        "flattener": 1
+      },
+      "top_items": [
+        {
+          "id": "it-20261211-528da3bac2",
+          "title": "이란 리알(IRR) 암시장 환율 급등 및 중동 지정학적 리스크",
+          "date": "2026-12-11",
+          "tier": "tier0",
+          "stance": "usd_bull",
+          "room": "리앤리 12월 2주차 (26년)"
+        },
+        {
+          "id": "it-20261210-69a1bb5a71",
+          "title": "12월 FOMC 결과 및 파월 의장 기자회견 분석",
+          "date": "2026-12-10",
+          "tier": "tier0",
+          "stance": "hawkish_rates_up",
+          "room": "리앤리 12월 2주차 (26년)"
+        },
+        {
+          "id": "it-20261210-02a4b312a3",
+          "title": "미국 11월 CPI 및 Core PCE 추정치 하향",
+          "date": "2026-12-10",
+          "tier": "tier0",
+          "stance": "dovish_rates_down",
+          "room": "리앤리 12월 2주차 (26년)"
+        },
+        {
+          "id": "it-20261209-18b47c23e4",
+          "title": "2612 Fed(연방준비제도) FOMC 프리뷰: 25bp 인상 정배 및 닷플롯 전망",
+          "date": "2026-12-09",
           "tier": "tier0",
           "stance": "hawkish_rates_up",
           "room": "리앤리 12월 2주차 (26년)"
@@ -277,9 +335,9 @@
       "label": "UST 10Y",
       "group": "Rates",
       "axis": "rates",
-      "item_count_7d": 67,
+      "item_count_7d": 68,
       "prev_count_7d": 0,
-      "unique_rooms": 53,
+      "unique_rooms": 54,
       "tier1_rooms": [
         "KB 채권 - 임재균&박문현&이정욱🙂",
         "LS증권 리서치센터 매크로",
@@ -288,102 +346,44 @@
         "[신한 리서치본부] 매크로",
         "[하나증권 해외채권] 허성우"
       ],
-      "weighted_score": 113,
+      "weighted_score": 115,
       "stance_counts": {
-        "dovish_rates_down": 5,
         "hawkish_rates_up": 33,
+        "dovish_rates_down": 5,
         "usd_bull": 3,
         "flattener": 3
       },
       "top_items": [
         {
-          "id": "it-20261211-8bb53bdfe5",
-          "title": "CPI 발표 후 11월 미국 Core PCE 물가 상승률 추정치 하향",
-          "date": "2026-12-11",
+          "id": "it-20261210-69a1bb5a71",
+          "title": "12월 FOMC 결과 및 파월 의장 기자회견 분석",
+          "date": "2026-12-10",
+          "tier": "tier0",
+          "stance": "hawkish_rates_up",
+          "room": "리앤리 12월 2주차 (26년)"
+        },
+        {
+          "id": "it-20261210-02a4b312a3",
+          "title": "미국 11월 CPI 및 Core PCE 추정치 하향",
+          "date": "2026-12-10",
           "tier": "tier0",
           "stance": "dovish_rates_down",
           "room": "리앤리 12월 2주차 (26년)"
         },
         {
-          "id": "it-20261210-0fe4ff8dc5",
-          "title": "12월 FOMC 결과 및 점도표(SEP) 분석",
-          "date": "2026-12-10",
+          "id": "it-20261209-18b47c23e4",
+          "title": "2612 Fed(연방준비제도) FOMC 프리뷰: 25bp 인상 정배 및 닷플롯 전망",
+          "date": "2026-12-09",
           "tier": "tier0",
           "stance": "hawkish_rates_up",
           "room": "리앤리 12월 2주차 (26년)"
         },
         {
-          "id": "it-20261210-958188c341",
-          "title": "미 연준(Fed) 워시(Warsh) 의장 기자회견 주요 발언",
-          "date": "2026-12-10",
+          "id": "it-20261207-e3683b799d",
+          "title": "2026년 12월 2주차 주요 글로벌 중앙은행 및 경제 캘린더",
+          "date": "2026-12-07",
           "tier": "tier0",
-          "stance": "hawkish_rates_up",
-          "room": "리앤리 12월 2주차 (26년)"
-        },
-        {
-          "id": "it-20261210-7025232f50",
-          "title": "26년 11월 미국 CPI 프리뷰: 카테고리별 세부 전망",
-          "date": "2026-12-10",
-          "tier": "tier0",
-          "stance": "hawkish_rates_up",
-          "room": "리앤리 12월 2주차 (26년)"
-        }
-      ]
-    },
-    {
-      "asset_id": "inflation-labor",
-      "label": "CPI · PCE · 고용",
-      "group": "Macro",
-      "axis": "macro",
-      "item_count_7d": 60,
-      "prev_count_7d": 0,
-      "unique_rooms": 51,
-      "tier1_rooms": [
-        "KB 채권 - 임재균&박문현&이정욱🙂",
-        "LS증권 리서치센터 매크로",
-        "Macro History Archive",
-        "NH 리서치[투자전략]",
-        "[DAOL퀀트 김경훈] 탑다운 전략",
-        "[미래에셋증권 시황] 김석환, 김주연"
-      ],
-      "weighted_score": 113,
-      "stance_counts": {
-        "dovish_rates_down": 3,
-        "hawkish_rates_up": 22,
-        "usd_bull": 2,
-        "flattener": 1
-      },
-      "top_items": [
-        {
-          "id": "it-20261211-8bb53bdfe5",
-          "title": "CPI 발표 후 11월 미국 Core PCE 물가 상승률 추정치 하향",
-          "date": "2026-12-11",
-          "tier": "tier0",
-          "stance": "dovish_rates_down",
-          "room": "리앤리 12월 2주차 (26년)"
-        },
-        {
-          "id": "it-20261210-958188c341",
-          "title": "미 연준(Fed) 워시(Warsh) 의장 기자회견 주요 발언",
-          "date": "2026-12-10",
-          "tier": "tier0",
-          "stance": "hawkish_rates_up",
-          "room": "리앤리 12월 2주차 (26년)"
-        },
-        {
-          "id": "it-20261210-7025232f50",
-          "title": "26년 11월 미국 CPI 프리뷰: 카테고리별 세부 전망",
-          "date": "2026-12-10",
-          "tier": "tier0",
-          "stance": "hawkish_rates_up",
-          "room": "리앤리 12월 2주차 (26년)"
-        },
-        {
-          "id": "it-20261210-fbbcec9bc9",
-          "title": "11월 미국 CPI 세부 지표 분석 및 완화적 물가 둔화",
-          "date": "2026-12-10",
-          "tier": "tier0",
-          "stance": "dovish_rates_down",
+          "stance": "neutral",
           "room": "리앤리 12월 2주차 (26년)"
         }
       ]
@@ -393,7 +393,7 @@
       "label": "DXY (달러)",
       "group": "FX",
       "axis": "fx",
-      "item_count_7d": 44,
+      "item_count_7d": 45,
       "prev_count_7d": 0,
       "unique_rooms": 37,
       "tier1_rooms": [
@@ -404,41 +404,96 @@
         "대신증권 원자재 최진영",
         "리앤리 12월 2주차 (26년)"
       ],
-      "weighted_score": 71,
+      "weighted_score": 73,
       "stance_counts": {
-        "hawkish_rates_up": 15,
-        "usd_bull": 13,
+        "usd_bull": 16,
+        "hawkish_rates_up": 14,
         "dovish_rates_down": 1,
         "usd_bear": 3
       },
       "top_items": [
         {
-          "id": "it-20261210-0fe4ff8dc5",
-          "title": "12월 FOMC 결과 및 점도표(SEP) 분석",
+          "id": "it-20261211-528da3bac2",
+          "title": "이란 리알(IRR) 암시장 환율 급등 및 중동 지정학적 리스크",
+          "date": "2026-12-11",
+          "tier": "tier0",
+          "stance": "usd_bull",
+          "room": "리앤리 12월 2주차 (26년)"
+        },
+        {
+          "id": "it-20261210-69a1bb5a71",
+          "title": "12월 FOMC 결과 및 파월 의장 기자회견 분석",
           "date": "2026-12-10",
           "tier": "tier0",
           "stance": "hawkish_rates_up",
           "room": "리앤리 12월 2주차 (26년)"
         },
         {
-          "id": "it-20261210-958188c341",
-          "title": "미 연준(Fed) 워시(Warsh) 의장 기자회견 주요 발언",
-          "date": "2026-12-10",
+          "id": "it-20261207-7a0f3f0677",
+          "title": "이란 F-16 추락 사건 진상 분석 및 중동 지정학 리스크 점검",
+          "date": "2026-12-07",
           "tier": "tier0",
-          "stance": "hawkish_rates_up",
+          "stance": "neutral",
           "room": "리앤리 12월 2주차 (26년)"
         },
         {
-          "id": "it-20261211-bd92c55d4b",
-          "title": "이란 리알화(IRR) 암시장 환율 급등 및 중동 지정학",
+          "id": "it-20261210-c27af660ff",
+          "title": "미 연준 12월 FOMC 25bp 인상 및 2027년 점도표 매파적 상향",
+          "date": "2026-12-10",
+          "tier": "tier3",
+          "stance": "hawkish_rates_up",
+          "room": "메모장"
+        }
+      ]
+    },
+    {
+      "asset_id": "liquidity-credit",
+      "label": "유동성·크레딧·스왑",
+      "group": "Credit/Liq",
+      "axis": "rates",
+      "item_count_7d": 39,
+      "prev_count_7d": 0,
+      "unique_rooms": 43,
+      "tier1_rooms": [
+        "NH 리서치[투자전략]",
+        "[미래에셋증권 채권/경제] 민지희, 정형기",
+        "대신증권 원자재 최진영",
+        "리앤리 12월 2주차 (26년)"
+      ],
+      "weighted_score": 60,
+      "stance_counts": {
+        "hawkish_rates_up": 9,
+        "flattener": 1,
+        "usd_bull": 3
+      },
+      "top_items": [
+        {
+          "id": "it-20261211-04f8ec5f2e",
+          "title": "엔비디아 젠슨 황 청문회 증언 및 컴플라이언스 모델 강화",
           "date": "2026-12-11",
           "tier": "tier0",
           "stance": "neutral",
           "room": "리앤리 12월 2주차 (26년)"
         },
         {
-          "id": "it-20261207-bc0ea7b54d",
-          "title": "이란 F-16 추락 사건 정정 및 중동 지정학적 리스크 분석",
+          "id": "it-20261210-ae482de188",
+          "title": "엔비디아(NVDA) 10-Q 공시 및 내부통제·젠슨 황 복귀 배경 분석",
+          "date": "2026-12-10",
+          "tier": "tier0",
+          "stance": "neutral",
+          "room": "리앤리 12월 2주차 (26년)"
+        },
+        {
+          "id": "it-20261208-f402e504c3",
+          "title": "엔비디아 젠슨 황 복귀 관련 이사회 주주대표소송 및 법적 리스크 점검",
+          "date": "2026-12-08",
+          "tier": "tier0",
+          "stance": "neutral",
+          "room": "리앤리 12월 2주차 (26년)"
+        },
+        {
+          "id": "it-20261207-3e2948af34",
+          "title": "LG에너지솔루션 전 글로벌 생산시설 생산 중단 및 사이버 공격 분석",
           "date": "2026-12-07",
           "tier": "tier0",
           "stance": "neutral",
@@ -453,7 +508,7 @@
       "axis": "rates",
       "item_count_7d": 32,
       "prev_count_7d": 0,
-      "unique_rooms": 36,
+      "unique_rooms": 37,
       "tier1_rooms": [
         "KB 채권 - 임재균&박문현&이정욱🙂",
         "LS증권 리서치센터 매크로",
@@ -464,148 +519,40 @@
       ],
       "weighted_score": 59,
       "stance_counts": {
-        "dovish_rates_down": 4,
-        "hawkish_rates_up": 21,
+        "hawkish_rates_up": 22,
+        "dovish_rates_down": 3,
         "usd_bull": 1,
         "flattener": 3
       },
       "top_items": [
         {
-          "id": "it-20261211-8bb53bdfe5",
-          "title": "CPI 발표 후 11월 미국 Core PCE 물가 상승률 추정치 하향",
-          "date": "2026-12-11",
-          "tier": "tier0",
-          "stance": "dovish_rates_down",
-          "room": "리앤리 12월 2주차 (26년)"
-        },
-        {
-          "id": "it-20261210-0fe4ff8dc5",
-          "title": "12월 FOMC 결과 및 점도표(SEP) 분석",
+          "id": "it-20261210-69a1bb5a71",
+          "title": "12월 FOMC 결과 및 파월 의장 기자회견 분석",
           "date": "2026-12-10",
           "tier": "tier0",
           "stance": "hawkish_rates_up",
           "room": "리앤리 12월 2주차 (26년)"
         },
         {
-          "id": "it-20261210-fbbcec9bc9",
-          "title": "11월 미국 CPI 세부 지표 분석 및 완화적 물가 둔화",
+          "id": "it-20261210-02a4b312a3",
+          "title": "미국 11월 CPI 및 Core PCE 추정치 하향",
           "date": "2026-12-10",
           "tier": "tier0",
           "stance": "dovish_rates_down",
           "room": "리앤리 12월 2주차 (26년)"
         },
         {
-          "id": "it-20261209-b9823dcc1d",
-          "title": "2612 Fed(연준) FOMC 프리뷰 및 닷플롯·통화정책 전망",
-          "date": "2026-12-09",
-          "tier": "tier0",
-          "stance": "hawkish_rates_up",
-          "room": "리앤리 12월 2주차 (26년)"
-        }
-      ]
-    },
-    {
-      "asset_id": "liquidity-credit",
-      "label": "유동성·크레딧·스왑",
-      "group": "Credit/Liq",
-      "axis": "rates",
-      "item_count_7d": 36,
-      "prev_count_7d": 0,
-      "unique_rooms": 41,
-      "tier1_rooms": [
-        "NH 리서치[투자전략]",
-        "[미래에셋증권 채권/경제] 민지희, 정형기",
-        "대신증권 원자재 최진영",
-        "리앤리 12월 2주차 (26년)"
-      ],
-      "weighted_score": 53,
-      "stance_counts": {
-        "hawkish_rates_up": 10,
-        "flattener": 1,
-        "usd_bull": 3
-      },
-      "top_items": [
-        {
-          "id": "it-20261210-958188c341",
-          "title": "미 연준(Fed) 워시(Warsh) 의장 기자회견 주요 발언",
+          "id": "it-20261210-ec3d0c6812",
+          "title": "2026년 11월 미국 CPI 프리뷰 및 카테고리별 전망",
           "date": "2026-12-10",
           "tier": "tier0",
           "stance": "hawkish_rates_up",
           "room": "리앤리 12월 2주차 (26년)"
         },
         {
-          "id": "it-20261207-6bf3824347",
-          "title": "LG에너지솔루션 사이버 공격 및 글로벌 생산 중단 공시",
-          "date": "2026-12-07",
-          "tier": "tier0",
-          "stance": "neutral",
-          "room": "리앤리 12월 2주차 (26년)"
-        },
-        {
-          "id": "it-20261209-8b270f99a3",
-          "title": "미국 국채 3년·10년 입찰 결과 및 RMP 재개 가능성 점검",
+          "id": "it-20261209-2f9e5a30d9",
+          "title": "미국 3년·10년 국채 입찰 결과 분석 및 RMP 재개 가능성 진단",
           "date": "2026-12-09",
-          "tier": "tier0",
-          "stance": "neutral",
-          "room": "리앤리 12월 2주차 (26년)"
-        },
-        {
-          "id": "it-20261210-c13e8a466b",
-          "title": "미 금융당국, 대형은행 자본규제 개편안 최종 확정…2028년 시행",
-          "date": "2026-12-10",
-          "tier": "tier2",
-          "stance": "neutral",
-          "room": "Macro Jungle | micro lens"
-        }
-      ]
-    },
-    {
-      "asset_id": "usdkrw",
-      "label": "USD/KRW",
-      "group": "FX",
-      "axis": "fx",
-      "item_count_7d": 16,
-      "prev_count_7d": 0,
-      "unique_rooms": 17,
-      "tier1_rooms": [
-        "KB 채권 - 임재균&박문현&이정욱🙂",
-        "[미래에셋증권 채권/경제] 민지희, 정형기",
-        "리앤리 12월 2주차 (26년)"
-      ],
-      "weighted_score": 32,
-      "stance_counts": {
-        "hawkish_rates_up": 3,
-        "usd_bull": 8
-      },
-      "top_items": [
-        {
-          "id": "it-20261209-29fc910e4c",
-          "title": "한국 3분기 GDP 수정치 발표: 내수 퀄리티 부진과 수출 견인",
-          "date": "2026-12-09",
-          "tier": "tier0",
-          "stance": "neutral",
-          "room": "리앤리 12월 2주차 (26년)"
-        },
-        {
-          "id": "it-20261211-bd92c55d4b",
-          "title": "이란 리알화(IRR) 암시장 환율 급등 및 중동 지정학",
-          "date": "2026-12-11",
-          "tier": "tier0",
-          "stance": "neutral",
-          "room": "리앤리 12월 2주차 (26년)"
-        },
-        {
-          "id": "it-20261207-bc0ea7b54d",
-          "title": "이란 F-16 추락 사건 정정 및 중동 지정학적 리스크 분석",
-          "date": "2026-12-07",
-          "tier": "tier0",
-          "stance": "neutral",
-          "room": "리앤리 12월 2주차 (26년)"
-        },
-        {
-          "id": "it-20261208-ce51976c60",
-          "title": "엔비디아 젠슨 황 복귀 관련 이사회 상대 주주대표소송 제기",
-          "date": "2026-12-08",
           "tier": "tier0",
           "stance": "neutral",
           "room": "리앤리 12월 2주차 (26년)"
@@ -617,7 +564,7 @@
       "label": "커브·텀프리미엄",
       "group": "Rates",
       "axis": "curve",
-      "item_count_7d": 15,
+      "item_count_7d": 18,
       "prev_count_7d": 0,
       "unique_rooms": 15,
       "tier1_rooms": [
@@ -627,99 +574,99 @@
         "대신증권 원자재 최진영",
         "리앤리 12월 2주차 (26년)"
       ],
-      "weighted_score": 31,
+      "weighted_score": 40,
       "stance_counts": {
-        "hawkish_rates_up": 6,
+        "hawkish_rates_up": 8,
         "usd_bull": 1,
         "dovish_rates_down": 2,
         "flattener": 4
       },
       "top_items": [
         {
-          "id": "it-20261210-0fe4ff8dc5",
-          "title": "12월 FOMC 결과 및 점도표(SEP) 분석",
+          "id": "it-20261210-69a1bb5a71",
+          "title": "12월 FOMC 결과 및 파월 의장 기자회견 분석",
           "date": "2026-12-10",
           "tier": "tier0",
           "stance": "hawkish_rates_up",
           "room": "리앤리 12월 2주차 (26년)"
         },
         {
-          "id": "it-20261210-89f169a30e",
-          "title": "12월 FOMC 만장일치 25bp 인상 및 매파적 점도표",
-          "date": "2026-12-10",
-          "tier": "tier1",
-          "stance": "hawkish_rates_up",
-          "room": "[미래에셋증권 채권/경제] 민지희, 정형기"
-        },
-        {
-          "id": "it-20261211-f69d1a552d",
-          "title": "바젤3 개편안과 연준의 소규모 대차대조표 전략",
-          "date": "2026-12-11",
-          "tier": "tier3",
-          "stance": "hawkish_rates_up",
-          "room": "MZ타뇽 긴축모드 ON"
-        },
-        {
-          "id": "it-20261210-cef49900ec",
-          "title": "연준 12월 FOMC 25bp 인상 및 2027년 점도표 상향",
-          "date": "2026-12-10",
-          "tier": "tier3",
-          "stance": "hawkish_rates_up",
-          "room": "프리라이프"
-        }
-      ]
-    },
-    {
-      "asset_id": "eur-cnh",
-      "label": "EUR · CNH",
-      "group": "FX",
-      "axis": "fx",
-      "item_count_7d": 9,
-      "prev_count_7d": 0,
-      "unique_rooms": 6,
-      "tier1_rooms": [
-        "대신증권 원자재 최진영",
-        "리앤리 12월 2주차 (26년)"
-      ],
-      "weighted_score": 20,
-      "stance_counts": {
-        "hawkish_rates_up": 1,
-        "dovish_rates_down": 1,
-        "usd_bull": 1,
-        "usd_bear": 1
-      },
-      "top_items": [
-        {
-          "id": "it-20261210-a290b09e2c",
-          "title": "프랑스 RN, 사회보장 예산 불신임안 불참 시사",
-          "date": "2026-12-10",
-          "tier": "tier0",
-          "stance": "neutral",
-          "room": "리앤리 12월 2주차 (26년)"
-        },
-        {
-          "id": "it-20261210-3b65ebf590",
-          "title": "스위스 국립은행(SNB) 정책 전망 및 동결 예상",
-          "date": "2026-12-10",
-          "tier": "tier0",
-          "stance": "neutral",
-          "room": "리앤리 12월 2주차 (26년)"
-        },
-        {
-          "id": "it-20261209-2654e33c3e",
-          "title": "2612 RBNZ(뉴질랜드중앙은행) 프리뷰 및 암호학적 취약점(ECC) 동향",
+          "id": "it-20261209-18b47c23e4",
+          "title": "2612 Fed(연방준비제도) FOMC 프리뷰: 25bp 인상 정배 및 닷플롯 전망",
           "date": "2026-12-09",
           "tier": "tier0",
           "stance": "hawkish_rates_up",
           "room": "리앤리 12월 2주차 (26년)"
         },
         {
-          "id": "it-20261210-3e3a3fd240",
-          "title": "중국 중앙경제공작회의, '적절히 완화적인 통화정책' 및 지준율·금리 인하 시사",
-          "date": "2026-12-10",
-          "tier": "tier2",
-          "stance": "dovish_rates_down",
-          "room": "한투증권 미국/중국전략 정정영"
+          "id": "it-20261209-92b6146518",
+          "title": "2612 BoC(캐나다중앙은행) 프리뷰: 25플레이트 인상 및 시장 프라이싱 과도 진단",
+          "date": "2026-12-09",
+          "tier": "tier0",
+          "stance": "hawkish_rates_up",
+          "room": "리앤리 12월 2주차 (26년)"
+        },
+        {
+          "id": "it-20261209-2f9e5a30d9",
+          "title": "미국 3년·10년 국채 입찰 결과 분석 및 RMP 재개 가능성 진단",
+          "date": "2026-12-09",
+          "tier": "tier0",
+          "stance": "neutral",
+          "room": "리앤리 12월 2주차 (26년)"
+        }
+      ]
+    },
+    {
+      "asset_id": "usdkrw",
+      "label": "USD/KRW",
+      "group": "FX",
+      "axis": "fx",
+      "item_count_7d": 17,
+      "prev_count_7d": 0,
+      "unique_rooms": 18,
+      "tier1_rooms": [
+        "KB 채권 - 임재균&박문현&이정욱🙂",
+        "[미래에셋증권 채권/경제] 민지희, 정형기",
+        "리앤리 12월 2주차 (26년)",
+        "신한 리서치본부 매크로"
+      ],
+      "weighted_score": 34,
+      "stance_counts": {
+        "usd_bull": 11,
+        "hawkish_rates_up": 3
+      },
+      "top_items": [
+        {
+          "id": "it-20261211-528da3bac2",
+          "title": "이란 리알(IRR) 암시장 환율 급등 및 중동 지정학적 리스크",
+          "date": "2026-12-11",
+          "tier": "tier0",
+          "stance": "usd_bull",
+          "room": "리앤리 12월 2주차 (26년)"
+        },
+        {
+          "id": "it-20261207-7a0f3f0677",
+          "title": "이란 F-16 추락 사건 진상 분석 및 중동 지정학 리스크 점검",
+          "date": "2026-12-07",
+          "tier": "tier0",
+          "stance": "neutral",
+          "room": "리앤리 12월 2주차 (26년)"
+        },
+        {
+          "id": "it-20261209-ceb43d96d0",
+          "title": "한국 Q3 GDP 수정치 분석: 내수 부진 속 수출 주도 성장 지속",
+          "date": "2026-12-09",
+          "tier": "tier0",
+          "stance": "neutral",
+          "room": "리앤리 12월 2주차 (26년)"
+        },
+        {
+          "id": "it-20261209-3fe72f0592",
+          "title": "한국은행 총재: 2% 수렴 확신 전까지 긴축 기조 유지",
+          "date": "2026-12-09",
+          "tier": "tier1",
+          "stance": "hawkish_rates_up",
+          "room": "KB 채권 - 임재균&박문현&이정욱🙂"
         }
       ]
     },
@@ -728,25 +675,35 @@
       "label": "USD/JPY (엔화)",
       "group": "FX",
       "axis": "fx",
-      "item_count_7d": 11,
+      "item_count_7d": 13,
       "prev_count_7d": 0,
-      "unique_rooms": 12,
+      "unique_rooms": 14,
       "tier1_rooms": [
-        "리앤리 12월 2주차 (26년)"
+        "리앤리 12월 2주차 (26년)",
+        "신한 리서치본부 매크로"
       ],
-      "weighted_score": 17,
+      "weighted_score": 21,
       "stance_counts": {
+        "dovish_rates_down": 1,
         "usd_bear": 3,
-        "usd_bull": 6
+        "usd_bull": 7
       },
       "top_items": [
         {
-          "id": "it-20261208-ef807ff17d",
-          "title": "일본 3분기 GDP 수정치 발표 및 세부 기여도 분석",
+          "id": "it-20261208-94b01cc3ac",
+          "title": "일본 3주 차 Q3 GDP 수정치 분석: 수출 및 서비스 부진에 따른 약세 심화",
           "date": "2026-12-08",
           "tier": "tier0",
           "stance": "neutral",
           "room": "리앤리 12월 2주차 (26년)"
+        },
+        {
+          "id": "it-20261211-1fbc3422d7",
+          "title": "일본 국채 장단기 금리 하락세 지속",
+          "date": "2026-12-11",
+          "tier": "tier3",
+          "stance": "dovish_rates_down",
+          "room": "실시간 역외 첩보망 PRO"
         },
         {
           "id": "it-20261211-47c8e0e143",
@@ -763,13 +720,59 @@
           "tier": "tier2",
           "stance": "usd_bear",
           "room": "외신 스크랩"
+        }
+      ]
+    },
+    {
+      "asset_id": "eur-cnh",
+      "label": "EUR · CNH",
+      "group": "FX",
+      "axis": "fx",
+      "item_count_7d": 9,
+      "prev_count_7d": 0,
+      "unique_rooms": 7,
+      "tier1_rooms": [
+        "대신증권 원자재 최진영",
+        "리앤리 12월 2주차 (26년)",
+        "신한 리서치본부 매크로"
+      ],
+      "weighted_score": 20,
+      "stance_counts": {
+        "dovish_rates_down": 1,
+        "usd_bull": 2,
+        "usd_bear": 1
+      },
+      "top_items": [
+        {
+          "id": "it-20261210-b0057f5928",
+          "title": "프랑스 RN 예산 불신임안 불참 및 정국 동향",
+          "date": "2026-12-10",
+          "tier": "tier0",
+          "stance": "neutral",
+          "room": "리앤리 12월 2주차 (26년)"
         },
         {
-          "id": "it-20261211-c1075622ed",
-          "title": "일본 재무장관, 엔화 저평가 방어 및 단호한 조치 시사",
+          "id": "it-20261210-6cc7fff54b",
+          "title": "스위스 국립은행(SNB) 통화정책 전망 및 CH 파트 예고",
+          "date": "2026-12-10",
+          "tier": "tier0",
+          "stance": "neutral",
+          "room": "리앤리 12월 2주차 (26년)"
+        },
+        {
+          "id": "it-20261210-3e3a3fd240",
+          "title": "중국 중앙경제공작회의, '적절히 완화적인 통화정책' 및 지준율·금리 인하 시사",
+          "date": "2026-12-10",
+          "tier": "tier2",
+          "stance": "dovish_rates_down",
+          "room": "한투증권 미국/중국전략 정정영"
+        },
+        {
+          "id": "it-20261211-02eebc6aca",
+          "title": "홍콩통화청(HKMA), 12월 말 7일 만기 역외 위안화 유동성 공급 수단 도입",
           "date": "2026-12-11",
           "tier": "tier3",
-          "stance": "usd_bear",
+          "stance": "neutral",
           "room": "해탈투자클럽"
         }
       ]
@@ -796,8 +799,8 @@
       },
       "top_items": [
         {
-          "id": "it-20261209-29fc910e4c",
-          "title": "한국 3분기 GDP 수정치 발표: 내수 퀄리티 부진과 수출 견인",
+          "id": "it-20261209-ceb43d96d0",
+          "title": "한국 Q3 GDP 수정치 분석: 내수 부진 속 수출 주도 성장 지속",
           "date": "2026-12-09",
           "tier": "tier0",
           "stance": "neutral",
@@ -836,24 +839,14 @@
       "axis": "rates",
       "item_count_7d": 5,
       "prev_count_7d": 0,
-      "unique_rooms": 5,
-      "tier1_rooms": [
-        "리앤리 12월 2주차 (26년)"
-      ],
-      "weighted_score": 8,
+      "unique_rooms": 4,
+      "tier1_rooms": [],
+      "weighted_score": 6,
       "stance_counts": {
         "hawkish_rates_up": 1,
-        "dovish_rates_down": 1
+        "dovish_rates_down": 2
       },
       "top_items": [
-        {
-          "id": "it-20261208-ef807ff17d",
-          "title": "일본 3분기 GDP 수정치 발표 및 세부 기여도 분석",
-          "date": "2026-12-08",
-          "tier": "tier0",
-          "stance": "neutral",
-          "room": "리앤리 12월 2주차 (26년)"
-        },
         {
           "id": "it-20261211-90dbc5edd4",
           "title": "아시아 주요국 금리 결정 및 바젤3 개편안 연기",
@@ -861,6 +854,14 @@
           "tier": "tier2",
           "stance": "hawkish_rates_up",
           "room": "📡외신 스크랩"
+        },
+        {
+          "id": "it-20261211-1fbc3422d7",
+          "title": "일본 국채 장단기 금리 하락세 지속",
+          "date": "2026-12-11",
+          "tier": "tier3",
+          "stance": "dovish_rates_down",
+          "room": "실시간 역외 첩보망 PRO"
         },
         {
           "id": "it-20261211-c135a88892",
@@ -892,15 +893,15 @@
         "count": 5,
         "points": [
           {
-            "title": "CPI 발표 후 11월 미국 Core PCE 물가 상승률 추정치 하향",
-            "summary": "CPI 발표를 반영한 11월 미국 Core PCE 물가 상승률 추정치가 Pre-CPI 0.24%에서 Post-CPI 0.19%로 하향 조정되었습니다. Lodging 등 변동성이 높은 일부 섹터를 제외할 경우 기저 물가(Underlying) 압력은 시장",
+            "title": "미국 11월 CPI 및 Core PCE 추정치 하향",
+            "summary": "11월 All items MoM은 에너지 가격 급락으로 하락 반전하였고, Core CPI MoM은 0.245%를 기록했습니다. 이에 따라 Core PCE 추정치도 Pre-CPI 0.24%에서 Post-CPI 0.19%로 하회하며 연준의 금리 인하 기대",
             "room": "리앤리 12월 2주차 (26년)",
             "tier": "tier0",
-            "date": "2026-12-11"
+            "date": "2026-12-10"
           },
           {
-            "title": "11월 미국 CPI 세부 지표 분석 및 완화적 물가 둔화",
-            "summary": "11월 미국 헤드라인 CPI MoM이 에너지 부문 급락(-4.558%)에 힘입어 -0.083%로 하락 전환하며 전반적인 물가 둔화 흐름을 보였습니다. Core CPI MoM은 0.245%, YoY는 2.888%를 기록했으며 주거비(Shelter) 상승",
+            "title": "미국 CPI 주거비(Shelter) 상승률 둔화 추세 분석",
+            "summary": "OER과 임대료 상승률이 2025~2026년 기준 대다수 구간에서 2~3%대로 둔화되며 역사적 평균 수준으로 수렴하고 있습니다. 다만 일부 지역에서 여전히 높은 상승 압력이 관찰되어 지역별 편차 모니터링이 필요합니다.",
             "room": "리앤리 12월 2주차 (26년)",
             "tier": "tier0",
             "date": "2026-12-10"
@@ -920,22 +921,22 @@
         "count": 33,
         "points": [
           {
-            "title": "12월 FOMC 결과 및 점도표(SEP) 분석",
-            "summary": "12월 FOMC 성명문에서 Pause 시사 문구가 제외되었으며, SEP(경제전망)와 점도표는 예상보다 훨씬 매파적(특히 27년)이었습니다. 만장일치로 두 번째 완화 기조를 거두었습니다.",
+            "title": "12월 FOMC 결과 및 파월 의장 기자회견 분석",
+            "summary": "12월 FOMC 성명문에서 Pause 시사 문구가 제외되었고 SEP와 도트플롯은 예상보다 더 매파적이었음. 파월 의장은 인플레이션이 여전히 너무 높고 경제와 노동시장이 견조하다고 평가하며 완화 기조를 거두어들였음을 강조함.",
             "room": "리앤리 12월 2주차 (26년)",
             "tier": "tier0",
             "date": "2026-12-10"
           },
           {
-            "title": "미 연준(Fed) 워시(Warsh) 의장 기자회견 주요 발언",
-            "summary": "워시 의장은 노동시장이 균형을 이루고 있으며 인플레이션은 여전히 높다고 평가했습니다. 또한 9월 이후 금융 여건이 다소 긴축되었으나 전반적으로 긴축적이라고 규정하기는 이르다고 언급했습니다.",
+            "title": "2612 Fed(연방준비제도) FOMC 프리뷰: 25bp 인상 정배 및 닷플롯 전망",
+            "summary": "12월 FOMC는 25플레이트 인상이 정배이며, 향후 연속 인상 여부는 남은 2개의 CPI 데이터에 달려 있습니다. 닷플롯은 시장 프라이싱(누적 100bp 이상)과 스프레드가 좁혀질 것으로 보이며, 포워드 가이던스 공백 정책이 막바지에 이르러 매파적 ",
             "room": "리앤리 12월 2주차 (26년)",
             "tier": "tier0",
-            "date": "2026-12-10"
+            "date": "2026-12-09"
           },
           {
-            "title": "26년 11월 미국 CPI 프리뷰: 카테고리별 세부 전망",
-            "summary": "1월 연속 인상 가능성을 열어둔 가운데 11~12월 CPI 지표가 핵심 변수입니다. Food는 에너지 가격 전가로 상방 압력이 있으나 전월 기저를 고려해 낮게 보며, Core Goods는 블랙프라이데이 할인폭 및 반도체 인플레 영향을 복합적으로 반영 ",
+            "title": "2026년 11월 미국 CPI 프리뷰 및 카테고리별 전망",
+            "summary": "1월 FOMC 이전 2개의 CPI가 발표되는 가운데, 11월 CPI는 식품, 에너지, 코어 굿즈, 서비스 부문에서 각각 차별화된 흐름을 보일 것으로 예상됨. 연초 추가 인상 프라이싱을 방어하기 위해 지표 추이가 중요함.",
             "room": "리앤리 12월 2주차 (26년)",
             "tier": "tier0",
             "date": "2026-12-10"
@@ -950,18 +951,11 @@
       "side_a": {
         "stance": "dovish_rates_down",
         "label": "금리 하락(비둘기)",
-        "count": 4,
+        "count": 3,
         "points": [
           {
-            "title": "CPI 발표 후 11월 미국 Core PCE 물가 상승률 추정치 하향",
-            "summary": "CPI 발표를 반영한 11월 미국 Core PCE 물가 상승률 추정치가 Pre-CPI 0.24%에서 Post-CPI 0.19%로 하향 조정되었습니다. Lodging 등 변동성이 높은 일부 섹터를 제외할 경우 기저 물가(Underlying) 압력은 시장",
-            "room": "리앤리 12월 2주차 (26년)",
-            "tier": "tier0",
-            "date": "2026-12-11"
-          },
-          {
-            "title": "11월 미국 CPI 세부 지표 분석 및 완화적 물가 둔화",
-            "summary": "11월 미국 헤드라인 CPI MoM이 에너지 부문 급락(-4.558%)에 힘입어 -0.083%로 하락 전환하며 전반적인 물가 둔화 흐름을 보였습니다. Core CPI MoM은 0.245%, YoY는 2.888%를 기록했으며 주거비(Shelter) 상승",
+            "title": "미국 11월 CPI 및 Core PCE 추정치 하향",
+            "summary": "11월 All items MoM은 에너지 가격 급락으로 하락 반전하였고, Core CPI MoM은 0.245%를 기록했습니다. 이에 따라 Core PCE 추정치도 Pre-CPI 0.24%에서 Post-CPI 0.19%로 하회하며 연준의 금리 인하 기대",
             "room": "리앤리 12월 2주차 (26년)",
             "tier": "tier0",
             "date": "2026-12-10"
@@ -972,27 +966,34 @@
             "room": "고버니 미국주식 트레이딩 센터",
             "tier": "tier3",
             "date": "2026-12-10"
+          },
+          {
+            "title": "미 10년물 국채금리 4.937%로 소폭 하락… 변동성 소화",
+            "summary": "연준의 25bp 금리 인상 및 매파적 점도표 발표에도 불구하고 미 10년물 국채금리는 4.937%로 오히려 소폭 하락했습니다. 장기물 금리 상승분이 일부 되돌려지며 주택건설 및 성장주 일부 섹터에 안도감을 제공했습니다.",
+            "room": "연수르 해외주식",
+            "tier": "tier3",
+            "date": "2026-12-10"
           }
         ]
       },
       "side_b": {
         "stance": "hawkish_rates_up",
         "label": "금리 상승(매파)",
-        "count": 21,
+        "count": 22,
         "points": [
           {
-            "title": "12월 FOMC 결과 및 점도표(SEP) 분석",
-            "summary": "12월 FOMC 성명문에서 Pause 시사 문구가 제외되었으며, SEP(경제전망)와 점도표는 예상보다 훨씬 매파적(특히 27년)이었습니다. 만장일치로 두 번째 완화 기조를 거두었습니다.",
+            "title": "12월 FOMC 결과 및 파월 의장 기자회견 분석",
+            "summary": "12월 FOMC 성명문에서 Pause 시사 문구가 제외되었고 SEP와 도트플롯은 예상보다 더 매파적이었음. 파월 의장은 인플레이션이 여전히 너무 높고 경제와 노동시장이 견조하다고 평가하며 완화 기조를 거두어들였음을 강조함.",
             "room": "리앤리 12월 2주차 (26년)",
             "tier": "tier0",
             "date": "2026-12-10"
           },
           {
-            "title": "2612 Fed(연준) FOMC 프리뷰 및 닷플롯·통화정책 전망",
-            "summary": "12월 FOMC는 25불 인상이 정배이며, 연속 인상 여부는 향후 발표될 2개의 CPI 데이터에 달려 있습니다. 워시(Warsh)의 가이던스 폐지 정책과 닷플롯 경로에 대한 시장과의 괴리가 주목됩니다.",
+            "title": "2026년 11월 미국 CPI 프리뷰 및 카테고리별 전망",
+            "summary": "1월 FOMC 이전 2개의 CPI가 발표되는 가운데, 11월 CPI는 식품, 에너지, 코어 굿즈, 서비스 부문에서 각각 차별화된 흐름을 보일 것으로 예상됨. 연초 추가 인상 프라이싱을 방어하기 위해 지표 추이가 중요함.",
             "room": "리앤리 12월 2주차 (26년)",
             "tier": "tier0",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "title": "연준 매파적 기조와 추가 인상 우려",
@@ -1032,28 +1033,28 @@
       "side_b": {
         "stance": "hawkish_rates_up",
         "label": "금리 상승(매파)",
-        "count": 6,
+        "count": 8,
         "points": [
           {
-            "title": "12월 FOMC 결과 및 점도표(SEP) 분석",
-            "summary": "12월 FOMC 성명문에서 Pause 시사 문구가 제외되었으며, SEP(경제전망)와 점도표는 예상보다 훨씬 매파적(특히 27년)이었습니다. 만장일치로 두 번째 완화 기조를 거두었습니다.",
+            "title": "12월 FOMC 결과 및 파월 의장 기자회견 분석",
+            "summary": "12월 FOMC 성명문에서 Pause 시사 문구가 제외되었고 SEP와 도트플롯은 예상보다 더 매파적이었음. 파월 의장은 인플레이션이 여전히 너무 높고 경제와 노동시장이 견조하다고 평가하며 완화 기조를 거두어들였음을 강조함.",
             "room": "리앤리 12월 2주차 (26년)",
             "tier": "tier0",
             "date": "2026-12-10"
           },
           {
-            "title": "12월 FOMC 만장일치 25bp 인상 및 매파적 점도표",
-            "summary": "미 연준은 12월 FOMC에서 기준금리를 4.00~4.25%로 25bp 만장일치 인상했습니다. 수정된 점도표는 2027년 말 중간값 4.625%를 제시하여 내년 중 2~3차례 추가 인상 가능성을 시사했으나, 워시 의장은 금융여건 긴축과 인플레 통제에 ",
-            "room": "[미래에셋증권 채권/경제] 민지희, 정형기",
-            "tier": "tier1",
-            "date": "2026-12-10"
+            "title": "2612 Fed(연방준비제도) FOMC 프리뷰: 25bp 인상 정배 및 닷플롯 전망",
+            "summary": "12월 FOMC는 25플레이트 인상이 정배이며, 향후 연속 인상 여부는 남은 2개의 CPI 데이터에 달려 있습니다. 닷플롯은 시장 프라이싱(누적 100bp 이상)과 스프레드가 좁혀질 것으로 보이며, 포워드 가이던스 공백 정책이 막바지에 이르러 매파적 ",
+            "room": "리앤리 12월 2주차 (26년)",
+            "tier": "tier0",
+            "date": "2026-12-09"
           },
           {
-            "title": "바젤3 개편안과 연준의 소규모 대차대조표 전략",
-            "summary": "바젤3 개편안(28년 초 시행) 발표와 파월 체제의 적정 지급준비금(LCLoR) 수준 도달에도 불구하고, 케빈 워시의 소규모 대차대조표(Small B/S) 전략이 유지될 가능성이 제기됨. 부채한도 협상 고착 시 TGA 지출로 인한 지준 증가 가능성이 ",
-            "room": "MZ타뇽 긴축모드 ON",
-            "tier": "tier3",
-            "date": "2026-12-11"
+            "title": "2612 BoC(캐나다중앙은행) 프리뷰: 25플레이트 인상 및 시장 프라이싱 과도 진단",
+            "summary": "BoC 역시 25bp 인상이 확실시되나 시장은 Macklem 총재의 매파적 발언을 지나치게 반영하여 27년 75bp 인상을 프라이싱하고 있습니다. 캐나다 예산안의 매파적 성격과 신규 매크로 모델(Prima) 도입으로 인한 전망치 상방 편향이 결합되어 ",
+            "room": "리앤리 12월 2주차 (26년)",
+            "tier": "tier0",
+            "date": "2026-12-09"
           }
         ]
       }
@@ -1098,8 +1099,15 @@
       "side_a": {
         "stance": "dovish_rates_down",
         "label": "금리 하락(비둘기)",
-        "count": 1,
+        "count": 2,
         "points": [
+          {
+            "title": "일본 국채 장단기 금리 하락세 지속",
+            "summary": "일본 20년물 국채 금리가 5.5bp 하락한 3.495%, 30년물이 5bp 하락한 3.840%를 기록했으며, 단기 2년물 금리도 1.790%~1.810% 구간으로 하락함. BOJ의 정책 정상화 경로에 대한 시장의 신중한 베팅과 엔화 약세·미일 금리차",
+            "room": "실시간 역외 첩보망 PRO",
+            "tier": "tier3",
+            "date": "2026-12-11"
+          },
           {
             "title": "일본 초장기 국채 금리 하락 및 지방 중소기업 임금 인상 전망",
             "summary": "일본 20년물 JGB 금리가 4.5bp 하락한 3.505%, 40년물 금리가 1.5bp 하락한 4.045%를 기록함. 한편 BOJ 조사에 따르면 일본 지방 중소기업의 2027회계연도 임금 인상 폭은 2026년과 유사한 수준을 기록할 것으로 예상됨.",
@@ -1145,18 +1153,11 @@
       "side_b": {
         "stance": "hawkish_rates_up",
         "label": "금리 상승(매파)",
-        "count": 15,
+        "count": 14,
         "points": [
           {
-            "title": "12월 FOMC 결과 및 점도표(SEP) 분석",
-            "summary": "12월 FOMC 성명문에서 Pause 시사 문구가 제외되었으며, SEP(경제전망)와 점도표는 예상보다 훨씬 매파적(특히 27년)이었습니다. 만장일치로 두 번째 완화 기조를 거두었습니다.",
-            "room": "리앤리 12월 2주차 (26년)",
-            "tier": "tier0",
-            "date": "2026-12-10"
-          },
-          {
-            "title": "미 연준(Fed) 워시(Warsh) 의장 기자회견 주요 발언",
-            "summary": "워시 의장은 노동시장이 균형을 이루고 있으며 인플레이션은 여전히 높다고 평가했습니다. 또한 9월 이후 금융 여건이 다소 긴축되었으나 전반적으로 긴축적이라고 규정하기는 이르다고 언급했습니다.",
+            "title": "12월 FOMC 결과 및 파월 의장 기자회견 분석",
+            "summary": "12월 FOMC 성명문에서 Pause 시사 문구가 제외되었고 SEP와 도트플롯은 예상보다 더 매파적이었음. 파월 의장은 인플레이션이 여전히 너무 높고 경제와 노동시장이 견조하다고 평가하며 완화 기조를 거두어들였음을 강조함.",
             "room": "리앤리 12월 2주차 (26년)",
             "tier": "tier0",
             "date": "2026-12-10"
@@ -1165,6 +1166,13 @@
             "title": "미 연준 12월 FOMC 25bp 인상 및 2027년 점도표 매파적 상향",
             "summary": "미 연준은 12월 FOMC에서 기준금리를 25bp 인상하고, 2027년 점도표 중간값을 4.625%로 제시하며 2차례 추가 인상 가능성을 시사했습니다. 케빈 워시 연준 의장은 기자회견에서 물가 안정을 위한 선제적 대응 기조를 재확인했습니다.",
             "room": "메모장",
+            "tier": "tier3",
+            "date": "2026-12-10"
+          },
+          {
+            "title": "연준, 기준금리 25bp 인상… 2027년 50bp 추가 예고",
+            "summary": "미 연준(FOMC)이 기준금리를 4.00~4.25%로 25bp 인상하며 만장일치(12-0)로 통과시켰습니다. 케빈 워시 연준 의장은 점도표를 통해 2027년 50bp 추가 인상을 시사하며 'Higher for longer' 기조를 재확인했습니다.",
+            "room": "연수르 해외주식",
             "tier": "tier3",
             "date": "2026-12-10"
           }
@@ -1178,8 +1186,15 @@
       "side_a": {
         "stance": "usd_bull",
         "label": "달러 강세·환율 상승",
-        "count": 13,
+        "count": 16,
         "points": [
+          {
+            "title": "이란 리알(IRR) 암시장 환율 급등 및 중동 지정학적 리스크",
+            "summary": "이란 리알(IRR) 대비 미국 달러(USD) 암시장 환율이 11월 중순 이후 가파르게 상승하여 12월 초 3,000,000 IRR을 상회한 후 고점 부근에서 등락하고 있습니다. 경제 제재와 지정학적 불안이 자국 통화 가치 하락을 심화시키고 있습니다.",
+            "room": "리앤리 12월 2주차 (26년)",
+            "tier": "tier0",
+            "date": "2026-12-11"
+          },
           {
             "title": "미 국채 금리 혼조 및 30년물 중심 경계감…달러 스퀴즈 동반",
             "summary": "연준의 매파적 FOMC 결과와 11월 CPI 소화 과정에서 미 국채 10년물 금리는 4.92%대에서 보합세를 보였으나, 장중 증시 급락과 현금(달러) 선호 심리로 인해 30년물 등 장기채를 중심으로 변동성이 확대되었습니다. 달러 인덱스는 105.7선을",
@@ -1193,13 +1208,6 @@
             "room": "Walter Bloomberg",
             "tier": "tier3",
             "date": "2026-12-11"
-          },
-          {
-            "title": "홍콩통화청(HKMA) 및 HSBC, 기준금리 4.50%로 인상",
-            "summary": "홍콩통화청이 연방준비제도의 금리 인상에 발맞추어 기준금리를 4.25%에서 4.50%로 25bp 인상했습니다. 페그제(달러 고정환율) 제도에 따라 주요 은행인 HSBC도 3년여 만에 처음으로 홍콩 기준금리를 인상했습니다.",
-            "room": "해탈투자클럽",
-            "tier": "tier3",
-            "date": "2026-12-10"
           }
         ]
       },
@@ -1239,7 +1247,7 @@
       "side_a": {
         "stance": "usd_bull",
         "label": "달러 강세·환율 상승",
-        "count": 6,
+        "count": 7,
         "points": [
           {
             "title": "달러 인덱스 21개월 고점 경신 및 엔화 개입 경계",
@@ -1298,42 +1306,9 @@
       "asset_label": "EUR · CNH",
       "group": "FX",
       "side_a": {
-        "stance": "dovish_rates_down",
-        "label": "금리 하락(비둘기)",
-        "count": 1,
-        "points": [
-          {
-            "title": "중국 중앙경제공작회의, '적절히 완화적인 통화정책' 및 지준율·금리 인하 시사",
-            "summary": "중국 중앙경제공작회의가 폐막하며 내년 통화정책 기조로 '적절히 완화적인 통화정책'을 제시했습니다. 지급준비율과 금리 인하 등 여러 정책 수단을 종합 운용해 유동성을 풍부히 유지하고 위안화 환율 안정을 도모하겠다는 방침입니다.",
-            "room": "한투증권 미국/중국전략 정정영",
-            "tier": "tier2",
-            "date": "2026-12-10"
-          }
-        ]
-      },
-      "side_b": {
-        "stance": "hawkish_rates_up",
-        "label": "금리 상승(매파)",
-        "count": 1,
-        "points": [
-          {
-            "title": "2612 RBNZ(뉴질랜드중앙은행) 프리뷰 및 암호학적 취약점(ECC) 동향",
-            "summary": "RBNZ는 25bp 인상이 확실시되며, 지난 회의의 소통 착오에 따른 혼선은 반복되지 않을 전망입니다. 한편, AI 기업들이 발견한 타원곡선 암호(ECC) 취약점은 암호화폐 및 금융 시스템에 잠재적 위협 요소로 대두되고 있습니다.",
-            "room": "리앤리 12월 2주차 (26년)",
-            "tier": "tier0",
-            "date": "2026-12-09"
-          }
-        ]
-      }
-    },
-    {
-      "asset_id": "eur-cnh",
-      "asset_label": "EUR · CNH",
-      "group": "FX",
-      "side_a": {
         "stance": "usd_bull",
         "label": "달러 강세·환율 상승",
-        "count": 1,
+        "count": 2,
         "points": [
           {
             "title": "홍콩통화청(HKMA) 및 HSBC, 기준금리 4.50%로 인상",
@@ -1341,6 +1316,13 @@
             "room": "해탈투자클럽",
             "tier": "tier3",
             "date": "2026-12-10"
+          },
+          {
+            "title": "신한: AI 불안에 따른 강달러 재개와 원화 수급 공방",
+            "summary": "신한 리서치본부는 AI 관련 불안 심리가 부각되면서 강달러가 재개되어 원화 강세에 제동이 걸렸다고 분석했습니다. 향후 ECB와 BOJ 회의 결과가 주목되는 가운데 원/달러 환율은 수출 수급에 의해 방어되는 공방 양상을 보이고 있습니다.",
+            "room": "신한 리서치본부 매크로",
+            "tier": "tier1",
+            "date": "2026-12-11"
           }
         ]
       },
@@ -1369,15 +1351,8 @@
         "count": 7,
         "points": [
           {
-            "title": "CPI 발표 후 11월 미국 Core PCE 물가 상승률 추정치 하향",
-            "summary": "CPI 발표를 반영한 11월 미국 Core PCE 물가 상승률 추정치가 Pre-CPI 0.24%에서 Post-CPI 0.19%로 하향 조정되었습니다. Lodging 등 변동성이 높은 일부 섹터를 제외할 경우 기저 물가(Underlying) 압력은 시장",
-            "room": "리앤리 12월 2주차 (26년)",
-            "tier": "tier0",
-            "date": "2026-12-11"
-          },
-          {
-            "title": "11월 미국 CPI 세부 지표 분석 및 완화적 물가 둔화",
-            "summary": "11월 미국 헤드라인 CPI MoM이 에너지 부문 급락(-4.558%)에 힘입어 -0.083%로 하락 전환하며 전반적인 물가 둔화 흐름을 보였습니다. Core CPI MoM은 0.245%, YoY는 2.888%를 기록했으며 주거비(Shelter) 상승",
+            "title": "미국 11월 CPI 및 Core PCE 추정치 하향",
+            "summary": "11월 All items MoM은 에너지 가격 급락으로 하락 반전하였고, Core CPI MoM은 0.245%를 기록했습니다. 이에 따라 Core PCE 추정치도 Pre-CPI 0.24%에서 Post-CPI 0.19%로 하회하며 연준의 금리 인하 기대",
             "room": "리앤리 12월 2주차 (26년)",
             "tier": "tier0",
             "date": "2026-12-10"
@@ -1388,31 +1363,38 @@
             "room": "BacurasHouse",
             "tier": "tier3",
             "date": "2026-12-11"
+          },
+          {
+            "title": "중국 중앙경제공작회의, '적절히 완화적인 통화정책' 및 지준율·금리 인하 시사",
+            "summary": "중국 중앙경제공작회의가 폐막하며 내년 통화정책 기조로 '적절히 완화적인 통화정책'을 제시했습니다. 지급준비율과 금리 인하 등 여러 정책 수단을 종합 운용해 유동성을 풍부히 유지하고 위안화 환율 안정을 도모하겠다는 방침입니다.",
+            "room": "한투증권 미국/중국전략 정정영",
+            "tier": "tier2",
+            "date": "2026-12-10"
           }
         ]
       },
       "side_b": {
         "stance": "hawkish_rates_up",
         "label": "금리 상승(매파)",
-        "count": 33,
+        "count": 34,
         "points": [
           {
-            "title": "12월 FOMC 결과 및 점도표(SEP) 분석",
-            "summary": "12월 FOMC 성명문에서 Pause 시사 문구가 제외되었으며, SEP(경제전망)와 점도표는 예상보다 훨씬 매파적(특히 27년)이었습니다. 만장일치로 두 번째 완화 기조를 거두었습니다.",
+            "title": "12월 FOMC 결과 및 파월 의장 기자회견 분석",
+            "summary": "12월 FOMC 성명문에서 Pause 시사 문구가 제외되었고 SEP와 도트플롯은 예상보다 더 매파적이었음. 파월 의장은 인플레이션이 여전히 너무 높고 경제와 노동시장이 견조하다고 평가하며 완화 기조를 거두어들였음을 강조함.",
             "room": "리앤리 12월 2주차 (26년)",
             "tier": "tier0",
             "date": "2026-12-10"
           },
           {
-            "title": "미 연준(Fed) 워시(Warsh) 의장 기자회견 주요 발언",
-            "summary": "워시 의장은 노동시장이 균형을 이루고 있으며 인플레이션은 여전히 높다고 평가했습니다. 또한 9월 이후 금융 여건이 다소 긴축되었으나 전반적으로 긴축적이라고 규정하기는 이르다고 언급했습니다.",
+            "title": "2612 Fed(연방준비제도) FOMC 프리뷰: 25bp 인상 정배 및 닷플롯 전망",
+            "summary": "12월 FOMC는 25플레이트 인상이 정배이며, 향후 연속 인상 여부는 남은 2개의 CPI 데이터에 달려 있습니다. 닷플롯은 시장 프라이싱(누적 100bp 이상)과 스프레드가 좁혀질 것으로 보이며, 포워드 가이던스 공백 정책이 막바지에 이르러 매파적 ",
             "room": "리앤리 12월 2주차 (26년)",
             "tier": "tier0",
-            "date": "2026-12-10"
+            "date": "2026-12-09"
           },
           {
-            "title": "2612 RBNZ(뉴질랜드중앙은행) 프리뷰 및 암호학적 취약점(ECC) 동향",
-            "summary": "RBNZ는 25bp 인상이 확실시되며, 지난 회의의 소통 착오에 따른 혼선은 반복되지 않을 전망입니다. 한편, AI 기업들이 발견한 타원곡선 암호(ECC) 취약점은 암호화폐 및 금융 시스템에 잠재적 위협 요소로 대두되고 있습니다.",
+            "title": "2612 BoC(캐나다중앙은행) 프리뷰: 25플레이트 인상 및 시장 프라이싱 과도 진단",
+            "summary": "BoC 역시 25bp 인상이 확실시되나 시장은 Macklem 총재의 매파적 발언을 지나치게 반영하여 27년 75bp 인상을 프라이싱하고 있습니다. 캐나다 예산안의 매파적 성격과 신규 매크로 모델(Prima) 도입으로 인한 전망치 상방 편향이 결합되어 ",
             "room": "리앤리 12월 2주차 (26년)",
             "tier": "tier0",
             "date": "2026-12-09"
@@ -1427,7 +1409,7 @@
       "side_a": {
         "stance": "usd_bull",
         "label": "달러 강세·환율 상승",
-        "count": 12,
+        "count": 14,
         "points": [
           {
             "title": "미 국채 금리 혼조 및 30년물 중심 경계감…달러 스퀴즈 동반",
@@ -1477,15 +1459,15 @@
         "count": 3,
         "points": [
           {
-            "title": "CPI 발표 후 11월 미국 Core PCE 물가 상승률 추정치 하향",
-            "summary": "CPI 발표를 반영한 11월 미국 Core PCE 물가 상승률 추정치가 Pre-CPI 0.24%에서 Post-CPI 0.19%로 하향 조정되었습니다. Lodging 등 변동성이 높은 일부 섹터를 제외할 경우 기저 물가(Underlying) 압력은 시장",
+            "title": "미국 11월 CPI 및 Core PCE 추정치 하향",
+            "summary": "11월 All items MoM은 에너지 가격 급락으로 하락 반전하였고, Core CPI MoM은 0.245%를 기록했습니다. 이에 따라 Core PCE 추정치도 Pre-CPI 0.24%에서 Post-CPI 0.19%로 하회하며 연준의 금리 인하 기대",
             "room": "리앤리 12월 2주차 (26년)",
             "tier": "tier0",
-            "date": "2026-12-11"
+            "date": "2026-12-10"
           },
           {
-            "title": "11월 미국 CPI 세부 지표 분석 및 완화적 물가 둔화",
-            "summary": "11월 미국 헤드라인 CPI MoM이 에너지 부문 급락(-4.558%)에 힘입어 -0.083%로 하락 전환하며 전반적인 물가 둔화 흐름을 보였습니다. Core CPI MoM은 0.245%, YoY는 2.888%를 기록했으며 주거비(Shelter) 상승",
+            "title": "미국 CPI 주거비(Shelter) 상승률 둔화 추세 분석",
+            "summary": "OER과 임대료 상승률이 2025~2026년 기준 대다수 구간에서 2~3%대로 둔화되며 역사적 평균 수준으로 수렴하고 있습니다. 다만 일부 지역에서 여전히 높은 상승 압력이 관찰되어 지역별 편차 모니터링이 필요합니다.",
             "room": "리앤리 12월 2주차 (26년)",
             "tier": "tier0",
             "date": "2026-12-10"
@@ -1502,25 +1484,25 @@
       "side_b": {
         "stance": "hawkish_rates_up",
         "label": "금리 상승(매파)",
-        "count": 22,
+        "count": 24,
         "points": [
           {
-            "title": "미 연준(Fed) 워시(Warsh) 의장 기자회견 주요 발언",
-            "summary": "워시 의장은 노동시장이 균형을 이루고 있으며 인플레이션은 여전히 높다고 평가했습니다. 또한 9월 이후 금융 여건이 다소 긴축되었으나 전반적으로 긴축적이라고 규정하기는 이르다고 언급했습니다.",
+            "title": "12월 FOMC 결과 및 파월 의장 기자회견 분석",
+            "summary": "12월 FOMC 성명문에서 Pause 시사 문구가 제외되었고 SEP와 도트플롯은 예상보다 더 매파적이었음. 파월 의장은 인플레이션이 여전히 너무 높고 경제와 노동시장이 견조하다고 평가하며 완화 기조를 거두어들였음을 강조함.",
             "room": "리앤리 12월 2주차 (26년)",
             "tier": "tier0",
             "date": "2026-12-10"
           },
           {
-            "title": "26년 11월 미국 CPI 프리뷰: 카테고리별 세부 전망",
-            "summary": "1월 연속 인상 가능성을 열어둔 가운데 11~12월 CPI 지표가 핵심 변수입니다. Food는 에너지 가격 전가로 상방 압력이 있으나 전월 기저를 고려해 낮게 보며, Core Goods는 블랙프라이데이 할인폭 및 반도체 인플레 영향을 복합적으로 반영 ",
+            "title": "2612 Fed(연방준비제도) FOMC 프리뷰: 25bp 인상 정배 및 닷플롯 전망",
+            "summary": "12월 FOMC는 25플레이트 인상이 정배이며, 향후 연속 인상 여부는 남은 2개의 CPI 데이터에 달려 있습니다. 닷플롯은 시장 프라이싱(누적 100bp 이상)과 스프레드가 좁혀질 것으로 보이며, 포워드 가이던스 공백 정책이 막바지에 이르러 매파적 ",
             "room": "리앤리 12월 2주차 (26년)",
             "tier": "tier0",
-            "date": "2026-12-10"
+            "date": "2026-12-09"
           },
           {
-            "title": "2612 Fed(연준) FOMC 프리뷰 및 닷플롯·통화정책 전망",
-            "summary": "12월 FOMC는 25불 인상이 정배이며, 연속 인상 여부는 향후 발표될 2개의 CPI 데이터에 달려 있습니다. 워시(Warsh)의 가이던스 폐지 정책과 닷플롯 경로에 대한 시장과의 괴리가 주목됩니다.",
+            "title": "2612 BoC(캐나다중앙은행) 프리뷰: 25플레이트 인상 및 시장 프라이싱 과도 진단",
+            "summary": "BoC 역시 25bp 인상이 확실시되나 시장은 Macklem 총재의 매파적 발언을 지나치게 반영하여 27년 75bp 인상을 프라이싱하고 있습니다. 캐나다 예산안의 매파적 성격과 신규 매크로 모델(Prima) 도입으로 인한 전망치 상방 편향이 결합되어 ",
             "room": "리앤리 12월 2주차 (26년)",
             "tier": "tier0",
             "date": "2026-12-09"
@@ -1546,6 +1528,22 @@
         "inflation-labor"
       ],
       "room": "대신증권 원자재 최진영"
+    },
+    {
+      "id": "it-20261211-0cc8e80a0f",
+      "title": "신한: 연준 인상 경로 상향 및 내년 추가 인상 시사",
+      "delta_note": "연준의 인상 경로 상향 및 내년 추가 인상 가능성 반영",
+      "date": "2026-12-11",
+      "tier": "tier1",
+      "stance": "hawkish_rates_up",
+      "stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "ust-10y",
+        "ust-2y",
+        "central-banks",
+        "inflation-labor"
+      ],
+      "room": "신한 리서치본부 매크로"
     },
     {
       "id": "it-20261211-50e33819ea",
@@ -1638,6 +1636,22 @@
       "room": "홀로서기 [주식, 경제, 매크로]"
     },
     {
+      "id": "it-20261211-d44514c3b4",
+      "title": "텍사스주 5억 달러 규모 금 매입 및 DXY 21개월 최고치",
+      "delta_note": "달러 인덱스가 21개월 최고치를 기록하며 달러 강세 압력이 예상보다 거세짐",
+      "date": "2026-12-11",
+      "tier": "tier2",
+      "stance": "usd_bull",
+      "stance_label": "달러 강세 / 환율 상승",
+      "assets": [
+        "dxy",
+        "usdkrw",
+        "central-banks",
+        "inflation-labor"
+      ],
+      "room": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)"
+    },
+    {
       "id": "it-20261211-f0f5832da6",
       "title": "달러인덱스 21개월래 최고치 경신 및 원화 약세",
       "delta_note": "달러 인덱스가 21개월래 최고치로 급등하며 강세 추세 가속화",
@@ -1678,33 +1692,6 @@
         "eur-cnh"
       ],
       "room": "[삼성 전종규] 차이나는 투자전략"
-    },
-    {
-      "id": "it-20261211-f9efe840db",
-      "title": "바젤3 개편안과 연준 B/S 전략 시사점",
-      "delta_note": "바젤3 개편안과 연준 대차대조표 전략 간의 정책적 시차 및 TGA 지출 연계 가능성 부각",
-      "date": "2026-12-11",
-      "tier": "tier2",
-      "stance": "neutral",
-      "stance_label": "중립 / 팩트",
-      "assets": [
-        "ust-10y",
-        "ust-2y",
-        "central-banks",
-        "liquidity-credit"
-      ],
-      "room": "Macro Jungle | micro lens"
-    },
-    {
-      "id": "it-20261211-4fc5422229",
-      "title": "텍사스 전력망 ERCOT 데이터센터 심사 결과",
-      "delta_note": "로이터의 부정적 보도와 달리 실제 ERCOT 심사 통과율은 95%로 높고 재신청 가능함이 확인됨",
-      "date": "2026-12-11",
-      "tier": "tier2",
-      "stance": "neutral",
-      "stance_label": "중립 / 팩트",
-      "assets": [],
-      "room": "Macro Jungle | micro lens"
     }
   ],
   "house_views": [
@@ -1712,7 +1699,7 @@
       "room_id": "-1005835206854",
       "room_name": "리앤리 12월 2주차 (26년)",
       "tier": "tier0",
-      "item_count": 25,
+      "item_count": 24,
       "latest_date": "2026-12-11",
       "dominant_stance": "hawkish_rates_up",
       "dominant_stance_label": "금리 상승 / Hawkish",
@@ -1721,7 +1708,6 @@
         "dxy",
         "eur-cnh",
         "inflation-labor",
-        "jgb-bund",
         "ktb",
         "liquidity-credit",
         "usdjpy",
@@ -1732,19 +1718,19 @@
       ],
       "highlights": [
         {
-          "title": "CPI 발표 후 11월 미국 Core PCE 물가 상승률 추정치 하향",
-          "stance": "dovish_rates_down",
+          "title": "이란 리알(IRR) 암시장 환율 급등 및 중동 지정학적 리스크",
+          "stance": "usd_bull",
           "date": "2026-12-11"
         },
         {
-          "title": "프랑스 RN, 사회보장 예산 불신임안 불참 시사",
+          "title": "가디 아이젠코트 이스라엘 신임 총리 취임과 네타냐후 시대 종막",
           "stance": "neutral",
-          "date": "2026-12-10"
+          "date": "2026-12-11"
         },
         {
-          "title": "12월 FOMC 결과 및 점도표(SEP) 분석",
-          "stance": "hawkish_rates_up",
-          "date": "2026-12-10"
+          "title": "호주 연방예산안(MYEFO) 발표 및 AUNZ 전망 반영 예정",
+          "stance": "neutral",
+          "date": "2026-12-11"
         }
       ]
     },
@@ -2023,6 +2009,37 @@
           "title": "미국 11월 CPI 예상치 부합, 근원물가 둔화",
           "stance": "neutral",
           "date": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001347629401",
+      "room_name": "신한 리서치본부 매크로",
+      "tier": "tier1",
+      "item_count": 2,
+      "latest_date": "2026-12-11",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "eur-cnh",
+        "inflation-labor",
+        "usdjpy",
+        "usdkrw",
+        "ust-10y",
+        "ust-2y"
+      ],
+      "highlights": [
+        {
+          "title": "신한: 연준 인상 경로 상향 및 내년 추가 인상 시사",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "신한: AI 불안에 따른 강달러 재개와 원화 수급 공방",
+          "stance": "usd_bull",
+          "date": "2026-12-11"
         }
       ]
     },
