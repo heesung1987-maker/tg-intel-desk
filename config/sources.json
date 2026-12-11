@@ -16,41 +16,101 @@
   "initial_lookback_days": 3,
   "max_messages_per_room": 40,
   "min_message_length": 15,
+  "tiers": {
+    "tier1_ids": [
+      -1001461811362,
+      -1002084941123,
+      -1001768492017,
+      -1001547478059,
+      -1001412246539,
+      -1001350548354,
+      -1001347629401,
+      -1001524602240,
+      -1001425475418,
+      -1001353342882,
+      -1001362296697,
+      -1001375730394,
+      -1001124055511
+    ],
+    "tier1_name_patterns": [
+      "채권",
+      "금리",
+      "Bond",
+      "외환",
+      "FICC"
+    ],
+    "tier2_ids": [
+      -1001563539882,
+      -1001583243887,
+      -1001821932169,
+      -1001616157655,
+      -1002894638397,
+      -1001330236649,
+      -1001282130134,
+      -1001315580185,
+      -1001250493882,
+      -1001626288209,
+      -1001926884456,
+      -1002777059376,
+      -1001768680053,
+      -1001768167577,
+      -1001711141388,
+      -1001798170763
+    ],
+    "tier2_name_patterns": [
+      "매크로",
+      "Macro",
+      "리서치",
+      "투자전략",
+      "FOMC"
+    ],
+    "weights": {
+      "tier0": 3,
+      "tier1": 3,
+      "tier2": 2,
+      "tier3": 1
+    }
+  },
+  "multimodal": {
+    "enabled": true,
+    "allowed_tiers": ["tier0", "tier1"],
+    "max_pdf_mb": 15,
+    "max_pdf_pages": 16,
+    "max_media_per_run": 18,
+    "max_media_per_room": 5,
+    "enable_images": true,
+    "enable_pdfs": true
+  },
   "seed_categories": [
     {
+      "id": "central-bank",
+      "label": "중앙은행·통화정책",
+      "description": "Fed(FOMC), 한국은행(금통위), BOJ, ECB, PBOC, 기준금리 경로, QT·유동성(TGA/RRP/SOFR)"
+    },
+    {
+      "id": "rates",
+      "label": "금리·채권 (Rates)",
+      "description": "UST 2Y/10Y/30Y, 국고채(KTB) 3Y/10Y/30Y, JGB/Bund, 커브(2s10s·10s30s), 텀프리미엄, 국채 입찰·수급, 크레딧/IRS/CRS"
+    },
+    {
+      "id": "fx",
+      "label": "외환 (FX)",
+      "description": "USD/KRW, DXY, USD/JPY, EUR/USD, USD/CNH, 외환당국 개입, 국민연금 환헤지, 외환수급 및 캐리트레이드"
+    },
+    {
       "id": "macro",
-      "label": "매크로·거시경제",
-      "description": "금리, 환율, 인플레이션, 중앙은행, 경기지표, 채권, 거시 전략"
+      "label": "거시지표·재정·지정학",
+      "description": "물가(CPI/PCE), 고용(NFP/실업률), 성장(GDP/PMI), 재정적자·국채발행, 관세·무역·지정학 리스크"
     },
     {
-      "id": "sector",
-      "label": "산업·섹터",
-      "description": "반도체, AI 인프라, 바이오, 에너지, 방산, 자동차, 2차전지 등 업종 동향"
+      "id": "cross-asset",
+      "label": "원자재·크로스에셋",
+      "description": "유가(WTI/Brent), 금, 구리, 비트코인·대체자산, 주식·변동성(VIX/MOVE)과의 자산간 파급"
     },
     {
-      "id": "equity",
-      "label": "기업·종목",
-      "description": "개별 기업 실적, 공시, 증권사 리포트, 목표가, 경영·M&A 이슈"
-    },
-    {
-      "id": "crypto",
-      "label": "크립토·대체자산",
-      "description": "비트코인, 알트코인, 원자재(금/유가/구리), 부동산, ETF 자금 흐름"
-    },
-    {
-      "id": "policy",
-      "label": "정책·지정학",
-      "description": "관세, 규제, 세제, 선거, 글로벌 지정학 및 외교 리스크"
-    },
-    {
-      "id": "tech",
-      "label": "기술·트렌드",
-      "description": "AI 모델·서비스, 빅테크 신제품, SaaS, 소비 트렌드"
-    },
-    {
-      "id": "general",
-      "label": "기타·인사이트",
-      "description": "투자 철학, 독서/칼럼 메모, 기타 유용한 시장 정보"
+      "id": "equity-sector",
+      "label": "기업·섹터·기타",
+      "description": "개별 기업 실적, 반도체·AI·산업 동향 및 기타 시장 인사이트"
     }
   ]
 }
