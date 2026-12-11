@@ -1,9 +1,9 @@
 """
 텔레그램 전체 대화방(채널, 그룹, 개인방)을 티어(Tier 0~3)로 분류해 수집합니다.
-- Tier 0: Risk & Return(리앤리) 최신 주차 방 전체 무누락 수집
-- Tier 1: 핵심 채권·금리·FX·매크로 애널리스트 방 (긴 원문/더 많은 메시지 보존)
+- Tier 0: Risk & Return(리앤리) 최신 주차 방 전체 무누락 수집 (+ PDF/차트 멀티모달)
+- Tier 1: 핵심 채권·금리·FX·매크로 애널리스트 방 (+ PDF/차트 멀티모달)
 - Tier 2: 독립 매크로·외신·글로벌 전략 방
-- Tier 3: 기타 일반 채널
+- Tier 3: 기타 일반 채널 (매크로·금리·FX·크로스에셋 관련 메시지만 사전 필터링해 노이즈·토큰 절감)
 """
 
 from __future__ import annotations
@@ -21,21 +21,40 @@ from telethon.errors import FloodWaitError, RpcCallFailError
 from telethon.sessions import StringSession
 from telethon.tl.types import Channel, Chat, User
 
+from extract_media import (
+    create_media_gemini_client,
+    summarize_image_bytes,
+    summarize_pdf_bytes,
+)
+
 KST = timezone(timedelta(hours=9))
 
 ALWAYS_EXCLUDED_IDS = {777000}
-ROOM_FETCH_TIMEOUT_SEC = 25
+ROOM_FETCH_TIMEOUT_SEC = 30
 ROOM_REQUEST_DELAY_SEC = 0.35
 
 RNR_MAX_MESSAGES = 300
 RNR_MIN_MESSAGE_LENGTH = 5
 RNR_MAX_TEXT_LENGTH = 3000
-RNR_FETCH_TIMEOUT_SEC = 60
+RNR_FETCH_TIMEOUT_SEC = 110
 
 RNR_BRAND_RE = re.compile(r"(?:risk\s*&\s*return|r\s*&\s*r|리앤리)", re.IGNORECASE)
 RNR_MONTH_WEEK_RE = re.compile(r"(\d{1,2})\s*월\s*(\d{1,2})(?:\s*[-~]\s*(\d{1,2}))?\s*주차")
 RNR_YEAR_RE = re.compile(r"(?:20)?(\d{2})\s*년")
 RNR_W_RE = re.compile(r"\bW(\d{1,2})\b", re.IGNORECASE)
+
+# Tier 3 일반 채널 사전 필터: 매크로·금리·FX·유동성·크로스에셋 관련 메시지만 통과
+TIER3_FICC_RE = re.compile(
+    r"(금리|채권|국채|국고채|회사채|크레딧|스프레드|커브|스티프닝|플래트닝|텀프리미엄|"
+    r"환율|원달러|원/달러|달러|엔화|엔저|엔고|유로|위안|외환|환헤지|캐리|"
+    r"연준|파월|한은|한국은행|금통위|일본은행|인민은행|중앙은행|통화정책|양적긴축|양적완화|"
+    r"물가|인플레|디스인플레|고용|실업률|임금|경기|침체|성장률|재정|적자|관세|무역|지정학|"
+    r"유동성|역레포|레포|국채선물|입찰|스왑|유가|원자재|금값|구리|"
+    r"\b(?:UST|KTB|JGB|Bund|Gilt|DXY|FX|FICC|FOMC|Fed|BOK|BOJ|ECB|PBOC|"
+    r"CPI|PCE|PPI|NFP|GDP|PMI|ISM|QT|QE|TGA|RRP|SOFR|IRS|CRS|WGBI|HY|IG|VIX|MOVE|"
+    r"USD/KRW|USDKRW|USD/JPY|USDJPY|EUR/USD|USD/CNH|2s10s|10s30s)\b)",
+    re.IGNORECASE,
+)
 
 SENSITIVE_PATTERNS = [
     (re.compile(r"(인증\s*번호|로그인\s*코드|login\s*code|verification\s*code|otp)[^\d]{0,12}(\d{4,8})", re.IGNORECASE), r"\1: [REDACTED]"),
@@ -158,18 +177,117 @@ def build_message_link(entity: Any, msg_id: int) -> str | None:
     return None
 
 
+async def _extract_message_media_text(
+    client: TelegramClient,
+    msg: Any,
+    room_name: str,
+    caption_text: str,
+    media_cfg: dict[str, Any],
+    media_client: Any,
+    media_model: str,
+    media_state: dict[str, int],
+    room_media_counter: list[int],
+) -> tuple[str, str | None]:
+    if not media_cfg.get("enabled", False):
+        return "", None
+    if media_state["used"] >= int(media_cfg.get("max_media_per_run", 18)):
+        return "", None
+    if room_media_counter[0] >= int(media_cfg.get("max_media_per_room", 5)):
+        return "", None
+
+    doc = getattr(msg, "document", None)
+    if doc is not None and media_cfg.get("enable_pdfs", True):
+        mime = (getattr(doc, "mime_type", "") or "").lower()
+        filename = ""
+        for attr in getattr(doc, "attributes", []) or []:
+            fname = getattr(attr, "file_name", None)
+            if fname:
+                filename = str(fname)
+                break
+        is_pdf = mime == "application/pdf" or filename.lower().endswith(".pdf")
+        size_bytes = int(getattr(doc, "size", 0) or 0)
+        max_bytes = int(media_cfg.get("max_pdf_mb", 15)) * 1024 * 1024
+
+        if is_pdf and 0 < size_bytes <= max_bytes:
+            try:
+                raw_bytes = await asyncio.wait_for(
+                    client.download_media(msg, file=bytes),
+                    timeout=20,
+                )
+                if isinstance(raw_bytes, (bytes, bytearray)) and raw_bytes:
+                    media_state["used"] += 1
+                    room_media_counter[0] += 1
+                    print(
+                        f"  [PDF 분석] {room_name} -> {filename or f'report_{msg.id}.pdf'} ({size_bytes // 1024}KB)",
+                        flush=True,
+                    )
+                    summary = await asyncio.to_thread(
+                        summarize_pdf_bytes,
+                        bytes(raw_bytes),
+                        filename or f"report_{msg.id}.pdf",
+                        room_name,
+                        media_client,
+                        media_model,
+                        int(media_cfg.get("max_pdf_pages", 16)),
+                    )
+                    if summary:
+                        return summary, "pdf"
+            except Exception as exc:
+                print(f"[경고] PDF 다운로드/분석 실패 ({room_name} #{msg.id}): {exc}", flush=True)
+            return "", None
+
+    has_photo = getattr(msg, "photo", None) is not None
+    is_img_doc = doc is not None and (getattr(doc, "mime_type", "") or "").lower().startswith("image/")
+    if (has_photo or is_img_doc) and media_cfg.get("enable_images", True) and media_client is not None:
+        if is_img_doc and int(getattr(doc, "size", 0) or 0) > 6 * 1024 * 1024:
+            return "", None
+        try:
+            raw_bytes = await asyncio.wait_for(
+                client.download_media(msg, file=bytes),
+                timeout=15,
+            )
+            if isinstance(raw_bytes, (bytes, bytearray)) and raw_bytes:
+                media_state["used"] += 1
+                room_media_counter[0] += 1
+                mime = (getattr(doc, "mime_type", "image/jpeg") if is_img_doc else "image/jpeg") or "image/jpeg"
+                caption = await asyncio.to_thread(
+                    summarize_image_bytes,
+                    bytes(raw_bytes),
+                    mime,
+                    room_name,
+                    caption_text,
+                    media_client,
+                    media_model,
+                )
+                if caption:
+                    print(f"  [차트 분석] {room_name} #{msg.id} 반영 완료", flush=True)
+                    return caption, "image"
+        except Exception as exc:
+            print(f"[경고] 이미지 다운로드/분석 실패 ({room_name} #{msg.id}): {exc}", flush=True)
+
+    return "", None
+
+
 async def _fetch_room_messages(
     client: TelegramClient,
     entity: Any,
+    room_name: str,
     iter_kwargs: dict[str, Any],
     use_incremental: bool,
     cutoff_utc: datetime | None,
     min_length: int,
     prev_last_id: int,
     max_text_length: int = 1200,
+    tier3_ficc_only: bool = False,
+    allow_media: bool = False,
+    media_cfg: dict[str, Any] | None = None,
+    media_client: Any = None,
+    media_model: str = "",
+    media_state: dict[str, int] | None = None,
 ) -> tuple[list[dict[str, Any]], int]:
     messages_out: list[dict[str, Any]] = []
     max_seen_id = prev_last_id
+    room_media_counter = [0]
 
     async for msg in client.iter_messages(entity, **iter_kwargs):
         if not msg or not msg.id:
@@ -186,22 +304,46 @@ async def _fetch_room_messages(
 
         raw_text = msg.message or ""
         cleaned = sanitize_text(raw_text)
-        if not is_meaningful_message(cleaned, min_length):
+
+        media_note = ""
+        media_kind: str | None = None
+        if allow_media and media_cfg and media_state is not None:
+            media_note, media_kind = await _extract_message_media_text(
+                client=client,
+                msg=msg,
+                room_name=room_name,
+                caption_text=cleaned,
+                media_cfg=media_cfg,
+                media_client=media_client,
+                media_model=media_model,
+                media_state=media_state,
+                room_media_counter=room_media_counter,
+            )
+
+        combined = cleaned
+        if media_note:
+            combined = f"{cleaned}\n\n{media_note}".strip() if cleaned else media_note
+
+        if not media_note and not is_meaningful_message(combined, min_length):
             continue
 
-        if len(cleaned) > max_text_length:
-            cleaned = cleaned[:max_text_length] + " ...[truncated]"
+        if tier3_ficc_only and not TIER3_FICC_RE.search(combined):
+            continue
+
+        if len(combined) > max_text_length:
+            combined = combined[:max_text_length] + " ...[truncated]"
 
         kst_dt = (msg_date_utc or datetime.now(timezone.utc)).astimezone(KST)
-        messages_out.append(
-            {
-                "id": msg.id,
-                "date": kst_dt.strftime("%Y-%m-%d"),
-                "timestamp": kst_dt.isoformat(),
-                "text": cleaned,
-                "link": build_message_link(entity, msg.id),
-            }
-        )
+        entry: dict[str, Any] = {
+            "id": msg.id,
+            "date": kst_dt.strftime("%Y-%m-%d"),
+            "timestamp": kst_dt.isoformat(),
+            "text": combined,
+            "link": build_message_link(entity, msg.id),
+        }
+        if media_kind:
+            entry["media_kind"] = media_kind
+        messages_out.append(entry)
 
     return messages_out, max_seen_id
 
@@ -226,6 +368,13 @@ async def collect_messages(
     days = lookback_days or int(config.get("initial_lookback_days", 7))
     max_per_room = max_per_room_override or int(config.get("max_messages_per_room", 40))
     min_length = int(config.get("min_message_length", 15))
+    media_cfg = config.get("multimodal", {})
+    allowed_media_tiers = set(media_cfg.get("allowed_tiers", ["tier0", "tier1"]))
+
+    media_client, media_model = (
+        create_media_gemini_client() if media_cfg.get("enabled", False) else (None, "")
+    )
+    media_state = {"used": 0}
 
     if cursors_path.exists():
         cursors = json.loads(cursors_path.read_text(encoding="utf-8"))
@@ -242,7 +391,11 @@ async def collect_messages(
     total_messages = 0
     fetched_count = 0
 
-    print(f"[수집 시작] mode={mode}, days={days}, max_per_room={max_per_room}", flush=True)
+    print(
+        f"[수집 시작] mode={mode}, days={days}, max_per_room={max_per_room}, "
+        f"multimodal={bool(media_cfg.get('enabled', False))} (model={media_model})",
+        flush=True,
+    )
 
     async with TelegramClient(
         StringSession(session_str),
@@ -309,7 +462,10 @@ async def collect_messages(
                 continue
 
             room_limit = max(max_per_room, 60) if room_tier == "tier1" else max_per_room
-            max_txt = 2400 if room_tier == "tier1" else (1500 if room_tier == "tier2" else 1100)
+            max_txt = 2800 if room_tier == "tier1" else (1500 if room_tier == "tier2" else 1000)
+            allow_media = room_tier in allowed_media_tiers
+            timeout_sec = 75 if allow_media else ROOM_FETCH_TIMEOUT_SEC
+
             iter_kwargs: dict[str, Any] = {"limit": room_limit}
             if use_incremental:
                 iter_kwargs["min_id"] = prev_last_id
@@ -321,18 +477,25 @@ async def collect_messages(
                     _fetch_room_messages(
                         client=client,
                         entity=entity,
+                        room_name=room_name,
                         iter_kwargs=iter_kwargs,
                         use_incremental=use_incremental,
                         cutoff_utc=cutoff_utc,
                         min_length=min_length,
                         prev_last_id=prev_last_id,
                         max_text_length=max_txt,
+                        tier3_ficc_only=(room_tier == "tier3"),
+                        allow_media=allow_media,
+                        media_cfg=media_cfg,
+                        media_client=media_client,
+                        media_model=media_model,
+                        media_state=media_state,
                     ),
-                    timeout=ROOM_FETCH_TIMEOUT_SEC,
+                    timeout=timeout_sec,
                 )
             except asyncio.TimeoutError:
                 print(
-                    f"[경고] '{room_name}'({dialog_id}) 시간 초과({ROOM_FETCH_TIMEOUT_SEC}초)로 건너뜁니다.",
+                    f"[경고] '{room_name}'({dialog_id}) 시간 초과({timeout_sec}초)로 건너뜁니다.",
                     flush=True,
                 )
                 await asyncio.sleep(0.5)
@@ -380,7 +543,7 @@ async def collect_messages(
 
             if fetched_count % 15 == 0:
                 print(
-                    f"[진행 중] {fetched_count}개 방 조회 완료 / 누적 메시지 {total_messages}건",
+                    f"[진행 중] {fetched_count}개 방 조회 완료 / 누적 메시지 {total_messages}건 / 미디어 분석 {media_state['used']}건",
                     flush=True,
                 )
 
@@ -412,12 +575,19 @@ async def collect_messages(
                     _fetch_room_messages(
                         client=client,
                         entity=best_rnr["entity"],
+                        room_name=rnr_name,
                         iter_kwargs={"limit": RNR_MAX_MESSAGES},
                         use_incremental=False,
                         cutoff_utc=None,
                         min_length=RNR_MIN_MESSAGE_LENGTH,
                         prev_last_id=0,
                         max_text_length=RNR_MAX_TEXT_LENGTH,
+                        tier3_ficc_only=False,
+                        allow_media=("tier0" in allowed_media_tiers),
+                        media_cfg=media_cfg,
+                        media_client=media_client,
+                        media_model=media_model,
+                        media_state=media_state,
                     ),
                     timeout=RNR_FETCH_TIMEOUT_SEC,
                 )
@@ -457,7 +627,8 @@ async def collect_messages(
     print(
         f"[수집 완료] 스캔 {len(scanned_dialogs)}개 / "
         f"신규 방 T1={tier_counts['tier1']}, T2={tier_counts['tier2']}, T3={tier_counts['tier3']} / "
-        f"R&R={'있음' if rnr_room_payload else '없음'} / 총 메시지 {total_messages}건",
+        f"R&R={'있음' if rnr_room_payload else '없음'} / "
+        f"총 메시지 {total_messages}건 / 미디어 분석 {media_state['used']}건",
         flush=True,
     )
 
@@ -466,6 +637,7 @@ async def collect_messages(
         "mode": mode,
         "lookback_days": days,
         "total_messages": total_messages,
+        "media_analyzed": media_state["used"],
         "rooms": collected_rooms,
         "rnr_room": rnr_room_payload,
         "scanned_dialogs": scanned_dialogs,
