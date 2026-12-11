@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from telethon import TelegramClient
-from telethon.errors import FloodWaitError
+from telethon.errors import FloodWaitError, RpcCallFailError
 from telethon.sessions import StringSession
 from telethon.tl.types import Channel, Chat, User
 
@@ -22,6 +22,10 @@ KST = timezone(timedelta(hours=9))
 
 # 텔레그램 공식 서비스 계정(로그인 인증번호)은 항상 강제 제외
 ALWAYS_EXCLUDED_IDS = {777000}
+
+# 방별 조회 타임아웃 및 요청 간격 (텔레그램 서버 부하/무한 대기 방지)
+ROOM_FETCH_TIMEOUT_SEC = 25
+ROOM_REQUEST_DELAY_SEC = 0.35
 
 # 민감정보 자동 마스킹 정규식
 SENSITIVE_PATTERNS = [
@@ -98,6 +102,54 @@ def build_message_link(entity: Any, msg_id: int) -> str | None:
     return None
 
 
+async def _fetch_room_messages(
+    client: TelegramClient,
+    entity: Any,
+    iter_kwargs: dict[str, Any],
+    use_incremental: bool,
+    cutoff_utc: datetime,
+    min_length: int,
+    prev_last_id: int,
+) -> tuple[list[dict[str, Any]], int]:
+    messages_out: list[dict[str, Any]] = []
+    max_seen_id = prev_last_id
+
+    async for msg in client.iter_messages(entity, **iter_kwargs):
+        if not msg or not msg.id:
+            continue
+        if msg.id > max_seen_id:
+            max_seen_id = msg.id
+
+        msg_date_utc = msg.date
+        if msg_date_utc and msg_date_utc.tzinfo is None:
+            msg_date_utc = msg_date_utc.replace(tzinfo=timezone.utc)
+
+        if not use_incremental and msg_date_utc and msg_date_utc < cutoff_utc:
+            break
+
+        raw_text = msg.message or ""
+        cleaned = sanitize_text(raw_text)
+        if not is_meaningful_message(cleaned, min_length):
+            continue
+
+        # 메시지 길이가 너무 긴 리포트 원문은 핵심 구간 보존
+        if len(cleaned) > 1200:
+            cleaned = cleaned[:1200] + " ...[truncated]"
+
+        kst_dt = (msg_date_utc or datetime.now(timezone.utc)).astimezone(KST)
+        messages_out.append(
+            {
+                "id": msg.id,
+                "date": kst_dt.strftime("%Y-%m-%d"),
+                "timestamp": kst_dt.isoformat(),
+                "text": cleaned,
+                "link": build_message_link(entity, msg.id),
+            }
+        )
+
+    return messages_out, max_seen_id
+
+
 async def collect_messages(
     config: dict[str, Any],
     cursors_path: Path,
@@ -130,15 +182,24 @@ async def collect_messages(
     collected_rooms: list[dict[str, Any]] = []
     scanned_dialogs: list[dict[str, Any]] = []
     total_messages = 0
+    fetched_count = 0
 
-    async with TelegramClient(StringSession(session_str), api_id, api_hash) as client:
+    print(f"[수집 시작] mode={mode}, days={days}, max_per_room={max_per_room}", flush=True)
+
+    async with TelegramClient(
+        StringSession(session_str),
+        api_id,
+        api_hash,
+        request_retries=2,
+        retry_delay=2,
+        flood_sleep_threshold=30,
+    ) as client:
         async for dialog in client.iter_dialogs():
             entity = dialog.entity
             dialog_id = int(dialog.id)
             room_name = (dialog.name or "").strip() or f"Room-{dialog_id}"
             room_type = detect_room_type(entity)
 
-            # 봇 계정 대화방 중 exclude 패턴 외 일반 봇은 user로 분류됨
             is_bot = bool(isinstance(entity, User) and getattr(entity, "bot", False))
             if is_bot and room_name.lower() in {"botfather", "spambot"}:
                 continue
@@ -164,55 +225,56 @@ async def collect_messages(
             # 최적화: 마지막 메시지 ID가 이미 수집한 ID 이하라면 스킵
             if use_incremental and dialog.message and dialog.message.id <= prev_last_id:
                 continue
-            if not use_incremental and dialog.date and dialog.date < cutoff_utc:
+
+            dialog_date = dialog.date
+            if dialog_date and dialog_date.tzinfo is None:
+                dialog_date = dialog_date.replace(tzinfo=timezone.utc)
+            if not use_incremental and dialog_date and dialog_date < cutoff_utc:
                 continue
 
-            messages_out: list[dict[str, Any]] = []
-            max_seen_id = prev_last_id
+            iter_kwargs: dict[str, Any] = {"limit": max_per_room}
+            if use_incremental:
+                iter_kwargs["min_id"] = prev_last_id
+
+            fetched_count += 1
 
             try:
-                iter_kwargs: dict[str, Any] = {"limit": max_per_room}
-                if use_incremental:
-                    iter_kwargs["min_id"] = prev_last_id
-
-                async for msg in client.iter_messages(entity, **iter_kwargs):
-                    if not msg or not msg.id:
-                        continue
-                    if msg.id > max_seen_id:
-                        max_seen_id = msg.id
-
-                    msg_date_utc = msg.date
-                    if msg_date_utc and msg_date_utc.tzinfo is None:
-                        msg_date_utc = msg_date_utc.replace(tzinfo=timezone.utc)
-
-                    if not use_incremental and msg_date_utc and msg_date_utc < cutoff_utc:
-                        break
-
-                    raw_text = msg.message or ""
-                    cleaned = sanitize_text(raw_text)
-                    if not is_meaningful_message(cleaned, min_length):
-                        continue
-
-                    # 메시지 길이가 너무 긴 리포트 원문은 핵심 구간 보존
-                    if len(cleaned) > 1200:
-                        cleaned = cleaned[:1200] + " ...[truncated]"
-
-                    kst_dt = (msg_date_utc or datetime.now(timezone.utc)).astimezone(KST)
-                    messages_out.append(
-                        {
-                            "id": msg.id,
-                            "date": kst_dt.strftime("%Y-%m-%d"),
-                            "timestamp": kst_dt.isoformat(),
-                            "text": cleaned,
-                            "link": build_message_link(entity, msg.id),
-                        }
-                    )
+                messages_out, max_seen_id = await asyncio.wait_for(
+                    _fetch_room_messages(
+                        client=client,
+                        entity=entity,
+                        iter_kwargs=iter_kwargs,
+                        use_incremental=use_incremental,
+                        cutoff_utc=cutoff_utc,
+                        min_length=min_length,
+                        prev_last_id=prev_last_id,
+                    ),
+                    timeout=ROOM_FETCH_TIMEOUT_SEC,
+                )
+            except asyncio.TimeoutError:
+                print(
+                    f"[경고] '{room_name}'({dialog_id}) 시간 초과({ROOM_FETCH_TIMEOUT_SEC}초)로 건너뜁니다.",
+                    flush=True,
+                )
+                await asyncio.sleep(0.5)
+                continue
+            except RpcCallFailError:
+                print(
+                    f"[경고] '{room_name}'({dialog_id}) 텔레그램 내부 오류(RpcCallFailError)로 건너뜁니다.",
+                    flush=True,
+                )
+                await asyncio.sleep(1.5)
+                continue
             except FloodWaitError as e:
                 wait_sec = min(int(e.seconds) + 2, 60)
-                print(f"[경고] FloodWait 감지 ({room_name}): {wait_sec}초 대기 후 계속합니다.")
+                print(
+                    f"[경고] FloodWait 감지 ({room_name}): {wait_sec}초 대기 후 계속합니다.",
+                    flush=True,
+                )
                 await asyncio.sleep(wait_sec)
+                continue
             except Exception as exc:
-                print(f"[경고] '{room_name}'({dialog_id}) 수집 중 오류: {exc}")
+                print(f"[경고] '{room_name}'({dialog_id}) 수집 중 오류: {exc}", flush=True)
                 continue
 
             if max_seen_id > prev_last_id:
@@ -236,11 +298,20 @@ async def collect_messages(
                 )
                 total_messages += len(messages_out)
 
+            if fetched_count % 15 == 0:
+                print(
+                    f"[진행 중] {fetched_count}개 방 조회 완료 / 누적 메시지 {total_messages}건",
+                    flush=True,
+                )
+
+            await asyncio.sleep(ROOM_REQUEST_DELAY_SEC)
+
     cursors["last_run_at"] = datetime.now(KST).isoformat()
 
     print(
         f"[수집 완료] 스캔 대화방 {len(scanned_dialogs)}개 / "
-        f"신규 메시지 있는 방 {len(collected_rooms)}개 / 총 메시지 {total_messages}건"
+        f"신규 메시지 있는 방 {len(collected_rooms)}개 / 총 메시지 {total_messages}건",
+        flush=True,
     )
 
     return {
