@@ -1,6 +1,8 @@
 """
-수집된 텔레그램 대화 내용을 Gemini API(gemini-2.5-flash)로 분석하여
+수집된 텔레그램 대화 내용을 Gemini API로 분석하여
 기존 트리 구조에 일관되게 병합·요약하고 대시보드용 JSON을 생성합니다.
+또한 최신 주차 Risk & Return(리앤리) 방은 주제 트리 최상단의 전용 'R&R' 트리로
+빠짐없이 구성합니다.
 """
 
 from __future__ import annotations
@@ -19,6 +21,10 @@ from google.genai import types
 KST = timezone(timedelta(hours=9))
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 MAX_BATCH_CHARS = 120000
+RNR_BATCH_CHARS = 35000
+RNR_BATCH_MAX_MSGS = 25
+RNR_L1_ID = "rnr"
+RNR_WEEK_TAG_RE = re.compile(r"(\d{1,2}\s*월\s*\d{1,2}(?:\s*[-~]\s*\d{1,2})?\s*주차|\bW\d{1,2}\b)", re.IGNORECASE)
 
 
 def slugify(text: str) -> str:
@@ -28,19 +34,28 @@ def slugify(text: str) -> str:
     return cleaned[:48]
 
 
+def format_rnr_l1_label(room_name: str) -> str:
+    m = RNR_WEEK_TAG_RE.search(room_name or "")
+    if m:
+        return f"R&R ({m.group(1).strip()})"
+    return "R&R"
+
+
 def extract_taxonomy_summary(tree: list[dict[str, Any]], seed_categories: list[dict[str, Any]]) -> str:
     lines: list[str] = []
     seen_l1: set[str] = set()
 
     for node in tree:
         l1_id = node["id"]
+        if l1_id == RNR_L1_ID:
+            continue
         l1_label = node["label"]
         seen_l1.add(l1_id)
         children_labels = [f"{c['label']}({c['id']})" for c in node.get("children", [])]
         lines.append(f"- {l1_label} ({l1_id}): {', '.join(children_labels) if children_labels else '(하위 노드 없음)'}")
 
     for seed in seed_categories:
-        if seed["id"] not in seen_l1:
+        if seed["id"] not in seen_l1 and seed["id"] != RNR_L1_ID:
             lines.append(f"- {seed['label']} ({seed['id']}): {seed.get('description', '')}")
 
     return "\n".join(lines)
@@ -81,6 +96,26 @@ def build_batches(rooms: list[dict[str, Any]], max_chars: int = MAX_BATCH_CHARS)
         batches.append(current_batch)
 
     return batches
+
+
+def build_rnr_chunks(rnr_room: dict[str, Any]) -> list[list[dict[str, Any]]]:
+    chunks: list[list[dict[str, Any]]] = []
+    cur: list[dict[str, Any]] = []
+    cur_chars = 0
+
+    for msg in rnr_room.get("messages", []):
+        msg_len = len(msg.get("text", "")) + 80
+        if cur and (len(cur) >= RNR_BATCH_MAX_MSGS or cur_chars + msg_len > RNR_BATCH_CHARS):
+            chunks.append(cur)
+            cur = []
+            cur_chars = 0
+        cur.append(msg)
+        cur_chars += msg_len
+
+    if cur:
+        chunks.append(cur)
+
+    return chunks
 
 
 def format_batch_for_prompt(batch: list[dict[str, Any]]) -> str:
@@ -178,10 +213,131 @@ def call_gemini_extract(
 
             is_rate_limit = "429" in err_msg or "RESOURCE_EXHAUSTED" in err_msg
             wait_sec = (15 * (attempt + 1)) if is_rate_limit else (4 * (attempt + 1))
-            print(f"[경고] Gemini 호출 실패 (시도 {attempt + 1}/4, {wait_sec}초 대기): {exc}")
+            print(f"[경고] Gemini 호출 실패 (시도 {attempt + 1}/4, {wait_sec}초 대기): {exc}", flush=True)
             if attempt < 3:
                 time.sleep(wait_sec)
     return []
+
+
+def call_gemini_extract_rnr(
+    client: genai.Client,
+    model_name: str,
+    rnr_room: dict[str, Any],
+    chunk_messages: list[dict[str, Any]],
+    existing_l2_labels: list[str],
+) -> list[dict[str, Any]]:
+    room_name = rnr_room["name"]
+    room_id = rnr_room["id"]
+    room_type = rnr_room["type"]
+
+    chunk_text = format_batch_for_prompt(
+        [{"id": room_id, "name": room_name, "type": room_type, "messages": chunk_messages}]
+    )
+    existing_l2_hint = (
+        ", ".join(existing_l2_labels)
+        if existing_l2_labels
+        else "매크로·시황, 반도체·AI, 국내·해외 종목, 섹터·산업, 리포트·데이터, 기타 메모"
+    )
+
+    prompt = f"""당신은 투자·시장 리서치 전문 애널리스트입니다.
+아래는 사용자가 매주 빠짐없이 확인하는 핵심 주간 채널 **'{room_name}' (R&R)**의 메시지 목록입니다.
+
+[핵심 규칙 - 누락 금지]
+1. **임의로 몇 개만 고르거나 내용을 생략하지 마세요.** 단순 공지/인사/무의미한 단답만 빼고, **실질적인 정보가 담긴 모든 메시지·게시글·종목 코멘트·차트/리포트 메모를 빠짐없이** 항목으로 정리하세요.
+2. 하나의 글이 연속된 2~3개 메시지로 쪼개져 올라온 경우에만 하나로 묶고, 서로 다른 주제·종목·리포트는 각각 별도 항목으로 만드세요.
+3. 모든 항목의 `l1_id`는 반드시 `"rnr"`, `l1_label`은 반드시 `"R&R"`로 설정하세요.
+4. `l2_label`은 내용을 보기 좋게 묶는 간결한 한국어 중분류로 지정하세요. 가능하면 기존 중분류({existing_l2_hint})를 일관되게 재사용하세요.
+5. 수치, 종목명, 목표가, 일정, 핵심 논리를 빠짐없이 보존하고 `excerpt`에는 원문 핵심 구절을 담으세요.
+
+[출력 JSON 스키마]
+반드시 아래 JSON 형식만 반환하세요:
+{{
+  "items": [
+    {{
+      "l1_id": "rnr",
+      "l1_label": "R&R",
+      "l2_id": "영문/한글 슬러그",
+      "l2_label": "중분류 한글명",
+      "title": "핵심 제목 (40자 내외)",
+      "summary": "2~4문장 핵심 요약",
+      "bullets": ["핵심 팩트/수치/시사점 1", "핵심 팩트/수치/시사점 2"],
+      "importance": "high | medium | low",
+      "tags": ["태그1", "태그2", "태그3"],
+      "date": "YYYY-MM-DD",
+      "sources": [
+        {{
+          "room_id": "{room_id}",
+          "room_name": "{room_name}",
+          "room_type": "{room_type}",
+          "excerpt": "원문 핵심 발췌 (200자 이내)",
+          "link": "https://t.me/... 또는 null"
+        }}
+      ]
+    }}
+  ]
+}}
+
+[R&R 최신 주차 메시지]
+{chunk_text}
+"""
+
+    for attempt in range(4):
+        try:
+            response = client.models.generate_content(
+                model=model_name,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    temperature=0.15,
+                ),
+            )
+            parsed = parse_json_response(response.text)
+            items = parsed.get("items", [])
+            if isinstance(items, list) and items:
+                return items
+        except Exception as exc:
+            err_msg = str(exc)
+            if any(code in err_msg for code in ("404", "NOT_FOUND", "401", "403", "API_KEY_INVALID")):
+                raise RuntimeError(f"Gemini API 치명적 오류 (모델 또는 키 확인 필요): {err_msg}") from exc
+
+            is_rate_limit = "429" in err_msg or "RESOURCE_EXHAUSTED" in err_msg
+            wait_sec = (15 * (attempt + 1)) if is_rate_limit else (4 * (attempt + 1))
+            print(f"[경고] R&R Gemini 호출 실패 (시도 {attempt + 1}/4, {wait_sec}초 대기): {exc}", flush=True)
+            if attempt < 3:
+                time.sleep(wait_sec)
+
+    # 폴백: API 응답 실패 시에도 원문 메시지가 누락되지 않도록 직접 항목화
+    fallback_items: list[dict[str, Any]] = []
+    for m in chunk_messages:
+        text = m.get("text", "").strip()
+        if not text:
+            continue
+        first_line = text.splitlines()[0].strip()
+        title = (first_line[:45] + "…") if len(first_line) > 45 else first_line
+        fallback_items.append(
+            {
+                "l1_id": RNR_L1_ID,
+                "l1_label": "R&R",
+                "l2_id": "rnr-notes",
+                "l2_label": "주간 원문 노트",
+                "title": title,
+                "summary": text[:300],
+                "bullets": [],
+                "importance": "medium",
+                "tags": ["R&R"],
+                "date": m.get("date") or datetime.now(KST).strftime("%Y-%m-%d"),
+                "sources": [
+                    {
+                        "room_id": room_id,
+                        "room_name": room_name,
+                        "room_type": room_type,
+                        "excerpt": text[:240],
+                        "link": m.get("link"),
+                    }
+                ],
+            }
+        )
+    return fallback_items
 
 
 def call_gemini_daily_brief(
@@ -194,14 +350,17 @@ def call_gemini_daily_brief(
 
     compact = [
         {
-            "category": f"{it['l1_label']} > {it['l2_label']}",
-            "importance": it["importance"],
-            "title": it["title"],
-            "summary": it["summary"],
-            "rooms": [s["room_name"] for s in it.get("sources", [])],
+            "category": f"{it.get('l1_label', '기타')} > {it.get('l2_label', '일반')}",
+            "importance": it.get("importance", "medium"),
+            "title": it.get("title", ""),
+            "summary": it.get("summary", ""),
+            "rooms": [s.get("room_name", "") for s in (it.get("sources") or []) if isinstance(s, dict)],
         }
         for it in new_items[:40]
+        if it.get("title")
     ]
+    if not compact:
+        return []
 
     prompt = f"""아래는 방금 텔레그램 전체 방에서 새로 수집·정리된 시장 인사이트 목록입니다.
 이 중 가장 핵심적인 흐름을 한눈에 파악할 수 있도록 **오늘의 브리핑 3~5줄**을 작성하세요.
@@ -227,12 +386,11 @@ def call_gemini_daily_brief(
         if isinstance(brief, list):
             return [str(x).strip() for x in brief if str(x).strip()][:5]
     except Exception as exc:
-        print(f"[경고] Daily Brief 생성 실패 (자동 폴백 사용): {exc}")
+        print(f"[경고] Daily Brief 생성 실패 (자동 폴백 사용): {exc}", flush=True)
 
-    # 폴백: 중요도 높은 순으로 상위 4개 제목 사용
     priority = {"high": 0, "medium": 1, "low": 2}
     ranked = sorted(new_items, key=lambda x: priority.get(x.get("importance", "medium"), 1))
-    return [f"[{x['l2_label']}] {x['title']}" for x in ranked[:4]]
+    return [f"[{x.get('l2_label', '일반')}] {x.get('title', '')}" for x in ranked[:4] if x.get("title")]
 
 
 def make_item_id(l1_id: str, l2_id: str, date_str: str, title: str) -> str:
@@ -241,16 +399,114 @@ def make_item_id(l1_id: str, l2_id: str, date_str: str, title: str) -> str:
     return f"it-{date_str.replace('-', '')}-{digest}"
 
 
+def build_rnr_l1_node(
+    rnr_room: dict[str, Any],
+    rnr_raw_items: list[dict[str, Any]],
+    prev_rnr_item_ids: set[str],
+) -> tuple[dict[str, Any], int]:
+    now_iso = datetime.now(KST).isoformat()
+    l1_label = format_rnr_l1_label(rnr_room["name"])
+    l1_node: dict[str, Any] = {
+        "id": RNR_L1_ID,
+        "label": l1_label,
+        "children": [],
+    }
+    seen_ids: set[str] = set()
+    new_count = 0
+
+    for raw in rnr_raw_items:
+        l2_label = str(raw.get("l2_label") or "주간 정리").strip()
+        l2_id = slugify(str(raw.get("l2_id") or f"rnr-{l2_label}"))
+        title = str(raw.get("title") or "").strip()
+        summary = str(raw.get("summary") or "").strip()
+        if not title or not summary:
+            continue
+
+        date_str = str(raw.get("date") or datetime.now(KST).strftime("%Y-%m-%d"))[:10]
+        item_id = make_item_id(RNR_L1_ID, l2_id, date_str, title)
+        if item_id in seen_ids:
+            continue
+        seen_ids.add(item_id)
+
+        importance = str(raw.get("importance") or "medium").lower()
+        if importance not in {"high", "medium", "low"}:
+            importance = "medium"
+
+        bullets = [str(b).strip() for b in (raw.get("bullets") or []) if str(b).strip()][:8]
+        tags = [str(t).strip().lstrip("#") for t in (raw.get("tags") or []) if str(t).strip()][:8]
+
+        sources_clean = []
+        for s in raw.get("sources") or []:
+            if not isinstance(s, dict):
+                continue
+            sources_clean.append(
+                {
+                    "room_id": str(s.get("room_id") or rnr_room["id"]),
+                    "room_name": str(s.get("room_name") or rnr_room["name"]).strip(),
+                    "room_type": str(s.get("room_type") or rnr_room["type"]),
+                    "excerpt": str(s.get("excerpt") or "").strip()[:240],
+                    "link": s.get("link") or None,
+                }
+            )
+        if not sources_clean:
+            sources_clean.append(
+                {
+                    "room_id": rnr_room["id"],
+                    "room_name": rnr_room["name"],
+                    "room_type": rnr_room["type"],
+                    "excerpt": summary[:240],
+                    "link": None,
+                }
+            )
+
+        is_new = item_id not in prev_rnr_item_ids
+        if is_new:
+            new_count += 1
+
+        item_obj = {
+            "id": item_id,
+            "title": title,
+            "summary": summary,
+            "bullets": bullets,
+            "importance": importance,
+            "tags": tags,
+            "date": date_str,
+            "added_at": now_iso,
+            "is_new": is_new,
+            "sources": sources_clean,
+        }
+
+        l2_node = next(
+            (c for c in l1_node["children"] if c["id"] == l2_id or c["label"] == l2_label),
+            None,
+        )
+        if l2_node is None:
+            l2_node = {"id": l2_id, "label": l2_label, "items": []}
+            l1_node["children"].append(l2_node)
+
+        l2_node["items"].append(item_obj)
+
+    for l2 in l1_node["children"]:
+        l2["items"].sort(key=lambda x: (x.get("date", ""), x.get("added_at", "")), reverse=True)
+    l1_node["children"].sort(key=lambda c: len(c["items"]), reverse=True)
+
+    return l1_node, new_count
+
+
 def merge_items_into_tree(
     existing_tree: list[dict[str, Any]],
     new_items: list[dict[str, Any]],
     seed_categories: list[dict[str, Any]],
+    rnr_node: dict[str, Any] | None = None,
+    rnr_room_id: str | None = None,
 ) -> tuple[list[dict[str, Any]], int]:
-    # 기존 항목의 is_new 플래그 초기화
     l1_map: dict[str, dict[str, Any]] = {}
     existing_item_ids: set[str] = set()
 
     for l1 in existing_tree:
+        if rnr_node is not None and l1["id"] == RNR_L1_ID:
+            continue
+
         l1_copy = {
             "id": l1["id"],
             "label": l1["label"],
@@ -259,18 +515,25 @@ def merge_items_into_tree(
         for l2 in l1.get("children", []):
             items_copy = []
             for item in l2.get("items", []):
+                # 이전에 일반 카테고리에 섞여 들어갔던 최신 R&R 방 단독 출처 항목은 중복 제거
+                if rnr_node is not None and rnr_room_id:
+                    srcs = item.get("sources") or []
+                    if srcs and all(str(s.get("room_id")) == str(rnr_room_id) for s in srcs):
+                        continue
                 item_copy = dict(item)
                 item_copy["is_new"] = False
                 items_copy.append(item_copy)
                 existing_item_ids.add(item_copy["id"])
-            l1_copy["children"].append(
-                {
-                    "id": l2["id"],
-                    "label": l2["label"],
-                    "items": items_copy,
-                }
-            )
-        l1_map[l1_copy["id"]] = l1_copy
+            if items_copy:
+                l1_copy["children"].append(
+                    {
+                        "id": l2["id"],
+                        "label": l2["label"],
+                        "items": items_copy,
+                    }
+                )
+        if l1_copy["children"]:
+            l1_map[l1_copy["id"]] = l1_copy
 
     seed_label_map = {s["id"]: s["label"] for s in seed_categories}
     added_count = 0
@@ -278,6 +541,8 @@ def merge_items_into_tree(
 
     for raw in new_items:
         l1_id = slugify(str(raw.get("l1_id") or "general"))
+        if l1_id == RNR_L1_ID:
+            l1_id = "general"
         l1_label = str(raw.get("l1_label") or seed_label_map.get(l1_id) or "기타·인사이트").strip()
         l2_label = str(raw.get("l2_label") or "일반").strip()
         l2_id = slugify(str(raw.get("l2_id") or f"{l1_id}-{l2_label}"))
@@ -339,8 +604,14 @@ def merge_items_into_tree(
         existing_item_ids.add(item_id)
         added_count += 1
 
-    # 정렬: 시드 카테고리 순서 우선 + 각 노드 내 항목 최신순 정렬
-    seed_order = {s["id"]: idx for idx, s in enumerate(seed_categories)}
+    if rnr_node is not None and rnr_node.get("children"):
+        l1_map[RNR_L1_ID] = rnr_node
+
+    # 정렬: R&R 최상단 -> 시드 카테고리 순서 -> 각 노드 내 항목 최신순 정렬
+    seed_order = {RNR_L1_ID: -1}
+    for idx, s in enumerate(seed_categories):
+        seed_order[s["id"]] = idx
+
     merged_tree = sorted(
         l1_map.values(),
         key=lambda n: (seed_order.get(n["id"], 999), n["label"]),
@@ -429,7 +700,6 @@ def build_updated_intel(
     model_name = os.environ.get("GEMINI_MODEL", DEFAULT_MODEL).strip() or DEFAULT_MODEL
     seed_categories = config.get("seed_categories", [])
 
-    # 기존 데이터가 샘플이면 실제 수집 시 깔끔하게 교체
     if existing_data and not existing_data.get("is_sample", False):
         existing_tree = existing_data.get("tree", [])
         existing_brief = existing_data.get("daily_brief", [])
@@ -441,10 +711,12 @@ def build_updated_intel(
 
     now_iso = datetime.now(KST).isoformat()
     rooms_with_msgs = collected.get("rooms", [])
+    rnr_room = collected.get("rnr_room")
+    rnr_has_msgs = bool(rnr_room and rnr_room.get("messages"))
     scanned_dialogs = collected.get("scanned_dialogs", [])
 
-    if not rooms_with_msgs:
-        print("[정보] 새로 분석할 메시지가 없습니다. 확인 시각만 갱신합니다.")
+    if not rooms_with_msgs and not rnr_has_msgs:
+        print("[정보] 새로 분석할 메시지가 없습니다. 확인 시각만 갱신합니다.", flush=True)
         rooms_index, stats = rebuild_rooms_index_and_stats(existing_tree, scanned_dialogs, 0)
         return {
             "is_sample": False,
@@ -458,40 +730,95 @@ def build_updated_intel(
         }
 
     client = genai.Client(api_key=api_key)
-    taxonomy_text = extract_taxonomy_summary(existing_tree, seed_categories)
-    batches = build_batches(rooms_with_msgs)
-
-    print(f"[AI 분석 시작] 모델={model_name}, 배치={len(batches)}개")
     extracted_items: list[dict[str, Any]] = []
 
-    for idx, batch in enumerate(batches, start=1):
-        print(f"  - 배치 {idx}/{len(batches)} 처리 중 (방 {len(batch)}개)...")
-        batch_text = format_batch_for_prompt(batch)
-        items = call_gemini_extract(client, model_name, taxonomy_text, batch_text)
-        extracted_items.extend(items)
-        if idx < len(batches):
-            time.sleep(1.5)
+    if rooms_with_msgs:
+        taxonomy_text = extract_taxonomy_summary(existing_tree, seed_categories)
+        batches = build_batches(rooms_with_msgs)
+
+        print(f"[AI 분석 시작] 모델={model_name}, 일반 배치={len(batches)}개", flush=True)
+        for idx, batch in enumerate(batches, start=1):
+            print(f"  - 일반 배치 {idx}/{len(batches)} 처리 중 (방 {len(batch)}개)...", flush=True)
+            batch_text = format_batch_for_prompt(batch)
+            items = call_gemini_extract(client, model_name, taxonomy_text, batch_text)
+            extracted_items.extend(items)
+            if idx < len(batches):
+                time.sleep(1.5)
+
+    rnr_node: dict[str, Any] | None = None
+    rnr_new_count = 0
+    rnr_extracted: list[dict[str, Any]] = []
+
+    if rnr_has_msgs and rnr_room:
+        prev_rnr_ids: set[str] = set()
+        for l1 in existing_tree:
+            if l1.get("id") == RNR_L1_ID:
+                for l2 in l1.get("children", []):
+                    for it in l2.get("items", []):
+                        prev_rnr_ids.add(it["id"])
+
+        rnr_chunks = build_rnr_chunks(rnr_room)
+        seen_rnr_l2: list[str] = []
+        print(
+            f"[R&R AI 분석 시작] 방='{rnr_room['name']}', 메시지={len(rnr_room['messages'])}건, 배치={len(rnr_chunks)}개",
+            flush=True,
+        )
+        for idx, chunk in enumerate(rnr_chunks, start=1):
+            print(f"  - R&R 배치 {idx}/{len(rnr_chunks)} 처리 중 (메시지 {len(chunk)}건)...", flush=True)
+            chunk_items = call_gemini_extract_rnr(
+                client=client,
+                model_name=model_name,
+                rnr_room=rnr_room,
+                chunk_messages=chunk,
+                existing_l2_labels=seen_rnr_l2,
+            )
+            for it in chunk_items:
+                lbl = str(it.get("l2_label") or "").strip()
+                if lbl and lbl not in seen_rnr_l2:
+                    seen_rnr_l2.append(lbl)
+            rnr_extracted.extend(chunk_items)
+            if idx < len(rnr_chunks):
+                time.sleep(1.5)
+
+        rnr_node, rnr_new_count = build_rnr_l1_node(
+            rnr_room=rnr_room,
+            rnr_raw_items=rnr_extracted,
+            prev_rnr_item_ids=prev_rnr_ids,
+        )
+        rnr_total = sum(len(c["items"]) for c in rnr_node["children"])
+        print(
+            f"[R&R AI 분석 완료] '{rnr_node['label']}' 총 {rnr_total}건 (중분류 {len(rnr_node['children'])}개)",
+            flush=True,
+        )
 
     merged_tree, added_count = merge_items_into_tree(
         existing_tree=existing_tree,
         new_items=extracted_items,
         seed_categories=seed_categories,
+        rnr_node=rnr_node,
+        rnr_room_id=rnr_room["id"] if rnr_room else None,
     )
 
+    total_new_count = added_count + rnr_new_count
+    brief_source_items = extracted_items + (rnr_extracted if rnr_new_count > 0 else [])
+
     daily_brief = (
-        call_gemini_daily_brief(client, model_name, extracted_items)
-        if added_count > 0
+        call_gemini_daily_brief(client, model_name, brief_source_items)
+        if total_new_count > 0 and brief_source_items
         else existing_brief
     )
     rooms_index, stats = rebuild_rooms_index_and_stats(
-        merged_tree, scanned_dialogs, added_count
+        merged_tree, scanned_dialogs, total_new_count
     )
 
-    print(f"[AI 분석 완료] 신규 인사이트 {added_count}건 추가 (누적 {stats['total_items']}건)")
+    print(
+        f"[AI 분석 완료] 신규 인사이트 {total_new_count}건 추가 (누적 {stats['total_items']}건)",
+        flush=True,
+    )
 
     return {
         "is_sample": False,
-        "updated_at": now_iso if added_count > 0 else (prev_updated_at or now_iso),
+        "updated_at": now_iso if total_new_count > 0 else (prev_updated_at or now_iso),
         "last_checked_at": now_iso,
         "sync_mode": collected.get("mode", "incremental"),
         "stats": stats,
