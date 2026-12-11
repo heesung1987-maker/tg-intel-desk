@@ -1,24 +1,24 @@
 {
   "is_sample": false,
-  "updated_at": "2026-12-11T10:27:48.896783+09:00",
-  "last_checked_at": "2026-12-11T10:27:48.896783+09:00",
-  "sync_mode": "lookback",
+  "updated_at": "2026-12-11T10:50:38.134848+09:00",
+  "last_checked_at": "2026-12-11T10:50:38.134848+09:00",
+  "sync_mode": "incremental",
   "stats": {
     "total_categories": 7,
     "total_subcategories": 106,
-    "total_items": 236,
-    "new_items": 102,
-    "high_items": 136,
-    "tier1_items": 47,
-    "delta_items": 49,
+    "total_items": 246,
+    "new_items": 33,
+    "high_items": 137,
+    "tier1_items": 51,
+    "delta_items": 51,
     "scanned_rooms": 293,
-    "active_rooms": 120
+    "active_rooms": 122
   },
   "daily_brief": [
-    "연준은 12월 FOMC에서 기준금리를 4.00~4.25%로 25bp 인상하고, 매파적인 점도표를 통해 내년 추가 인상 가능성을 시사했습니다.",
-    "미국 11월 헤드라인 CPI는 전월비 하락했으나 근원 CPI가 2.9%를 기록하며 인플레이션 고착화 우려가 지속되었습니다.",
-    "미 국채 금리는 연준 긴축 반영 및 증시 조정 속에서 장기물 중심의 강세를 보이며 불 플랫 마감되었습니다.",
-    "연준의 매파적 통화정책 경로와 글로벌 안전자산 선호가 겹치며 달러인덱스(DXY)는 21개월래 최고치를 경신했습니다."
+    "12월 FOMC 성명문에서 Pause 시사 문구가 제외되었고 SEP Median 전망이 예상보다 매파적으로 나타났습니다.",
+    "11월 미국 Core CPI 둔화와 에너지 급락으로 Core PCE 추정치가 하향 조정되며 기조적 물가 압력이 완화되었습니다.",
+    "글로벌 AI 투자 우려 및 달러화 지수 강세가 맞물리며 원화 약세 압력이 심화되는 양상을 보이고 있습니다.",
+    "미국 국채 3년물과 10년물 입찰이 양호한 수요를 기록한 가운데 연초 TGA 발행 일정에 따라 시장이 관리될 전망입니다."
   ],
   "tree": [
     {
@@ -26,802 +26,40 @@
       "label": "R&R (12월 2주차)",
       "children": [
         {
-          "id": "macro-monetary",
+          "id": "macro-policy",
           "label": "매크로·통화정책",
           "items": [
             {
-              "id": "it-20261211-eab56190bc",
-              "title": "호주 MYEFO 예산안 발표 및 AUNZ 연간 전망 반영",
-              "summary": "호주 정부의 MYEFO(Mid-Year Economic and Fiscal Outlook) 예산안이 발표되었으며, 관련 내용이 향후 AUNZ 연간 전망에 반영될 예정임.",
+              "id": "it-20261211-82126abbb4",
+              "title": "이란 리알화 환율 급등 및 이스라엘 정권 교체 지정학 이슈",
+              "summary": "이란 리알(IRR) 대비 USD 암시장 환율이 300만 IRR을 상회하는 최고점을 기록한 후 소폭 조정을 거치며 중동 지역의 구조적 인플레이션 및 자본 유출 압력을 반영하고 있습니다. 또한 이스라엘에서는 가디 아이젠코트가 15대 총리로 취임하며 베냐민 네타냐후의 장기 집권 시대가 막을 내리는 등 지정학적 정치 지형의 큰 변화가 발생했습니다.",
               "bullets": [
-                "호주 2026-27 MYEFO 예산안 공식 발표",
-                "AUNZ 권역 연간 매크로 전망에 세부 재정 지표 반영 예정"
-              ],
-              "importance": "low",
-              "tier": "tier0",
-              "stance": "neutral",
-              "assets": [
-                "central-banks"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "tags": [
-                "호주",
-                "MYEFO",
-                "재정전망",
-                "AUNZ",
-                "Fed · BOK · BOJ"
-              ],
-              "date": "2026-12-11",
-              "added_at": "2026-12-11T10:33:56.662682+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005835206854",
-                  "room_name": "리앤리 12월 2주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "AU 2026-27 MYEFO 예산안 발표, AUNZ 연간전망에 반영 예정",
-                  "link": "https://budget.gov.au/content/myefo/index.htm"
-                }
-              ]
-            },
-            {
-              "id": "it-20261210-820f4803b7",
-              "title": "프랑스 RN 예산 불신임안 불참 시사",
-              "summary": "프랑스 국민연합(RN)이 사회보장 예산에 대해 불신임안을 제출하거나 좌파의 불신임안에 찬성하지 않을 것이라고 밝혔습니다. 다만 PLF(재정법안)에 대한 불신임 가능성은 열어두었습니다.",
-              "bullets": [
-                "RN은 '나쁜 예산이 예산이 없는 것보다 낫다'는 입장을 보임",
-                "PLFSS 불신임에는 반대하나 PLF 관련 불신임 가능성은 상존"
+                "USD/IRR 암시장 환율 300만 IRR 돌파 후 294만~295만 레벨 등락, 대외 제재 및 경제 불안 반영",
+                "가디 아이젠코트 전 참모총장의 이스라엘 15대 총리 취임으로 네타냐후 19년 집권 종식 및 정치적 변곡점 형성"
               ],
               "importance": "medium",
               "tier": "tier0",
-              "stance": "neutral",
+              "stance": "usd_bull",
               "assets": [
-                "eur-cnh"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "tags": [
-                "프랑스정치",
-                "예산안",
-                "RN",
-                "EUR · CNH"
-              ],
-              "date": "2026-12-10",
-              "added_at": "2026-12-11T10:33:56.662682+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005835206854",
-                  "room_name": "리앤리 12월 2주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "RN은 사회보장 예산에 대해 불신임안을 제출하지 않을 것이며, 좌파가 제출한 불신임안에도 찬성표를 던지지 않을 것",
-                  "link": "https://www.bfmtv.com/politique/elections/presidentielle/direct-budget-le-gouvernement-sous-pression-apres-le-declenchement-du-49-3-deux-motions-de-censure-deposees_LN-202612090120.html"
-                }
-              ]
-            },
-            {
-              "id": "it-20261210-1512a6abbe",
-              "title": "미 연준 FOMC 성명문 및 SEP 발표 분석",
-              "summary": "12월 FOMC 성명문에서 Pause 시사 문구가 예상대로 제외되었습니다. SEP Median 상향 및 27년 전망 중심의 매우 매파적인 점도표가 확인되었습니다.",
-              "bullets": [
-                "성명문 내 Pause 시사 문구 부재 (예상 부합)",
-                "점도표(Dot Plot)는 특히 27년 기준 예상보다 더 크게 매파적(Hawkish)"
-              ],
-              "importance": "high",
-              "tier": "tier0",
-              "stance": "hawkish_rates_up",
-              "assets": [
-                "central-banks",
-                "ust-10y",
-                "ust-2y"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "tags": [
-                "FOMC",
-                "연준",
-                "점도표",
-                "금리인상",
-                "Fed · BOK · BOJ",
-                "UST 10Y",
-                "UST 2Y"
-              ],
-              "date": "2026-12-10",
-              "added_at": "2026-12-11T10:33:56.662682+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005835206854",
-                  "room_name": "리앤리 12월 2주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "Dot Plot은 예상보다도 더 크게 Hawkish했음 (특히 27년)",
-                  "link": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
-                }
-              ]
-            },
-            {
-              "id": "it-20261210-7d19922655",
-              "title": "워시(Warsh) 연준 의장 기자회견 주요 발언",
-              "summary": "워시는 4% 실업률이 경제 강세의 증거이며 월평균 고용 증가 둔화는 노동 공급 완만한 증가와 부합한다고 평가했습니다. 금융 여건은 일부 신용 스프레드 확대 등으로 긴축적이라고 진단했습니다.",
-              "bullets": [
-                "신용도가 가장 낮은 회사채 스프레드가 상당폭 확대되며 취약 기업의 신용 확보가 어려워짐",
-                "달러(USD) 대외 가치 상승은 주로 수입 물가 하락을 통해 인플레 하방 압력으로 작용"
-              ],
-              "importance": "high",
-              "tier": "tier0",
-              "stance": "hawkish_rates_up",
-              "assets": [
-                "central-banks",
+                "usdkrw",
                 "dxy",
-                "liquidity-credit",
                 "inflation-labor"
               ],
               "is_delta": false,
               "delta_note": "",
+              "has_media": false,
               "tags": [
-                "워시",
-                "FOMC기자회견",
-                "고용",
-                "금융여건",
-                "Fed · BOK · BOJ",
-                "DXY (달러)",
-                "유동성·크레딧·스왑"
-              ],
-              "date": "2026-12-10",
-              "added_at": "2026-12-11T10:33:56.662682+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005835206854",
-                  "room_name": "리앤리 12월 2주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "9월 정책 결정 이후 일부 기업과 가계의 금융 컨디션이 긴축된 것은 분명함. 10Y 금리는 그 이후 대체로 보합인데, 신용등급이 가장 낮은 회사채의 스프레드가 상당히 확대되었음.",
-                  "link": null
-                }
-              ]
-            },
-            {
-              "id": "it-20261210-c0ad2fad52",
-              "title": "2026년 11월 미국 CPI 프리뷰 및 인플레이션 전망",
-              "summary": "1월 FOMC 연속 인상 여부는 11월 및 12월 CPI의 방향성에 달려 있으며, 식품 및 에너지 부문의 세부 물가 흐름과 노동시장 breakeven 고용 수준을 점검했습니다.",
-              "bullets": [
-                "식품(Food) 부문은 에너지 가격 전가 및 대형 업체의 가격 인상 예고로 상방 압력 우세",
-                "NFP의 breakeven은 장기 +30K 근방, 단기 강도 기준 +60K 수준으로 평가"
-              ],
-              "importance": "high",
-              "tier": "tier0",
-              "stance": "hawkish_rates_up",
-              "assets": [
-                "inflation-labor",
-                "ust-2y",
-                "ust-10y",
-                "central-banks"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "tags": [
-                "CPI",
-                "인플레이션",
-                "고용지표",
-                "프리뷰",
-                "CPI · PCE · 고용",
-                "UST 2Y",
-                "UST 10Y"
-              ],
-              "date": "2026-12-10",
-              "added_at": "2026-12-11T10:33:56.662682+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005835206854",
-                  "room_name": "리앤리 12월 2주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "1월 FOMC 이전에 CPI는 총 2개가 있음. 1월에 연속 인상이 이루어질 가능성이 높고, 이걸 뒤집으려면 11월과 12월 지표가 모두 Dovish하게 나와야 함.",
-                  "link": null
-                }
-              ]
-            },
-            {
-              "id": "it-20261210-e15ffc4fee",
-              "title": "스위스 국립은행(SNB) 정책금리 동결 전망",
-              "summary": "9월 미팅 이후 CHF TWI 레벨 변화가 없어 이번 SNB 미팅에서 정책금리는 동결될 것으로 예상되며, 2026년 연간 전망 보고서(CH 파트)에서 상세 리뷰를 제공할 예정입니다.",
-              "bullets": [
-                "정책금리는 예상대로 동결 전망",
-                "이번 미팅에서 별도의 인상 시그널을 주는 커뮤니케이션은 없을 것으로 판단"
-              ],
-              "importance": "low",
-              "tier": "tier0",
-              "stance": "neutral",
-              "assets": [
-                "central-banks",
-                "eur-cnh"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "tags": [
-                "SNB",
-                "스위스",
-                "금리동결",
-                "Fed · BOK · BOJ",
-                "EUR · CNH"
-              ],
-              "date": "2026-12-10",
-              "added_at": "2026-12-11T10:33:56.662682+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005835206854",
-                  "room_name": "리앤리 12월 2주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "9월 미팅 이후 CHF TWI 레벨이 그대로라 변화가 없을 것으로 봄. 정책금리는 당연히 동결",
-                  "link": null
-                }
-              ]
-            },
-            {
-              "id": "it-20261210-7c53f97c3b",
-              "title": "미국 11월 CPI 및 Core PCE 하향 안정세 평가",
-              "summary": "최근 발표된 CPI 세부 지표에서 푸드와 중고차가 낮게 나오고 일부 세부 항목의 변동성이 작용하면서, 시장의 우려와 달리 핫(Hot)하지 않고 예상 수준에 부합하는 안정적인 지표로 평가됨. 이에 따라 Core PCE 물가 상승률 추정치도 기존 0.24%에서 0.19%로 낮아짐.",
-              "bullets": [
-                "Food +0.52%, Core Goods -0.11% (중고차 -1.57%) 기록",
-                "Lodging 등 단월 변동성이 높은 항목을 제외하면 Underlying 물가는 예상치를 유의미하게 하회",
-                "Core PCE Price 추정치가 Pre-CPI 0.24%에서 Post-CPI 0.19%로 하향 조정"
-              ],
-              "importance": "high",
-              "tier": "tier0",
-              "stance": "dovish_rates_down",
-              "assets": [
-                "inflation-labor",
-                "ust-10y",
-                "central-banks"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "tags": [
-                "CPI",
-                "CorePCE",
-                "물가",
-                "연준",
-                "CPI · PCE · 고용",
-                "UST 10Y",
-                "Fed · BOK · BOJ"
-              ],
-              "date": "2026-12-10",
-              "added_at": "2026-12-11T10:33:56.662682+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005835206854",
-                  "room_name": "리앤리 12월 2주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "Food +0.52%, Core Goods -0.11% (Used Cars -1.57%)로 낮았고, 나머지는 거의 예상 수준",
-                  "link": null
-                }
-              ]
-            },
-            {
-              "id": "it-20261209-fb99683827",
-              "title": "2612 RBNZ Preview: 25bp 인상 예상 및 구조적 NZD 약세 우려",
-              "summary": "RBNZ는 이번 회의에서 25bp 인상이 정배로 예상됩니다. 지난 회의의 소통 실패에 따른 트랜스미션 악화 논란이 있었으며, 최근 NZD 약세의 구조적 원인에 대한 점검이 필요합니다.",
-              "bullets": [
-                "지난 회의 통수 치기식 커뮤니케이션으로 시장 트랜스미션이 악화되었던 점이 이번 회의 핵심 변수는 아님",
-                "이번 회의는 25bp 인상이 컨센서스에 부합할 것으로 전망",
-                "NZD 약세는 단순한 경기 둔화뿐만 아니라 통화긴축 지연에 따른 구조적 유출 압력 영향 존재"
-              ],
-              "importance": "medium",
-              "tier": "tier0",
-              "stance": "hawkish_rates_up",
-              "assets": [
-                "central-banks",
-                "eur-cnh"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "tags": [
-                "RBNZ",
-                "뉴질랜드",
-                "금리인상",
+                "이란",
                 "환율",
-                "Fed · BOK · BOJ",
-                "EUR · CNH"
-              ],
-              "date": "2026-12-09",
-              "added_at": "2026-12-11T10:33:56.662682+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005835206854",
-                  "room_name": "리앤리 12월 2주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "당연히 25bp 인상. 지난번에는 RBNZ가 강하게 시장의 통수를 쳤지만 이번엔 아니어야 함.",
-                  "link": null
-                }
-              ]
-            },
-            {
-              "id": "it-20261209-994d8d8551",
-              "title": "한국 3분기 GDP 수정치 확정 및 내수 퀄리티 평가",
-              "summary": "한국 3분기 GDP 수정치 QoQ는 1.06%로 소폭 상향되었으나, 내수 퀄리티는 여전히 부진하며 반도체 등 수출 호조와 분기말 납품 집중 효과가 성장을 주도했습니다.",
-              "bullets": [
-                "QoQ 1.06%로 리비전 +6bp, 순수출 기여도가 주도한 형태",
-                "내수(Domestic Demand) 리비전 긍정적이나 실질 소비(C) 개선보다는 반도체 중심의 수출 기여가 지배적",
-                "시장 영향력은 제한적인 후행적 지표로 평가"
-              ],
-              "importance": "low",
-              "tier": "tier0",
-              "stance": "neutral",
-              "assets": [
-                "ktb",
-                "usdkrw"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "tags": [
-                "한국GDP",
-                "수출",
-                "내수",
-                "BOK",
-                "KTB (국고채)",
-                "USD/KRW"
-              ],
-              "date": "2026-12-09",
-              "added_at": "2026-12-11T10:33:56.662682+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005835206854",
-                  "room_name": "리앤리 12월 2주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "Q3 QoQ 1.06% (리비전 +6bp) Contributions에서 Net +6bp 중 Domestic Demand가 +15bp임",
-                  "link": null
-                }
-              ]
-            },
-            {
-              "id": "it-20261209-f33edec2ca",
-              "title": "2612 Fed Preview: 25bp 인상 예상 및 Dot Plot·워시 성향 분석",
-              "summary": "12월 FOMC는 25bp 인상이 정배이며, Dot Plot과 연준 위원들의 향후 인상 경로(연속 인상 여부)에 시장의 초점이 맞춰져 있습니다. AI 주가 급락과 실물 경제의 연계성이 연준 스탠스에 미칠 영향도 주목됩니다.",
-              "bullets": [
-                "12월 25bp 인상은 시장 프라이싱에 반영되어 있으며 연속 인상 여부는 향후 CPI 데이터에 의존",
-                "닷플롯(Dot Plot)은 27년 2회 인상(누적 100bp)에 무게를 두는 위원들이 다수 존재할 것으로 예상",
-                "워시(Warsh)의 포워드 가이던스 공백 정책은 인상 사이클 막바지에서 호크시스 편향으로 작용"
-              ],
-              "importance": "high",
-              "tier": "tier0",
-              "stance": "hawkish_rates_up",
-              "assets": [
-                "ust-10y",
-                "ust-2y",
-                "ust-curve",
-                "central-banks",
-                "inflation-labor"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "tags": [
-                "Fed",
-                "FOMC",
-                "금리인상",
-                "DotPlot",
-                "워시",
-                "UST 10Y",
-                "UST 2Y",
-                "커브·텀프리미엄"
-              ],
-              "date": "2026-12-09",
-              "added_at": "2026-12-11T10:33:56.662682+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005835206854",
-                  "room_name": "리앤리 12월 2주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "25bp 인상이 정배. 50bp 인상 표는 Waller를 포함하여 Cook 등 소수에서는 나올 수 있겠으나",
-                  "link": null
-                }
-              ]
-            },
-            {
-              "id": "it-20261209-0326fe06be",
-              "title": "2612 BoC Preview: 25bp 인상 및 시장 프라이싱 과도 우려",
-              "summary": "캐나다 중앙은행(BoC) 회의에서 25bp 인상이 확실시되나, 시장 프라이싱이 Macklem 총재의 발언을 지나치게 강하게 선반영하여 터미널 레이트와 관련해 베어 플래트닝 가능성이 제기됩니다.",
-              "bullets": [
-                "OIS는 25bp 인상을 90% 이상 반영 중이며 컨센서스와 시장 간 스프레드가 다소 존재",
-                "신규 거시 모델(Prima) 도입 등으로 BoC의 전망이 전반적으로 호크시스하게 형성됨",
-                "시장의 과도한 선반영으로 인해 향후 호크시스 발언에도 불구하고 터미널 레이트 영향은 제한적이며 베어 플래트닝 가능성 대두"
-              ],
-              "importance": "high",
-              "tier": "tier0",
-              "stance": "hawkish_rates_up",
-              "assets": [
-                "central-banks",
-                "ust-curve",
-                "inflation-labor"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "tags": [
-                "BoC",
-                "캐나다중앙은행",
-                "금리인상",
-                "통화정책",
-                "Fed · BOK · BOJ",
-                "커브·텀프리미엄",
-                "CPI · PCE · 고용"
-              ],
-              "date": "2026-12-09",
-              "added_at": "2026-12-11T10:33:56.662682+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005835206854",
-                  "room_name": "리앤리 12월 2주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "거의 확실하게 25bp 인상. OIS는 이미 >90%로 반영 중. 컨센은 대부분이 동결로 보고",
-                  "link": null
-                }
-              ]
-            },
-            {
-              "id": "it-20261208-05bb65f764",
-              "title": "2612 RBA Preview: 추가 인상 배제 속 27년 인하 프라이싱 조정",
-              "summary": "RBA는 동결이 확실시되며, 불룸버그의 Pause 시그널과 함께 추가 인상 가능성은 낮습니다. 27년 금리 인하 프라이싱은 시장에서 다소 완화된 상태입니다.",
-              "bullets": [
-                "불록 총재의 11월 Pause 시그널로 인해 이번 회의 동결은 이견이 없음",
-                "호주 자체의 강력한 호크시스 데이터가 없는 한 추가 인상 배제",
-                "27년 -75bp였던 공격적 인하 프라이싱은 -44bp 수준으로 적정 조정됨"
-              ],
-              "importance": "medium",
-              "tier": "tier0",
-              "stance": "neutral",
-              "assets": [
-                "central-banks",
-                "ust-curve"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "tags": [
-                "RBA",
-                "호주중앙은행",
-                "금리동결",
-                "통화정책",
-                "Fed · BOK · BOJ",
-                "커브·텀프리미엄"
-              ],
-              "date": "2026-12-08",
-              "added_at": "2026-12-11T10:33:56.662682+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005835206854",
-                  "room_name": "리앤리 12월 2주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "당연히 동결. 이미 11월 미팅 직후 기자회견에서 Bullock이 Pause 시그널을 보내놨기 때문에 이견이 있기 어려움.",
-                  "link": null
-                }
-              ]
-            },
-            {
-              "id": "it-20261208-63c015cb54",
-              "title": "일본 Q3 GDP 수정치 약세 발표 및 수출 기여도 하락",
-              "summary": "일본 3분기 GDP 수정치가 QoQ -0.19%, SAAR -0.77%로 잠정치보다 약하게 발표되었으며, 수출(특히 서비스) 부진이 주요 하락 요인으로 작용했습니다.",
-              "bullets": [
-                "리비전 -0.7%p 중 순수출(NX) 혼자서 -0.6%p를 하방 견인",
-                "수출 부문 중 서비스 부문의 감소가 예상치 못한 노이즈로 작용",
-                "계절조정 및 연간 추계 반영분 혼재로 컨센서스 대비 괴리 발생"
-              ],
-              "importance": "medium",
-              "tier": "tier0",
-              "stance": "neutral",
-              "assets": [
-                "usdjpy",
-                "central-banks"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "tags": [
-                "일본GDP",
-                "수출",
-                "개정치",
-                "매크로",
-                "USD/JPY (엔화)",
-                "Fed · BOK · BOJ"
-              ],
-              "date": "2026-12-08",
-              "added_at": "2026-12-11T10:33:56.662682+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005835206854",
-                  "room_name": "리앤리 12월 2주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "QoQ -0.19%, SAAR -0.77%로 Prlm보다 더 약세가 떴는데 리비전 -0.7%p 중 NX 혼자서 -0.6%p를 깎았고",
-                  "link": null
-                }
-              ]
-            },
-            {
-              "id": "it-20261207-9b7e515499",
-              "title": "26년 12월 2주차 주요 경제 및 중앙은행 캘린더",
-              "summary": "12월 2주차 주요 매크로 일정으로 Fed, BoC, RBA, RBNZ, SNB 등 글로벌 중앙은행 통화정책 회의와 미국·영국·중국 등 주요국 CPI 및 GDP 발표가 집중되어 있습니다.",
-              "bullets": [
-                "12월 10일 Fed 통화정책회의 및 미국 11월 CPI 발표 예정",
-                "RBA, RBNZ, BoC, SNB 등 주요국 중앙은행 통화정책 결정 대기 중",
-                "미국 11월 CPI와 고용 등 실시간 데이터 흐름이 향후 금리 경로 결정의 핵심"
-              ],
-              "importance": "high",
-              "tier": "tier0",
-              "stance": "neutral",
-              "assets": [
-                "central-banks",
-                "inflation-labor",
-                "ust-10y"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "tags": [
-                "캘린더",
-                "FOMC",
-                "CPI",
-                "중앙은행",
-                "Fed · BOK · BOJ",
-                "CPI · PCE · 고용",
-                "UST 10Y"
-              ],
-              "date": "2026-12-07",
-              "added_at": "2026-12-11T10:33:56.662682+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005835206854",
-                  "room_name": "리앤리 12월 2주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "26년 12월 2주차 캘린더 Bold 실시간으로 봐야함 😜 중요 🔥 매우 중요 ✨ 중앙은행",
-                  "link": null
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "sector-stock",
-          "label": "섹터·종목",
-          "items": [
-            {
-              "id": "it-20261211-83ba46a242",
-              "title": "엔비디아 젠슨 황 청문회 성명 및 개인 포지션 공시",
-              "summary": "엔비디아 젠슨 황 CEO가 의회 청문회 성명을 통해 보안 강화, 중국 우회 유출 방지를 위한 엔드투엔드 컴플라이언스 비즈니스 모델 도입 및 베라 루빈(Vera Rubin)의 해당 프레임워크 한정 공급 계획을 밝힘. 이와 관련해 트럼프의 발언과 손절 이슈 속에서 NQ 롱 포지션 공시가 함께 제시됨.",
-              "bullets": [
-                "트럼프: 엔비디아 젠슨 황 관련 지원에는 항상 한계가 존재한다고 언급하며 손절 이슈 제기",
-                "엔비디아, 중국 우회 유출 차단을 위해 클라우드 사업자 대상 end-to-end 컴플라이언스 모델 도입",
-                "차세대 Vera Rubin 칩을 해당 보안 프레임워크 하에서만 지역 클라우드 사업자에 공급할 예정",
-                "개인 포지션으로 NQ(나스닥 선물) Long 공시"
-              ],
-              "importance": "high",
-              "tier": "tier0",
-              "stance": "neutral",
-              "assets": [
-                "liquidity-credit"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "tags": [
-                "엔비디아",
-                "젠슨황",
-                "수출통제",
-                "NQ롱",
-                "유동성·크레딧·스왑"
-              ],
-              "date": "2026-12-11",
-              "added_at": "2026-12-11T10:33:56.662682+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005835206854",
-                  "room_name": "리앤리 12월 2주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "TRUMP ON NVIDIA'S HUANG: THERE ARE ALWAYS LIMITS ON SUPPORT, 손절이슈 및 젠슨 황 성명 원문",
-                  "link": null
-                }
-              ]
-            },
-            {
-              "id": "it-20261210-934138ce8f",
-              "title": "엔비디아(Nvidia) 젠슨 황 CEO 사임 및 10-Q 공시 코멘트",
-              "summary": "엔비디아가 SEC 공시를 통해 젠슨 황의 11월 11일자 CEO 사임 및 복귀 배경, 그리고 내부통제 중대 취약점(MW) 4건을 확인하고 과거 재무제표 및 공시통제 신뢰를 철회했습니다.",
-              "bullets": [
-                "FY26 10-K 및 감사 의견, 공시통제 결론에 대한 신뢰 철회 (재무제표 재작성은 없음)",
-                "이사회는 백악관 고위 참모의 보증(위법 증거 및 안보 우려 없음)을 근거로 젠슨 황을 복귀시킴"
-              ],
-              "importance": "high",
-              "tier": "tier0",
-              "stance": "neutral",
-              "assets": [],
-              "is_delta": false,
-              "delta_note": "",
-              "tags": [
-                "엔비디아",
-                "젠슨황",
-                "SEC",
-                "내부통제"
-              ],
-              "date": "2026-12-10",
-              "added_at": "2026-12-11T10:33:56.662682+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005835206854",
-                  "room_name": "리앤리 12월 2주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "Nvidia - Jensen Huang resigns as president and ceo on November 11, 2026 - SEC filing",
-                  "link": null
-                }
-              ]
-            },
-            {
-              "id": "it-20261209-bcf59da79c",
-              "title": "타원곡선 암호(ECC) 관련 AI 기업들의 암호학적 취약점 발견",
-              "summary": "앤트로픽과 오픈AI가 타원곡선 암호(ECC)에 대한 수학적 공격법을 잇달아 발견했으며, 미국 NSA는 국가안보 및 적대 세력 방어를 위해 AI 기업들과 긴밀한 협력을 요청했습니다.",
-              "bullets": [
-                "앤트로픽(10월)과 오픈AI(11월)가 ECC 관련 암호학적 취약점/공격법 연구 성과 확보",
-                "일부 관계자는 양자컴퓨터 없이도 현실적 공격이 가능하다고 언급하나 심각성은 미확인",
-                "NSA는 중국 등의 데이터 해독 활용 가능성을 우려해 소수 전담 연구진과 긴밀한 협력 추진"
-              ],
-              "importance": "medium",
-              "tier": "tier0",
-              "stance": "neutral",
-              "assets": [
-                "liquidity-credit"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "tags": [
-                "ECC",
-                "암호학",
-                "앤트로픽",
-                "오픈AI",
-                "NSA",
-                "유동성·크레딧·스왑"
-              ],
-              "date": "2026-12-09",
-              "added_at": "2026-12-11T10:33:56.662682+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005835206854",
-                  "room_name": "리앤리 12월 2주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "앤트로픽과 오픈AI가 발견한 암호학적 취약점은 타원곡선 암호(ECC) 관련",
-                  "link": "https://t.me/Samsung_Global_AI_SW"
-                }
-              ]
-            },
-            {
-              "id": "it-20261208-0e69d19a95",
-              "title": "엔비디아 젠슨 황 복귀 관련 이사회 주주대표소송 제기",
-              "summary": "엔비디아 투자자가 외부 조사가 끝나지 않은 상태에서 트럼프 압력에 따라 젠슨 황 CEO를 복귀시킨 이사회를 상대로 델라웨어 법원에 주주대표소송을 제기했습니다.",
-              "bullets": [
-                "투자자 롭 제니스, 이사회가 신인 의무(fiduciary duty)를 위반했다고 주장",
-                "트럼프 압력에 따른 뚝딱 복귀 결정 및 1년간의 거짓말 확인 후 조치 부재 지적",
-                "연방 증권사기 집단소송 및 다수의 소송으로 인한 사법 리스크 확대"
-              ],
-              "importance": "medium",
-              "tier": "tier0",
-              "stance": "neutral",
-              "assets": [
-                "liquidity-credit"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "tags": [
-                "엔비디아",
-                "젠슨황",
-                "주주소송",
-                "지배구조",
-                "유동성·크레딧·스왑"
-              ],
-              "date": "2026-12-08",
-              "added_at": "2026-12-11T10:33:56.662682+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005835206854",
-                  "room_name": "리앤리 12월 2주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "엔비디아 투자자가 불륜 스캔들과 대중국 반도체 밀반입 의혹에도 젠슨 황 CEO의 복귀를 결정한 엔비디아 이사회를 상대로 소송을 제기했다.",
-                  "link": null
-                }
-              ]
-            },
-            {
-              "id": "it-20261207-3d54bf6cf9",
-              "title": "LG에너지솔루션 사이버 공격 및 전 글로벌 생산 중단",
-              "summary": "LG에너지솔루션이 외부 사이버 공격(랜섬웨어 추정)을 받아 국내외 전 글로벌 생산시설의 생산 활동을 중단했습니다. 기업 보안 투자의 한계와 인간 병목 현상이 재부각되었습니다.",
-              "bullets": [
-                "LG엔솔 오창공장 등 전 글로벌 생산시설 생산 중단, 중단 금액 약 7.6조 원 (매출 대비 32.4%)",
-                "외부 사이버 공격 대응 위해 국내외 시스템 선제적 차단",
-                "보안 투자의 과소 및 패치 적용 시 장애 우려 등 '인간 병목'이 보안 리스크의 주원인"
-              ],
-              "importance": "high",
-              "tier": "tier0",
-              "stance": "neutral",
-              "assets": [
-                "liquidity-credit"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "tags": [
-                "LG에너지솔루션",
-                "사이버공격",
-                "랜섬웨어",
-                "보안",
-                "유동성·크레딧·스왑"
-              ],
-              "date": "2026-12-07",
-              "added_at": "2026-12-11T10:33:56.662682+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005835206854",
-                  "room_name": "리앤리 12월 2주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "(주)LG에너지솔루션 오창1, 2공장 등 / 상기 국내생산시설을 포함한 전 글로벌 생산시설의 생산활동 중단",
-                  "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207800244"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "geopolitics-oil",
-          "label": "지정학·원유",
-          "items": [
-            {
-              "id": "it-20261211-c8cf32af6f",
-              "title": "이스라엘 총리 교체 및 이란 암시장 환율 동향",
-              "summary": "베냐민 네타냐후 총리가 물러나고 가디 아이젠코트(Gadi Eisenkot)가 이스라엘의 제15대 총리로 취임하며 19년 만의 정권 교체와 새로운 정치적 국면에 진입함. 한편, 중동 리스크와 연계된 USD/IRR(이란 리알 암시장) 환율 동향이 점검됨.",
-              "bullets": [
-                "가디 아이젠코트 전 IDF 참모총장이 이스라엘 제15대 총리로 취임",
-                "최장수 총리였던 네타냐후의 퇴임으로 아브라함 협정 이후 중동 정치 지형에 역사적 전환점 마련",
-                "USD/IRR 암시장 환율 동향 주시"
-              ],
-              "importance": "medium",
-              "tier": "tier0",
-              "stance": "neutral",
-              "assets": [
-                "usdkrw"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "tags": [
+                "지정학",
                 "이스라엘",
                 "네타냐후",
-                "중동지정학",
-                "이란환율",
-                "USD/KRW"
+                "USD/KRW",
+                "DXY (달러)",
+                "CPI · PCE · 고용"
               ],
               "date": "2026-12-11",
-              "added_at": "2026-12-11T10:33:56.662682+09:00",
+              "added_at": "2026-12-11T10:52:47.281848+09:00",
               "is_new": true,
               "sources": [
                 {
@@ -835,31 +73,31 @@
               ]
             },
             {
-              "id": "it-20261207-c5bf733838",
-              "title": "이란 F-16 추락 사건 전말 및 호르무즈 해협 정세",
-              "summary": "미국 F-16 추락은 이란 SAM 공격이 아닌 오인 타겟팅에 의한 비상탈출로 밝혀졌으며, 이로 인해 미국 주도의 전면 보복 가능성은 낮아졌습니다. 다만 이란의 해상 활동 강화와 유조선 폭발 등 리스크는 상존합니다.",
+              "id": "it-20261210-a04c775591",
+              "title": "프랑스 RN 예산 불신임안 불참 및 정치 동향",
+              "summary": "프랑스 국민연합(RN)이 사회보장 예산에 대해 불신임안을 제출하거나 찬성하지 않을 것이라고 밝혔습니다. PLFSS 불신임에는 반대하나 PLF 불신임 가능성은 열려 있어 정국 불확실성이 일부 지속되고 있습니다.",
               "bullets": [
-                "CENTCOM 예비 평가상 미 공군 F-16은 타 미군 항공기의 오인 타겟팅으로 비상탈출",
-                "이란 정권계열 통신사의 초기 'SAM 격추' 보도는 오보로 철회됨",
-                "과도정기 이스라엘의 돌발 공격 가능성은 낮아졌으나 호르무즈 해협 내 긴장은 지속"
+                "RN은 사회보장 예산 및 PLFSS 불신임안에 찬성하지 않겠다는 입장 표명",
+                "다만 PLF(재정법안)에 대한 불신임 가능성은 여전히 열려 있는 상태",
+                "나쁜 예산이 예산 없는 것보단 낫다는 기존 RN 인사들의 기조와 일치"
               ],
               "importance": "medium",
               "tier": "tier0",
               "stance": "neutral",
               "assets": [
-                "liquidity-credit"
+                "eur-cnh"
               ],
               "is_delta": false,
               "delta_note": "",
+              "has_media": false,
               "tags": [
-                "이란",
-                "F-16",
-                "호르무즈",
-                "지정학",
-                "유동성·크레딧·스왑"
+                "프랑스정치",
+                "RN",
+                "예산안",
+                "EUR · CNH"
               ],
-              "date": "2026-12-07",
-              "added_at": "2026-12-11T10:33:56.662682+09:00",
+              "date": "2026-12-10",
+              "added_at": "2026-12-11T10:52:47.281848+09:00",
               "is_new": true,
               "sources": [
                 {
@@ -867,24 +105,19 @@
                   "room_name": "리앤리 12월 2주차 (26년)",
                   "room_type": "channel",
                   "tier": "tier0",
-                  "excerpt": "지난 F-16 격추는 이란의 SAM에 의한 것이 아니라 오인 타겟팅에 의한 비상탈출로 밝혀짐",
-                  "link": "https://t.me/c/5860408976/110"
+                  "excerpt": "RN은 사회보장 예산에 대해 불신임안을 제출하지 않을 것이며, 좌파가 제출한 불신임안에도 찬성표를 던지지 않을 것",
+                  "link": "https://www.bfmtv.com/politique/elections/presidentielle/direct-budget-le-gouvernement-sous-pression-apres-le-declenchement-du-49-3-deux-motions-de-censure-deposees_LN-202612090120.html"
                 }
               ]
-            }
-          ]
-        },
-        {
-          "id": "rates-bonds",
-          "label": "금리·채권",
-          "items": [
+            },
             {
-              "id": "it-20261210-9f69177f0b",
-              "title": "연준 금리 인상 사이클 및 트레이딩 전략",
-              "summary": "누적 80-85bp 인상이 적절하며 Non-AI 실물의 trade-off 상 75bp 초과 인상은 부담이라는 판단입니다. 워시(Warsh) 기자회견 이후 시장의 매파적 반영이 강화될 경우 금리 하방 베팅 전략이 유효합니다.",
+              "id": "it-20261210-cd353de17a",
+              "title": "12월 FOMC 성명문 및 SEP(경제전망) 분석",
+              "summary": "12월 FOMC 성명문에서 Pause 시사 문구가 제외되었으며, SEP Median 및 27년 전망은 예상보다 더욱 매파적이었습니다. 잠재성장률 상향과 함께 전반적으로 강세 편향적인 경제 전망이 확인되었습니다.",
               "bullets": [
-                "누적 100bp 이상 인상은 27년 인플레 타겟 달성에는 필요하나 trade-off 상 비현실적",
-                "시장 커뮤니케이션이 매파적으로 기울 경우 SR3M27 .175 근처에서 금리 하방 베팅 고려"
+                "성명문 내 금리 인상 일시중단(Pause) 시사 문구 예상대로 부재",
+                "SEP Median상 잠재성장률 상향 및 전망 기간 전반에 대한 강세 편향 확인",
+                "닷플롯(Dot Plot)은 특히 2027년 기준 예상보다 훨씬 Hawkish한 수준 기록"
               ],
               "importance": "high",
               "tier": "tier0",
@@ -897,16 +130,17 @@
               ],
               "is_delta": false,
               "delta_note": "",
+              "has_media": false,
               "tags": [
+                "FOMC",
+                "SEP",
                 "금리전망",
-                "통화정책",
-                "트레이딩",
                 "UST 10Y",
                 "UST 2Y",
                 "커브·텀프리미엄"
               ],
               "date": "2026-12-10",
-              "added_at": "2026-12-11T10:33:56.662682+09:00",
+              "added_at": "2026-12-11T10:52:47.281848+09:00",
               "is_new": true,
               "sources": [
                 {
@@ -914,19 +148,939 @@
                   "room_name": "리앤리 12월 2주차 (26년)",
                   "room_type": "channel",
                   "tier": "tier0",
-                  "excerpt": "누적 80-85bp가 적절하다는 견해는 유지함. 상방은 여전히 좁고, 75bp 초과 인상분에 대해서는 Non-AI 실물의 trade-off가 너무 거세짐",
+                  "excerpt": "성명문 내 Pause 시사 문구 X (예상대로). Dot Plot은 예상보다도 더 크게 Hawkish했음 (특히 27년)",
+                  "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+                }
+              ]
+            },
+            {
+              "id": "it-20261210-6274b5f2d9",
+              "title": "연준 Warsh 발언 및 금리 하방 베팅 전략",
+              "summary": "연준 주요 인사(Warsh)의 기자회견 커뮤니케이션에 이어 시장의 매파적 반영이 강화될 경우 금리 하방 베팅 전략을 고려할 수 있습니다. 누적 80~85bp 수준의 인상이 적절하며 Non-AI 실물 trade-off를 고려할 때 상방은 제한적입니다.",
+              "bullets": [
+                "Warsh 기자회견 이후 시장이 매파적 가격 반영을 강화할 경우 SR3M27 .175 근처에서 금리 하방 베팅 고려",
+                "적절한 누적 인상 폭은 80~85bp로 판단, 75bp 초과 시 Non-AI 실물 부문의 trade-off가 과도해짐",
+                "누적 100bp 인상만으로는 27년 인플레 2% 복귀가 어려우나 150bp 인상은 trade-off상 비현실적"
+              ],
+              "importance": "high",
+              "tier": "tier0",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "ust-10y",
+                "ust-2y",
+                "ust-curve",
+                "central-banks"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "Warsh",
+                "금리베팅",
+                "통화정책",
+                "UST 10Y",
+                "UST 2Y",
+                "커브·텀프리미엄"
+              ],
+              "date": "2026-12-10",
+              "added_at": "2026-12-11T10:52:47.281848+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005835206854",
+                  "room_name": "리앤리 12월 2주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "만약 Warsh 기자회견에서도 FOMC 전반으로 무게가 살짝 기운 커뮤니케이션을 하면 시장이 Hawkish 반영을 강화할 수 있고, 이 때 금리 하방 배팅을 강하게 가져가볼만함",
                   "link": null
                 }
               ]
             },
             {
-              "id": "it-20261209-91a5d5217a",
-              "title": "미국 3년물·10년물 국채 입찰 결과 및 RMP 재개 가능성 점검",
-              "summary": "미국 3년물과 10년물 국채 입찰이 양호한 수요(Indirect 및 Direct 강세)를 보였습니다. 단기 자금시장 노이즈에도 불구하고 조기 RMP 재개 가능성은 낮게 평가됩니다.",
+              "id": "it-20261210-6cf54f5654",
+              "title": "연준 기자회견 주요 질의응답: 노동시장 및 금융 여건",
+              "summary": "연준 기자회견에서 노동시장은 완만한 노동력 증가와 부합하며 균형 잡힌 상태로 진단했습니다. 금융 여건은 신용 스프레드 확대 등을 중심으로 일부 긴축적이나 전반적인 긴축으로 규정하기는 이르다고 평가했습니다.",
               "bullets": [
-                "3년물 입찰 커버리지 2.7597x로 3년 내 최고치 기록, 10년물도 Tail -0.9bp로 양호",
-                "주식시장에서 이탈한 자금이 장기 크레딧 및 모기지 등으로 유입되는 양상",
-                "연말 SOFR-IORB 스프레드 튀는 현상 등 노이즈는 있으나 Q1 TGA 고려 시 조기 RMP 재개 가능성은 낮음"
+                "실업률 4%는 경제 강세의 증거이며, 월평균 고용 증가폭 둔화는 완만한 노동력 증가와 부합",
+                "신용등급이 낮은 회사채 스프레드 확대 등으로 취약 기업의 자금 조달은 어려워진 상태",
+                "달러화 TWI 5% 절상은 수입 물가 하락을 통해 인플레이션 하방 압력으로 작용"
+              ],
+              "importance": "high",
+              "tier": "tier0",
+              "stance": "neutral",
+              "assets": [
+                "ust-10y",
+                "dxy",
+                "liquidity-credit",
+                "inflation-labor",
+                "central-banks"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "FOMC기자회견",
+                "고용시장",
+                "금융여건",
+                "UST 10Y",
+                "DXY (달러)",
+                "유동성·크레딧·스왑"
+              ],
+              "date": "2026-12-10",
+              "added_at": "2026-12-11T10:52:47.281848+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005835206854",
+                  "room_name": "리앤리 12월 2주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "Warsh: 4%의 실업률이 경제 강세의 증거임... 금융 컨디션은 긴축적이며, 이는 부분적으로 우리의 통화정책 운용에 대한 반응임.",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261210-f0920ad718",
+              "title": "연준 독립성 및 자산시장 평가 관련 코멘트",
+              "summary": "트럼프 행정부와의 소통 및 금리 결정 관련 이메일 논란에 대해 큰 의미를 부여하지 않았으며, 주식시장의 상승보다 채권 및 외환시장을 포함한 광범위한 척도로 금융 여건을 평가한다고 밝혔습니다.",
+              "bullets": [
+                "대통령과의 주기적 소통은 원활하며, 다른 이사들이 받은 이메일 내용도 기존 공개 입장과 유사해 중대하게 보지 않음",
+                "금융 여건 판단 시 주식시장보다 채권·외환·원자재 시장 등 더 폭넓은 척도를 우선시",
+                "인플레이션이 여전히 타겟을 상회하고 있어 만장일치로 두 번째 완화 기조를 거두어들였음을 강조"
+              ],
+              "importance": "medium",
+              "tier": "tier0",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "central-banks",
+                "dxy",
+                "ust-10y",
+                "inflation-labor"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "연준독립성",
+                "통화정책기조",
+                "자산시장",
+                "Fed · BOK · BOJ",
+                "DXY (달러)",
+                "UST 10Y"
+              ],
+              "date": "2026-12-10",
+              "added_at": "2026-12-11T10:52:47.281848+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005835206854",
+                  "room_name": "리앤리 12월 2주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "(트럼프 FOMC 멤버 금리결정 이메일 발송 관련) 대통령이 다른 이사들에게 보낸 이메일에 관해서는... 내용 대부분이 대통령이 이미 공개적으로 말해온 것이었음.",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261210-6659a07486",
+              "title": "생산성 향상 및 노동시장 지표 해석",
+              "summary": "미국 경제에 긍정적인 공급 충격이 작용하며 잠재성장률과 생산성이 향상되고 있습니다. 노동시장 강도를 평가할 때 신규 실업수당 청구 건수의 4주 이내 평균(4W Avg) 지표를 가장 신뢰하고 있습니다.",
+              "bullets": [
+                "미국 경제의 생산성 상승 및 긍정적 공급 충격으로 교역 상대국 대비 잠재 GDP 상승세 기록",
+                "노동시장 Underlying 강도를 보여주는 최고의 지표로 실업수당 청구 건수(Jobless Claims)의 4W Avg를 신뢰",
+                "신규 구인 공고는 증가하고 해고는 적어 노동시장은 전반적으로 균형이 잘 잡힌 상태"
+              ],
+              "importance": "medium",
+              "tier": "tier0",
+              "stance": "neutral",
+              "assets": [
+                "inflation-labor",
+                "central-banks"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "생산성",
+                "잠재성장률",
+                "고용지표",
+                "CPI · PCE · 고용",
+                "Fed · BOK · BOJ"
+              ],
+              "date": "2026-12-10",
+              "added_at": "2026-12-11T10:52:47.281848+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005835206854",
+                  "room_name": "리앤리 12월 2주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "생산성은 지난 몇 년간 상승해 왔음... 미국의 잠재성장률은 아주 오랜 기간, 앞으로 여러 해에 걸쳐... 긍정적인 공급충격이 작용하고 있음",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261210-86b16391a3",
+              "title": "26년 11월 미국 CPI 프리뷰 및 카테고리별 전망",
+              "summary": "1월 연속 인상 가능성을 결정할 11월 및 12월 CPI 프리뷰입니다. 푸드, 에너지, 코어 굿즈, 코어 서비스 등 주요 카테고리별 물가 동향과 전망을 분석했습니다.",
+              "bullets": [
+                "1월 연속 인상을 끊기 위해서는 11·12월 지표가 모두 Dovish하게 나와야 하나, 10월 지표 부진을 감안할 때 연속 인상 프라이싱 유지 전망",
+                "Food는 에너지 가격 전가 및 대형 식품업체 가격 인상 예고로 상방 압력 관측, Energy는 SA 팩터 감안 시 -8.4% 수준 전망",
+                "Core Goods는 블프 시즌 할인 폭이 제한적이었으며, 반도체 및 메모리 인플레와 스마트폰 사양 축소 등이 영향 미침"
+              ],
+              "importance": "high",
+              "tier": "tier0",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "inflation-labor",
+                "ust-10y",
+                "central-banks"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "USCPI",
+                "프리뷰",
+                "인플레이션",
+                "CPI · PCE · 고용",
+                "UST 10Y",
+                "Fed · BOK · BOJ"
+              ],
+              "date": "2026-12-10",
+              "added_at": "2026-12-11T10:52:47.281848+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005835206854",
+                  "room_name": "리앤리 12월 2주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "2611 US CPI Preview. 1월 FOMC 이전에 CPI는 총 2개가 있음. 1월에 연속 인상이 이루어질 가능성이 높고, 이걸 뒤집으려면 11월과 12월 지표가 모두 Dovish하게 나와야 함.",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261210-141b8bae08",
+              "title": "SNB(스위스 국립은행) 정책 금리 동결 전망",
+              "summary": "스위스 국립은행(SNB)의 이번 미팅은 별도의 프리뷰 없이 연간 전망 스위스(CH) 파트에서 다뤄질 예정입니다. CHF TWI 레벨 변화가 없어 정책 금리는 동결될 것으로 예상됩니다.",
+              "bullets": [
+                "9월 미팅 이후 CHF TWI 레벨이 유지되어 정책 변화 없을 것으로 전망",
+                "정책금리는 예상대로 동결될 것이며, 이번 미팅에서 별도의 인상 시그널 커뮤니케이션은 없을 것으로 예상"
+              ],
+              "importance": "medium",
+              "tier": "tier0",
+              "stance": "neutral",
+              "assets": [
+                "eur-cnh",
+                "central-banks"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "SNB",
+                "스위스중앙은행",
+                "금리동결",
+                "EUR · CNH",
+                "Fed · BOK · BOJ"
+              ],
+              "date": "2026-12-10",
+              "added_at": "2026-12-11T10:52:47.281848+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005835206854",
+                  "room_name": "리앤리 12월 2주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "9월 미팅 이후 CHF TWI 레벨이 그대로라 변화가 없을 것으로 봄. 정책금리는 당연히 동결",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261210-2659481a5c",
+              "title": "미국 11월 CPI 및 Core PCE 둔화 해석",
+              "summary": "11월 미국 소비자물가지수(CPI) 헤드라인은 에너지 급락으로 MoM -0.083%를 기록하며 하방 압력을 받았고, Core CPI YoY는 2.888%로 소폭 상승했습니다. 주거비(Shelter)의 둔화 속도가 완만하고 지역별 편차가 존재하나, 이를 반영한 Core PCE 추정치는 Pre-CPI 0.24%에서 Post-CPI 0.19%로 하향 조정되어 기조적 물가 압력이 완화된 것으로 평가됩니다.",
+              "bullets": [
+                "11월 헤드라인 CPI MoM -0.083%, 에너지(-4.558%) 급락이 전체 물가 압력 완화를 주도",
+                "Core CPI YoY 2.888%, 주거비 OER 및 Rent는 팬데믹 이전보다 높으나 상승 압력은 진정세",
+                "CPI 결과 반영 시 11월 Core PCE 상승률 추정치는 0.19%로 하향되어 예상치를 유의미하게 하회"
+              ],
+              "importance": "high",
+              "tier": "tier0",
+              "stance": "dovish_rates_down",
+              "assets": [
+                "ust-10y",
+                "ust-2y",
+                "inflation-labor",
+                "central-banks"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "미국CPI",
+                "CorePCE",
+                "인플레이션",
+                "주거비",
+                "연준",
+                "UST 10Y",
+                "UST 2Y",
+                "CPI · PCE · 고용"
+              ],
+              "date": "2026-12-10",
+              "added_at": "2026-12-11T10:52:47.281848+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005835206854",
+                  "room_name": "리앤리 12월 2주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "Core PCE Price 추정 (Pre-CPI) 0.24% → (Post-CPI) 0.19%... Underlying 측면에서는 예상을 유의미하게 하회했다고 보면 됨",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261209-e161070adb",
+              "title": "2026년 12월 RBNZ(뉴질랜드중앙은행) 프리뷰: 25bp 인상 예상",
+              "summary": "RBNZ는 이번 회의에서 25bp 인상을 단행할 것으로 예상됩니다. 지난 회의에서 소통 미숙으로 시장 혼란을 초래했던 전례가 있으나, 이번에는 시장 프라이싱과 부합할 전망입니다. 최근 NZD 약세는 성장 동력 저하뿐만 아니라 긴축 지연에 기인한 구조적 우려를 내포하고 있습니다.",
+              "bullets": [
+                "기준금리 25bp 인상이 정배이며 시장 예상과 부합할 것",
+                "지난 회의에서 중앙은행의 불통으로 트랜스미션이 악화되었던 점이 이번 커뮤니케이션에서 교훈으로 작용할 것",
+                "NZD 약세는 단순히 가파른 하락뿐만 아니라 낮은 성장 동력과 통화긴축 지연에 따른 구조적 측면이 존재함"
+              ],
+              "importance": "medium",
+              "tier": "tier0",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "central-banks",
+                "eur-cnh"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "RBNZ",
+                "뉴질랜드중앙은행",
+                "금리인상",
+                "NZD",
+                "Fed · BOK · BOJ",
+                "EUR · CNH"
+              ],
+              "date": "2026-12-09",
+              "added_at": "2026-12-11T10:52:47.281848+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005835206854",
+                  "room_name": "리앤리 12월 2주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "당연히 25bp 인상. 지난번에는 RBNZ가 강하게 시장의 통수를 쳤지만 이번엔 아니어야 함.",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261209-e29d481893",
+              "title": "한국 3분기 GDP 수정치 발표 및 내용 평가",
+              "summary": "한국의 3분기 실질 GDP 수정치는 QoQ 1.06%로 예비치 대비 소폭 상향 조정되었습니다. 내수 퀄리티는 여전히 부진한 반면, 반도체 호조와 분기 말 납품 집중 효과에 힘입은 순수출이 성장을 주도하여 시장에 미치는 영향은 제한적입니다.",
+              "bullets": [
+                "Q3 실질 GDP QoQ 1.06%로 리비전 +6bp 상향됨",
+                "내수(Domestic Demand) 기여도는 소폭 늘었으나 퀄리티는 여전히 미흡하며, 성장은 수출(반도체 납품 집중)이 견인",
+                "국제수지 데이터로 이미 관측 가능한 범위 내의 결과로 시장 영향력은 미미함"
+              ],
+              "importance": "low",
+              "tier": "tier0",
+              "stance": "neutral",
+              "assets": [
+                "ktb",
+                "usdkrw"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "한국경제",
+                "GDP",
+                "수출",
+                "내수",
+                "KTB (국고채)",
+                "USD/KRW"
+              ],
+              "date": "2026-12-09",
+              "added_at": "2026-12-11T10:52:47.281848+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005835206854",
+                  "room_name": "리앤리 12월 2주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "Q3 QoQ 1.06% (리비전 +6bp), Contributions에서 Net +6bp 중 Domestic Demand가 +15bp임. 결과적으로 딱히 시장에 영향이 있는 발표는 아님",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261209-d776c9492a",
+              "title": "2026년 12월 Fed(연방준비제도) FOMC 프리뷰 및 점도표 전망",
+              "summary": "12월 FOMC는 25bp 인상이 정배이나, 향후 연속 인상 여부는 대기 중인 CPI 데이터에 달려 있습니다. 점도표와 관련해 시장과의 스프레드가 좁혀질 것으로 보이며, 포워드 가이던스 폐지 기조 속에서 연준 위원들의 개별 커뮤니케이션과 주식시장 약세에 대한 해석이 주목됩니다.",
+              "bullets": [
+                "25경 25bp 인상이 기본 시나리오이며, 향후 1월 연속 인상 여부는 남은 CPI 지표에 좌우됨",
+                "점도표에서 27년 2회 인상(누적 100bp)을 반영하는 멤버들이 늘어나며 시장 프라이싱과 접점을 찾을 것",
+                "최근 AI 주식 급락은 통화정책 스탠스 변화의 근거보다는 일시적 리스크 시나리오로 인식되고 있음"
+              ],
+              "importance": "high",
+              "tier": "tier0",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "central-banks",
+                "ust-10y",
+                "ust-2y",
+                "dxy",
+                "inflation-labor"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "Fed",
+                "FOMC",
+                "점도표",
+                "금리인상",
+                "Fed · BOK · BOJ",
+                "UST 10Y",
+                "UST 2Y"
+              ],
+              "date": "2026-12-09",
+              "added_at": "2026-12-11T10:52:47.281848+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005835206854",
+                  "room_name": "리앤리 12월 2주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "25bp 인상이 정배. 50bp 인상 표는 Waller를 포함하여 Cook 등 소수에서는 나올 수 있겠으나 향후 인상 사이클에 대한 시그널로서도 크게 의미있지 않다고 봄.",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261209-ebd8e173fc",
+              "title": "2026년 12월 BoC(캐나다중앙은행) 프리뷰: 시장과 중앙은행 간 시각차",
+              "summary": "BoC 회의 역시 25bp 인상이 확실시되나, 시장은 27년 금리 인하 및 터미널 레이트에 대해 중앙은행보다 훨씬 앞서나가 있는 상태입니다. 신규 매크로 모델(Prima) 도입으로 BoC의 전망이 다소 매파적으로 쏠려 있으며, 헤드라인 인플레이션 타겟팅에 무게를 두고 있습니다.",
+              "bullets": [
+                "기준금리 25bp 인상은 OIS에 >90% 반영되어 있으나, 시장이 터미널 레이트를 과도하게 선반영한 측면이 있음",
+                "BoC는 신규 매크로 모델(Prima) 도입 이후 인플레 압력을 더 높게 평가하고 있으며, 노동시장보다 Total CPI 타겟에 집중함",
+                "매파적 스탠스가 유지되더라도 시장의 과도한 프라이싱으로 인해 베어 플래트닝 장세가 나타날 수 있음"
+              ],
+              "importance": "high",
+              "tier": "tier0",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "central-banks",
+                "inflation-labor",
+                "eur-cnh",
+                "ust-curve"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "BoC",
+                "캐나다중앙은행",
+                "통화정책",
+                "인플레이션",
+                "Fed · BOK · BOJ",
+                "CPI · PCE · 고용",
+                "EUR · CNH"
+              ],
+              "date": "2026-12-09",
+              "added_at": "2026-12-11T10:52:47.281848+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005835206854",
+                  "room_name": "리앤리 12월 2주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "거의 확실하게 25bp 인상. OIS는 이미 >90%로 반영 중. 컨센은 대부분이 동결로 보고, 일부가 27년 25bp 추가 인상... 시장이 너무 앞서갔다는 부분임.",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261208-a27d81356d",
+              "title": "2026년 12월 RBA(호주중앙은행) 프리뷰: 동결 기조 유지",
+              "summary": "RBA는 이번 회의에서 기준금리를 동결할 것으로 확실시되며, 핵심 포인트는 추가 인상 논의 여부입니다. 시장의 2027년 금리 인하 프라이싱은 다소 과도했던 것에서 적정 수준으로 조정되었으나, 향후 지표에 따라 변동될 수 있습니다.",
+              "bullets": [
+                "블록 총재의 기존 시그널에 따라 이번 미팅은 동결이 Base Case임",
+                "추가 인상 논의가 없었다는 전제가 일반적이며, 논의되었다면 Hawkish 서프라이즈로 해석해야 함",
+                "27년 인하 프라이싱은 초기에 비해 44bp 수준으로 적당히 조정된 상태임"
+              ],
+              "importance": "medium",
+              "tier": "tier0",
+              "stance": "neutral",
+              "assets": [
+                "central-banks",
+                "inflation-labor"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "RBA",
+                "호주중앙은행",
+                "통화정책",
+                "금리동결",
+                "Fed · BOK · BOJ",
+                "CPI · PCE · 고용"
+              ],
+              "date": "2026-12-08",
+              "added_at": "2026-12-11T10:52:47.281848+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005835206854",
+                  "room_name": "리앤리 12월 2주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "당연히 동결. 이미 11월 미팅 직후 기자회견에서 Bullock이 Pause 시그널을 보내놨기 때문에 이견이 있기 어려움.",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261208-ed1b6f869b",
+              "title": "일본 3주차 Q3 GDP 수정치(Revised) 분석",
+              "summary": "일본의 Q3 GDP 수정치는 QoQ -0.19%, SAAR -0.77%로 예비치보다 더 부진하게 발표되었습니다. 수정 폭의 대부분은 순수출(NX) 특히 서비스 수출 하락에서 비롯되었으며, 계절조정 및 연간 추계 반영분이 복합적으로 작용한 결과입니다.",
+              "bullets": [
+                "Q3 GDP SAAR -0.77%로 예비치 대비 하향 수정됨",
+                "리비전 -0.7%p 중 순수출(NX) 혼자서 -0.6%p를 끌어내렸으며, 특히 서비스 수출 부진이 주원인임",
+                "일본 GDP 데이터의 제공 범위가 좁아 ESRI 내부 데이터 처리방식을 통한 세부 요인 재구성이 필요함"
+              ],
+              "importance": "low",
+              "tier": "tier0",
+              "stance": "neutral",
+              "assets": [
+                "usdjpy",
+                "jgb-bund"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "일본경제",
+                "GDP",
+                "수출",
+                "수정치",
+                "USD/JPY (엔화)",
+                "JGB · Bund"
+              ],
+              "date": "2026-12-08",
+              "added_at": "2026-12-11T10:52:47.281848+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005835206854",
+                  "room_name": "리앤리 12월 2주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "QoQ -0.19%, SAAR -0.77%로 Prlm보다 더 약세가 떴는데 리비전 -0.7%p 중 NX 혼자서 -0.6%p를 깎았고, 기여는 Export 혼자서 전부 다 함",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261207-ed475d3932",
+              "title": "2026년 12월 2주차 주요 경제 캘린더 및 이벤트 점검",
+              "summary": "12월 2주차에는 미국 CPI, 연방공개시장위원회(FOMC) 금리 결정뿐만 아니라 RBA, RBNZ, BoC, SNB, Fed 등 주요국 중앙은행의 통화정책 회의가 집중되어 있습니다. 일본 Q3 GDP 수정치, 중국 물가 및 무역 지표 등 글로벌 실물 지표도 다수 발표됩니다.",
+              "bullets": [
+                "12월 10일 Fed 금리 결정 및 미국 11월 CPI 발표가 가장 핵심적인 이벤트임",
+                "RBA, RBNZ, BoC, SNB 등 다국가 통화정책 회의가 일주일 내에 연달아 개최됨",
+                "호주·뉴질랜드·캐나다 등 주요 원자재 통화국 중앙은행의 스탠스와 금리 프라이싱 변화에 주목 필요"
+              ],
+              "importance": "high",
+              "tier": "tier0",
+              "stance": "neutral",
+              "assets": [
+                "central-banks",
+                "ust-10y",
+                "usdkrw",
+                "inflation-labor"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "경제캘린더",
+                "FOMC",
+                "중앙은행",
+                "CPI",
+                "Fed · BOK · BOJ",
+                "UST 10Y",
+                "USD/KRW"
+              ],
+              "date": "2026-12-07",
+              "added_at": "2026-12-11T10:52:47.281848+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005835206854",
+                  "room_name": "리앤리 12월 2주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "26년 12월 2주차 캘린더 Bold 실시간으로 봐야함 😜 중요 🔥 매우 중요 ✨ 중앙은행 1207 월 ~ 1211 금 주요 일정 요약",
+                  "link": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sector-stocks",
+          "label": "섹터·종목",
+          "items": [
+            {
+              "id": "it-20261211-0a73326108",
+              "title": "엔비디아 젠슨 황 청문회 증언 및 포지션 공시",
+              "summary": "엔비디아 젠슨 황 CEO가 의회 청문회에 출석해 개인적 실수 및 중국 우회 유출 논란에 대해 사과하고, 지역 클라우드 사업자에 대한 end-to-end 컴플라이언스 비즈니스 모델 도입 및 차세대 Vera Rubin 칩의 한정 적용 등 재발 방지 대책을 발표했습니다. 이에 따라 리서치 운영자는 NQ Long 포지션을 공시했습니다.",
+              "bullets": [
+                "젠슨 황, 불륜 및 보안 관련 개인적 과오 인정 및 최고보안책임자(CSO) 경영진 격상 등 보안 강화 조치 발표",
+                "중국 우회 유출 차단을 위해 지역 클라우드에 소유권 유지 및 Fleet Intelligence 배치를 포함한 컴플라이언스 모델 적용",
+                "차세대 Vera Rubin 칩을 해당 통제 프레임워크 내에서만 지역 클라우드 사업자에 공급할 계획",
+                "매크로 리서치 채널 운영자의 NQ(나스닥 선물) Long 포지션 공시"
+              ],
+              "importance": "high",
+              "tier": "tier0",
+              "stance": "neutral",
+              "assets": [
+                "liquidity-credit"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "엔비디아",
+                "젠슨황",
+                "수출통제",
+                "나스닥",
+                "포지션",
+                "유동성·크레딧·스왑"
+              ],
+              "date": "2026-12-11",
+              "added_at": "2026-12-11T10:52:47.281848+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005835206854",
+                  "room_name": "리앤리 12월 2주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "[ 개인 포지션 공시 ] NQ Long",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261210-64c8226388",
+              "title": "엔비디아(NVDA) 10-Q 분석: 내부통제 신뢰 철회 및 젠슨 황 복귀 근거",
+              "summary": "엔비디아 10-Q 보고서에서 중대한 취약점(MW) 4건이 확인되어 기존 재무 및 공시통제 신뢰가 철회되었습니다. 또한 젠슨 황의 복귀가 백악관 고위 참모의 보증에 근거한 것으로 나타나 향후 정치적 공방의 쟁점이 될 수 있습니다.",
+              "bullets": [
+                "재무제표 재작성은 없으나, 중대 취약점(MW) 4건 발생으로 FY26 10-K 및 공시통제(DC&P) 결론에 대한 신뢰 철회",
+                "경영진의 통제 환경 조성 실패, 이해관계 보고 누락, 내부 신고 에스컬레이션 부재 등이 주요 원인",
+                "이사회는 백악관 고위 참모의 보증('위법 증거 및 안보 우려 없음')을 근거로 젠슨 황을 복귀시켰으나, 대배심 비밀 유지 및 행정부 개입 관련 민주당의 정치적 공세 예상"
+              ],
+              "importance": "high",
+              "tier": "tier0",
+              "stance": "neutral",
+              "assets": [],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "엔비디아",
+                "NVDA",
+                "내부통제",
+                "젠슨황"
+              ],
+              "date": "2026-12-10",
+              "added_at": "2026-12-11T10:52:47.281848+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005835206854",
+                  "room_name": "리앤리 12월 2주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "261209 NVDA 10-Q 코멘트. 1. 내부통제 신뢰 철회 (중요) 중대 취약점(MW) 4건 확인... 2. 젠슨 황 복귀 근거 공식화 (중요) 이사회는 '외부 변호인을 통해 백악관 고위 참모의 보증을 받아' 젠슨 황을 복귀시킴.",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261209-7e799801b1",
+              "title": "AI 기업(앤트로픽·오픈AI)이 발견한 타원곡선 암호(ECC) 취약점 이슈",
+              "summary": "앤트로픽과 오픈AI가 각각 타원곡선 암호(ECC) 관련 수학적 공격법 및 취약점을 발견했습니다. 일부 취약한 버전의 ECC에 국한될 수 있으나, 암호화폐와 금융 거래 등에 광범위하게 쓰이는 핵심 보안 기술이라는 점에서 미 국가안보국(NSA) 등과의 긴밀한 공조와 파장이 주목됩니다.",
+              "bullets": [
+                "앤트로픽(10월)과 오픈AI(11월)가 타원곡선 암호(ECC)에 대한 수학적 공격법 및 연구 성과 확보",
+                "비트코인(secp256k1) 및 주요 공개키 암호 체계에 미칠 잠재적 파장에 대해 미국 정부와 NSA가 우려 표명",
+                "취약점의 심각성과 대상 범위는 엄격히 통제되고 있으나 향후 보안 업계의 주요 리스크 요인임"
+              ],
+              "importance": "medium",
+              "tier": "tier0",
+              "stance": "neutral",
+              "assets": [
+                "liquidity-credit"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "암호학",
+                "타원곡선암호",
+                "ECC",
+                "AI보안",
+                "유동성·크레딧·스왑"
+              ],
+              "date": "2026-12-09",
+              "added_at": "2026-12-11T10:52:47.281848+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005835206854",
+                  "room_name": "리앤리 12월 2주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "앤트로픽과 오픈AI가 발견한 암호학적 취약점은 타원곡선 암호(ECC) 관련 : 앤트로픽은 10월 타원곡선 암호(ECC)에 대한 수학적 공격법을 발견했으며",
+                  "link": "https://t.me/Samsung_Global_AI_SW"
+                }
+              ]
+            },
+            {
+              "id": "it-20261208-68b0a3f915",
+              "title": "엔비디아 젠슨 황 복귀 관련 이사회 상대 주주대표소송 제기",
+              "summary": "엔비디아 투자자가 외부 조사가 끝나지 않은 상황에서 트럼프 대통령의 압력에 따라 젠슨 황 CEO를 복귀시킨 이사회를 상대로 주주대표소송을 제기했습니다. 델라웨어 민사 소송 외에도 다양한 연방·주 차원의 사법 리스크가 엔비디아의 재무적·정치적 부담으로 작용하고 있습니다.",
+              "bullets": [
+                "델라웨어주 형평법원에 이사회의 신의성실(신인) 의무 위반을 주장하는 주주대표소송 제기됨",
+                "젠슨 황의 대중국 반도체 밀반입 인지 및 불륜 스캔들 관련 조사가 진행 중인 가운데 사법 리스크 확대",
+                "소송 과정에서 이사회 기록 공개 등 추가적인 정치적·법적 파장이 발생할 가능성 존재"
+              ],
+              "importance": "medium",
+              "tier": "tier0",
+              "stance": "neutral",
+              "assets": [
+                "usdkrw"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "엔비디아",
+                "젠슨황",
+                "주주소송",
+                "사법리스크",
+                "USD/KRW"
+              ],
+              "date": "2026-12-08",
+              "added_at": "2026-12-11T10:52:47.281848+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005835206854",
+                  "room_name": "리앤리 12월 2주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "엔비디아 투자자가 불륜 스캔들과 대중국 반도체 밀반입 의혹에도 젠슨 황 최고경영자(CEO)의 복귀를 결정한 엔비디아 이사회를 상대로 소송을 제기했다.",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261207-b9fd7daef6",
+              "title": "LG에너지솔루션 글로벌 생산 중단 공시 및 사이버 보안 이슈",
+              "summary": "LG에너지솔루션이 외부 사이버 공격(랜섬웨어 추정)으로 인해 국내외 전 글로벌 생산시설의 생산 활동을 긴급 중단했습니다. 이번 사태는 기업들의 과소 투자, 방어·공격 간 비용 비대칭성, 그리고 보안의 최대 병목인 '인간(실무자·의사결정자)'의 한계를 적나라하게 보여주는 사례입니다.",
+              "bullets": [
+                "LG엔솔 오창 공장을 포함한 전 글로벌 생산시설 가동이 사이버 공격 대응 차원에서 일시 중단됨 (중단금액 약 7.6조 원)",
+                "기업들의 보안 투자가 소극적이고, 패치 적용 시 운영 장애 우려 등으로 인해 IT 팀의 신속한 대응이 어려운 구조적 병목 존재",
+                "향후 기업들의 보안 및 시스템 재설계 관련 투자가 가속화될 가능성이 높음"
+              ],
+              "importance": "high",
+              "tier": "tier0",
+              "stance": "neutral",
+              "assets": [
+                "liquidity-credit"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "LG에너지솔루션",
+                "사이버보안",
+                "랜섬웨어",
+                "생산중단",
+                "유동성·크레딧·스왑"
+              ],
+              "date": "2026-12-07",
+              "added_at": "2026-12-11T10:52:47.281848+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005835206854",
+                  "room_name": "리앤리 12월 2주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "중단내용 : (주)LG에너지솔루션 오창1, 2공장 등 / 상기 국내생산시설을 포함한 전 글로벌 생산시설의 생산활동 중단, 중단금액 : 76,616억",
+                  "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207800244"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geopolitics",
+          "label": "기타 메모",
+          "items": [
+            {
+              "id": "it-20261211-31cdb5286e",
+              "title": "호주 예산안(MYEFO) 및 기타 지표 업데이트",
+              "summary": "호주 연방정부의 2026-27 MYEFO(중기 경제 재정 전망) 예산안 발표 내용이 공유되었으며, 향후 AUNZ(호주·뉴질랜드) 연간 전망 보고서에 반영될 예정입니다. 또한 식품 및 가공품 물가 인상분의 시차 반영 효과에 대한 추가 분석이 덧붙여졌습니다.",
+              "bullets": [
+                "호주 2026-27 MYEFO 예산안 공개 및 AUNZ 지역 연간전망 반영 예정",
+                "식품 인플레이션 관련 집계 시차 및 정책 반영 효과 점검"
+              ],
+              "importance": "low",
+              "tier": "tier0",
+              "stance": "neutral",
+              "assets": [
+                "central-banks",
+                "inflation-labor"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "호주예산안",
+                "MYEFO",
+                "AUNZ",
+                "매크로메모",
+                "Fed · BOK · BOJ",
+                "CPI · PCE · 고용"
+              ],
+              "date": "2026-12-11",
+              "added_at": "2026-12-11T10:52:47.281848+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005835206854",
+                  "room_name": "리앤리 12월 2주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "AU 2026-27 MYEFO https://budget.gov.au/content/myefo/index.htm AUNZ 연간전망에 반영 예정",
+                  "link": "https://budget.gov.au/content/myefo/index.htm"
+                }
+              ]
+            },
+            {
+              "id": "it-20261210-5c62853ff9",
+              "title": "AI 에이전트 서비스 이용 시 보안 주의 권고",
+              "summary": "새롭게 오픈된 Muse 등 에이전틱 서비스나 개인정보 가드레일이 부족한 피클 등의 플랫폼 이용 시 민감 정보나 과도한 통제권한 부여를 피해야 한다고 경고했습니다.",
+              "bullets": [
+                "에이전틱 AI 서비스 사용 시 절대 민감 정보나 과도한 통제 권한을 부여하지 말 것",
+                "자체 가드레일이 부재한 서비스의 경우 사용자가 직접 관리하기 어려우면 이용을 자제할 필요가 있음"
+              ],
+              "importance": "low",
+              "tier": "tier0",
+              "stance": "neutral",
+              "assets": [],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "AI보안",
+                "에이전틱AI",
+                "개인정보"
+              ],
+              "date": "2026-12-10",
+              "added_at": "2026-12-11T10:52:47.281848+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005835206854",
+                  "room_name": "리앤리 12월 2주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "에이전틱을 쓰실 땐 절대 민감정보나 과도한 통제권한은 부여하면 안됩니다... 개인정보에 대한 자체 가드레일이 없다시피한 서비스는... 아예 안쓰시는게 낫다고 봅니다",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261207-623732958d",
+              "title": "이란 F-16 추락 사고 조사 결과 및 중동 지정학적 리스크 점검",
+              "summary": "미 공군 F-16의 추락은 이란 SAM 공격이 아닌 다른 미군 항공기의 오인 타겟팅 및 비상탈출에 의한 것으로 예비 평가되었습니다. 이란의 해상 활동과 유조선 피격 사건이 이어지고 있으나, 실질적인 대규모 무력 충돌이나 미국의 추가 보복 가능성은 낮을 것으로 전망됩니다.",
+              "bullets": [
+                "CENTCOM 예비 평가상 F-16 추락은 다른 미군 항공기의 잘못된 타겟팅에 따른 비상탈출로 확인됨",
+                "이란 정규군 및 IRGC의 호르무즈 해협 인근 유조선 관련 주장은 사실이나, 전면적 무력 보복 명분으로는 작용하지 않을 것",
+                "과도정기 이스라엘의 돌발 공격 가능성도 낮아져 중동발 지정학적 긴장은 제한적임"
+              ],
+              "importance": "medium",
+              "tier": "tier0",
+              "stance": "neutral",
+              "assets": [
+                "usdkrw",
+                "liquidity-credit"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "이란",
+                "지정학",
+                "F16",
+                "중동",
+                "USD/KRW",
+                "유동성·크레딧·스왑"
+              ],
+              "date": "2026-12-07",
+              "added_at": "2026-12-11T10:52:47.281848+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005835206854",
+                  "room_name": "리앤리 12월 2주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "(1206 CENTCOM): 예비 평가상 미 공군의 F-16 파일럿은 1204 다른 미군 항공기의 잘못된 타겟팅 때문에 비상탈출했다.",
+                  "link": "https://edition.cnn.com/2026/12/04/politics/us-fighter-down-strait-of-hormuz-pilot-rescued"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bonds",
+          "label": "금리·채권",
+          "items": [
+            {
+              "id": "it-20261209-7facf389bf",
+              "title": "미국 국채 3년물·10년물 입찰 결과 및 RMP(역레포/국채매입) 관련 점검",
+              "summary": "미국 3년물 국채 입찰은 간접 수요(Indirect)가 주도하며 3년 만의 최고 응찰률을 기록했고, 10년물 입찰도 양호한 결과를 보였습니다. 단기 자금시장 노이즈와 RMP 조기 재개 가능성은 낮으며, 연초 TGA 발행 일정에 따라 관리될 전망입니다.",
+              "bullets": [
+                "미국 03Y 입찰 커버리지 2.7597x로 3년 내 최고치 기록, 10년물 입찰도 안정적인 수요 확인",
+                "최근 단기 자금시장(SOFR-IORB 스프레드) 노이즈가 발생했으나 RMP 조기 재개 가능성은 희박함",
+                "1월 초순 TGA 변동 및 뉴욕 연은의 국채 관리 스케줄에 주목 필요"
               ],
               "importance": "medium",
               "tier": "tier0",
@@ -934,22 +1088,22 @@
               "assets": [
                 "ust-10y",
                 "ust-2y",
-                "ust-curve",
                 "liquidity-credit"
               ],
               "is_delta": false,
               "delta_note": "",
+              "has_media": false,
               "tags": [
                 "국채입찰",
-                "미국채",
-                "RMP",
+                "미국국채",
+                "유동성",
                 "TGA",
                 "UST 10Y",
                 "UST 2Y",
-                "커브·텀프리미엄"
+                "유동성·크레딧·스왑"
               ],
               "date": "2026-12-09",
-              "added_at": "2026-12-11T10:33:56.662682+09:00",
+              "added_at": "2026-12-11T10:52:47.281848+09:00",
               "is_new": true,
               "sources": [
                 {
@@ -957,7 +1111,7 @@
                   "room_name": "리앤리 12월 2주차 (26년)",
                   "room_type": "channel",
                   "tier": "tier0",
-                  "excerpt": "03Y는 Cover가 2.7597x로 3년만의 최고치였다고 하는데 Indirect가 주도한걸 체크... Tail도 -0.8bp로 꽤 강세였음",
+                  "excerpt": "03Y는 Cover가 2.7597x로 3년만의 최고치였다고 하는데 Indirect가 주도한걸 체크, 10Y는 Cover는 2.6520x에 Tail이 -0.9bp",
                   "link": null
                 }
               ]
@@ -1006,7 +1160,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002471352838",
@@ -1057,7 +1211,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001547478059",
@@ -1106,7 +1260,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001768167577",
@@ -1149,7 +1303,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001936992599",
@@ -1200,7 +1354,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001884573458",
@@ -1250,7 +1404,7 @@
               ],
               "date": "2026-12-09",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001461811362",
@@ -1307,7 +1461,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001306052516",
@@ -1355,7 +1509,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001250493882",
@@ -1398,7 +1552,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1003705927824",
@@ -1441,7 +1595,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001589472530",
@@ -1484,7 +1638,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001128204136",
@@ -1543,7 +1697,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002556510058",
@@ -1600,7 +1754,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001461811362",
@@ -1659,7 +1813,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001926884456",
@@ -1703,7 +1857,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1003622372496",
@@ -1762,7 +1916,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001298416162",
@@ -1806,7 +1960,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002777059376",
@@ -1863,7 +2017,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001743846586",
@@ -1917,7 +2071,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1003622372496",
@@ -1980,7 +2134,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002136188433",
@@ -2033,7 +2187,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001298416162",
@@ -2076,7 +2230,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002427412072",
@@ -2118,7 +2272,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001884573458",
@@ -2164,7 +2318,7 @@
               ],
               "date": "2026-12-08",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001461811362",
@@ -2212,7 +2366,7 @@
               ],
               "date": "2026-12-08",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002084941123",
@@ -2261,7 +2415,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001547478059",
@@ -2313,7 +2467,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002777059376",
@@ -2359,7 +2513,7 @@
               ],
               "date": "2026-12-09",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001926884456",
@@ -2407,7 +2561,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002601615988",
@@ -2428,160 +2582,49 @@
       "label": "외환 (FX)",
       "children": [
         {
-          "id": "dxy",
-          "label": "DXY (달러)",
-          "items": [
-            {
-              "id": "it-20261211-f0f5832da6",
-              "title": "달러인덱스 21개월래 최고치 경신 및 원화 약세",
-              "summary": "연준의 매파적 금리 경로 시사와 끈적한 물가 지표 여파로 글로벌 달러화 강세가 심화되었습니다. 달러 인덱스는 21개월래 최고치인 105선을 상회했고, USD/KRW 환율은 1,330원대 진입하며 원화 약세 압력이 확대되었습니다.",
-              "bullets": [
-                "달러인덱스 105.679 기록하며 21개월래 최고치 경신",
-                "USD/KRW 환율 1,330원대 안착하며 원화 약세 흐름 심화",
-                "연준의 추가 긴축 시사와 안전자산 선호 심리가 달러 매수세를 견인"
-              ],
-              "importance": "high",
-              "tier": "tier2",
-              "stance": "usd_bull",
-              "assets": [
-                "dxy",
-                "usdkrw",
-                "usdjpy",
-                "central-banks"
-              ],
-              "is_delta": true,
-              "delta_note": "달러 인덱스가 21개월래 최고치로 급등하며 강세 추세 가속화",
-              "tags": [
-                "달러인덱스",
-                "환율",
-                "USDKRW",
-                "달러강세",
-                "DXY (달러)",
-                "USD/KRW",
-                "USD/JPY (엔화)"
-              ],
-              "date": "2026-12-11",
-              "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1001926884456",
-                  "room_name": "[미래에셋증권 시황] 김석환, 김주연",
-                  "room_type": "channel",
-                  "tier": "tier2",
-                  "excerpt": "달러 인덱스 급등, 21개월래 최고치..달러-원 상승, 1,330원대 진입",
-                  "link": null
-                }
-              ]
-            },
-            {
-              "id": "it-20261211-d569738391",
-              "title": "달러인덱스 21개월 만에 최고치 경신… 강달러 압력 가중",
-              "summary": "연준의 추가 긴축 전망과 안전자산 선호 심리가 맞물리며 ICE 달러인덱스가 1% 이상 급등하여 105.7대(21개월 내 최고치)를 기록했습니다. 엔화 등 주요 통화는 약세 압력을 받고 있습니다.",
-              "bullets": [
-                "ICE 달러인덱스 1.01% 급등한 105.710 마감 (21개월 만의 최고치 경신)",
-                "Bloomberg 달러인덱스 0.92% 상승한 1,264.07 기록",
-                "달러·엔 환율 161엔대 진입하며 일본 당국 개입 경계감 고조"
-              ],
-              "importance": "high",
-              "tier": "tier3",
-              "stance": "usd_bull",
-              "assets": [
-                "dxy",
-                "usdkrw",
-                "usdjpy",
-                "central-banks"
-              ],
-              "is_delta": true,
-              "delta_note": "연준 매파 기조와 맞물려 달러인덱스가 연중 최고치 부근으로 급등하며 강달러 국면 심화.",
-              "tags": [
-                "달러인덱스",
-                "강달러",
-                "환율",
-                "USDJPY",
-                "DXY (달러)",
-                "USD/KRW",
-                "USD/JPY (엔화)"
-              ],
-              "date": "2026-12-11",
-              "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1001306052516",
-                  "room_name": "하나 중국/신흥국 전략 김경환",
-                  "room_type": "channel",
-                  "tier": "tier3",
-                  "excerpt": "ICE 달러인덱스는 1.01% 상승한 105.710을 기록함. 9월 9일 이후 지속적인 상승세를 보이며 고점에 근접",
-                  "link": "https://t.me/HANAchina/73782"
-                },
-                {
-                  "room_id": "-1001362297722",
-                  "room_name": "한국투자증권/기관영업부/이민근",
-                  "room_type": "channel",
-                  "tier": "tier3",
-                  "excerpt": "달러인덱스는 1.12% 상승한 105.760으로 21개월 만의 최고치를 경신했고, 달러·엔 환율은 161.726엔 기록",
-                  "link": "https://t.me/mk81_koreainvestment/23673"
-                }
-              ]
-            },
-            {
-              "id": "it-20261209-f363cd51b1",
-              "title": "달러인덱스(DXY), 연준 추가 긴축 경계감에 강세 지속",
-              "summary": "연준의 매파적 금리 인상과 내년 추가 인상 전망, 견조한 물가 지표가 맞물리면서 달러인덱스(DXY)는 연고점 부근인 104 후반대에서 강세를 기록했습니다.",
-              "bullets": [
-                "연준의 12월 25bp 인상 및 2027년 추가 인상 시사로 글로벌 외환시장에서 달러 선호 현상 강화",
-                "달러인덱스는 104.74선 기록하며 52주 신고가 부근 유지",
-                "뉴질랜드 RBNZ 등의 인상 기조에도 불구하고 급등하는 미국 달러 앞에 역부족을 보이며 주요 통화 약세 유도"
-              ],
-              "importance": "medium",
-              "tier": "tier2",
-              "stance": "usd_bull",
-              "assets": [
-                "dxy",
-                "usdkrw",
-                "usdjpy",
-                "central-banks"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "tags": [
-                "달러인덱스",
-                "DXY",
-                "달러강세",
-                "환율",
-                "DXY (달러)",
-                "USD/KRW",
-                "USD/JPY (엔화)"
-              ],
-              "date": "2026-12-09",
-              "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1001315580185",
-                  "room_name": "신영증권 박소연",
-                  "room_type": "channel",
-                  "tier": "tier2",
-                  "excerpt": "달러인덱스 104.74 (+0.08%), 유로/달러 1.09, 달러/엔 160.74",
-                  "link": null
-                },
-                {
-                  "room_id": "-1001616157655",
-                  "room_name": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)",
-                  "room_type": "channel",
-                  "tier": "tier2",
-                  "excerpt": "가벼운 금요일 일정: RBNZ 인상, 급등하는 미국 달러에 역부족",
-                  "link": "https://investinglive.com/forex/light-friday-calendar-after-a-big-kiwi-week-rbnz-hike-no-match-for-a-surging-us-dollar"
-                }
-              ]
-            }
-          ]
-        },
-        {
           "id": "fx",
           "label": "달러 인덱스 및 주요 환율",
           "items": [
+            {
+              "id": "it-20261211-c1075622ed",
+              "title": "일본 재무장관, 엔화 저평가 방어 및 단호한 조치 시사",
+              "summary": "가타야마 사츠키 일본 재무장관이 미 재무장관과 의견을 교환한 후 엔화 저평가가 바람직하지 않다는 양국 간 공감대를 강조했습니다. 필요시 외환시장에서 단호한 조치를 취할 것임을 재확인했습니다.",
+              "bullets": [
+                "가타야마 사츠키 재무장관, 엔화 저평가에 대해 미국과 정책 공감대 형성",
+                "필요시 환율 시장에서 단호한 조치 단행 가능성 시사"
+              ],
+              "importance": "medium",
+              "tier": "tier3",
+              "stance": "usd_bear",
+              "assets": [
+                "usdjpy",
+                "dxy"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "엔화",
+                "일본재무성",
+                "외환정책",
+                "USDJPY",
+                "USD/JPY (엔화)",
+                "DXY (달러)"
+              ],
+              "date": "2026-12-11",
+              "added_at": "2026-12-11T10:52:47.285877+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1003622372496",
+                  "room_name": "해탈투자클럽",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "가타야마 사츠키 재무장관은 금요일 기자들에게 '필요할 때마다 단호한 조치를 취하는 데 주저하지 않을 것', '최근 스콧 베센트 미국 재무장관과 의견을 교환한 후... 엔화 저평가가 바람직하지 않다는 데 미국과의 외환 정책에 대한 공감대 강조'",
+                  "link": "https://t.me/butdahandsome/11915"
+                }
+              ]
+            },
             {
               "id": "it-20261211-cd44e82836",
               "title": "달러 인덱스 21개월 고점 경신 및 엔화 개입 경계",
@@ -2614,7 +2657,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001976111514",
@@ -2664,7 +2707,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1003622372496",
@@ -2715,7 +2758,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1003846900067",
@@ -2724,6 +2767,157 @@
                   "tier": "tier3",
                   "excerpt": "연준 추가 긴축 예고에 엔화 5개월 만에 최저…미일 금리차 확대",
                   "link": "https://t.me/coffeekhan007/5315"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dxy",
+          "label": "DXY (달러)",
+          "items": [
+            {
+              "id": "it-20261211-f0f5832da6",
+              "title": "달러인덱스 21개월래 최고치 경신 및 원화 약세",
+              "summary": "연준의 매파적 금리 경로 시사와 끈적한 물가 지표 여파로 글로벌 달러화 강세가 심화되었습니다. 달러 인덱스는 21개월래 최고치인 105선을 상회했고, USD/KRW 환율은 1,330원대 진입하며 원화 약세 압력이 확대되었습니다.",
+              "bullets": [
+                "달러인덱스 105.679 기록하며 21개월래 최고치 경신",
+                "USD/KRW 환율 1,330원대 안착하며 원화 약세 흐름 심화",
+                "연준의 추가 긴축 시사와 안전자산 선호 심리가 달러 매수세를 견인"
+              ],
+              "importance": "high",
+              "tier": "tier2",
+              "stance": "usd_bull",
+              "assets": [
+                "dxy",
+                "usdkrw",
+                "usdjpy",
+                "central-banks"
+              ],
+              "is_delta": true,
+              "delta_note": "달러 인덱스가 21개월래 최고치로 급등하며 강세 추세 가속화",
+              "tags": [
+                "달러인덱스",
+                "환율",
+                "USDKRW",
+                "달러강세",
+                "DXY (달러)",
+                "USD/KRW",
+                "USD/JPY (엔화)"
+              ],
+              "date": "2026-12-11",
+              "added_at": "2026-12-11T10:33:56.672005+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001926884456",
+                  "room_name": "[미래에셋증권 시황] 김석환, 김주연",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "달러 인덱스 급등, 21개월래 최고치..달러-원 상승, 1,330원대 진입",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261211-d569738391",
+              "title": "달러인덱스 21개월 만에 최고치 경신… 강달러 압력 가중",
+              "summary": "연준의 추가 긴축 전망과 안전자산 선호 심리가 맞물리며 ICE 달러인덱스가 1% 이상 급등하여 105.7대(21개월 내 최고치)를 기록했습니다. 엔화 등 주요 통화는 약세 압력을 받고 있습니다.",
+              "bullets": [
+                "ICE 달러인덱스 1.01% 급등한 105.710 마감 (21개월 만의 최고치 경신)",
+                "Bloomberg 달러인덱스 0.92% 상승한 1,264.07 기록",
+                "달러·엔 환율 161엔대 진입하며 일본 당국 개입 경계감 고조"
+              ],
+              "importance": "high",
+              "tier": "tier3",
+              "stance": "usd_bull",
+              "assets": [
+                "dxy",
+                "usdkrw",
+                "usdjpy",
+                "central-banks"
+              ],
+              "is_delta": true,
+              "delta_note": "연준 매파 기조와 맞물려 달러인덱스가 연중 최고치 부근으로 급등하며 강달러 국면 심화.",
+              "tags": [
+                "달러인덱스",
+                "강달러",
+                "환율",
+                "USDJPY",
+                "DXY (달러)",
+                "USD/KRW",
+                "USD/JPY (엔화)"
+              ],
+              "date": "2026-12-11",
+              "added_at": "2026-12-11T10:33:56.672005+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001306052516",
+                  "room_name": "하나 중국/신흥국 전략 김경환",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "ICE 달러인덱스는 1.01% 상승한 105.710을 기록함. 9월 9일 이후 지속적인 상승세를 보이며 고점에 근접",
+                  "link": "https://t.me/HANAchina/73782"
+                },
+                {
+                  "room_id": "-1001362297722",
+                  "room_name": "한국투자증권/기관영업부/이민근",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "달러인덱스는 1.12% 상승한 105.760으로 21개월 만의 최고치를 경신했고, 달러·엔 환율은 161.726엔 기록",
+                  "link": "https://t.me/mk81_koreainvestment/23673"
+                }
+              ]
+            },
+            {
+              "id": "it-20261209-f363cd51b1",
+              "title": "달러인덱스(DXY), 연준 추가 긴축 경계감에 강세 지속",
+              "summary": "연준의 매파적 금리 인상과 내년 추가 인상 전망, 견조한 물가 지표가 맞물리면서 달러인덱스(DXY)는 연고점 부근인 104 후반대에서 강세를 기록했습니다.",
+              "bullets": [
+                "연준의 12월 25bp 인상 및 2027년 추가 인상 시사로 글로벌 외환시장에서 달러 선호 현상 강화",
+                "달러인덱스는 104.74선 기록하며 52주 신고가 부근 유지",
+                "뉴질랜드 RBNZ 등의 인상 기조에도 불구하고 급등하는 미국 달러 앞에 역부족을 보이며 주요 통화 약세 유도"
+              ],
+              "importance": "medium",
+              "tier": "tier2",
+              "stance": "usd_bull",
+              "assets": [
+                "dxy",
+                "usdkrw",
+                "usdjpy",
+                "central-banks"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "tags": [
+                "달러인덱스",
+                "DXY",
+                "달러강세",
+                "환율",
+                "DXY (달러)",
+                "USD/KRW",
+                "USD/JPY (엔화)"
+              ],
+              "date": "2026-12-09",
+              "added_at": "2026-12-11T10:33:56.672005+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001315580185",
+                  "room_name": "신영증권 박소연",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "달러인덱스 104.74 (+0.08%), 유로/달러 1.09, 달러/엔 160.74",
+                  "link": null
+                },
+                {
+                  "room_id": "-1001616157655",
+                  "room_name": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "가벼운 금요일 일정: RBNZ 인상, 급등하는 미국 달러에 역부족",
+                  "link": "https://investinglive.com/forex/light-friday-calendar-after-a-big-kiwi-week-rbnz-hike-no-match-for-a-surging-us-dollar"
                 }
               ]
             }
@@ -2763,7 +2957,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001547478059",
@@ -2772,6 +2966,47 @@
                   "tier": "tier1",
                   "excerpt": "원/달러 환율 1,332.1원 (+6.60원)",
                   "link": "https://t.me/miraebond/3647"
+                }
+              ]
+            },
+            {
+              "id": "it-20261211-2f5f8c987b",
+              "title": "글로벌 달러 강세와 원화 약세 압력 심화",
+              "summary": "글로벌 AI 투자 우려 및 반도체 이익에 대한 경계감 속에서 달러화 지수 강세가 이어지며 원화 약세 압력이 가중되고 있습니다. 환율 상승 국면에서 비AI 수출주가 대안적인 헷지 전략으로 주목받고 있습니다.",
+              "bullets": [
+                "글로벌 AI 투자 및 국내 반도체 미래 이익 우려 확대",
+                "달러화지수 강세 연동으로 원/달러 환율 상방 압력 지속",
+                "원화 약세 국면 대비 비AI 수출주 중심의 헷지 전략 유효"
+              ],
+              "importance": "medium",
+              "tier": "tier3",
+              "stance": "usd_bull",
+              "assets": [
+                "usdkrw",
+                "dxy"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "달러강세",
+                "원화약세",
+                "환율",
+                "수출주헷지",
+                "USD/KRW",
+                "DXY (달러)"
+              ],
+              "date": "2026-12-11",
+              "added_at": "2026-12-11T10:52:47.285877+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1003705927824",
+                  "room_name": "현대차 시황/전략 김재승",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "글로벌 AI 투자와 국내 반도체 미래 이익에 대한 우려가 커질수록 글로벌 달러화지수 강세를 반영해 원화는 약세로 갈 수 밖에 없습니다. 가격 부담 등을 고려하면 원화 강세로 고생했던 비AI 수출주가 반도체의 헷지 전략으로 눈여겨 봐야합니다.",
+                  "link": "https://t.me/jskimstock/1522"
                 }
               ]
             },
@@ -2806,7 +3041,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001565272987",
@@ -2868,7 +3103,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001524602240",
@@ -2918,7 +3153,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001563539882",
@@ -3006,7 +3241,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001589472530",
@@ -3048,7 +3283,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001298416162",
@@ -3134,7 +3369,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002082919471",
@@ -3185,7 +3420,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002556510058",
@@ -3233,7 +3468,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001547478059",
@@ -3333,7 +3568,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001926884456",
@@ -3424,7 +3659,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001565272987",
@@ -3472,7 +3707,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002108542103",
@@ -3514,7 +3749,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1003705927824",
@@ -3553,7 +3788,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001378197756",
@@ -3639,7 +3874,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001298416162",
@@ -3780,7 +4015,7 @@
               ],
               "date": "2026-12-09",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001926884456",
@@ -3791,6 +4026,350 @@
                   "link": "https://han.gl/20Lkw"
                 }
               ]
+            }
+          ]
+        },
+        {
+          "id": "us-fomc-rate",
+          "label": "연준 금리 및 통화정책",
+          "items": [
+            {
+              "id": "it-20261211-cdbc233cd6",
+              "title": "트럼프, 연준의 긴축적 통화정책 강하게 비판",
+              "summary": "도널드 트럼프 미국 대통령이 연준(Fed)의 통화정책 기조를 겨냥해 '연준이 시장을 죽이고 있다'며 강도 높게 비판했습니다.",
+              "bullets": [
+                "도널드 트럼프, 연준(Fed) 정책을 향해 '시장 파괴' 비판 제기"
+              ],
+              "importance": "low",
+              "tier": "tier3",
+              "stance": "neutral",
+              "assets": [
+                "central-banks",
+                "ust-10y"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "트럼프",
+                "연준",
+                "통화정책",
+                "Fed",
+                "Fed · BOK · BOJ",
+                "UST 10Y"
+              ],
+              "date": "2026-12-11",
+              "added_at": "2026-12-11T10:52:47.285877+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001879453363",
+                  "room_name": "서초동 투자머신",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "도널드 J. 트럼프 ‘연준(Fed)이 시장을 죽이고 있다!!!’",
+                  "link": "https://t.me/twomachine/8349"
+                }
+              ]
+            },
+            {
+              "id": "it-20261211-16cb4d4c46",
+              "title": "트럼프 대통령, 연준의 통화정책을 공개 비판",
+              "summary": "도널드 트럼프 미국 대통령이 소셜미디어를 통해 연준(Fed)이 시장을 질식시키고 있다고 강도 높게 비판했다. 매파적 연준 기조와 맞물려 중앙은행 독립성 훼손 및 정책 불확실성에 대한 우려가 확산하고 있다.",
+              "bullets": [
+                "트럼프 대통령 \"연준이 시장을 죽이고 있다\"며 공개적 금리 압박 재개",
+                "매파적 연준 기조와 맞물려 글로벌 증시에 하방 압력으로 작용",
+                "중앙은행 독립성 약화 우려가 장기 금리 프리미엄에 미치는 영향 주시 필요"
+              ],
+              "importance": "high",
+              "tags": [
+                "트럼프",
+                "연준",
+                "통화정책",
+                "중앙은행독립성"
+              ],
+              "date": "2026-12-11",
+              "added_at": "2026-12-11T09:53:55.147597+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1002471352838",
+                  "room_name": "미국 주식 인사이더 🇺🇸 (US Stocks Insider)",
+                  "room_type": "channel",
+                  "excerpt": "연준이 시장을 작살내고 있다!!!!",
+                  "link": "https://t.me/insidertracking/71475"
+                },
+                {
+                  "room_id": "-1002595233360",
+                  "room_name": "실시간 역외 첩보망 PRO",
+                  "room_type": "channel",
+                  "excerpt": "TRUMP THE FED IS KILLING THE MARKET",
+                  "link": "https://t.me/hyperspect/417544"
+                },
+                {
+                  "room_id": "-1001306052516",
+                  "room_name": "하나 중국/신흥국 전략 김경환",
+                  "room_type": "channel",
+                  "excerpt": "트럼프 대통령은 소셜미디어 게시물에서 연준을 다시 비판하며 “연준이 시장을 질식시키고 있다”고 밝혔음",
+                  "link": "https://t.me/HANAchina/73800"
+                },
+                {
+                  "room_id": "-1002442330266",
+                  "room_name": "Donald J. Trump 🇺🇸",
+                  "room_type": "channel",
+                  "excerpt": "THE FED IS KILLING THE MARKET!!! President DJT",
+                  "link": "https://t.me/realDonaldTrump_en/12508"
+                }
+              ],
+              "tier": "tier3",
+              "assets": [
+                "central-banks"
+              ],
+              "stance": "neutral",
+              "is_delta": false,
+              "delta_note": ""
+            },
+            {
+              "id": "it-20261211-ba47171e98",
+              "title": "연준, 12월 FOMC서 25bp 금리 인상... 점도표상 추가 긴축 시사",
+              "summary": "미 연준이 12월 FOMC에서 기준금리를 25bp 인상해 4.00~4.25%로 결정했으며, 점도표를 통해 2027년 추가 인상 가능성을 시사했습니다. 케빈 워시 연준 의장이 주식시장 변동성에 크게 집중하지 않는다는 입장을 밝히며 '연준 풋'에 대한 기대가 약화되었습니다.",
+              "bullets": [
+                "12월 FOMC 만장일치 25bp 인상, 2027년 최소 2회 추가 인상 시사",
+                "11월 CPI는 전년 동기 대비 3.7%로 예상 부합했으나 서비스 물가 고착화 지속",
+                "워시 의장의 발언 이후 시장 내 '연준 풋' 기대감 약화 및 긴축 경계감 확대"
+              ],
+              "importance": "high",
+              "tags": [
+                "FOMC",
+                "기준금리",
+                "연준",
+                "인플레이션"
+              ],
+              "date": "2026-12-11",
+              "added_at": "2026-12-11T09:18:20.581960+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001298416162",
+                  "room_name": "미국 제약-바이오 주식/약장수",
+                  "room_type": "channel",
+                  "excerpt": "연준의 25bp 금리인상과 2027년 추가 두 차례 인상 시사. 1월 추가 인상 확률 80%까지 상승",
+                  "link": "https://t.me/yakjangsu/25879"
+                },
+                {
+                  "room_id": "-1001157157231",
+                  "room_name": "사제콩이_서상영",
+                  "room_type": "channel",
+                  "excerpt": "12/09 미 증시, 매파적인 FOMC에 하락 후 워시 발언에 낙폭 축소",
+                  "link": "https://t.me/ehdwl/11383"
+                }
+              ],
+              "tier": "tier3",
+              "assets": [
+                "central-banks",
+                "inflation-labor"
+              ],
+              "stance": "neutral",
+              "is_delta": false,
+              "delta_note": ""
+            },
+            {
+              "id": "it-20261210-ec24a4b771",
+              "title": "미 연준 FOMC 금리 인상 기정사실화 속 점도표 및 장기금리 전망",
+              "summary": "연준의 12월 FOMC에서 25bp 금리 인상이 기정사실화된 가운데, 점도표상 2027년 두세 차례 추가 인상 의견이 우세해졌습니다. 전문가들은 금리 인상 사이클이 중반부에 접어들면서 장기금리는 연말~1분기 초 고점 확인 후 하락할 것으로 예상하고 있습니다.",
+              "bullets": [
+                "12월 FOMC 25bp 금리 인상 전망 및 2027년 연준 점도표상 추가 인상 시사",
+                "연준이 금리 '인상 속도 조절'과 '긴축 효과 확인'을 병행하는 사이클 중반부 진입",
+                "과거 사이클 준거 시 장기금리는 연말~1분기 초 고점 기록 후 플래트닝 장세 전개 예상"
+              ],
+              "importance": "high",
+              "tags": [
+                "FOMC",
+                "기준금리",
+                "연준",
+                "점도표",
+                "장기금리"
+              ],
+              "date": "2026-12-10",
+              "added_at": "2026-12-11T09:20:11.933818+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1002601615988",
+                  "room_name": "부의 나침반",
+                  "room_type": "channel",
+                  "excerpt": ">> 정리하면 연준은 점도표로 추가 인상 가능성을 높였지만... 인상 사이클 중반부 진입...",
+                  "link": "https://t.me/w_compass/8024"
+                }
+              ],
+              "tier": "tier3",
+              "assets": [
+                "ust-curve",
+                "central-banks"
+              ],
+              "stance": "neutral",
+              "is_delta": false,
+              "delta_note": ""
+            }
+          ]
+        },
+        {
+          "id": "eu-military-schengen",
+          "label": "유럽 군사 협력 및 지정학 리스크",
+          "items": [
+            {
+              "id": "it-20261211-91b4c90cb8",
+              "title": "이스라엘 아이젠코트 신정부 출범, 네타냐후 총리 퇴임",
+              "summary": "이스라엘 총선 후 아이젠코트 중심의 소수정부가 크네세트 신임투표를 통과하며 공식 출범했습니다. 네타냐후 총리는 정계에서 물러났으나 야당을 통한 정권 탈환을 시도할 전망입니다.",
+              "bullets": [
+                "아이젠코트 신정부 신임투표 통과 (찬성 58, 반대 50, 기권 11, 불참 1)",
+                "공식 연정 의석 과반 미달의 소수정부이나 아랍계 정당 외부 지지로 출범",
+                "네타냐후 퇴임 및 하마스·이란 강경 노선 유지, 국가조사위원회 설치 등 정치적 격변 예상"
+              ],
+              "importance": "medium",
+              "tier": "tier1",
+              "stance": "neutral",
+              "assets": [],
+              "is_delta": true,
+              "delta_note": "네타냐후 정권 종식 및 아이젠코트 소수정부 출범에 따른 중동 지정학 구도 변화",
+              "has_media": false,
+              "tags": [
+                "이스라엘",
+                "아이젠코트",
+                "네타냐후",
+                "중동지정학",
+                "크네세트"
+              ],
+              "date": "2026-12-11",
+              "added_at": "2026-12-11T10:52:47.285877+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001350548354",
+                  "room_name": "하나 매크로/자산배분",
+                  "room_type": "channel",
+                  "tier": "tier1",
+                  "excerpt": "이스라엘 총선 후 아이젠코트 정부가 신임투표를 통과해 취임함. 네타냐후는 총리직에서 물러났으며, 향후 소수정부 운영과 국가조사위원회 설치 등이 주요 과제.",
+                  "link": "https://t.me/HANA_Macro/2170"
+                }
+              ]
+            },
+            {
+              "id": "it-20261211-82d7cdda37",
+              "title": "네타냐후 총리 강경 발언 및 중동 지정학적 긴장 고조",
+              "summary": "이스라엘 네타냐후 총리가 군사 작전 재개 및 이란 핵 개발 저지 의지를 표명하며 확전 우려를 키웠습니다. 또한 자국 내 정세에 대해 '딥스테이트' 비판과 함께 선거 불복 프레임을 제기하며 정치적 불안정성을 노출했습니다.",
+              "bullets": [
+                "네타냐후 총리의 군사 작전 재개 및 이란 핵 체제 비판 발언으로 중동 지정학 리스크 부각",
+                "자국 사법·행정부를 '딥스테이트'로 규정하고 정국 갈등 심화",
+                "라트비아 사례를 인용하며 연정 구성 및 소수 정당 배제 정당화 담론 형성"
+              ],
+              "importance": "medium",
+              "tags": [
+                "이스라엘",
+                "네타냐후",
+                "중동정세",
+                "지정학리스크"
+              ],
+              "date": "2026-12-11",
+              "added_at": "2026-12-11T09:30:36.650877+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1002595233360",
+                  "room_name": "실시간 역외 첩보망 PRO",
+                  "room_type": "channel",
+                  "excerpt": "네타냐후, '미소 지어라, 우리가 돌아온다, 이길 것이다'. 이스라엘의 독자적 군사 행동 가능성 시사.",
+                  "link": "https://t.me/hyperspect/417537"
+                },
+                {
+                  "room_id": "-1003576755279",
+                  "room_name": "김치터미널",
+                  "room_type": "channel",
+                  "excerpt": "네타냐후: 이란은 아직 핵무기를 보유하지 않았으나 현재 개발 중인 이슬람주의 정권임.",
+                  "link": "https://t.me/KimchiTerminal/97367"
+                }
+              ],
+              "tier": "tier3",
+              "assets": [],
+              "stance": "neutral",
+              "is_delta": false,
+              "delta_note": ""
+            },
+            {
+              "id": "it-20261211-3753b2d97c",
+              "title": "쿠웨이트 미군기지 이란 공격 사상자 추가 확인 및 상원 조사 촉구",
+              "summary": "지난 3월 쿠웨이트 미군기지에 대한 이란의 공격으로 미군 사망자 외에 부상자가 43명 이상으로 늘어났습니다. 또한 미 군 당국이 조사 결과에서 사상자 수를 축소·은폐했다는 의혹이 제기되며 상원의 초당적 조사가 촉발되었습니다.",
+              "bullets": [
+                "쿠웨이트 미군기지 이란 공습으로 미군 6명 사망 및 최소 43명 추가 부상 확인",
+                "미 군부의 조사 결과 수치 은폐 의혹으로 초당파적 상원 감시 및 조사 촉구",
+                "역내 미군 주둔지 타격 능력 현실화로 걸프 안보 억지력 균형 흔들림"
+              ],
+              "importance": "high",
+              "tags": [
+                "미이란충돌",
+                "중동확전",
+                "쿠웨이트미군기지",
+                "상원감시"
+              ],
+              "date": "2026-12-11",
+              "added_at": "2026-12-11T09:20:11.933818+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1002595233360",
+                  "room_name": "실시간 역외 첩보망 PRO",
+                  "room_type": "channel",
+                  "excerpt": "📝. 이란 공격으로 쿠웨이트서 미군 6명 사망·최소 43명 부상, 기존 발표보다 늘어...",
+                  "link": "https://t.me/hyperspect/417532"
+                },
+                {
+                  "room_id": "-1003576755279",
+                  "room_name": "김치터미널",
+                  "room_type": "channel",
+                  "excerpt": "WP 보고에 따르면, 지난 3월 1일 쿠웨이트에서 미군 6명을 사망하게 한 이란의 공격으로...",
+                  "link": null
+                }
+              ],
+              "tier": "tier3",
+              "assets": [],
+              "stance": "neutral",
+              "is_delta": false,
+              "delta_note": ""
+            },
+            {
+              "id": "it-20261210-e0b4637a47",
+              "title": "유럽연합(EU), 병력·장비 이동 간소화 위한 '군사 솅겐조약' 합의",
+              "summary": "유럽의회와 EU 이사회가 유럽연합 내 군사 수송 절차를 대폭 단축하는 '군사 솅겐' 규정에 합의했다. 이는 러시아의 안보 위협에 대응하여 동맹국의 신속한 공동 방위 태세를 구축하기 위한 조치이다.",
+              "bullets": [
+                "군 수송 허가 발급 절차를 최대 45원에서 5일로 단축하고 위기 시 인프라 이용 우선권 부여",
+                "유럽 공동 수송·물류 자원 풀을 조성하고 관련 인프라 재원을 대폭 확대",
+                "러시아의 칼리닌그라드 병력 증강 등 지정학적 긴장 속에서 유럽의 안보 방위 체계 강화"
+              ],
+              "importance": "medium",
+              "tags": [
+                "유럽연합",
+                "군사솅겐",
+                "지정학",
+                "러시아",
+                "방산"
+              ],
+              "date": "2026-12-10",
+              "added_at": "2026-12-11T09:18:20.581960+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001490878652",
+                  "room_name": "지엘리서치 독립리서치 [총, 균, 쇠]",
+                  "room_type": "channel",
+                  "excerpt": "오늘 새벽 유럽의회와 EU 이사회는 유럽연합 영토 내에서 병력과 군사 장비를 이동시키는 공통 규칙을 마련하는 데 합의했습니다.",
+                  "link": "https://t.me/valjuman/35827"
+                }
+              ],
+              "tier": "tier2",
+              "assets": [],
+              "stance": "neutral",
+              "is_delta": false,
+              "delta_note": ""
             }
           ]
         },
@@ -4063,274 +4642,6 @@
           ]
         },
         {
-          "id": "us-fomc-rate",
-          "label": "연준 금리 및 통화정책",
-          "items": [
-            {
-              "id": "it-20261211-16cb4d4c46",
-              "title": "트럼프 대통령, 연준의 통화정책을 공개 비판",
-              "summary": "도널드 트럼프 미국 대통령이 소셜미디어를 통해 연준(Fed)이 시장을 질식시키고 있다고 강도 높게 비판했다. 매파적 연준 기조와 맞물려 중앙은행 독립성 훼손 및 정책 불확실성에 대한 우려가 확산하고 있다.",
-              "bullets": [
-                "트럼프 대통령 \"연준이 시장을 죽이고 있다\"며 공개적 금리 압박 재개",
-                "매파적 연준 기조와 맞물려 글로벌 증시에 하방 압력으로 작용",
-                "중앙은행 독립성 약화 우려가 장기 금리 프리미엄에 미치는 영향 주시 필요"
-              ],
-              "importance": "high",
-              "tags": [
-                "트럼프",
-                "연준",
-                "통화정책",
-                "중앙은행독립성"
-              ],
-              "date": "2026-12-11",
-              "added_at": "2026-12-11T09:53:55.147597+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1002471352838",
-                  "room_name": "미국 주식 인사이더 🇺🇸 (US Stocks Insider)",
-                  "room_type": "channel",
-                  "excerpt": "연준이 시장을 작살내고 있다!!!!",
-                  "link": "https://t.me/insidertracking/71475"
-                },
-                {
-                  "room_id": "-1002595233360",
-                  "room_name": "실시간 역외 첩보망 PRO",
-                  "room_type": "channel",
-                  "excerpt": "TRUMP THE FED IS KILLING THE MARKET",
-                  "link": "https://t.me/hyperspect/417544"
-                },
-                {
-                  "room_id": "-1001306052516",
-                  "room_name": "하나 중국/신흥국 전략 김경환",
-                  "room_type": "channel",
-                  "excerpt": "트럼프 대통령은 소셜미디어 게시물에서 연준을 다시 비판하며 “연준이 시장을 질식시키고 있다”고 밝혔음",
-                  "link": "https://t.me/HANAchina/73800"
-                },
-                {
-                  "room_id": "-1002442330266",
-                  "room_name": "Donald J. Trump 🇺🇸",
-                  "room_type": "channel",
-                  "excerpt": "THE FED IS KILLING THE MARKET!!! President DJT",
-                  "link": "https://t.me/realDonaldTrump_en/12508"
-                }
-              ],
-              "tier": "tier3",
-              "assets": [
-                "central-banks"
-              ],
-              "stance": "neutral",
-              "is_delta": false,
-              "delta_note": ""
-            },
-            {
-              "id": "it-20261211-ba47171e98",
-              "title": "연준, 12월 FOMC서 25bp 금리 인상... 점도표상 추가 긴축 시사",
-              "summary": "미 연준이 12월 FOMC에서 기준금리를 25bp 인상해 4.00~4.25%로 결정했으며, 점도표를 통해 2027년 추가 인상 가능성을 시사했습니다. 케빈 워시 연준 의장이 주식시장 변동성에 크게 집중하지 않는다는 입장을 밝히며 '연준 풋'에 대한 기대가 약화되었습니다.",
-              "bullets": [
-                "12월 FOMC 만장일치 25bp 인상, 2027년 최소 2회 추가 인상 시사",
-                "11월 CPI는 전년 동기 대비 3.7%로 예상 부합했으나 서비스 물가 고착화 지속",
-                "워시 의장의 발언 이후 시장 내 '연준 풋' 기대감 약화 및 긴축 경계감 확대"
-              ],
-              "importance": "high",
-              "tags": [
-                "FOMC",
-                "기준금리",
-                "연준",
-                "인플레이션"
-              ],
-              "date": "2026-12-11",
-              "added_at": "2026-12-11T09:18:20.581960+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1001298416162",
-                  "room_name": "미국 제약-바이오 주식/약장수",
-                  "room_type": "channel",
-                  "excerpt": "연준의 25bp 금리인상과 2027년 추가 두 차례 인상 시사. 1월 추가 인상 확률 80%까지 상승",
-                  "link": "https://t.me/yakjangsu/25879"
-                },
-                {
-                  "room_id": "-1001157157231",
-                  "room_name": "사제콩이_서상영",
-                  "room_type": "channel",
-                  "excerpt": "12/09 미 증시, 매파적인 FOMC에 하락 후 워시 발언에 낙폭 축소",
-                  "link": "https://t.me/ehdwl/11383"
-                }
-              ],
-              "tier": "tier3",
-              "assets": [
-                "central-banks",
-                "inflation-labor"
-              ],
-              "stance": "neutral",
-              "is_delta": false,
-              "delta_note": ""
-            },
-            {
-              "id": "it-20261210-ec24a4b771",
-              "title": "미 연준 FOMC 금리 인상 기정사실화 속 점도표 및 장기금리 전망",
-              "summary": "연준의 12월 FOMC에서 25bp 금리 인상이 기정사실화된 가운데, 점도표상 2027년 두세 차례 추가 인상 의견이 우세해졌습니다. 전문가들은 금리 인상 사이클이 중반부에 접어들면서 장기금리는 연말~1분기 초 고점 확인 후 하락할 것으로 예상하고 있습니다.",
-              "bullets": [
-                "12월 FOMC 25bp 금리 인상 전망 및 2027년 연준 점도표상 추가 인상 시사",
-                "연준이 금리 '인상 속도 조절'과 '긴축 효과 확인'을 병행하는 사이클 중반부 진입",
-                "과거 사이클 준거 시 장기금리는 연말~1분기 초 고점 기록 후 플래트닝 장세 전개 예상"
-              ],
-              "importance": "high",
-              "tags": [
-                "FOMC",
-                "기준금리",
-                "연준",
-                "점도표",
-                "장기금리"
-              ],
-              "date": "2026-12-10",
-              "added_at": "2026-12-11T09:20:11.933818+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1002601615988",
-                  "room_name": "부의 나침반",
-                  "room_type": "channel",
-                  "excerpt": ">> 정리하면 연준은 점도표로 추가 인상 가능성을 높였지만... 인상 사이클 중반부 진입...",
-                  "link": "https://t.me/w_compass/8024"
-                }
-              ],
-              "tier": "tier3",
-              "assets": [
-                "ust-curve",
-                "central-banks"
-              ],
-              "stance": "neutral",
-              "is_delta": false,
-              "delta_note": ""
-            }
-          ]
-        },
-        {
-          "id": "eu-military-schengen",
-          "label": "유럽 군사 협력 및 지정학 리스크",
-          "items": [
-            {
-              "id": "it-20261211-82d7cdda37",
-              "title": "네타냐후 총리 강경 발언 및 중동 지정학적 긴장 고조",
-              "summary": "이스라엘 네타냐후 총리가 군사 작전 재개 및 이란 핵 개발 저지 의지를 표명하며 확전 우려를 키웠습니다. 또한 자국 내 정세에 대해 '딥스테이트' 비판과 함께 선거 불복 프레임을 제기하며 정치적 불안정성을 노출했습니다.",
-              "bullets": [
-                "네타냐후 총리의 군사 작전 재개 및 이란 핵 체제 비판 발언으로 중동 지정학 리스크 부각",
-                "자국 사법·행정부를 '딥스테이트'로 규정하고 정국 갈등 심화",
-                "라트비아 사례를 인용하며 연정 구성 및 소수 정당 배제 정당화 담론 형성"
-              ],
-              "importance": "medium",
-              "tags": [
-                "이스라엘",
-                "네타냐후",
-                "중동정세",
-                "지정학리스크"
-              ],
-              "date": "2026-12-11",
-              "added_at": "2026-12-11T09:30:36.650877+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1002595233360",
-                  "room_name": "실시간 역외 첩보망 PRO",
-                  "room_type": "channel",
-                  "excerpt": "네타냐후, '미소 지어라, 우리가 돌아온다, 이길 것이다'. 이스라엘의 독자적 군사 행동 가능성 시사.",
-                  "link": "https://t.me/hyperspect/417537"
-                },
-                {
-                  "room_id": "-1003576755279",
-                  "room_name": "김치터미널",
-                  "room_type": "channel",
-                  "excerpt": "네타냐후: 이란은 아직 핵무기를 보유하지 않았으나 현재 개발 중인 이슬람주의 정권임.",
-                  "link": "https://t.me/KimchiTerminal/97367"
-                }
-              ],
-              "tier": "tier3",
-              "assets": [],
-              "stance": "neutral",
-              "is_delta": false,
-              "delta_note": ""
-            },
-            {
-              "id": "it-20261211-3753b2d97c",
-              "title": "쿠웨이트 미군기지 이란 공격 사상자 추가 확인 및 상원 조사 촉구",
-              "summary": "지난 3월 쿠웨이트 미군기지에 대한 이란의 공격으로 미군 사망자 외에 부상자가 43명 이상으로 늘어났습니다. 또한 미 군 당국이 조사 결과에서 사상자 수를 축소·은폐했다는 의혹이 제기되며 상원의 초당적 조사가 촉발되었습니다.",
-              "bullets": [
-                "쿠웨이트 미군기지 이란 공습으로 미군 6명 사망 및 최소 43명 추가 부상 확인",
-                "미 군부의 조사 결과 수치 은폐 의혹으로 초당파적 상원 감시 및 조사 촉구",
-                "역내 미군 주둔지 타격 능력 현실화로 걸프 안보 억지력 균형 흔들림"
-              ],
-              "importance": "high",
-              "tags": [
-                "미이란충돌",
-                "중동확전",
-                "쿠웨이트미군기지",
-                "상원감시"
-              ],
-              "date": "2026-12-11",
-              "added_at": "2026-12-11T09:20:11.933818+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1002595233360",
-                  "room_name": "실시간 역외 첩보망 PRO",
-                  "room_type": "channel",
-                  "excerpt": "📝. 이란 공격으로 쿠웨이트서 미군 6명 사망·최소 43명 부상, 기존 발표보다 늘어...",
-                  "link": "https://t.me/hyperspect/417532"
-                },
-                {
-                  "room_id": "-1003576755279",
-                  "room_name": "김치터미널",
-                  "room_type": "channel",
-                  "excerpt": "WP 보고에 따르면, 지난 3월 1일 쿠웨이트에서 미군 6명을 사망하게 한 이란의 공격으로...",
-                  "link": null
-                }
-              ],
-              "tier": "tier3",
-              "assets": [],
-              "stance": "neutral",
-              "is_delta": false,
-              "delta_note": ""
-            },
-            {
-              "id": "it-20261210-e0b4637a47",
-              "title": "유럽연합(EU), 병력·장비 이동 간소화 위한 '군사 솅겐조약' 합의",
-              "summary": "유럽의회와 EU 이사회가 유럽연합 내 군사 수송 절차를 대폭 단축하는 '군사 솅겐' 규정에 합의했다. 이는 러시아의 안보 위협에 대응하여 동맹국의 신속한 공동 방위 태세를 구축하기 위한 조치이다.",
-              "bullets": [
-                "군 수송 허가 발급 절차를 최대 45원에서 5일로 단축하고 위기 시 인프라 이용 우선권 부여",
-                "유럽 공동 수송·물류 자원 풀을 조성하고 관련 인프라 재원을 대폭 확대",
-                "러시아의 칼리닌그라드 병력 증강 등 지정학적 긴장 속에서 유럽의 안보 방위 체계 강화"
-              ],
-              "importance": "medium",
-              "tags": [
-                "유럽연합",
-                "군사솅겐",
-                "지정학",
-                "러시아",
-                "방산"
-              ],
-              "date": "2026-12-10",
-              "added_at": "2026-12-11T09:18:20.581960+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1001490878652",
-                  "room_name": "지엘리서치 독립리서치 [총, 균, 쇠]",
-                  "room_type": "channel",
-                  "excerpt": "오늘 새벽 유럽의회와 EU 이사회는 유럽연합 영토 내에서 병력과 군사 장비를 이동시키는 공통 규칙을 마련하는 데 합의했습니다.",
-                  "link": "https://t.me/valjuman/35827"
-                }
-              ],
-              "tier": "tier2",
-              "assets": [],
-              "stance": "neutral",
-              "is_delta": false,
-              "delta_note": ""
-            }
-          ]
-        },
-        {
           "id": "us-politics",
           "label": "미국 정치·연준 갈등",
           "items": [
@@ -4360,7 +4671,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001603630466",
@@ -4637,7 +4948,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001976111514",
@@ -4734,7 +5045,7 @@
               ],
               "date": "2026-12-08",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001221021505",
@@ -5791,7 +6102,7 @@
               ],
               "date": "2026-12-09",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001524602240",
@@ -5855,6 +6166,56 @@
           "label": "주식·변동성",
           "items": [
             {
+              "id": "it-20261211-aea1f136b5",
+              "title": "텍사스주 AI 프로젝트 18건 지연 및 대만·홍콩 증시 급락",
+              "summary": "텍사스주 전력망 운영기관(ERCOT)이 11GW 규모의 AI 관련 프로젝트 18건의 추진을 지연시키며 인프라 제약 우려가 부각되었습니다. 아시아권에서는 미·이란 군사적 대치 등 지정학적 리스크와 맞물려 대만 증시가 5% 이상, 홍콩 항셍 AI 지수가 3% 하락했습니다.",
+              "bullets": [
+                "텍사스주, 전력 인프라 및 공급망 제약으로 11GW 규모 AI 프로젝트 18건 지연",
+                "대만 증시 5% 이상 급락 및 홍콩 항셍 AI 지수 3% 하락 등 아시아 증시 변동성 확대",
+                "지정학적 리스크와 전력망 확보 문제가 AI 인프라 투자 지속 가능성의 핵심 제약 요인으로 부각"
+              ],
+              "importance": "high",
+              "tier": "tier3",
+              "stance": "neutral",
+              "assets": [
+                "liquidity-credit",
+                "ust-10y"
+              ],
+              "is_delta": true,
+              "delta_note": "AI 인프라 투자의 병목이 자금 조달에서 전력망 구축 및 지정학적 리스크로 본격 이전",
+              "has_media": false,
+              "tags": [
+                "AI인프라",
+                "전력망지연",
+                "텍사스",
+                "대만증시",
+                "지정학리스크",
+                "유동성·크레딧·스왑",
+                "UST 10Y"
+              ],
+              "date": "2026-12-11",
+              "added_at": "2026-12-11T10:52:47.285877+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1002595233360",
+                  "room_name": "실시간 역외 첩보망 PRO",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "홍콩 AI주 약세 출발, 항셍 AI 지수 3% 하락 / 대만 증시 낙폭 확대, 5% 이상 급락",
+                  "link": "https://t.me/hyperspect/417562"
+                },
+                {
+                  "room_id": "-1001184549031",
+                  "room_name": "[하나증권 ETF] 박승진",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "미국 텍사스주, 11GW 규모의 AI 관련 프로젝트 18건 지연. AI 인프라 투자 지속 가능성에 대한 우려 확대",
+                  "link": "https://t.me/globaletfi/23081"
+                }
+              ]
+            },
+            {
               "id": "it-20261211-54e8f4044d",
               "title": "AI 자금조달 불안 및 연준 긴축 우려에 미 증시 3%대 급락",
               "summary": "미국 증시는 AI 인프라 데이터센터 프로젝트 중단에 따른 자금조달 우려와 연준의 추가 긴축 및 '연준 풋' 기대 약화가 겹치며 3대 지수가 3% 안팎으로 급락했습니다. VIX 지수가 25선을 돌파하는 등 위험회피 심리가 확산되었습니다.",
@@ -5885,7 +6246,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001298416162",
@@ -5928,7 +6289,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001306897184",
@@ -6258,7 +6619,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002471352838",
@@ -6304,7 +6665,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001306052516",
@@ -6364,7 +6725,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001250493882",
@@ -6405,7 +6766,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002777059376",
@@ -6494,7 +6855,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001716499799",
@@ -6542,7 +6903,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1003846900067",
@@ -6828,7 +7189,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001362296697",
@@ -6907,7 +7268,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002131022452",
@@ -6953,7 +7314,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001124650657",
@@ -6999,7 +7360,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001378197756",
@@ -7158,7 +7519,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1003846900067",
@@ -7251,6 +7612,42 @@
           "id": "ai-infrastructure-energy",
           "label": "AI 인프라·전력",
           "items": [
+            {
+              "id": "it-20261211-7b1ce86e4d",
+              "title": "엔비디아 800V 직류 전환 및 AI 데이터센터 전력 경쟁",
+              "summary": "엔비디아의 '800V 직류' 전환에 따라 AI 데이터센터 전력 경쟁이 서버 랙 내부로 확산되고 있습니다. LS, 효성, HD현대 등 국내 주요 기업들이 기술 확보에 나선 가운데, 전기차 충전부품 기술을 보유한 부품업체들의 AI 서버용 전원장치(PSU) 개발이 주목받고 있습니다.",
+              "bullets": [
+                "엔비디아의 '800V 직류' 전환으로 GPU 주변 전력 및 발열 문제 대응이 핵심 화두로 부상",
+                "LS·효성·HD현대 등 중전기·전력 기기 업체들의 관련 기술 확보 본격화",
+                "에이텀 등 전기차 전력변환 기술 보유 부품사, 3.3kW 및 12kW급 AI 서버용 PSU 개발 추진"
+              ],
+              "importance": "medium",
+              "tier": "tier2",
+              "stance": "neutral",
+              "assets": [],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "AI데이터센터",
+                "전력인프라",
+                "엔비디아",
+                "800V직류"
+              ],
+              "date": "2026-12-11",
+              "added_at": "2026-12-11T10:52:47.285877+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001297167351",
+                  "room_name": "독립리서치 밸류파인더",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "엔비디아 '800V 직류' 전환…AI 데이터센터 전력 경쟁, 서버 랙 안으로. LS·효성·HD현대, 기술 확보 나서",
+                  "link": "https://n.news.naver.com/mnews/article/014/0005617767?sid=101"
+                }
+              ]
+            },
             {
               "id": "it-20261211-f4386ecf32",
               "title": "텍사스 ERCOT 1차 대형부하 접속 검증 결과 발표",
@@ -7422,6 +7819,42 @@
           "id": "semiconductor-memory-nand",
           "label": "반도체·메모리",
           "items": [
+            {
+              "id": "it-20261211-afc7c675b3",
+              "title": "중국 반도체 전문가: AI 칩 난립 속 화웨이·캠브리콘 중심 재편",
+              "summary": "중국 반도체 업계에서 수백 개의 스타트업이 AI 칩 시장에 난립하는 것은 비효율적이며 향후 5년 내 소수만 생존할 것이라는 전망이 나왔습니다. 화웨이와 캠브리콘 등 기존 플랫폼 중심으로 자원을 집중하고, 3DIC 및 메모리-컴퓨팅 통합 등 차세대 아키텍처로 승부해야 한다는 진단입니다.",
+              "bullets": [
+                "과창판 상장 자금에 의존하는 수백 개 AI 칩 스타트업 중 5년 내 2~3곳만 생존 전망",
+                "화웨이·캠브리콘 등 기존 플랫폼 활용 및 자원 집중이 중국 AI 반도체의 탈출구",
+                "반도체 산업의 수직적 통합 재개, 3DIC 및 메모리-컴퓨팅 통합이 차세대 핵심"
+              ],
+              "importance": "low",
+              "tier": "tier2",
+              "stance": "neutral",
+              "assets": [],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "중국반도체",
+                "AI칩",
+                "화웨이",
+                "반도체재편"
+              ],
+              "date": "2026-12-11",
+              "added_at": "2026-12-11T10:52:47.285877+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001250493882",
+                  "room_name": "한투증권 미국/중국전략 정정영",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "중국은 수백개 기업이 AI칩 만들 필요가 없음. 화웨이와 캠브리콘을 잘 활용해야 함. 3DIC가 차세대 컴퓨팅 아키텍처의 핵심 될 것",
+                  "link": "https://t.me/G2strategy/35116"
+                }
+              ]
+            },
             {
               "id": "it-20261211-2842567cf5",
               "title": "12월 초순 수출 역대 최대 및 반도체 실적 우려 공존",
@@ -7749,7 +8182,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001721051400",
@@ -7787,7 +8220,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001539173377",
@@ -8028,7 +8461,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001378197756",
@@ -8203,7 +8636,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001603630466",
@@ -9255,7 +9688,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001242341370",
@@ -9303,7 +9736,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002556510058",
@@ -9351,7 +9784,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1003705927824",
@@ -9394,7 +9827,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002477892717",
@@ -9438,7 +9871,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001884573458",
@@ -9473,7 +9906,7 @@
               ],
               "date": "2026-12-10",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001884573458",
@@ -10586,7 +11019,7 @@
               ],
               "date": "2026-12-11",
               "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001208429502",
@@ -10617,8 +11050,8 @@
       "name": "리앤리 12월 2주차 (26년)",
       "type": "channel",
       "tier": "tier0",
-      "item_count": 24,
-      "new_count": 23
+      "item_count": 27,
+      "new_count": 26
     },
     {
       "id": "-1001461811362",
@@ -10626,7 +11059,7 @@
       "type": "channel",
       "tier": "tier1",
       "item_count": 6,
-      "new_count": 4
+      "new_count": 0
     },
     {
       "id": "-1001547478059",
@@ -10634,7 +11067,7 @@
       "type": "channel",
       "tier": "tier1",
       "item_count": 6,
-      "new_count": 6
+      "new_count": 0
     },
     {
       "id": "-1001524602240",
@@ -10642,7 +11075,7 @@
       "type": "channel",
       "tier": "tier1",
       "item_count": 5,
-      "new_count": 3
+      "new_count": 0
     },
     {
       "id": "-1001362296697",
@@ -10650,7 +11083,7 @@
       "type": "channel",
       "tier": "tier1",
       "item_count": 5,
-      "new_count": 2
+      "new_count": 0
     },
     {
       "id": "-1002084941123",
@@ -10658,7 +11091,7 @@
       "type": "channel",
       "tier": "tier1",
       "item_count": 5,
-      "new_count": 3
+      "new_count": 0
     },
     {
       "id": "-1001347629401",
@@ -10666,15 +11099,15 @@
       "type": "channel",
       "tier": "tier1",
       "item_count": 2,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001350548354",
       "name": "[하나 매크로/자산배분] 이재만/박승진/이영주/전규연",
       "type": "channel",
       "tier": "tier1",
-      "item_count": 1,
-      "new_count": 0
+      "item_count": 2,
+      "new_count": 1
     },
     {
       "id": "-1001124055511",
@@ -10682,7 +11115,7 @@
       "type": "channel",
       "tier": "tier1",
       "item_count": 1,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001768492017",
@@ -10730,7 +11163,7 @@
       "type": "channel",
       "tier": "tier2",
       "item_count": 8,
-      "new_count": 5
+      "new_count": 0
     },
     {
       "id": "-1002777059376",
@@ -10738,7 +11171,7 @@
       "type": "channel",
       "tier": "tier2",
       "item_count": 7,
-      "new_count": 3
+      "new_count": 0
     },
     {
       "id": "-1001821932169",
@@ -10746,6 +11179,14 @@
       "type": "channel",
       "tier": "tier2",
       "item_count": 5,
+      "new_count": 0
+    },
+    {
+      "id": "-1001250493882",
+      "name": "한투증권 미국/중국전략 정정영",
+      "type": "channel",
+      "tier": "tier2",
+      "item_count": 3,
       "new_count": 1
     },
     {
@@ -10754,7 +11195,7 @@
       "type": "channel",
       "tier": "tier2",
       "item_count": 3,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001563539882",
@@ -10762,15 +11203,7 @@
       "type": "channel",
       "tier": "tier2",
       "item_count": 2,
-      "new_count": 1
-    },
-    {
-      "id": "-1001250493882",
-      "name": "한투증권 미국/중국전략 정정영",
-      "type": "channel",
-      "tier": "tier2",
-      "item_count": 2,
-      "new_count": 2
+      "new_count": 0
     },
     {
       "id": "-1001447445455",
@@ -10778,7 +11211,7 @@
       "type": "channel",
       "tier": "tier2",
       "item_count": 2,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1002101151902",
@@ -10802,6 +11235,14 @@
       "type": "channel",
       "tier": "tier2",
       "item_count": 1,
+      "new_count": 0
+    },
+    {
+      "id": "-1001297167351",
+      "name": "독립리서치 밸류파인더",
+      "type": "channel",
+      "tier": "tier2",
+      "item_count": 1,
       "new_count": 1
     },
     {
@@ -10810,7 +11251,7 @@
       "type": "channel",
       "tier": "tier2",
       "item_count": 1,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001514595150",
@@ -10834,7 +11275,7 @@
       "type": "channel",
       "tier": "tier2",
       "item_count": 1,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001616157655",
@@ -10842,7 +11283,7 @@
       "type": "channel",
       "tier": "tier2",
       "item_count": 1,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001044908414",
@@ -10917,14 +11358,6 @@
       "new_count": 0
     },
     {
-      "id": "-1001297167351",
-      "name": "독립리서치 밸류파인더",
-      "type": "channel",
-      "tier": "tier2",
-      "item_count": 0,
-      "new_count": 0
-    },
-    {
       "id": "-1002120583396",
       "name": "매시 트레이딩 - 매크로, 시황으로 드리블",
       "type": "channel",
@@ -10978,7 +11411,15 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 17,
-      "new_count": 8
+      "new_count": 0
+    },
+    {
+      "id": "-1002595233360",
+      "name": "실시간 역외 첩보망 PRO",
+      "type": "channel",
+      "tier": "tier3",
+      "item_count": 11,
+      "new_count": 1
     },
     {
       "id": "-1002471352838",
@@ -10986,15 +11427,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 10,
-      "new_count": 3
-    },
-    {
-      "id": "-1002595233360",
-      "name": "실시간 역외 첩보망 PRO",
-      "type": "channel",
-      "tier": "tier3",
-      "item_count": 10,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1002601615988",
@@ -11002,7 +11435,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 9,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001378197756",
@@ -11010,7 +11443,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 8,
-      "new_count": 5
+      "new_count": 0
     },
     {
       "id": "-1001743846586",
@@ -11018,7 +11451,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 8,
-      "new_count": 3
+      "new_count": 0
     },
     {
       "id": "-1003846900067",
@@ -11026,7 +11459,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 7,
-      "new_count": 3
+      "new_count": 0
     },
     {
       "id": "-1001539173377",
@@ -11034,7 +11467,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 7,
-      "new_count": 3
+      "new_count": 0
     },
     {
       "id": "-1001884573458",
@@ -11042,7 +11475,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 7,
-      "new_count": 4
+      "new_count": 0
     },
     {
       "id": "-1001306052516",
@@ -11050,7 +11483,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 7,
-      "new_count": 3
+      "new_count": 0
     },
     {
       "id": "-1002131022452",
@@ -11058,7 +11491,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 6,
-      "new_count": 2
+      "new_count": 0
     },
     {
       "id": "-1003576755279",
@@ -11074,7 +11507,15 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 6,
-      "new_count": 3
+      "new_count": 0
+    },
+    {
+      "id": "-1003705927824",
+      "name": "현대차 시황/전략 김재승",
+      "type": "channel",
+      "tier": "tier3",
+      "item_count": 6,
+      "new_count": 1
     },
     {
       "id": "-1001976111514",
@@ -11082,7 +11523,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 5,
-      "new_count": 3
+      "new_count": 0
     },
     {
       "id": "-1001128204136",
@@ -11090,7 +11531,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 5,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1002556510058",
@@ -11098,7 +11539,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 5,
-      "new_count": 3
+      "new_count": 0
     },
     {
       "id": "-1001208429502",
@@ -11106,7 +11547,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 5,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001557746295",
@@ -11122,15 +11563,15 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 5,
-      "new_count": 2
+      "new_count": 0
     },
     {
-      "id": "-1003705927824",
-      "name": "현대차 시황/전략 김재승",
+      "id": "-1003622372496",
+      "name": "해탈투자클럽",
       "type": "channel",
       "tier": "tier3",
       "item_count": 5,
-      "new_count": 3
+      "new_count": 1
     },
     {
       "id": "-1002108542103",
@@ -11138,7 +11579,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 4,
-      "new_count": 2
+      "new_count": 0
     },
     {
       "id": "-1001232678782",
@@ -11154,7 +11595,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 4,
-      "new_count": 2
+      "new_count": 0
     },
     {
       "id": "-1001343578678",
@@ -11170,7 +11611,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 4,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001248528687",
@@ -11178,7 +11619,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 4,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1002559933064",
@@ -11194,15 +11635,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 4,
-      "new_count": 1
-    },
-    {
-      "id": "-1003622372496",
-      "name": "해탈투자클럽",
-      "type": "channel",
-      "tier": "tier3",
-      "item_count": 4,
-      "new_count": 4
+      "new_count": 0
     },
     {
       "id": "-1001301601966",
@@ -11210,7 +11643,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 4,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1002082919471",
@@ -11218,7 +11651,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 3,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001221021505",
@@ -11226,7 +11659,15 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 3,
-      "new_count": 2
+      "new_count": 0
+    },
+    {
+      "id": "-1001184549031",
+      "name": "[하나증권 ETF] 박승진",
+      "type": "channel",
+      "tier": "tier3",
+      "item_count": 3,
+      "new_count": 1
     },
     {
       "id": "-1001209615760",
@@ -11242,7 +11683,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 3,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001219549285",
@@ -11282,7 +11723,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 3,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001362297722",
@@ -11290,7 +11731,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 3,
-      "new_count": 3
+      "new_count": 0
     },
     {
       "id": "-1001565272987",
@@ -11298,7 +11739,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 2,
-      "new_count": 2
+      "new_count": 0
     },
     {
       "id": "-1001688723636",
@@ -11319,14 +11760,6 @@
     {
       "id": "-1001108342152",
       "name": "[DAOL퀀트 김경훈] 탑다운 전략",
-      "type": "channel",
-      "tier": "tier3",
-      "item_count": 2,
-      "new_count": 0
-    },
-    {
-      "id": "-1001184549031",
-      "name": "[하나증권 ETF] 박승진",
       "type": "channel",
       "tier": "tier3",
       "item_count": 2,
@@ -11426,7 +11859,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 2,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001716499799",
@@ -11434,7 +11867,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 2,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001478327160",
@@ -11450,7 +11883,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 2,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001696828279",
@@ -11562,7 +11995,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 1,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1002136188433",
@@ -11570,7 +12003,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 1,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1002427412072",
@@ -11578,11 +12011,19 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 1,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001278676921",
       "name": "대세산업 트레이딩",
+      "type": "channel",
+      "tier": "tier3",
+      "item_count": 1,
+      "new_count": 0
+    },
+    {
+      "id": "-1001879453363",
+      "name": "서초동 투자머신",
       "type": "channel",
       "tier": "tier3",
       "item_count": 1,
@@ -11634,7 +12075,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 1,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1002249953555",
@@ -11706,7 +12147,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 1,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1003325455725",
@@ -12358,7 +12799,7 @@
     },
     {
       "id": "-1003053985681",
-      "name": "국회제보핑(싸움핑X)",
+      "name": "국회제보핑",
       "type": "channel",
       "tier": "tier3",
       "item_count": 0,
@@ -12519,14 +12960,6 @@
     {
       "id": "-1002981010647",
       "name": "삼프로TV 뉴스 공유방",
-      "type": "channel",
-      "tier": "tier3",
-      "item_count": 0,
-      "new_count": 0
-    },
-    {
-      "id": "-1001879453363",
-      "name": "서초동 투자머신",
       "type": "channel",
       "tier": "tier3",
       "item_count": 0,
