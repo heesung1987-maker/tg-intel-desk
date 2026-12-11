@@ -1,7 +1,7 @@
 """
 수집된 텔레그램 대화 내용을 티어(Tier 0~3)별로 Gemini API로 분석하여
 매크로·금리·FX 중심의 트리 구조로 병합·요약하고 대시보드용 JSON을 생성합니다.
-(기존 run_pipeline.py 시그니처와 100% 호환되는 Phase 1 버전)
+(Phase 2: 무료 티어 속도 조절 + PDF/차트 미디어 태그 반영)
 """
 
 from __future__ import annotations
@@ -23,11 +23,13 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 WATCHLIST_PATH = ROOT_DIR / "config" / "watchlist.json"
 
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
-MAX_BATCH_CHARS = 110000
+MAX_BATCH_CHARS = 70000
 TIER1_BATCH_CHARS = 45000
 RNR_BATCH_CHARS = 35000
 RNR_BATCH_MAX_MSGS = 25
+BATCH_PACE_SEC = 5.0
 RNR_L1_ID = "rnr"
+RETRY_SEC_RE = re.compile(r"retry in\s+(\d+(?:\.\d+)?)s", re.IGNORECASE)
 RNR_WEEK_TAG_RE = re.compile(
     r"(\d{1,2}\s*월\s*\d{1,2}(?:\s*[-~]\s*\d{1,2})?\s*주차|\bW\d{1,2}\b)",
     re.IGNORECASE,
@@ -207,7 +209,8 @@ def format_batch_for_prompt(batch: list[dict[str, Any]]) -> str:
         parts.append(f"### 방: {room['name']} | 티어: {tier_label} | 유형: {room['type']} | ID: {room['id']}")
         for m in room["messages"]:
             link_part = f" | 링크: {m['link']}" if m.get("link") else ""
-            parts.append(f"[{m['date']} #{m['id']}{link_part}]\n{m['text']}")
+            media_part = f" | 첨부:{m['media_kind'].upper()}" if m.get("media_kind") else ""
+            parts.append(f"[{m['date']} #{m['id']}{media_part}{link_part}]\n{m['text']}")
         parts.append("")
     return "\n".join(parts)
 
@@ -236,12 +239,13 @@ def call_gemini_extract(
 ) -> list[dict[str, Any]]:
     if tier_mode == "tier1":
         role_note = (
-            "이 배치는 **Tier 1 핵심 채권·금리·FX·매크로 애널리스트 방**의 메시지입니다. "
+            "이 배치는 **Tier 1 핵심 채권·금리·FX·매크로 애널리스트 방**의 메시지(PDF 리포트·차트 분석 포함)입니다. "
             "하우스별 뷰, 금리/환율 타겟 레인지, 커브 방향, 국채 수급, 정책 경로 판단을 **누락 없이 정밀하게** 추출하세요."
         )
     elif tier_mode == "tier3":
         role_note = (
-            "이 배치는 **Tier 3 일반 시황/주식 방**입니다. 매크로·금리·FX·시장 리스크 심리에 유의미한 핵심 이슈만 간결하게 선별하고, 단순 종목 홍보나 잡담은 과감히 제외하세요."
+            "이 배치는 **Tier 3 일반 시황/주식 방** 중 매크로·금리·FX 키워드가 감지된 메시지입니다. "
+            "거시·금리·환율·리스크 심리에 유의미한 핵심 이슈만 간결하게 압축 선별하세요."
         )
     else:
         role_note = (
@@ -265,7 +269,7 @@ def call_gemini_extract(
    - `"neutral"`: 중립 / 방향성 없음 / 단순 팩트
 5. `assets`에는 관련된 Watchlist ID를 모두 넣으세요: [{watchlist_hint}]
 6. `is_delta`: 기존 컨센서스나 하우스 뷰 대비 **새로운 팩트·가이던스 수정·타겟 변경·분위기 반전**이 있으면 `true`로 표시하고 `delta_note`에 한 줄로 변화점을 적으세요.
-7. 수치, 금리 레벨(bp/%), 환율 레벨, 입찰 결과, 일정(YYYY-MM-DD)을 반드시 보존하세요.
+7. `[PDF 리포트 분석]` 또는 `[첨부 차트/이미지 분석]`이 포함된 경우 핵심 수치·레인지·콜을 반드시 보존하세요.
 
 [기존 트리 분류]
 {taxonomy_text}
@@ -327,7 +331,11 @@ def call_gemini_extract(
                 raise RuntimeError(f"Gemini API 치명적 오류 (모델 또는 키 확인 필요): {err_msg}") from exc
 
             is_rate_limit = "429" in err_msg or "RESOURCE_EXHAUSTED" in err_msg
-            wait_sec = (15 * (attempt + 1)) if is_rate_limit else (4 * (attempt + 1))
+            retry_m = RETRY_SEC_RE.search(err_msg)
+            if retry_m:
+                wait_sec = min(int(float(retry_m.group(1))) + 3, 65)
+            else:
+                wait_sec = (22 * (attempt + 1)) if is_rate_limit else (4 * (attempt + 1))
             print(f"[경고] Gemini 호출 실패 (시도 {attempt + 1}/4, {wait_sec}초 대기): {exc}", flush=True)
             if attempt < 3:
                 time.sleep(wait_sec)
@@ -359,7 +367,7 @@ def call_gemini_extract_rnr(
 아래는 사용자가 매주 빠짐없이 확인하는 핵심 주간 채널 **'{room_name}' (R&R)**의 메시지 목록입니다.
 
 [핵심 규칙 - 누락 금지]
-1. **임의로 몇 개만 고르거나 내용을 생략하지 마세요.** 단순 공지/인사만 빼고, **실질적 정보가 담긴 모든 메시지·게시글·종목/매크로 코멘트를 빠짐없이** 항목으로 정리하세요.
+1. **임의로 몇 개만 고르거나 내용을 생략하지 마세요.** 단순 공지/인사만 빼고, **실질적 정보가 담긴 모든 메시지·PDF 리포트 분석·차트 분석·코멘트를 빠짐없이** 항목으로 정리하세요.
 2. 하나의 글이 연속 메시지로 나뉜 경우에만 하나로 묶고, 서로 다른 주제·종목·이슈는 각각 별도 항목으로 만드세요.
 3. 모든 항목의 `l1_id`는 반드시 `"rnr"`, `l1_label`은 반드시 `"R&R"`로 설정하세요.
 4. `l2_label`은 간결한 한국어 중분류로 지정하고 가능하면 기존 중분류({existing_l2_hint})를 일관되게 재사용하세요.
@@ -421,7 +429,11 @@ def call_gemini_extract_rnr(
                 raise RuntimeError(f"Gemini API 치명적 오류 (모델 또는 키 확인 필요): {err_msg}") from exc
 
             is_rate_limit = "429" in err_msg or "RESOURCE_EXHAUSTED" in err_msg
-            wait_sec = (15 * (attempt + 1)) if is_rate_limit else (4 * (attempt + 1))
+            retry_m = RETRY_SEC_RE.search(err_msg)
+            if retry_m:
+                wait_sec = min(int(float(retry_m.group(1))) + 3, 65)
+            else:
+                wait_sec = (22 * (attempt + 1)) if is_rate_limit else (4 * (attempt + 1))
             print(f"[경고] R&R Gemini 호출 실패 (시도 {attempt + 1}/4, {wait_sec}초 대기): {exc}", flush=True)
             if attempt < 3:
                 time.sleep(wait_sec)
@@ -588,6 +600,14 @@ def _normalize_item_fields(
 
     is_delta = bool(raw.get("is_delta", False))
     delta_note = str(raw.get("delta_note") or "").strip()[:180]
+    has_pdf = "[PDF" in full_text or any("[PDF" in (s.get("excerpt") or "") for s in sources_clean)
+    has_chart = "[첨부 차트" in full_text or any("[첨부 차트" in (s.get("excerpt") or "") for s in sources_clean)
+    has_media = has_pdf or has_chart
+
+    if has_pdf and "PDF리포트" not in tags and len(tags) < 8:
+        tags.append("PDF리포트")
+    if has_chart and "차트분석" not in tags and len(tags) < 8:
+        tags.append("차트분석")
 
     asset_label_map = {a["id"]: a["label"] for a in watchlist.get("assets", []) if a.get("id")}
     for aid in merged_assets[:3]:
@@ -606,6 +626,7 @@ def _normalize_item_fields(
         "assets": merged_assets,
         "is_delta": is_delta,
         "delta_note": delta_note,
+        "has_media": has_media,
         "tags": tags,
         "date": date_str,
         "added_at": now_iso,
@@ -977,8 +998,7 @@ def build_updated_intel(
                 tier_mode=tier_key,
             )
             extracted_items.extend(items)
-            if idx < len(batches):
-                time.sleep(1.5)
+            time.sleep(BATCH_PACE_SEC)
 
     rnr_node: dict[str, Any] | None = None
     rnr_new_count = 0
@@ -1013,8 +1033,7 @@ def build_updated_intel(
                 if lbl and lbl not in seen_rnr_l2:
                     seen_rnr_l2.append(lbl)
             rnr_extracted.extend(chunk_items)
-            if idx < len(rnr_chunks):
-                time.sleep(1.5)
+            time.sleep(BATCH_PACE_SEC)
 
         rnr_node, rnr_new_count = build_rnr_l1_node(
             rnr_room=rnr_room,
