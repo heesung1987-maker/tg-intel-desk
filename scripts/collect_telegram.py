@@ -1,6 +1,8 @@
 """
 텔레그램 전체 대화방(채널, 그룹, 개인방)에서 신규 메시지를 증분 수집하고
 민감정보(로그인 코드, API 키 등) 및 노이즈를 자동 필터링합니다.
+또한 Risk & Return(리앤리) 주차별 방 중 가장 최근 주차 방을 자동 탐지해
+전체 내용을 별도로 수집합니다.
 """
 
 from __future__ import annotations
@@ -27,6 +29,17 @@ ALWAYS_EXCLUDED_IDS = {777000}
 ROOM_FETCH_TIMEOUT_SEC = 25
 ROOM_REQUEST_DELAY_SEC = 0.35
 
+# R&R(Risk & Return / 리앤리) 최신 주차 전용 수집 설정
+RNR_MAX_MESSAGES = 300
+RNR_MIN_MESSAGE_LENGTH = 5
+RNR_MAX_TEXT_LENGTH = 3000
+RNR_FETCH_TIMEOUT_SEC = 60
+
+RNR_BRAND_RE = re.compile(r"(?:risk\s*&\s*return|r\s*&\s*r|리앤리)", re.IGNORECASE)
+RNR_MONTH_WEEK_RE = re.compile(r"(\d{1,2})\s*월\s*(\d{1,2})(?:\s*[-~]\s*(\d{1,2}))?\s*주차")
+RNR_YEAR_RE = re.compile(r"(?:20)?(\d{2})\s*년")
+RNR_W_RE = re.compile(r"\bW(\d{1,2})\b", re.IGNORECASE)
+
 # 민감정보 자동 마스킹 정규식
 SENSITIVE_PATTERNS = [
     (re.compile(r"(인증\s*번호|로그인\s*코드|login\s*code|verification\s*code|otp)[^\d]{0,12}(\d{4,8})", re.IGNORECASE), r"\1: [REDACTED]"),
@@ -44,7 +57,6 @@ def sanitize_text(raw: str) -> str:
     text = raw.strip()
     for pattern, repl in SENSITIVE_PATTERNS:
         text = pattern.sub(repl, text)
-    # 과도한 공백·줄바꿈 정리 (단락은 유지)
     lines = [WHITESPACE_RE.sub(" ", line).strip() for line in text.splitlines()]
     cleaned = "\n".join(line for line in lines if line)
     return cleaned
@@ -68,6 +80,37 @@ def detect_room_type(entity: Any) -> str:
     if isinstance(entity, User):
         return "user"
     return "group"
+
+
+def parse_rnr_weekly_rank(
+    room_name: str,
+    dialog_date: datetime | None,
+) -> tuple[int, int, int, float] | None:
+    """
+    Risk & Return / 리앤리 주차별 대화방 여부를 판별하고
+    최신 주차를 비교할 수 있는 정렬 키 (year, month, week, timestamp)를 반환합니다.
+    """
+    if not RNR_BRAND_RE.search(room_name):
+        return None
+
+    mw_match = RNR_MONTH_WEEK_RE.search(room_name)
+    w_match = RNR_W_RE.search(room_name)
+    if not mw_match and not w_match:
+        return None
+
+    ts = dialog_date.timestamp() if dialog_date else 0.0
+    fallback_year = dialog_date.year if dialog_date else 0
+
+    y_match = RNR_YEAR_RE.search(room_name)
+    year = (2000 + int(y_match.group(1))) if y_match else fallback_year
+
+    if mw_match:
+        month = int(mw_match.group(1))
+        week = int(mw_match.group(3) or mw_match.group(2))
+        return (year, month, week, ts)
+
+    week = int(w_match.group(1))
+    return (year, 0, week, ts)
 
 
 def should_exclude_dialog(
@@ -107,9 +150,10 @@ async def _fetch_room_messages(
     entity: Any,
     iter_kwargs: dict[str, Any],
     use_incremental: bool,
-    cutoff_utc: datetime,
+    cutoff_utc: datetime | None,
     min_length: int,
     prev_last_id: int,
+    max_text_length: int = 1200,
 ) -> tuple[list[dict[str, Any]], int]:
     messages_out: list[dict[str, Any]] = []
     max_seen_id = prev_last_id
@@ -124,7 +168,7 @@ async def _fetch_room_messages(
         if msg_date_utc and msg_date_utc.tzinfo is None:
             msg_date_utc = msg_date_utc.replace(tzinfo=timezone.utc)
 
-        if not use_incremental and msg_date_utc and msg_date_utc < cutoff_utc:
+        if not use_incremental and cutoff_utc and msg_date_utc and msg_date_utc < cutoff_utc:
             break
 
         raw_text = msg.message or ""
@@ -132,9 +176,8 @@ async def _fetch_room_messages(
         if not is_meaningful_message(cleaned, min_length):
             continue
 
-        # 메시지 길이가 너무 긴 리포트 원문은 핵심 구간 보존
-        if len(cleaned) > 1200:
-            cleaned = cleaned[:1200] + " ...[truncated]"
+        if len(cleaned) > max_text_length:
+            cleaned = cleaned[:max_text_length] + " ...[truncated]"
 
         kst_dt = (msg_date_utc or datetime.now(timezone.utc)).astimezone(KST)
         messages_out.append(
@@ -181,6 +224,8 @@ async def collect_messages(
 
     collected_rooms: list[dict[str, Any]] = []
     scanned_dialogs: list[dict[str, Any]] = []
+    rnr_candidates: list[dict[str, Any]] = []
+    rnr_room_payload: dict[str, Any] | None = None
     total_messages = 0
     fetched_count = 0
 
@@ -207,6 +252,25 @@ async def collect_messages(
             if should_exclude_dialog(dialog_id, room_name, room_type, config):
                 continue
 
+            dialog_date = dialog.date
+            if dialog_date and dialog_date.tzinfo is None:
+                dialog_date = dialog_date.replace(tzinfo=timezone.utc)
+
+            # Risk & Return / 리앤리 주차별 방은 별도 후보로 모아 가장 최신 주차 1개만 전체 수집
+            rnr_rank = parse_rnr_weekly_rank(room_name, dialog_date)
+            if rnr_rank is not None:
+                rnr_candidates.append(
+                    {
+                        "id": dialog_id,
+                        "name": room_name,
+                        "type": room_type,
+                        "username": getattr(entity, "username", None),
+                        "entity": entity,
+                        "rank": rnr_rank,
+                    }
+                )
+                continue
+
             scanned_dialogs.append(
                 {
                     "id": str(dialog_id),
@@ -222,13 +286,9 @@ async def collect_messages(
 
             use_incremental = mode == "incremental" and prev_last_id > 0
 
-            # 최적화: 마지막 메시지 ID가 이미 수집한 ID 이하라면 스킵
             if use_incremental and dialog.message and dialog.message.id <= prev_last_id:
                 continue
 
-            dialog_date = dialog.date
-            if dialog_date and dialog_date.tzinfo is None:
-                dialog_date = dialog_date.replace(tzinfo=timezone.utc)
             if not use_incremental and dialog_date and dialog_date < cutoff_utc:
                 continue
 
@@ -286,7 +346,6 @@ async def collect_messages(
                 }
 
             if messages_out:
-                # 시간순(오래된 것 -> 최신) 정렬
                 messages_out.reverse()
                 collected_rooms.append(
                     {
@@ -306,11 +365,71 @@ async def collect_messages(
 
             await asyncio.sleep(ROOM_REQUEST_DELAY_SEC)
 
+        # 가장 최신 주차 R&R 방 1개 선택 후 전체 메시지 빠짐없이 수집
+        if rnr_candidates:
+            best_rnr = max(rnr_candidates, key=lambda c: c["rank"])
+            rnr_id = best_rnr["id"]
+            rnr_name = best_rnr["name"]
+            rnr_type = best_rnr["type"]
+
+            scanned_dialogs.append(
+                {
+                    "id": str(rnr_id),
+                    "name": rnr_name,
+                    "type": rnr_type,
+                    "username": best_rnr.get("username"),
+                }
+            )
+
+            print(
+                f"[R&R 탐지] 후보 {len(rnr_candidates)}개 중 최신 주차 방 선택: '{rnr_name}'({rnr_id})",
+                flush=True,
+            )
+
+            try:
+                rnr_msgs, rnr_max_id = await asyncio.wait_for(
+                    _fetch_room_messages(
+                        client=client,
+                        entity=best_rnr["entity"],
+                        iter_kwargs={"limit": RNR_MAX_MESSAGES},
+                        use_incremental=False,
+                        cutoff_utc=None,
+                        min_length=RNR_MIN_MESSAGE_LENGTH,
+                        prev_last_id=0,
+                        max_text_length=RNR_MAX_TEXT_LENGTH,
+                    ),
+                    timeout=RNR_FETCH_TIMEOUT_SEC,
+                )
+                rnr_msgs.reverse()
+
+                if rnr_max_id > 0:
+                    dialog_cursors[str(rnr_id)] = {
+                        "name": rnr_name,
+                        "type": rnr_type,
+                        "last_message_id": rnr_max_id,
+                        "updated_at": datetime.now(KST).isoformat(),
+                    }
+
+                rnr_room_payload = {
+                    "id": str(rnr_id),
+                    "name": rnr_name,
+                    "type": rnr_type,
+                    "messages": rnr_msgs,
+                }
+                total_messages += len(rnr_msgs)
+                print(
+                    f"[R&R 수집 완료] '{rnr_name}' 전체 메시지 {len(rnr_msgs)}건 수집",
+                    flush=True,
+                )
+            except Exception as exc:
+                print(f"[경고] R&R 최신 방 '{rnr_name}'({rnr_id}) 수집 중 오류: {exc}", flush=True)
+
     cursors["last_run_at"] = datetime.now(KST).isoformat()
 
     print(
         f"[수집 완료] 스캔 대화방 {len(scanned_dialogs)}개 / "
-        f"신규 메시지 있는 방 {len(collected_rooms)}개 / 총 메시지 {total_messages}건",
+        f"일반 신규 방 {len(collected_rooms)}개 / "
+        f"R&R 방 {'있음' if rnr_room_payload else '없음'} / 총 메시지 {total_messages}건",
         flush=True,
     )
 
@@ -320,6 +439,7 @@ async def collect_messages(
         "lookback_days": days,
         "total_messages": total_messages,
         "rooms": collected_rooms,
+        "rnr_room": rnr_room_payload,
         "scanned_dialogs": scanned_dialogs,
         "cursors": cursors,
     }
