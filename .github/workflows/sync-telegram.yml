@@ -69,3 +69,20 @@ jobs:
             git commit -m "chore: update telegram ficc intel & signals [skip ci]"
             git push
           fi
+            - name: Publish R&R-free public desk
+        env:
+          PUBLIC_REPO_TOKEN: ${{ secrets.PUBLIC_REPO_TOKEN }}
+        run: |
+          if [ -z "$PUBLIC_REPO_TOKEN" ]; then
+            echo "PUBLIC_REPO_TOKEN 미설정으로 배포용 푸시를 건너뜁니다."
+            exit 0
+          fi
+          python -u scripts/build_public_site.py
+          cd dist_public
+          git init -b main
+          git config user.name "tg-intel-bot"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "chore: publish public FICC intel desk"
+          git remote add origin "https://x-access-token:${PUBLIC_REPO_TOKEN}@github.com/heesung1987-maker/ficc-desk-share.git"
+          git push --force origin main
