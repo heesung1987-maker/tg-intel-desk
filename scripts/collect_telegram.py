@@ -1,8 +1,9 @@
 """
-텔레그램 전체 대화방(채널, 그룹, 개인방)에서 신규 메시지를 증분 수집하고
-민감정보(로그인 코드, API 키 등) 및 노이즈를 자동 필터링합니다.
-또한 Risk & Return(리앤리) 주차별 방 중 가장 최근 주차 방을 자동 탐지해
-전체 내용을 별도로 수집합니다.
+텔레그램 전체 대화방(채널, 그룹, 개인방)을 티어(Tier 0~3)로 분류해 수집합니다.
+- Tier 0: Risk & Return(리앤리) 최신 주차 방 전체 무누락 수집
+- Tier 1: 핵심 채권·금리·FX·매크로 애널리스트 방 (긴 원문/더 많은 메시지 보존)
+- Tier 2: 독립 매크로·외신·글로벌 전략 방
+- Tier 3: 기타 일반 채널
 """
 
 from __future__ import annotations
@@ -22,14 +23,10 @@ from telethon.tl.types import Channel, Chat, User
 
 KST = timezone(timedelta(hours=9))
 
-# 텔레그램 공식 서비스 계정(로그인 인증번호)은 항상 강제 제외
 ALWAYS_EXCLUDED_IDS = {777000}
-
-# 방별 조회 타임아웃 및 요청 간격 (텔레그램 서버 부하/무한 대기 방지)
 ROOM_FETCH_TIMEOUT_SEC = 25
 ROOM_REQUEST_DELAY_SEC = 0.35
 
-# R&R(Risk & Return / 리앤리) 최신 주차 전용 수집 설정
 RNR_MAX_MESSAGES = 300
 RNR_MIN_MESSAGE_LENGTH = 5
 RNR_MAX_TEXT_LENGTH = 3000
@@ -40,7 +37,6 @@ RNR_MONTH_WEEK_RE = re.compile(r"(\d{1,2})\s*월\s*(\d{1,2})(?:\s*[-~]\s*(\d{1,2
 RNR_YEAR_RE = re.compile(r"(?:20)?(\d{2})\s*년")
 RNR_W_RE = re.compile(r"\bW(\d{1,2})\b", re.IGNORECASE)
 
-# 민감정보 자동 마스킹 정규식
 SENSITIVE_PATTERNS = [
     (re.compile(r"(인증\s*번호|로그인\s*코드|login\s*code|verification\s*code|otp)[^\d]{0,12}(\d{4,8})", re.IGNORECASE), r"\1: [REDACTED]"),
     (re.compile(r"\bAIza[0-9A-Za-z\-_]{20,}\b"), "[REDACTED_API_KEY]"),
@@ -82,14 +78,31 @@ def detect_room_type(entity: Any) -> str:
     return "group"
 
 
+def classify_room_tier(dialog_id: int, room_name: str, config: dict[str, Any]) -> str:
+    tiers_cfg = config.get("tiers", {})
+    tier1_ids = {int(x) for x in tiers_cfg.get("tier1_ids", [])}
+    tier2_ids = {int(x) for x in tiers_cfg.get("tier2_ids", [])}
+
+    if dialog_id in tier1_ids:
+        return "tier1"
+    if dialog_id in tier2_ids:
+        return "tier2"
+
+    lower_name = room_name.lower()
+    for pat in tiers_cfg.get("tier1_name_patterns", []):
+        if pat and pat.lower() in lower_name:
+            return "tier1"
+    for pat in tiers_cfg.get("tier2_name_patterns", []):
+        if pat and pat.lower() in lower_name:
+            return "tier2"
+
+    return "tier3"
+
+
 def parse_rnr_weekly_rank(
     room_name: str,
     dialog_date: datetime | None,
 ) -> tuple[int, int, int, float] | None:
-    """
-    Risk & Return / 리앤리 주차별 대화방 여부를 판별하고
-    최신 주차를 비교할 수 있는 정렬 키 (year, month, week, timestamp)를 반환합니다.
-    """
     if not RNR_BRAND_RE.search(room_name):
         return None
 
@@ -211,8 +224,8 @@ async def collect_messages(
 
     api_id = int(api_id_raw)
     days = lookback_days or int(config.get("initial_lookback_days", 7))
-    max_per_room = max_per_room_override or int(config.get("max_messages_per_room", 150))
-    min_length = int(config.get("min_message_length", 12))
+    max_per_room = max_per_room_override or int(config.get("max_messages_per_room", 40))
+    min_length = int(config.get("min_message_length", 15))
 
     if cursors_path.exists():
         cursors = json.loads(cursors_path.read_text(encoding="utf-8"))
@@ -256,7 +269,6 @@ async def collect_messages(
             if dialog_date and dialog_date.tzinfo is None:
                 dialog_date = dialog_date.replace(tzinfo=timezone.utc)
 
-            # Risk & Return / 리앤리 주차별 방은 별도 후보로 모아 가장 최신 주차 1개만 전체 수집
             rnr_rank = parse_rnr_weekly_rank(room_name, dialog_date)
             if rnr_rank is not None:
                 rnr_candidates.append(
@@ -264,6 +276,7 @@ async def collect_messages(
                         "id": dialog_id,
                         "name": room_name,
                         "type": room_type,
+                        "tier": "tier0",
                         "username": getattr(entity, "username", None),
                         "entity": entity,
                         "rank": rnr_rank,
@@ -271,11 +284,14 @@ async def collect_messages(
                 )
                 continue
 
+            room_tier = classify_room_tier(dialog_id, room_name, config)
+
             scanned_dialogs.append(
                 {
                     "id": str(dialog_id),
                     "name": room_name,
                     "type": room_type,
+                    "tier": room_tier,
                     "username": getattr(entity, "username", None),
                 }
             )
@@ -292,7 +308,9 @@ async def collect_messages(
             if not use_incremental and dialog_date and dialog_date < cutoff_utc:
                 continue
 
-            iter_kwargs: dict[str, Any] = {"limit": max_per_room}
+            room_limit = max(max_per_room, 60) if room_tier == "tier1" else max_per_room
+            max_txt = 2400 if room_tier == "tier1" else (1500 if room_tier == "tier2" else 1100)
+            iter_kwargs: dict[str, Any] = {"limit": room_limit}
             if use_incremental:
                 iter_kwargs["min_id"] = prev_last_id
 
@@ -308,6 +326,7 @@ async def collect_messages(
                         cutoff_utc=cutoff_utc,
                         min_length=min_length,
                         prev_last_id=prev_last_id,
+                        max_text_length=max_txt,
                     ),
                     timeout=ROOM_FETCH_TIMEOUT_SEC,
                 )
@@ -341,6 +360,7 @@ async def collect_messages(
                 dialog_cursors[cursor_key] = {
                     "name": room_name,
                     "type": room_type,
+                    "tier": room_tier,
                     "last_message_id": max_seen_id,
                     "updated_at": datetime.now(KST).isoformat(),
                 }
@@ -352,6 +372,7 @@ async def collect_messages(
                         "id": str(dialog_id),
                         "name": room_name,
                         "type": room_type,
+                        "tier": room_tier,
                         "messages": messages_out,
                     }
                 )
@@ -365,7 +386,6 @@ async def collect_messages(
 
             await asyncio.sleep(ROOM_REQUEST_DELAY_SEC)
 
-        # 가장 최신 주차 R&R 방 1개 선택 후 전체 메시지 빠짐없이 수집
         if rnr_candidates:
             best_rnr = max(rnr_candidates, key=lambda c: c["rank"])
             rnr_id = best_rnr["id"]
@@ -377,6 +397,7 @@ async def collect_messages(
                     "id": str(rnr_id),
                     "name": rnr_name,
                     "type": rnr_type,
+                    "tier": "tier0",
                     "username": best_rnr.get("username"),
                 }
             )
@@ -406,6 +427,7 @@ async def collect_messages(
                     dialog_cursors[str(rnr_id)] = {
                         "name": rnr_name,
                         "type": rnr_type,
+                        "tier": "tier0",
                         "last_message_id": rnr_max_id,
                         "updated_at": datetime.now(KST).isoformat(),
                     }
@@ -414,6 +436,7 @@ async def collect_messages(
                     "id": str(rnr_id),
                     "name": rnr_name,
                     "type": rnr_type,
+                    "tier": "tier0",
                     "messages": rnr_msgs,
                 }
                 total_messages += len(rnr_msgs)
@@ -426,10 +449,15 @@ async def collect_messages(
 
     cursors["last_run_at"] = datetime.now(KST).isoformat()
 
+    tier_counts = {"tier1": 0, "tier2": 0, "tier3": 0}
+    for r in collected_rooms:
+        t = r.get("tier", "tier3")
+        tier_counts[t] = tier_counts.get(t, 0) + 1
+
     print(
-        f"[수집 완료] 스캔 대화방 {len(scanned_dialogs)}개 / "
-        f"일반 신규 방 {len(collected_rooms)}개 / "
-        f"R&R 방 {'있음' if rnr_room_payload else '없음'} / 총 메시지 {total_messages}건",
+        f"[수집 완료] 스캔 {len(scanned_dialogs)}개 / "
+        f"신규 방 T1={tier_counts['tier1']}, T2={tier_counts['tier2']}, T3={tier_counts['tier3']} / "
+        f"R&R={'있음' if rnr_room_payload else '없음'} / 총 메시지 {total_messages}건",
         flush=True,
     )
 
