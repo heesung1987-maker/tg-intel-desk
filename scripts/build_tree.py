@@ -1,7 +1,7 @@
 """
 수집된 텔레그램 대화 내용을 티어(Tier 0~3)별로 Gemini API로 분석하여
 매크로·금리·FX 중심의 트리 구조로 병합·요약하고 대시보드용 JSON을 생성합니다.
-(Phase 2: 무료 티어 속도 조절 + PDF/차트 미디어 태그 반영)
+(중복 제거·병합 엔진 + L1/L2 표준화 + 무료 티어 속도 조절 + PDF/차트 미디어 태그 반영)
 """
 
 from __future__ import annotations
@@ -36,6 +36,7 @@ RNR_WEEK_TAG_RE = re.compile(
 )
 
 TIER_PRIORITY = {"tier0": 0, "tier1": 1, "tier2": 2, "tier3": 3}
+IMPORTANCE_PRIORITY = {"high": 0, "medium": 1, "low": 2}
 
 VALID_STANCES = {
     "dovish_rates_down",
@@ -55,6 +56,88 @@ LEGACY_L1_REMAP = {
     "tech": ("equity-sector", "기업·섹터·기타"),
     "general": ("equity-sector", "기업·섹터·기타"),
 }
+
+# 표준 L2 중분류 매핑 (파편화된 중분류 자동 통합)
+CANONICAL_L2_RULES: dict[str, list[tuple[re.Pattern[str], str, str]]] = {
+    "central-bank": [
+        (re.compile(r"(?<![가-힣])한은|한국은행|금통위|\bbok\b", re.I), "cb-bok", "한국은행·금통위"),
+        (re.compile(r"유동성|rmp|단기채|단기자금|레포|(?<![a-z])qt(?![a-z])|(?<![a-z])qe(?![a-z])|바젤|은행\s*자본|자본\s*규제", re.I), "cb-liquidity", "유동성·RMP·은행규제"),
+        (re.compile(r"\bboj\b|일본은행|\becb\b|유럽중앙|\bboe\b|영란은행|\bpboc\b|인민은행|중국\s*통화|글로벌\s*중앙", re.I), "cb-global", "BOJ·ECB·글로벌 중앙은행"),
+        (re.compile(r"연준|fomc|파월|점도표|월러|굴스비|기준금리|통화정책|금리", re.I), "cb-fed", "연준·FOMC"),
+    ],
+    "rates": [
+        (re.compile(r"국고채|\bktb\b|국내\s*채권|원화채|wgbi|국채선물", re.I), "rates-ktb", "국고채(KTB)·국내 채권"),
+        (re.compile(r"커브|장단기|텀프리미엄|스티프|플래트|입찰|발행", re.I), "rates-curve", "커브·텀프리미엄·입찰"),
+        (re.compile(r"크레딧|회사채|하이일드|스왑|\birs\b|\bcrs\b|신용\s*스프레드", re.I), "rates-credit", "크레딧·스왑"),
+        (re.compile(r"미국채|\bust\b|\bjgb\b|분트|\bbund\b|길트|금리|채권|국채", re.I), "rates-ust", "미국채(UST)·글로벌 금리"),
+    ],
+    "fx": [
+        (re.compile(r"원달러|원/달러|usdkrw|원화|외환당국|국민연금|환헤지|야간.*원화", re.I), "fx-krw", "원/달러(USD/KRW)·외환수급"),
+        (re.compile(r"달러|dxy|엔화|엔달러|usdjpy|유로|위안|환율|외환", re.I), "fx-major", "달러(DXY)·엔화·주요통화"),
+    ],
+    "macro": [
+        (re.compile(r"물가|cpi|pce|ppi|인플레|고용|실업률|nfp|임금|지표|수출|pmi|ism", re.I), "macro-data", "물가·고용·거시지표"),
+        (re.compile(r"재정|예산|셧다운|관세|무역|수출\s*통제|ndaa|국방수권법", re.I), "macro-fiscal", "재정·관세·무역"),
+        (re.compile(r"정치|지정학|트럼프|군사|중동|러시아|우크라|선거|사법", re.I), "macro-geo", "정치·지정학"),
+    ],
+    "cross-asset": [
+        (re.compile(r"비트코인|가상자산|크립토|디지털자산|암호화폐|pqc", re.I), "cross-crypto", "크립토·디지털자산"),
+        (re.compile(r"유가|\bwti\b|브렌트|원자재|금값|국제금|금\s*가격|귀금속|\bgold\b|구리|원유", re.I), "cross-commodity", "원자재(유가·금·구리)"),
+        (re.compile(r"증시|주식|나스닥|s&p|변동성|\bvix\b|\bmove\b|리스크", re.I), "cross-equity", "주식·변동성·리스크심리"),
+    ],
+    "equity-sector": [
+        (re.compile(r"ai\s*인프라|데이터센터|엔스케일|네오클라우드|반도체|메모리|hbm|엔비디아|브로드컴|마이크론|삼성전자|하이닉스", re.I), "eq-semi-ai", "반도체·AI 인프라"),
+        (re.compile(r"ai\s*모델|에이전트|구글|앤트로픽|오픈ai|빅테크|사이버보안|양자", re.I), "eq-tech", "빅테크·AI 서비스·보안"),
+        (re.compile(r"로봇|휴머노이드|조선|방산|바이오|제약|전력|자동차|2차전지", re.I), "eq-industry", "산업·섹터"),
+    ],
+}
+
+CANONICAL_L2_DEFAULTS: dict[str, tuple[str, str]] = {
+    "central-bank": ("cb-fed", "연준·FOMC"),
+    "rates": ("rates-ust", "미국채(UST)·글로벌 금리"),
+    "fx": ("fx-major", "달러(DXY)·엔화·주요통화"),
+    "macro": ("macro-outlook", "거시경제 전망"),
+    "cross-asset": ("cross-equity", "주식·변동성·리스크심리"),
+    "equity-sector": ("eq-general", "개별기업·기타"),
+}
+
+# 중복 탐지용 불용어 및 동의어 정규화
+DEDUP_STOPWORDS = {
+    "및", "등", "대한", "관련", "위한", "따른", "통한", "대비", "전망", "우려", "지속",
+    "가능성", "시사", "발표", "예고", "부합", "기록", "유지", "확대", "축소", "변화",
+    "이슈", "시장", "동향", "분석", "요약", "주요", "최근", "올해", "이번", "확산",
+    "미국", "한국", "글로벌", "국내", "해외", "기준", "수준", "영향", "배경", "현황",
+    "속", "중", "후", "전", "위", "것", "수", "더", "그", "이", "내", "외", "진행", "개시",
+}
+
+DEDUP_SYNONYMS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"미\s*연준|연방준비제도|fed\b", re.I), "연준"),
+    (re.compile(r"예상치"), "예상"),
+    (re.compile(r"단기\s*국채|단기채"), "단기채"),
+    (re.compile(r"달러\s*인덱스|dxy\b", re.I), "달러인덱스"),
+    (re.compile(r"원\s*/\s*달러|원달러|usdkrw", re.I), "원달러"),
+    (re.compile(r"엔\s*/\s*달러|엔달러|usdjpy", re.I), "엔달러"),
+    (re.compile(r"미국채|미\s*국채|ust\b", re.I), "미국채"),
+    (re.compile(r"국고채|ktb\b", re.I), "국고채"),
+    (re.compile(r"건설\s*중단|공사\s*중단|공사\s*지연"), "공사중단"),
+    (re.compile(r"자금\s*조달|자금난|돈줄"), "자금조달"),
+    (re.compile(r"nscale|엔스케일", re.I), "엔스케일"),
+    (re.compile(r"근원\s*물가|근원\s*cpi|코어\s*cpi", re.I), "근원물가"),
+    (re.compile(r"2027년|내년"), "내년"),
+    (re.compile(r"금리\s*인상"), "금리인상"),
+    (re.compile(r"금리\s*인하"), "금리인하"),
+    (re.compile(r"유가|wti|브렌트유", re.I), "국제유가"),
+    (re.compile(r"국방수권법|ndaa", re.I), "ndaa"),
+    (re.compile(r"자본\s*규제|자본\s*요건"), "자본규제"),
+    (re.compile(r"바젤\s*iii|바젤\s*3|basel", re.I), "바젤3"),
+    (re.compile(r"대형\s*은행"), "대형은행"),
+    (re.compile(r"장단기\s*금리차|장단기\s*커브"), "장단기커브"),
+    (re.compile(r"실적\s*호조|어닝\s*서프라이즈|호실적"), "호실적"),
+    (re.compile(r"셧다운\s*방지|셧다운\s*회피"), "셧다운회피"),
+    (re.compile(r"21개월\s*만에|21개월래"), "21개월"),
+]
+
+CENTRAL_BANK_L2_RE = re.compile(r"연준|fomc|통화정책|금통위|boj|ecb|점도표|기준금리", re.I)
 
 
 def load_watchlist() -> dict[str, Any]:
@@ -78,6 +161,237 @@ def format_rnr_l1_label(room_name: str) -> str:
     if m:
         return f"R&R ({m.group(1).strip()})"
     return "R&R"
+
+
+def canonicalize_l1_l2(
+    l1_id: str,
+    l2_label: str,
+    title: str,
+    seed_label_map: dict[str, str],
+) -> tuple[str, str, str, str]:
+    """
+    잘못 배치된 L1(예: macro 안에 들어간 FOMC)을 바로잡고,
+    파편화된 L2 중분류명을 표준 중분류로 통합합니다.
+    """
+    if l1_id == RNR_L1_ID:
+        clean_l2 = (l2_label or "주간 정리").strip()
+        return l1_id, "R&R", slugify(f"rnr-{clean_l2}"), clean_l2
+
+    if l1_id in LEGACY_L1_REMAP and l1_id not in seed_label_map:
+        l1_id, _ = LEGACY_L1_REMAP[l1_id]
+
+    # macro 안에 들어간 연준/FOMC/통화정책 항목은 central-bank로 재정렬
+    if l1_id == "macro" and CENTRAL_BANK_L2_RE.search(l2_label or ""):
+        l1_id = "central-bank"
+
+    if l1_id not in seed_label_map:
+        l1_id = "equity-sector" if "equity-sector" in seed_label_map else next(iter(seed_label_map), "macro")
+
+    l1_label = seed_label_map.get(l1_id, l1_id)
+    probe = f"{l2_label or ''} {title or ''}"
+
+    for pat, cid, clabel in CANONICAL_L2_RULES.get(l1_id, []):
+        if pat.search(probe):
+            return l1_id, l1_label, cid, clabel
+
+    def_id, def_lbl = CANONICAL_L2_DEFAULTS.get(l1_id, (slugify(l2_label or "general"), l2_label or "일반"))
+    return l1_id, l1_label, def_id, def_lbl
+
+
+# ===== 중복 탐지 및 스마트 병합 유틸리티 =====
+def _apply_synonyms(text: str) -> str:
+    s = (text or "").lower()
+    for pat, repl in DEDUP_SYNONYMS:
+        s = pat.sub(repl, s)
+    return s
+
+
+def _norm_text(text: str) -> str:
+    s = _apply_synonyms(text)
+    s = re.sub(r"[^가-힣a-z0-9\s]", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _content_tokens(text: str) -> set[str]:
+    cleaned: set[str] = set()
+    for w in re.findall(r"[가-힣a-z0-9]{2,}", _apply_synonyms(text)):
+        if len(w) >= 3:
+            w = re.sub(r"(에서|으로|에게|까지|부터|에도|에는|은|는|이|가|을|를|의|와|과|도|로|서)$", "", w)
+        if len(w) >= 2 and w not in DEDUP_STOPWORDS:
+            cleaned.add(w)
+    return cleaned
+
+
+def _char_bigrams(norm_str: str) -> set[str]:
+    compact = re.sub(r"\s+", "", norm_str)
+    if len(compact) < 2:
+        return set()
+    return {compact[i : i + 2] for i in range(len(compact) - 1)}
+
+
+def _dice(a: set[str], b: set[str]) -> float:
+    return (2.0 * len(a & b) / (len(a) + len(b))) if (a and b) else 0.0
+
+
+def _overlap_coeff(a: set[str], b: set[str]) -> float:
+    return (len(a & b) / min(len(a), len(b))) if (a and b) else 0.0
+
+
+def _parse_ordinal(date_str: str) -> int | None:
+    try:
+        return datetime.strptime(date_str[:10], "%Y-%m-%d").toordinal()
+    except Exception:
+        return None
+
+
+def _featurize_item(item: dict[str, Any], l1_id: str) -> dict[str, Any]:
+    nt = _norm_text(item.get("title", ""))
+    return {
+        "l1": l1_id,
+        "ord": _parse_ordinal(item.get("date", "")),
+        "nt": nt,
+        "tt": _content_tokens(item.get("title", "")),
+        "tb": _char_bigrams(nt),
+        "st": _content_tokens(f"{item.get('title', '')} {item.get('summary', '')}"),
+        "links": {s.get("link") for s in (item.get("sources") or []) if isinstance(s, dict) and s.get("link")},
+    }
+
+
+def _is_duplicate_pair(fa: dict[str, Any], fb: dict[str, Any], conservative: bool = False) -> tuple[bool, float]:
+    if fa["ord"] and fb["ord"] and abs(fa["ord"] - fb["ord"]) > 3:
+        return False, 0.0
+    if fa["nt"] and fa["nt"] == fb["nt"]:
+        return True, 1.0
+
+    ta, tb = fa["tt"], fb["tt"]
+    common_t = len(ta & tb)
+    t_dice = _dice(fa["tb"], fb["tb"])
+    t_jac = (common_t / len(ta | tb)) if (ta | tb) else 0.0
+    t_ov = _overlap_coeff(ta, tb)
+
+    sa, sb = fa["st"], fb["st"]
+    s_jac = (len(sa & sb) / len(sa | sb)) if (sa | sb) else 0.0
+    shared_link = bool(fa["links"] & fb["links"])
+    same_l1 = fa["l1"] == fb["l1"]
+
+    if conservative:
+        if t_dice >= 0.68 and common_t >= 2:
+            return True, t_dice
+        if t_jac >= 0.58 and common_t >= 3:
+            return True, t_jac
+        return False, 0.0
+
+    if t_dice >= 0.50 and common_t >= 2:
+        return True, t_dice
+    if same_l1 and t_dice >= 0.45 and common_t >= 2 and s_jac >= 0.18:
+        return True, t_dice
+    if t_jac >= 0.42 and common_t >= 2:
+        return True, t_jac
+    if t_ov >= 0.65 and common_t >= 2 and (t_dice >= 0.36 or s_jac >= 0.24):
+        return True, (t_ov + max(t_dice, s_jac)) / 2.0
+    if s_jac >= 0.35 and (t_dice >= 0.30 or common_t >= 2):
+        return True, s_jac
+    if shared_link and (t_dice >= 0.30 or s_jac >= 0.24):
+        return True, 0.85
+    return False, 0.0
+
+
+def _merge_item_into(survivor: dict[str, Any], dup: dict[str, Any]) -> None:
+    """중복 항목(dup)의 출처·불릿·태그·자산·메타 정보를 대표 항목(survivor)에 병합합니다."""
+    # 1) 출처 병합 (중복 방 제거)
+    seen_rooms = {
+        (str(s.get("room_id") or ""), str(s.get("room_name") or ""))
+        for s in (survivor.get("sources") or [])
+        if isinstance(s, dict)
+    }
+    for s in dup.get("sources") or []:
+        if not isinstance(s, dict):
+            continue
+        key = (str(s.get("room_id") or ""), str(s.get("room_name") or ""))
+        if key not in seen_rooms:
+            survivor.setdefault("sources", []).append(s)
+            seen_rooms.add(key)
+
+    # 2) 불릿 병합 (내용 중복 불릿 제외, 최대 7개)
+    existing_bullets = list(survivor.get("bullets") or [])
+    existing_b_toks = [_content_tokens(b) for b in existing_bullets]
+    for b in dup.get("bullets") or []:
+        if len(existing_bullets) >= 7:
+            break
+        bt = _content_tokens(b)
+        if any(_dice(bt, ebt) >= 0.55 for ebt in existing_b_toks if ebt):
+            continue
+        existing_bullets.append(b)
+        existing_b_toks.append(bt)
+    survivor["bullets"] = existing_bullets
+
+    # 3) 태그·자산 병합
+    survivor["assets"] = list(dict.fromkeys((survivor.get("assets") or []) + (dup.get("assets") or [])))
+    survivor["tags"] = list(dict.fromkeys((survivor.get("tags") or []) + (dup.get("tags") or [])))[:8]
+
+    # 4) 더 높은 티어·중요도·최신 날짜·Delta/Media 플래그 유지
+    if TIER_PRIORITY.get(dup.get("tier", "tier3"), 3) < TIER_PRIORITY.get(survivor.get("tier", "tier3"), 3):
+        survivor["tier"] = dup["tier"]
+    if IMPORTANCE_PRIORITY.get(dup.get("importance", "medium"), 1) < IMPORTANCE_PRIORITY.get(survivor.get("importance", "medium"), 1):
+        survivor["importance"] = dup["importance"]
+    if (dup.get("date") or "") > (survivor.get("date") or ""):
+        survivor["date"] = dup["date"]
+    if dup.get("is_new"):
+        survivor["is_new"] = True
+    if dup.get("has_media"):
+        survivor["has_media"] = True
+    if dup.get("is_delta"):
+        survivor["is_delta"] = True
+        if not survivor.get("delta_note") and dup.get("delta_note"):
+            survivor["delta_note"] = dup["delta_note"]
+    if survivor.get("stance", "neutral") == "neutral" and dup.get("stance", "neutral") != "neutral":
+        survivor["stance"] = dup["stance"]
+
+
+def deduplicate_records(
+    records: list[dict[str, Any]],
+    conservative: bool = False,
+) -> tuple[list[dict[str, Any]], int]:
+    """
+    레코드 리스트(각 원소는 {'l1_id', 'l1_label', 'l2_id', 'l2_label', 'item'})에서
+    중복을 탐지해 우선순위가 높은 대표 항목으로 병합합니다.
+    """
+    ranked = sorted(
+        records,
+        key=lambda r: (
+            TIER_PRIORITY.get(r["item"].get("tier", "tier3"), 3),
+            0 if r["item"].get("has_media") else 1,
+            -len(r["item"].get("sources") or []),
+            -len(r["item"].get("bullets") or []),
+            -len(r["item"].get("summary") or ""),
+            -(_parse_ordinal(r["item"].get("date", "")) or 0),
+        ),
+    )
+
+    kept_recs: list[dict[str, Any]] = []
+    kept_feats: list[dict[str, Any]] = []
+    merged_count = 0
+
+    for rec in ranked:
+        feat = _featurize_item(rec["item"], rec["l1_id"])
+        best_idx = None
+        best_score = 0.0
+        for idx, kf in enumerate(kept_feats):
+            is_dup, sc = _is_duplicate_pair(kf, feat, conservative=conservative)
+            if is_dup and sc > best_score:
+                best_score = sc
+                best_idx = idx
+
+        if best_idx is not None:
+            _merge_item_into(kept_recs[best_idx]["item"], rec["item"])
+            # 병합 후 새 링크/정보 반영
+            kept_feats[best_idx]["links"] |= feat["links"]
+            merged_count += 1
+        else:
+            kept_recs.append(rec)
+            kept_feats.append(feat)
+
+    return kept_recs, merged_count
 
 
 def match_watchlist_assets(text: str, watchlist: dict[str, Any]) -> list[str]:
@@ -121,28 +435,42 @@ def infer_tier_from_sources(
     return best
 
 
-def extract_taxonomy_summary(tree: list[dict[str, Any]], seed_categories: list[dict[str, Any]]) -> str:
+def extract_taxonomy_summary(seed_categories: list[dict[str, Any]]) -> str:
     lines: list[str] = []
-    seen_l1: set[str] = set()
-
     for seed in seed_categories:
         sid = seed["id"]
         if sid == RNR_L1_ID:
             continue
-        seen_l1.add(sid)
-        existing_node = next((n for n in tree if n["id"] == sid), None)
-        children = [f"{c['label']}({c['id']})" for c in (existing_node or {}).get("children", [])][:12]
-        child_txt = ", ".join(children) if children else seed.get("description", "")
-        lines.append(f"- {seed['label']} ({sid}): {child_txt}")
-
-    for node in tree:
-        l1_id = node["id"]
-        if l1_id == RNR_L1_ID or l1_id in seen_l1:
-            continue
-        children_labels = [f"{c['label']}({c['id']})" for c in node.get("children", [])][:10]
-        lines.append(f"- {node['label']} ({l1_id}): {', '.join(children_labels)}")
-
+        l2_choices = [lbl for _, _, lbl in CANONICAL_L2_RULES.get(sid, [])]
+        def_lbl = CANONICAL_L2_DEFAULTS.get(sid, ("", ""))[1]
+        if def_lbl and def_lbl not in l2_choices:
+            l2_choices.append(def_lbl)
+        lines.append(f"- {seed['label']} ({sid}): {', '.join(l2_choices)}")
     return "\n".join(lines)
+
+
+def extract_recent_titles_hint(existing_tree: list[dict[str, Any]], max_titles: int = 55) -> str:
+    cutoff = (datetime.now(KST) - timedelta(days=3)).strftime("%Y-%m-%d")
+    titles: list[tuple[str, str]] = []
+    for l1 in existing_tree:
+        if l1.get("id") == RNR_L1_ID:
+            continue
+        for l2 in l1.get("children", []):
+            for it in l2.get("items", []):
+                d = str(it.get("date") or "")
+                if d >= cutoff and it.get("title"):
+                    titles.append((d, str(it["title"]).strip()))
+    titles.sort(reverse=True)
+    seen: set[str] = set()
+    out: list[str] = []
+    for d, t in titles:
+        if t in seen:
+            continue
+        seen.add(t)
+        out.append(f"- [{d}] {t}")
+        if len(out) >= max_titles:
+            break
+    return "\n".join(out)
 
 
 def build_batches(rooms: list[dict[str, Any]], max_chars: int = MAX_BATCH_CHARS) -> list[list[dict[str, Any]]]:
@@ -236,44 +564,47 @@ def call_gemini_extract(
     watchlist_hint: str,
     batch_text: str,
     tier_mode: str = "tier2",
+    recent_titles_hint: str = "",
 ) -> list[dict[str, Any]]:
     if tier_mode == "tier1":
         role_note = (
             "이 배치는 **Tier 1 핵심 채권·금리·FX·매크로 애널리스트 방**의 메시지(PDF 리포트·차트 분석 포함)입니다. "
-            "하우스별 뷰, 금리/환율 타겟 레인지, 커브 방향, 국채 수급, 정책 경로 판단을 **누락 없이 정밀하게** 추출하세요."
+            "하우스별 뷰, 금리/환율 타겟 레인지, 커브 방향, 국채 수급, 정책 경로 판단을 **정밀하게** 추출하세요."
         )
     elif tier_mode == "tier3":
         role_note = (
             "이 배치는 **Tier 3 일반 시황/주식 방** 중 매크로·금리·FX 키워드가 감지된 메시지입니다. "
-            "거시·금리·환율·리스크 심리에 유의미한 핵심 이슈만 간결하게 압축 선별하세요."
+            "이미 알려진 뉴스의 단순 반복 전달은 제외하고, 새로운 수치·특이 수급·중요 시장 반응만 간결하게 압축하세요."
         )
     else:
         role_note = (
-            "이 배치는 **Tier 2 글로벌 매크로·외신·투자전략 방**입니다. 금리·FX·중앙은행·거시지표·크로스에셋 관점의 가치 있는 인사이트를 빠짐없이 정리하세요."
+            "이 배치는 **Tier 2 글로벌 매크로·외신·투자전략 방**입니다. 금리·FX·중앙은행·거시지표·크로스에셋 관점의 가치 있는 인사이트를 정리하세요."
         )
+
+    dedup_block = (
+        f"\n[이미 등록된 최근 3일 이슈 — 중복 생성 방지]\n"
+        f"아래 목록과 사실상 같은 뉴스의 단순 재인용은 새 항목으로 만들지 마세요. "
+        f"(단, 기존과 다른 새로운 수치·하우스 타겟 콜·반대 시각이 있을 때만 추출)\n{recent_titles_hint}\n"
+        if recent_titles_hint
+        else ""
+    )
 
     prompt = f"""당신은 매크로 · 금리(채권) · FX(외환) 전문 FICC 리서치 애널리스트입니다.
 {role_note}
 
 [공통 규칙]
 1. 단순 인사, 잡담, 광고, 중복 스팸은 제외하세요.
-2. 여러 방에서 **같은 이슈**를 다뤘다면 하나로 통합하고 `sources` 배열에 모든 출처 방을 기록하세요.
-3. 반드시 아래 [기존 트리 분류]의 `l1_id`를 사용하세요 (`central-bank`, `rates`, `fx`, `macro`, `cross-asset`, `equity-sector`).
+2. **배치 안에서 여러 방이 같은 사건/지표를 언급했다면 반드시 1개 항목으로 통합**하고 `sources` 배열에 출처 방을 모두 넣으세요.
+3. 반드시 아래 [표준 트리 분류]의 `l1_id`와 `l2_label`을 그대로 사용하세요. 새로운 중분류를 임의로 만들지 마세요.
 4. FICC 방향성(`stance`)을 정확히 태깅하세요:
-   - `"dovish_rates_down"`: 비둘기파 / 금리 하락 / 채권 강세(롱 듀레이션)
-   - `"hawkish_rates_up"`: 매파 / 금리 상승 / 채권 약세(숏 듀레이션)
-   - `"steepener"`: 장단기 금리차 확대 / 커브 스티프닝
-   - `"flattener"`: 장단기 금리차 축소 / 커브 플래트닝
-   - `"usd_bull"`: 달러 강세 / USD·KRW 상승(원화 약세) / USD·JPY 상승
-   - `"usd_bear"`: 달러 약세 / USD·KRW 하락(원화 강세) / USD·JPY 하락
-   - `"neutral"`: 중립 / 방향성 없음 / 단순 팩트
+   - `"dovish_rates_down"`, `"hawkish_rates_up"`, `"steepener"`, `"flattener"`, `"usd_bull"`, `"usd_bear"`, `"neutral"`
 5. `assets`에는 관련된 Watchlist ID를 모두 넣으세요: [{watchlist_hint}]
-6. `is_delta`: 기존 컨센서스나 하우스 뷰 대비 **새로운 팩트·가이던스 수정·타겟 변경·분위기 반전**이 있으면 `true`로 표시하고 `delta_note`에 한 줄로 변화점을 적으세요.
+6. `is_delta`: 기존 컨센서스 대비 **새로운 팩트·가이던스 수정·타겟 변경·분위기 반전**이 있으면 `true`, `delta_note`에 한 줄 기재.
 7. `[PDF 리포트 분석]` 또는 `[첨부 차트/이미지 분석]`이 포함된 경우 핵심 수치·레인지·콜을 반드시 보존하세요.
 
-[기존 트리 분류]
+[표준 트리 분류]
 {taxonomy_text}
-
+{dedup_block}
 [출력 JSON 스키마]
 반드시 아래 JSON 형식만 반환하세요:
 {{
@@ -282,7 +613,7 @@ def call_gemini_extract(
       "l1_id": "central-bank | rates | fx | macro | cross-asset | equity-sector",
       "l1_label": "L1 대분류 한글명",
       "l2_id": "영문/한글 슬러그",
-      "l2_label": "L2 중분류 한글명",
+      "l2_label": "표준 L2 중분류명",
       "title": "핵심 제목 (38자 내외)",
       "summary": "2~3문장 핵심 요약",
       "bullets": ["핵심 수치/논거/시사점 1", "핵심 수치/논거/시사점 2"],
@@ -527,8 +858,7 @@ Tier 0(R&R)과 Tier 1 핵심 채권·매크로 채널을 최우선으로 반영�
     except Exception as exc:
         print(f"[경고] Daily Brief 생성 실패 (자동 폴백 사용): {exc}", flush=True)
 
-    priority = {"high": 0, "medium": 1, "low": 2}
-    ranked = sorted(new_items, key=lambda x: priority.get(x.get("importance", "medium"), 1))
+    ranked = sorted(new_items, key=lambda x: IMPORTANCE_PRIORITY.get(x.get("importance", "medium"), 1))
     return [f"[{x.get('l2_label', '일반')}] {x.get('title', '')}" for x in ranked[:4] if x.get("title")]
 
 
@@ -645,13 +975,6 @@ def build_rnr_l1_node(
 ) -> tuple[dict[str, Any], int]:
     now_iso = datetime.now(KST).isoformat()
     l1_label = format_rnr_l1_label(rnr_room["name"])
-    l1_node: dict[str, Any] = {
-        "id": RNR_L1_ID,
-        "label": l1_label,
-        "children": [],
-    }
-    seen_ids: set[str] = set()
-    new_count = 0
 
     default_src = {
         "room_id": rnr_room["id"],
@@ -662,6 +985,8 @@ def build_rnr_l1_node(
         "link": None,
     }
 
+    rnr_records: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
     for raw in rnr_raw_items:
         l2_label = str(raw.get("l2_label") or "주간 정리").strip()
         l2_id = slugify(str(raw.get("l2_id") or f"rnr-{l2_label}"))
@@ -679,20 +1004,33 @@ def build_rnr_l1_node(
         if not item_obj or item_obj["id"] in seen_ids:
             continue
         seen_ids.add(item_obj["id"])
+        item_obj["is_new"] = item_obj["id"] not in prev_rnr_item_ids
+        rnr_records.append(
+            {
+                "l1_id": RNR_L1_ID,
+                "l1_label": l1_label,
+                "l2_id": l2_id,
+                "l2_label": l2_label,
+                "item": item_obj,
+            }
+        )
 
-        is_new = item_obj["id"] not in prev_rnr_item_ids
-        item_obj["is_new"] = is_new
-        if is_new:
+    # R&R 내부 보수적 중복 제거 (R&R 내용 누락 방지)
+    deduped_rnr, _ = deduplicate_records(rnr_records, conservative=True)
+
+    l1_node: dict[str, Any] = {"id": RNR_L1_ID, "label": l1_label, "children": []}
+    new_count = 0
+    for rec in deduped_rnr:
+        item_obj = rec["item"]
+        if item_obj.get("is_new"):
             new_count += 1
-
         l2_node = next(
-            (c for c in l1_node["children"] if c["id"] == l2_id or c["label"] == l2_label),
+            (c for c in l1_node["children"] if c["id"] == rec["l2_id"] or c["label"] == rec["l2_label"]),
             None,
         )
         if l2_node is None:
-            l2_node = {"id": l2_id, "label": l2_label, "items": []}
+            l2_node = {"id": rec["l2_id"], "label": rec["l2_label"], "items": []}
             l1_node["children"].append(l2_node)
-
         l2_node["items"].append(item_obj)
 
     for l2 in l1_node["children"]:
@@ -712,26 +1050,22 @@ def merge_items_into_tree(
     rnr_node: dict[str, Any] | None = None,
     rnr_room_id: str | None = None,
 ) -> tuple[list[dict[str, Any]], int, list[dict[str, Any]]]:
-    l1_map: dict[str, dict[str, Any]] = {}
-    existing_item_ids: set[str] = set()
     seed_label_map = {s["id"]: s["label"] for s in seed_categories}
+    general_records: list[dict[str, Any]] = []
+    preserved_rnr_node: dict[str, Any] | None = None
+    existing_item_ids: set[str] = set()
 
+    # 1) 기존 트리 항목을 표준 L1/L2로 정규화하며 수집
     for l1 in existing_tree:
-        if rnr_node is not None and l1["id"] == RNR_L1_ID:
+        if l1["id"] == RNR_L1_ID:
+            if rnr_node is None:
+                preserved_rnr_node = l1
+                for l2 in preserved_rnr_node.get("children", []):
+                    for it in l2.get("items", []):
+                        it["is_new"] = False
             continue
 
-        target_l1_id = l1["id"]
-        target_l1_label = seed_label_map.get(target_l1_id, l1["label"])
-        if target_l1_id in LEGACY_L1_REMAP and target_l1_id not in seed_label_map:
-            target_l1_id, target_l1_label = LEGACY_L1_REMAP[target_l1_id]
-
-        l1_bucket = l1_map.setdefault(
-            target_l1_id,
-            {"id": target_l1_id, "label": target_l1_label, "children": []},
-        )
-
         for l2 in l1.get("children", []):
-            items_copy = []
             for item in l2.get("items", []):
                 if rnr_node is not None and rnr_room_id:
                     srcs = item.get("sources") or []
@@ -756,41 +1090,36 @@ def merge_items_into_tree(
                 item_copy.setdefault("stance", "neutral")
                 item_copy.setdefault("is_delta", False)
                 item_copy.setdefault("delta_note", "")
-                items_copy.append(item_copy)
+
+                c_l1_id, c_l1_lbl, c_l2_id, c_l2_lbl = canonicalize_l1_l2(
+                    l1["id"], l2["label"], item_copy.get("title", ""), seed_label_map
+                )
+                general_records.append(
+                    {
+                        "l1_id": c_l1_id,
+                        "l1_label": c_l1_lbl,
+                        "l2_id": c_l2_id,
+                        "l2_label": c_l2_lbl,
+                        "item": item_copy,
+                    }
+                )
                 existing_item_ids.add(item_copy["id"])
 
-            if items_copy:
-                existing_l2 = next(
-                    (c for c in l1_bucket["children"] if c["id"] == l2["id"] or c["label"] == l2["label"]),
-                    None,
-                )
-                if existing_l2 is None:
-                    l1_bucket["children"].append(
-                        {"id": l2["id"], "label": l2["label"], "items": items_copy}
-                    )
-                else:
-                    existing_l2["items"].extend(items_copy)
-
-    l1_map = {k: v for k, v in l1_map.items() if v["children"]}
-
-    added_count = 0
-    added_records: list[dict[str, Any]] = []
+    # 2) 신규 추출 항목 정규화 및 추가
     now_iso = datetime.now(KST).isoformat()
+    added_records: list[dict[str, Any]] = []
 
     for raw in new_items:
-        l1_id = slugify(str(raw.get("l1_id") or "equity-sector"))
-        if l1_id == RNR_L1_ID:
-            l1_id = "macro"
-        if l1_id in LEGACY_L1_REMAP and l1_id not in seed_label_map:
-            l1_id, _ = LEGACY_L1_REMAP[l1_id]
-        l1_label = seed_label_map.get(l1_id) or str(raw.get("l1_label") or "기업·섹터·기타").strip()
-        l2_label = str(raw.get("l2_label") or "일반").strip()
-        l2_id = slugify(str(raw.get("l2_id") or f"{l1_id}-{l2_label}"))
-
+        raw_l1_id = slugify(str(raw.get("l1_id") or "equity-sector"))
+        if raw_l1_id == RNR_L1_ID:
+            raw_l1_id = "macro"
+        c_l1_id, c_l1_lbl, c_l2_id, c_l2_lbl = canonicalize_l1_l2(
+            raw_l1_id, str(raw.get("l2_label") or ""), str(raw.get("title") or ""), seed_label_map
+        )
         item_obj = _normalize_item_fields(
             raw=raw,
-            l1_id=l1_id,
-            l2_id=l2_id,
+            l1_id=c_l1_id,
+            l2_id=c_l2_id,
             now_iso=now_iso,
             room_tier_map=room_tier_map,
             config=config,
@@ -798,26 +1127,57 @@ def merge_items_into_tree(
         )
         if not item_obj or item_obj["id"] in existing_item_ids:
             continue
-
-        l1_node = l1_map.setdefault(l1_id, {"id": l1_id, "label": l1_label, "children": []})
-        l2_node = next((c for c in l1_node["children"] if c["id"] == l2_id or c["label"] == l2_label), None)
-        if l2_node is None:
-            l2_node = {"id": l2_id, "label": l2_label, "items": []}
-            l1_node["children"].append(l2_node)
-
-        l2_node["items"].append(item_obj)
         existing_item_ids.add(item_obj["id"])
-        added_count += 1
-        added_records.append({**item_obj, "l1_id": l1_id, "l1_label": l1_label, "l2_label": l2_label})
+        general_records.append(
+            {
+                "l1_id": c_l1_id,
+                "l1_label": c_l1_lbl,
+                "l2_id": c_l2_id,
+                "l2_label": c_l2_lbl,
+                "item": item_obj,
+            }
+        )
+        added_records.append({**item_obj, "l1_id": c_l1_id, "l1_label": c_l1_lbl, "l2_label": c_l2_lbl})
 
-    if rnr_node is not None and rnr_node.get("children"):
-        l1_map[RNR_L1_ID] = rnr_node
-        for l2 in rnr_node["children"]:
-            for it in l2["items"]:
-                if it.get("is_new"):
-                    added_records.append(
-                        {**it, "l1_id": RNR_L1_ID, "l1_label": rnr_node["label"], "l2_label": l2["label"]}
-                    )
+    # 3) 전체 일반 항목(기존+신규) 통합 중복 제거 & 다중 출처 병합
+    before_cnt = len(general_records)
+    deduped_general, merged_dups = deduplicate_records(general_records, conservative=False)
+    if merged_dups > 0:
+        print(
+            f"[중복 정리] 일반 항목 {before_cnt}건 -> {len(deduped_general)}건 (중복 {merged_dups}건 출처·불릿 통합)",
+            flush=True,
+        )
+
+    # 4) 트리 재조립
+    l1_map: dict[str, dict[str, Any]] = {}
+    new_general_count = 0
+    for rec in deduped_general:
+        item_obj = rec["item"]
+        if item_obj.get("is_new"):
+            new_general_count += 1
+        l1_node = l1_map.setdefault(
+            rec["l1_id"],
+            {"id": rec["l1_id"], "label": rec["l1_label"], "children": []},
+        )
+        l2_node = next(
+            (c for c in l1_node["children"] if c["id"] == rec["l2_id"] or c["label"] == rec["l2_label"]),
+            None,
+        )
+        if l2_node is None:
+            l2_node = {"id": rec["l2_id"], "label": rec["l2_label"], "items": []}
+            l1_node["children"].append(l2_node)
+        l2_node["items"].append(item_obj)
+
+    active_rnr = rnr_node if (rnr_node is not None and rnr_node.get("children")) else preserved_rnr_node
+    if active_rnr is not None and active_rnr.get("children"):
+        l1_map[RNR_L1_ID] = active_rnr
+        if rnr_node is not None:
+            for l2 in rnr_node["children"]:
+                for it in l2["items"]:
+                    if it.get("is_new"):
+                        added_records.append(
+                            {**it, "l1_id": RNR_L1_ID, "l1_label": rnr_node["label"], "l2_label": l2["label"]}
+                        )
 
     seed_order = {RNR_L1_ID: -1}
     for idx, s in enumerate(seed_categories):
@@ -834,13 +1194,14 @@ def merge_items_into_tree(
                 key=lambda x: (
                     x.get("date", ""),
                     -TIER_PRIORITY.get(x.get("tier", "tier3"), 3),
+                    len(x.get("sources") or []),
                     x.get("added_at", ""),
                 ),
                 reverse=True,
             )
         l1["children"].sort(key=lambda c: len(c["items"]), reverse=True)
 
-    return merged_tree, added_count, added_records
+    return merged_tree, new_general_count, added_records
 
 
 def rebuild_rooms_index_and_stats(
@@ -948,7 +1309,7 @@ def build_updated_intel(
     room_tier_map = {d["id"]: d.get("tier", "tier3") for d in scanned_dialogs}
 
     if not rooms_with_msgs and not rnr_has_msgs:
-        print("[정보] 새로 분석할 메시지가 없습니다. 기존 트리 분류와 메타데이터만 갱신합니다.", flush=True)
+        print("[정보] 신규 메시지는 없지만 기존 트리 중복 정리 및 L2 표준화를 수행합니다.", flush=True)
         migrated_tree, _, _ = merge_items_into_tree(
             existing_tree=existing_tree,
             new_items=[],
@@ -971,7 +1332,8 @@ def build_updated_intel(
 
     client = genai.Client(api_key=api_key)
     extracted_items: list[dict[str, Any]] = []
-    taxonomy_text = extract_taxonomy_summary(existing_tree, seed_categories)
+    taxonomy_text = extract_taxonomy_summary(seed_categories)
+    recent_titles_hint = extract_recent_titles_hint(existing_tree)
 
     for tier_key, batch_limit, use_model in (
         ("tier1", TIER1_BATCH_CHARS, deep_model),
@@ -996,8 +1358,14 @@ def build_updated_intel(
                 watchlist_hint=watchlist_hint,
                 batch_text=batch_text,
                 tier_mode=tier_key,
+                recent_titles_hint=recent_titles_hint,
             )
             extracted_items.extend(items)
+            # 이번 실행 내 선행 티어에서 추출된 제목도 후속 배치 중복 방지 힌트에 추가
+            for it in items[:15]:
+                t = str(it.get("title") or "").strip()
+                if t and t not in recent_titles_hint:
+                    recent_titles_hint = f"- [{it.get('date', '')}] {t}\n" + recent_titles_hint
             time.sleep(BATCH_PACE_SEC)
 
     rnr_node: dict[str, Any] | None = None
