@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T07:25:29.084456+09:00",
+  "generated_at": "2026-12-15T08:31:46.831828+09:00",
   "window_days": 7,
   "watchlist": [
     {
@@ -218,26 +218,34 @@
       "label": "Fed · BOK · BOJ",
       "group": "Policy",
       "axis": "policy",
-      "item_count_7d": 243,
+      "item_count_7d": 149,
       "prev_count_7d": 2,
-      "unique_rooms": 107,
+      "unique_rooms": 116,
       "tier1_rooms": [
-        "HS아카데미 대표 이효석",
-        "KB 채권 - 임재균&박문현&이정욱🙂",
-        "LS증권 리서치센터 매크로",
-        "Macro History Archive",
-        "NH 리서치[투자전략]",
-        "[DAOL퀀트 김경훈] 탑다운 전략"
+        "(ㅇㅇ은행 등) 주요자료",
+        "AWAKE - 마켓 브리핑",
+        "BacurasHouse",
+        "FOMO 4가투",
+        "Fact and Truth",
+        "Fed Rate Cuts | CPI PPI FOMC"
       ],
-      "weighted_score": 383,
+      "weighted_score": 256,
       "stance_counts": {
-        "dovish_rates_down": 30,
-        "usd_bull": 33,
-        "hawkish_rates_up": 87,
-        "flattener": 11,
+        "dovish_rates_down": 25,
+        "hawkish_rates_up": 40,
+        "usd_bull": 24,
+        "flattener": 10,
         "usd_bear": 2
       },
       "top_items": [
+        {
+          "id": "it-20261214-a046b7284e",
+          "title": "4분기 일본 단칸(Tankan) 결과 분석 및 BOJ 시사점",
+          "date": "2026-12-14",
+          "tier": "tier0",
+          "stance": "dovish_rates_down",
+          "room": "리앤리 12월 3주차 (26년)"
+        },
         {
           "id": "it-20261214-3dfccfb103",
           "title": "2026년 12월 3주차 주요 경제 지표 및 중앙은행 회의 일정",
@@ -247,28 +255,20 @@
           "room": "리앤리 12월 3주차 (26년)"
         },
         {
-          "id": "it-20261214-177fc4b089",
-          "title": "26년 4분기 일본 단칸(Tankan) 결과 분석 및 BOJ 시사점",
-          "date": "2026-12-14",
-          "tier": "tier0",
-          "stance": "dovish_rates_down",
-          "room": "리앤리 12월 3주차 (26년)"
-        },
-        {
-          "id": "it-20261214-e3d36dcdc7",
-          "title": "ING: 연준 매파적 기조 속 G10 통화 및 경기민감 통화 취약",
-          "date": "2026-12-14",
-          "tier": "tier2",
-          "stance": "usd_bull",
-          "room": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)"
-        },
-        {
-          "id": "it-20261214-68f6ff3045",
-          "title": "연준 내부 매파적 목소리 및 지급준비금 국채 매입",
-          "date": "2026-12-14",
-          "tier": "tier2",
+          "id": "it-20261215-9b4c5171d0",
+          "title": "무살렘 연은 총재: 내년 봄까지 추가 인상 필요",
+          "date": "2026-12-15",
+          "tier": "tier1",
           "stance": "hawkish_rates_up",
-          "room": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)"
+          "room": "미래에셋증권 채권/경제"
+        },
+        {
+          "id": "it-20261215-ee70fc1a03",
+          "title": "연준 1월 추가 금리 인상 확률 80% 급등",
+          "date": "2026-12-15",
+          "tier": "tier3",
+          "stance": "hawkish_rates_up",
+          "room": "Walter Bloomberg"
         }
       ]
     },
@@ -277,57 +277,57 @@
       "label": "UST 10Y",
       "group": "Rates",
       "axis": "rates",
-      "item_count_7d": 194,
-      "prev_count_7d": 6,
-      "unique_rooms": 94,
+      "item_count_7d": 114,
+      "prev_count_7d": 5,
+      "unique_rooms": 109,
       "tier1_rooms": [
-        "KB 채권 - 임재균&박문현&이정욱🙂",
-        "LS증권 리서치센터 매크로",
-        "NH 리서치[투자전략]",
-        "[미래에셋증권 채권/경제] 민지희, 정형기",
-        "[신한 리서치본부] 매크로",
-        "[하나증권 해외채권] 허성우"
+        "(ㅇㅇ은행 등) 주요자료",
+        "AWAKE - 마켓 브리핑",
+        "BacurasHouse",
+        "FOMO 4가투",
+        "Fact and Truth",
+        "Fed Rate Cuts | CPI PPI FOMC"
       ],
-      "weighted_score": 315,
+      "weighted_score": 215,
       "stance_counts": {
-        "hawkish_rates_up": 84,
-        "dovish_rates_down": 34,
+        "hawkish_rates_up": 36,
+        "dovish_rates_down": 28,
         "flattener": 11,
         "usd_bull": 8,
         "usd_bear": 3
       },
       "top_items": [
         {
-          "id": "it-20261214-68f6ff3045",
-          "title": "연준 내부 매파적 목소리 및 지급준비금 국채 매입",
-          "date": "2026-12-14",
-          "tier": "tier2",
+          "id": "it-20261215-9b4c5171d0",
+          "title": "무살렘 연은 총재: 내년 봄까지 추가 인상 필요",
+          "date": "2026-12-15",
+          "tier": "tier1",
           "stance": "hawkish_rates_up",
-          "room": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)"
+          "room": "미래에셋증권 채권/경제"
         },
         {
-          "id": "it-20261214-67fc10799b",
-          "title": "시타델 시큐리티의 연준 통화정책 및 금리 경로 전망",
-          "date": "2026-12-14",
+          "id": "it-20261215-ee70fc1a03",
+          "title": "연준 1월 추가 금리 인상 확률 80% 급등",
+          "date": "2026-12-15",
           "tier": "tier3",
           "stance": "hawkish_rates_up",
-          "room": "호그니엘"
+          "room": "Walter Bloomberg"
         },
         {
-          "id": "it-20261213-ffc3ee4392",
-          "title": "연준 월러 이사, 트럼프 금리인하 이메일 '무시 후 삭제'",
-          "date": "2026-12-13",
-          "tier": "tier2",
-          "stance": "neutral",
-          "room": "회색인간의 매크로 + 투자"
-        },
-        {
-          "id": "it-20261212-f3ccb79660",
-          "title": "연준 위원들 매파적 발언 지속…추가 인상 시사",
-          "date": "2026-12-12",
-          "tier": "tier2",
+          "id": "it-20261212-32491be331",
+          "title": "연준 주요 인사들의 매파적 발언과 추가 인상 시사",
+          "date": "2026-12-14",
+          "tier": "tier1",
           "stance": "hawkish_rates_up",
-          "room": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)"
+          "room": "KB 채권 - 임재균&박문현&이정욱🙂"
+        },
+        {
+          "id": "it-20261214-73dcacaf7e",
+          "title": "카시카리 총재: AI 거품 징후 부재 및 인플레이션 점검",
+          "date": "2026-12-14",
+          "tier": "tier1",
+          "stance": "neutral",
+          "room": "KB 채권 - 임재균&박문현&이정욱🙂"
         }
       ]
     },
@@ -336,25 +336,33 @@
       "label": "CPI · PCE · 고용",
       "group": "Macro",
       "axis": "macro",
-      "item_count_7d": 153,
-      "prev_count_7d": 3,
-      "unique_rooms": 81,
+      "item_count_7d": 77,
+      "prev_count_7d": 2,
+      "unique_rooms": 87,
       "tier1_rooms": [
-        "KB 채권 - 임재균&박문현&이정욱🙂",
-        "LS증권 리서치센터 매크로",
-        "Macro History Archive",
-        "NH 리서치[투자전략]",
-        "[DAOL퀀트 김경훈] 탑다운 전략",
-        "[미래에셋증권 시황] 김석환, 김주연"
+        "(ㅇㅇ은행 등) 주요자료",
+        "BacurasHouse",
+        "FOMO 4가투",
+        "Fact and Truth",
+        "Fed Rate Cuts | CPI PPI FOMC",
+        "GIVME INVEST🤑"
       ],
-      "weighted_score": 261,
+      "weighted_score": 151,
       "stance_counts": {
-        "dovish_rates_down": 23,
-        "hawkish_rates_up": 58,
-        "flattener": 5,
-        "usd_bull": 9
+        "dovish_rates_down": 19,
+        "hawkish_rates_up": 29,
+        "usd_bull": 6,
+        "flattener": 5
       },
       "top_items": [
+        {
+          "id": "it-20261214-a046b7284e",
+          "title": "4분기 일본 단칸(Tankan) 결과 분석 및 BOJ 시사점",
+          "date": "2026-12-14",
+          "tier": "tier0",
+          "stance": "dovish_rates_down",
+          "room": "리앤리 12월 3주차 (26년)"
+        },
         {
           "id": "it-20261214-3dfccfb103",
           "title": "2026년 12월 3주차 주요 경제 지표 및 중앙은행 회의 일정",
@@ -364,28 +372,20 @@
           "room": "리앤리 12월 3주차 (26년)"
         },
         {
-          "id": "it-20261214-177fc4b089",
-          "title": "26년 4분기 일본 단칸(Tankan) 결과 분석 및 BOJ 시사점",
-          "date": "2026-12-14",
-          "tier": "tier0",
-          "stance": "dovish_rates_down",
-          "room": "리앤리 12월 3주차 (26년)"
-        },
-        {
-          "id": "it-20261214-68f6ff3045",
-          "title": "연준 내부 매파적 목소리 및 지급준비금 국채 매입",
-          "date": "2026-12-14",
-          "tier": "tier2",
+          "id": "it-20261215-9b4c5171d0",
+          "title": "무살렘 연은 총재: 내년 봄까지 추가 인상 필요",
+          "date": "2026-12-15",
+          "tier": "tier1",
           "stance": "hawkish_rates_up",
-          "room": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)"
+          "room": "미래에셋증권 채권/경제"
         },
         {
-          "id": "it-20261214-b4cd35d753",
-          "title": "골드먼삭스, 영란은행(BOE) 금리 인상 전망 시점 앞당겨",
-          "date": "2026-12-14",
+          "id": "it-20261215-ee70fc1a03",
+          "title": "연준 1월 추가 금리 인상 확률 80% 급등",
+          "date": "2026-12-15",
           "tier": "tier3",
           "stance": "hawkish_rates_up",
-          "room": "실시간 역외 첩보망 PRO"
+          "room": "Walter Bloomberg"
         }
       ]
     },
@@ -394,57 +394,57 @@
       "label": "DXY (달러)",
       "group": "FX",
       "axis": "fx",
-      "item_count_7d": 114,
+      "item_count_7d": 79,
       "prev_count_7d": 1,
-      "unique_rooms": 65,
+      "unique_rooms": 96,
       "tier1_rooms": [
-        "KB 채권 - 임재균&박문현&이정욱🙂",
-        "LS증권 리서치센터 매크로",
-        "NH 리서치[투자전략]",
-        "[미래에셋증권 채권/경제] 민지희, 정형기",
-        "[신한 리서치본부] 매크로",
-        "[하나증권 해외채권] 허성우"
+        "(ㅇㅇ은행 등) 주요자료",
+        "AWAKE - 마켓 브리핑",
+        "BacurasHouse",
+        "FOMO 4가투",
+        "Fact and Truth",
+        "Fed Rate Cuts | CPI PPI FOMC"
       ],
-      "weighted_score": 179,
+      "weighted_score": 144,
       "stance_counts": {
-        "usd_bull": 42,
-        "hawkish_rates_up": 23,
-        "dovish_rates_down": 5,
-        "flattener": 1,
+        "hawkish_rates_up": 11,
+        "usd_bull": 33,
+        "dovish_rates_down": 4,
+        "flattener": 2,
         "usd_bear": 9
       },
       "top_items": [
         {
-          "id": "it-20261214-e3d36dcdc7",
-          "title": "ING: 연준 매파적 기조 속 G10 통화 및 경기민감 통화 취약",
-          "date": "2026-12-14",
-          "tier": "tier2",
-          "stance": "usd_bull",
-          "room": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)"
-        },
-        {
-          "id": "it-20261210-c27af660ff",
-          "title": "미 연준 12월 FOMC 25bp 인상 및 2027년 점도표 매파적 상향",
-          "date": "2026-12-10",
-          "tier": "tier3",
+          "id": "it-20261210-7070454641",
+          "title": "연준 12월 FOMC 25bp 인상 및 매파적 점도표",
+          "date": "2026-12-13",
+          "tier": "tier1",
           "stance": "hawkish_rates_up",
-          "room": "메모장"
+          "room": "[하나 매크로/자산배분] 이재만/박승진/이영주/전규연"
         },
         {
-          "id": "it-20261210-c688c57498",
-          "title": "연준, 기준금리 25bp 인상… 2027년 50bp 추가 예고",
-          "date": "2026-12-10",
-          "tier": "tier3",
+          "id": "it-20261210-5db06a245a",
+          "title": "연준 기준금리 25bp 인상 및 2027년 추가 인상 시사",
+          "date": "2026-12-13",
+          "tier": "tier1",
           "stance": "hawkish_rates_up",
           "room": "연수르 해외주식"
         },
         {
-          "id": "it-20261213-91994c01e8",
-          "title": "연준 만장일치 금리 인상 및 2027년 추가 인상 시사",
-          "date": "2026-12-13",
-          "tier": "tier3",
+          "id": "it-20261211-0490581f41",
+          "title": "12월 FOMC 연내 3회 인상 경로 및 주요국 통화정책 주간",
+          "date": "2026-12-11",
+          "tier": "tier1",
           "stance": "hawkish_rates_up",
-          "room": "실시간 역외 첩보망 PRO"
+          "room": "[미래에셋증권 채권/경제] 민지희, 정형기"
+        },
+        {
+          "id": "it-20261211-5c02b6df18",
+          "title": "미국 CPI 이후 스왑시장의 연준 금리 인상 프라이싱 상향",
+          "date": "2026-12-11",
+          "tier": "tier1",
+          "stance": "hawkish_rates_up",
+          "room": "대신증권 원자재 최진영"
         }
       ]
     },
@@ -453,32 +453,32 @@
       "label": "유동성·크레딧·스왑",
       "group": "Credit/Liq",
       "axis": "rates",
-      "item_count_7d": 111,
+      "item_count_7d": 77,
       "prev_count_7d": 3,
-      "unique_rooms": 75,
+      "unique_rooms": 87,
       "tier1_rooms": [
+        "AWAKE - 마켓 브리핑",
+        "Fact and Truth",
         "KB 채권 - 임재균&박문현&이정욱🙂",
-        "NH 리서치[투자전략]",
-        "[미래에셋증권 채권/경제] 민지희, 정형기",
-        "[하나증권 해외채권] 허성우",
-        "대신증권 원자재 최진영",
-        "리앤리 12월 3주차 (26년)"
+        "Kael Playground",
+        "MagazinE.",
+        "NH 리서치[투자전략]"
       ],
-      "weighted_score": 161,
+      "weighted_score": 130,
       "stance_counts": {
-        "dovish_rates_down": 15,
-        "hawkish_rates_up": 23,
+        "hawkish_rates_up": 17,
+        "dovish_rates_down": 9,
         "flattener": 2,
         "usd_bull": 7
       },
       "top_items": [
         {
-          "id": "it-20261214-25d0404011",
-          "title": "일본 재무성(MOF), 2년물 국채 발행 축소 검토",
-          "date": "2026-12-14",
-          "tier": "tier0",
-          "stance": "dovish_rates_down",
-          "room": "리앤리 12월 3주차 (26년)"
+          "id": "it-20261212-8dac0fbb77",
+          "title": "미 상원, 3월 19일까지 연장하는 임시예산안 가결",
+          "date": "2026-12-12",
+          "tier": "tier1",
+          "stance": "neutral",
+          "room": "KB 채권 - 임재균&박문현&이정욱🙂"
         },
         {
           "id": "it-20261214-68f6ff3045",
@@ -499,7 +499,7 @@
         {
           "id": "it-20261210-c13e8a466b",
           "title": "미 금융당국, 대형은행 자본규제 개편안 최종 확정…2028년 시행",
-          "date": "2026-12-10",
+          "date": "2026-12-11",
           "tier": "tier2",
           "stance": "neutral",
           "room": "Macro Jungle | micro lens"
@@ -511,56 +511,56 @@
       "label": "UST 2Y",
       "group": "Rates",
       "axis": "rates",
-      "item_count_7d": 96,
+      "item_count_7d": 50,
       "prev_count_7d": 1,
-      "unique_rooms": 69,
+      "unique_rooms": 80,
       "tier1_rooms": [
-        "KB 채권 - 임재균&박문현&이정욱🙂",
-        "LS증권 리서치센터 매크로",
-        "NH 리서치[투자전략]",
-        "[미래에셋증권 채권/경제] 민지희, 정형기",
-        "[신한 리서치본부] 매크로",
-        "[하나증권 해외채권] 허성우"
+        "(ㅇㅇ은행 등) 주요자료",
+        "FOMO 4가투",
+        "Fact and Truth",
+        "Fed Rate Cuts | CPI PPI FOMC",
+        "HS아카데미 대표 이효석",
+        "KB 채권 - 임재균&박문현&이정욱🙂"
       ],
-      "weighted_score": 158,
+      "weighted_score": 97,
       "stance_counts": {
-        "hawkish_rates_up": 60,
-        "dovish_rates_down": 18,
+        "hawkish_rates_up": 22,
+        "dovish_rates_down": 14,
         "flattener": 11,
         "usd_bull": 1
       },
       "top_items": [
         {
-          "id": "it-20261214-68f6ff3045",
-          "title": "연준 내부 매파적 목소리 및 지급준비금 국채 매입",
+          "id": "it-20261215-9b4c5171d0",
+          "title": "무살렘 연은 총재: 내년 봄까지 추가 인상 필요",
+          "date": "2026-12-15",
+          "tier": "tier1",
+          "stance": "hawkish_rates_up",
+          "room": "미래에셋증권 채권/경제"
+        },
+        {
+          "id": "it-20261215-ee70fc1a03",
+          "title": "연준 1월 추가 금리 인상 확률 80% 급등",
+          "date": "2026-12-15",
+          "tier": "tier3",
+          "stance": "hawkish_rates_up",
+          "room": "Walter Bloomberg"
+        },
+        {
+          "id": "it-20261212-32491be331",
+          "title": "연준 주요 인사들의 매파적 발언과 추가 인상 시사",
+          "date": "2026-12-14",
+          "tier": "tier1",
+          "stance": "hawkish_rates_up",
+          "room": "KB 채권 - 임재균&박문현&이정욱🙂"
+        },
+        {
+          "id": "it-20261212-519b977cae",
+          "title": "2027년 연준 기준금리 인상 경로 전망",
           "date": "2026-12-14",
           "tier": "tier2",
           "stance": "hawkish_rates_up",
-          "room": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)"
-        },
-        {
-          "id": "it-20261214-67fc10799b",
-          "title": "시타델 시큐리티의 연준 통화정책 및 금리 경로 전망",
-          "date": "2026-12-14",
-          "tier": "tier3",
-          "stance": "hawkish_rates_up",
-          "room": "호그니엘"
-        },
-        {
-          "id": "it-20261213-2c8f33d6ef",
-          "title": "내년 1월 FOMC 25bp 인상 확률 80% 상회",
-          "date": "2026-12-13",
-          "tier": "tier3",
-          "stance": "hawkish_rates_up",
-          "room": "[하나증권 ETF] 박승진"
-        },
-        {
-          "id": "it-20261212-f3ccb79660",
-          "title": "연준 위원들 매파적 발언 지속…추가 인상 시사",
-          "date": "2026-12-12",
-          "tier": "tier2",
-          "stance": "hawkish_rates_up",
-          "room": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)"
+          "room": "홀로서기 [주식, 경제, 매크로]"
         }
       ]
     },
@@ -569,24 +569,42 @@
       "label": "USD/KRW",
       "group": "FX",
       "axis": "fx",
-      "item_count_7d": 56,
+      "item_count_7d": 51,
       "prev_count_7d": 0,
-      "unique_rooms": 46,
+      "unique_rooms": 72,
       "tier1_rooms": [
+        "AWAKE - 마켓 브리핑",
+        "Fact and Truth",
         "KB 채권 - 임재균&박문현&이정욱🙂",
-        "[미래에셋증권 채권/경제] 민지희, 정형기",
-        "[하나증권 해외채권] 허성우",
-        "대신증권 원자재 최진영",
-        "신한 리서치본부 매크로"
+        "Kael Playground",
+        "MagazinE.",
+        "NH 리서치[투자전략]"
       ],
-      "weighted_score": 89,
+      "weighted_score": 86,
       "stance_counts": {
-        "hawkish_rates_up": 4,
-        "usd_bull": 31,
+        "hawkish_rates_up": 5,
+        "flattener": 1,
+        "usd_bull": 23,
         "usd_bear": 6,
         "dovish_rates_down": 1
       },
       "top_items": [
+        {
+          "id": "it-20261214-f8869250e5",
+          "title": "피치, 韓·美 모두 내년 상반기 두 차례 금리 인상 전망",
+          "date": "2026-12-14",
+          "tier": "tier3",
+          "stance": "hawkish_rates_up",
+          "room": "해탈투자클럽"
+        },
+        {
+          "id": "it-20261211-0490581f41",
+          "title": "12월 FOMC 연내 3회 인상 경로 및 주요국 통화정책 주간",
+          "date": "2026-12-11",
+          "tier": "tier1",
+          "stance": "hawkish_rates_up",
+          "room": "[미래에셋증권 채권/경제] 민지희, 정형기"
+        },
         {
           "id": "it-20261211-ba98cad9de",
           "title": "한은 신현송 총재 공동세미나 특별대담: 선제적 대응과 통화정책 재량",
@@ -602,22 +620,6 @@
           "tier": "tier3",
           "stance": "neutral",
           "room": "Yeezy Invest"
-        },
-        {
-          "id": "it-20261209-3fe72f0592",
-          "title": "한국은행 총재: 2% 수렴 확신 전까지 긴축 기조 유지",
-          "date": "2026-12-09",
-          "tier": "tier1",
-          "stance": "hawkish_rates_up",
-          "room": "KB 채권 - 임재균&박문현&이정욱🙂"
-        },
-        {
-          "id": "it-20261214-f8869250e5",
-          "title": "피치, 韓·美 모두 내년 상반기 두 차례 금리 인상 전망",
-          "date": "2026-12-14",
-          "tier": "tier3",
-          "stance": "hawkish_rates_up",
-          "room": "해탈투자클럽"
         }
       ]
     },
@@ -626,54 +628,56 @@
       "label": "커브·텀프리미엄",
       "group": "Rates",
       "axis": "curve",
-      "item_count_7d": 36,
-      "prev_count_7d": 4,
-      "unique_rooms": 33,
+      "item_count_7d": 34,
+      "prev_count_7d": 2,
+      "unique_rooms": 89,
       "tier1_rooms": [
-        "[미래에셋증권 채권/경제] 민지희, 정형기",
-        "[하나증권 해외채권] 허성우",
-        "대신증권 원자재 최진영",
-        "미래에셋증권 채권/경제"
+        "AWAKE - 마켓 브리핑",
+        "Fact and Truth",
+        "Fed Rate Cuts | CPI PPI FOMC",
+        "HS아카데미 대표 이효석",
+        "KB 채권 - 임재균&박문현&이정욱🙂",
+        "Kael Playground"
       ],
-      "weighted_score": 60,
+      "weighted_score": 66,
       "stance_counts": {
-        "hawkish_rates_up": 13,
-        "dovish_rates_down": 7,
+        "hawkish_rates_up": 10,
+        "dovish_rates_down": 9,
         "flattener": 13,
         "usd_bull": 1
       },
       "top_items": [
         {
-          "id": "it-20261210-89f169a30e",
-          "title": "12월 FOMC 만장일치 25bp 인상 및 매파적 점도표",
-          "date": "2026-12-10",
+          "id": "it-20261210-7070454641",
+          "title": "연준 12월 FOMC 25bp 인상 및 매파적 점도표",
+          "date": "2026-12-13",
           "tier": "tier1",
           "stance": "hawkish_rates_up",
-          "room": "[미래에셋증권 채권/경제] 민지희, 정형기"
+          "room": "[하나 매크로/자산배분] 이재만/박승진/이영주/전규연"
         },
         {
-          "id": "it-20261210-b16eaf3871",
-          "title": "12월 FOMC: 25bp 인상 및 점도표 4.6% 상향",
-          "date": "2026-12-10",
-          "tier": "tier2",
+          "id": "it-20261210-5db06a245a",
+          "title": "연준 기준금리 25bp 인상 및 2027년 추가 인상 시사",
+          "date": "2026-12-13",
+          "tier": "tier1",
           "stance": "hawkish_rates_up",
-          "room": "🗽엄브렐라(Umbrella Research) 리서치+"
+          "room": "연수르 해외주식"
         },
         {
-          "id": "it-20261210-c9562ee4df",
-          "title": "미 연준, 기준금리 25bp 인상…내년 2차례 추가 인상 시사",
-          "date": "2026-12-10",
-          "tier": "tier3",
-          "stance": "hawkish_rates_up",
-          "room": "노랑오리 재테크 텔레그램"
-        },
-        {
-          "id": "it-20261210-8907a145a5",
-          "title": "연준, 12월 FOMC서 25bp 금리인상… 2027년 추가 2회 인상 시사",
+          "id": "it-20261210-ec24a4b771",
+          "title": "미 연준 FOMC 금리 인상 기정사실화 속 점도표 및 장기금리 전망",
           "date": "2026-12-10",
           "tier": "tier3",
-          "stance": "hawkish_rates_up",
-          "room": "미국 제약-바이오 주식/약장수"
+          "stance": "neutral",
+          "room": "부의 나침반"
+        },
+        {
+          "id": "it-20261212-f034b6cfd5",
+          "title": "연준, 1개월간 지준금 관리 매입(RMP) 100억 달러 단행",
+          "date": "2026-12-12",
+          "tier": "tier3",
+          "stance": "dovish_rates_down",
+          "room": "Polaristimes"
         }
       ]
     },
@@ -682,21 +686,22 @@
       "label": "KTB (국고채)",
       "group": "Rates",
       "axis": "rates",
-      "item_count_7d": 23,
-      "prev_count_7d": 4,
-      "unique_rooms": 16,
+      "item_count_7d": 24,
+      "prev_count_7d": 1,
+      "unique_rooms": 17,
       "tier1_rooms": [
         "KB 채권 - 임재균&박문현&이정욱🙂",
+        "[미래에셋증권 시황] 김석환, 김주연",
         "[미래에셋증권 채권/경제] 민지희, 정형기",
         "[하나 매크로/자산배분] 이재만/박승진/이영주/전규연",
         "대신증권 원자재 최진영",
         "미래에셋증권 채권/경제"
       ],
-      "weighted_score": 53,
+      "weighted_score": 57,
       "stance_counts": {
         "hawkish_rates_up": 2,
         "flattener": 3,
-        "dovish_rates_down": 2,
+        "dovish_rates_down": 3,
         "steepener": 1,
         "usd_bull": 2
       },
@@ -740,15 +745,15 @@
       "label": "EUR · CNH",
       "group": "FX",
       "axis": "fx",
-      "item_count_7d": 24,
+      "item_count_7d": 25,
       "prev_count_7d": 0,
-      "unique_rooms": 11,
+      "unique_rooms": 13,
       "tier1_rooms": [
         "대신증권 원자재 최진영",
         "신한 리서치본부 매크로",
         "하나 매크로/자산배분"
       ],
-      "weighted_score": 50,
+      "weighted_score": 52,
       "stance_counts": {
         "usd_bull": 7,
         "dovish_rates_down": 2,
@@ -794,25 +799,26 @@
       "label": "USD/JPY (엔화)",
       "group": "FX",
       "axis": "fx",
-      "item_count_7d": 28,
+      "item_count_7d": 24,
       "prev_count_7d": 0,
-      "unique_rooms": 22,
+      "unique_rooms": 25,
       "tier1_rooms": [
         "[하나증권 해외채권] 허성우",
         "리앤리 12월 3주차 (26년)",
         "신한 리서치본부 매크로"
       ],
-      "weighted_score": 43,
+      "weighted_score": 40,
       "stance_counts": {
-        "dovish_rates_down": 2,
+        "dovish_rates_down": 3,
         "hawkish_rates_up": 1,
-        "usd_bear": 5,
-        "usd_bull": 17
+        "flattener": 1,
+        "usd_bull": 12,
+        "usd_bear": 5
       },
       "top_items": [
         {
-          "id": "it-20261214-177fc4b089",
-          "title": "26년 4분기 일본 단칸(Tankan) 결과 분석 및 BOJ 시사점",
+          "id": "it-20261214-a046b7284e",
+          "title": "4분기 일본 단칸(Tankan) 결과 분석 및 BOJ 시사점",
           "date": "2026-12-14",
           "tier": "tier0",
           "stance": "dovish_rates_down",
@@ -827,20 +833,20 @@
           "room": "타점 읽어주는 여자(타자)"
         },
         {
+          "id": "it-20261211-cfbad7b01f",
+          "title": "연준 추가 긴축 우려 속 미국 장단기 금리차 축소",
+          "date": "2026-12-11",
+          "tier": "tier2",
+          "stance": "flattener",
+          "room": "Macrotrader - 금융치료"
+        },
+        {
           "id": "it-20261211-1fbc3422d7",
           "title": "일본 국채 장단기 금리 하락세 지속",
           "date": "2026-12-11",
           "tier": "tier3",
           "stance": "dovish_rates_down",
           "room": "실시간 역외 첩보망 PRO"
-        },
-        {
-          "id": "it-20261213-70a6e87c3a",
-          "title": "안전자산 선호 완화 및 차익실현에 달러인덱스 하락",
-          "date": "2026-12-13",
-          "tier": "tier3",
-          "stance": "usd_bear",
-          "room": "한국투자증권/기관영업부/이민근"
         }
       ]
     },
@@ -849,14 +855,14 @@
       "label": "JGB · Bund",
       "group": "Rates",
       "axis": "rates",
-      "item_count_7d": 18,
+      "item_count_7d": 17,
       "prev_count_7d": 0,
       "unique_rooms": 13,
       "tier1_rooms": [
         "[하나증권 해외채권] 허성우",
         "리앤리 12월 3주차 (26년)"
       ],
-      "weighted_score": 28,
+      "weighted_score": 27,
       "stance_counts": {
         "dovish_rates_down": 7,
         "hawkish_rates_up": 4,
@@ -864,16 +870,16 @@
       },
       "top_items": [
         {
-          "id": "it-20261214-177fc4b089",
-          "title": "26년 4분기 일본 단칸(Tankan) 결과 분석 및 BOJ 시사점",
+          "id": "it-20261214-a046b7284e",
+          "title": "4분기 일본 단칸(Tankan) 결과 분석 및 BOJ 시사점",
           "date": "2026-12-14",
           "tier": "tier0",
           "stance": "dovish_rates_down",
           "room": "리앤리 12월 3주차 (26년)"
         },
         {
-          "id": "it-20261214-25d0404011",
-          "title": "일본 재무성(MOF), 2년물 국채 발행 축소 검토",
+          "id": "it-20261214-178a040e46",
+          "title": "일본 재무성(MOF), 2년 국채 발행 축소 논의",
           "date": "2026-12-14",
           "tier": "tier0",
           "stance": "dovish_rates_down",
@@ -906,15 +912,8 @@
       "side_a": {
         "stance": "dovish_rates_down",
         "label": "금리 하락(비둘기)",
-        "count": 34,
+        "count": 28,
         "points": [
-          {
-            "title": "빌 애크먼, 연준 금리 인상 비판 및 3% 물가 목표 제안",
-            "summary": "퍼싱스퀘어 CEO 빌 애크먼은 연준의 최근 금리 인상이 경기침체를 유발할 정책적 실수라고 비판함. 지정학적 리스크, 탈세계화, 관세, 대규모 AI 투자 등 구조적 변화를 고려할 때 기존 2% 대신 3% 물가 목표가 현실적이라고 주장함.",
-            "room": "BacurasHouse",
-            "tier": "tier3",
-            "date": "2026-12-11"
-          },
           {
             "title": "트럼프 연준 비판 및 금리 인하 요구",
             "summary": "도널드 트럼프 대통령이 연준이 너무 높은 금리로 시장을 죽이고 있다며 금리를 훨씬 낮춰야 한다고 강력하게 비판함.",
@@ -923,39 +922,46 @@
             "date": "2026-12-13"
           },
           {
-            "title": "연준, 100억달러 단기채 매입 재개",
-            "summary": "연준이 연말 시장 불균형 방지를 위해 12월 14일부터 내년 1월 14일까지 단기채 매입(RMP) 및 124억달러 재투자를 재개합니다. 월가는 이를 11월 말 조달 시장 경색에 대응하기 위한 절충안으로 평가하며 내년 대폭 확대를 전망하고 있습니다.",
-            "room": "한투증권 미국/중국전략 정정영",
-            "tier": "tier2",
-            "date": "2026-12-12"
+            "title": "빌 애크먼, 연준 금리 인상 비판 및 3% 물가 목표 제안",
+            "summary": "퍼싱스퀘어 CEO 빌 애크먼은 연준의 최근 금리 인상이 경기침체를 유발할 정책적 실수라고 비판함. 지정학적 리스크, 탈세계화, 관세, 대규모 AI 투자 등 구조적 변화를 고려할 때 기존 2% 대신 3% 물가 목표가 현실적이라고 주장함.",
+            "room": "BacurasHouse",
+            "tier": "tier3",
+            "date": "2026-12-11"
+          },
+          {
+            "title": "미 연준, 연말 단기자금시장 유동성 압박에 RMP 재개",
+            "summary": "미 연준이 연말 단기자금시장 유동성 압박에 대응해 5개월 만에 지급준비금 관리 매입(RMP)을 재개합니다. 뉴욕 연은은 14일부터 내년 1월 14일까지 약 100억 달러 규모의 T-bill을 매입할 예정입니다.",
+            "room": "대신 전략. 돌직구",
+            "tier": "tier3",
+            "date": "2026-12-14"
           }
         ]
       },
       "side_b": {
         "stance": "hawkish_rates_up",
         "label": "금리 상승(매파)",
-        "count": 84,
+        "count": 36,
         "points": [
           {
-            "title": "연준 내부 매파적 목소리 및 지급준비금 국채 매입",
-            "summary": "굴스비, 월러, 쿡 등 연준 인사이더들이 인플레이션 고착화와 추가 긴축 필요성을 연이어 경고했습니다. 뉴욕연은은 연말 단기 자금시장 긴축 압력을 완화하기 위해 100억 달러 규모의 단기 국채 매입을 재개했습니다.",
-            "room": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)",
-            "tier": "tier2",
-            "date": "2026-12-14"
+            "title": "무살렘 연은 총재: 내년 봄까지 추가 인상 필요",
+            "summary": "세인트루이스 연은 무살렘 총재는 근원 PCE 물가 상승률이 3.5%에 육박하는 등 인플레이션 압력이 광범위하며, 물가를 2%로 되돌리기 위해 내년 봄까지 몇 차례 추가 금리 인상이 필요하다고 밝혔습니다.",
+            "room": "미래에셋증권 채권/경제",
+            "tier": "tier1",
+            "date": "2026-12-15"
           },
           {
-            "title": "시타델 시큐리티의 연준 통화정책 및 금리 경로 전망",
-            "summary": "시타델 시큐리티는 연준이 12월 25bp 인상에 이어 내년 1월과 3월에 각각 추가 인상을 단행하여 누적 100bp 인상한 뒤 관망세로 전환할 것으로 전망했습니다. 미국 증시 매도세는 긴축 계획의 일부이며, 경기 둔화가 앞당겨질 경우 내년 3월이 마지",
-            "room": "호그니엘",
+            "title": "연준 1월 추가 금리 인상 확률 80% 급등",
+            "summary": "12월 25bp 인하 이후 연준 무살렘 발언 및 고물가 여파로 2027년 1월 FOMC에서 25bp 추가 금리 인상 확률이 80%까지 급등했습니다. JP모건과 도이체방크 등 주요 IB는 1·3월 추가 인상을 전망하고 있습니다.",
+            "room": "Walter Bloomberg",
             "tier": "tier3",
-            "date": "2026-12-14"
+            "date": "2026-12-15"
           },
           {
-            "title": "연준 위원들 매파적 발언 지속…추가 인상 시사",
-            "summary": "연준 쿡 이사가 최소 2~3회 추가 금리 인상이 필요하다고 언급했으며, 월러 이사는 점도표가 적절히 매파적이어서 25bp 인상을 지지했다고 밝혔습니다.",
-            "room": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)",
-            "tier": "tier2",
-            "date": "2026-12-12"
+            "title": "연준 주요 인사들의 매파적 발언과 추가 인상 시사",
+            "summary": "크리스토퍼 월러와 리사 쿡 연준 이사 및 굴스비 총재는 인플레이션 압력이 지속되고 있어 추가적인 2~3회 금리 인상이 필요하다고 강조했습니다. 월러 이사는 12월 25bp 인상에 이어 1월 추가 25bp 인상이 빅스텝과 유사한 긴축 효과를 낸다고 설명",
+            "room": "KB 채권 - 임재균&박문현&이정욱🙂",
+            "tier": "tier1",
+            "date": "2026-12-14"
           }
         ]
       }
@@ -1028,7 +1034,7 @@
       "side_a": {
         "stance": "dovish_rates_down",
         "label": "금리 하락(비둘기)",
-        "count": 18,
+        "count": 14,
         "points": [
           {
             "title": "트럼프 연준 비판 및 금리 인하 요구",
@@ -1038,46 +1044,46 @@
             "date": "2026-12-13"
           },
           {
-            "title": "연준, 100억달러 단기채 매입 재개",
-            "summary": "연준이 연말 시장 불균형 방지를 위해 12월 14일부터 내년 1월 14일까지 단기채 매입(RMP) 및 124억달러 재투자를 재개합니다. 월가는 이를 11월 말 조달 시장 경색에 대응하기 위한 절충안으로 평가하며 내년 대폭 확대를 전망하고 있습니다.",
+            "title": "미 연준, 연말 단기자금시장 유동성 압박에 RMP 재개",
+            "summary": "미 연준이 연말 단기자금시장 유동성 압박에 대응해 5개월 만에 지급준비금 관리 매입(RMP)을 재개합니다. 뉴욕 연은은 14일부터 내년 1월 14일까지 약 100억 달러 규모의 T-bill을 매입할 예정입니다.",
+            "room": "대신 전략. 돌직구",
+            "tier": "tier3",
+            "date": "2026-12-14"
+          },
+          {
+            "title": "뉴욕연은, 100억 달러 규모 RMP 재개",
+            "summary": "뉴욕 연은이 연말 결제 수요 및 지급준비금 관리 목적으로 14일부터 한 달간 약 100억 달러 규모의 재정증권 매입(RMP)을 재개한다고 공식 발표했습니다. 절대 규모는 미미하나 4개월 만의 순매입 재개라는 점에서 연준 대차대조표 정책의 뉘앙스 변화를",
             "room": "한투증권 미국/중국전략 정정영",
             "tier": "tier2",
             "date": "2026-12-12"
-          },
-          {
-            "title": "연준의 단기국채 매입(RMP) 재개와 유동성 공급 의미",
-            "summary": "연준이 월 100억 달러 규모의 단기국채 매입(RMP)을 재개한 것은 금융회사들의 자금 사정을 개선하고 장기국채 발행 증가에 따른 장기금리 상승 압력을 완화하기 위한 조치로 해석된다.",
-            "room": "선진짱 주식공부방",
-            "tier": "tier3",
-            "date": "2026-12-15"
           }
         ]
       },
       "side_b": {
         "stance": "hawkish_rates_up",
         "label": "금리 상승(매파)",
-        "count": 60,
+        "count": 22,
         "points": [
           {
-            "title": "연준 내부 매파적 목소리 및 지급준비금 국채 매입",
-            "summary": "굴스비, 월러, 쿡 등 연준 인사이더들이 인플레이션 고착화와 추가 긴축 필요성을 연이어 경고했습니다. 뉴욕연은은 연말 단기 자금시장 긴축 압력을 완화하기 위해 100억 달러 규모의 단기 국채 매입을 재개했습니다.",
-            "room": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)",
-            "tier": "tier2",
-            "date": "2026-12-14"
+            "title": "무살렘 연은 총재: 내년 봄까지 추가 인상 필요",
+            "summary": "세인트루이스 연은 무살렘 총재는 근원 PCE 물가 상승률이 3.5%에 육박하는 등 인플레이션 압력이 광범위하며, 물가를 2%로 되돌리기 위해 내년 봄까지 몇 차례 추가 금리 인상이 필요하다고 밝혔습니다.",
+            "room": "미래에셋증권 채권/경제",
+            "tier": "tier1",
+            "date": "2026-12-15"
           },
           {
-            "title": "시타델 시큐리티의 연준 통화정책 및 금리 경로 전망",
-            "summary": "시타델 시큐리티는 연준이 12월 25bp 인상에 이어 내년 1월과 3월에 각각 추가 인상을 단행하여 누적 100bp 인상한 뒤 관망세로 전환할 것으로 전망했습니다. 미국 증시 매도세는 긴축 계획의 일부이며, 경기 둔화가 앞당겨질 경우 내년 3월이 마지",
-            "room": "호그니엘",
+            "title": "연준 1월 추가 금리 인상 확률 80% 급등",
+            "summary": "12월 25bp 인하 이후 연준 무살렘 발언 및 고물가 여파로 2027년 1월 FOMC에서 25bp 추가 금리 인상 확률이 80%까지 급등했습니다. JP모건과 도이체방크 등 주요 IB는 1·3월 추가 인상을 전망하고 있습니다.",
+            "room": "Walter Bloomberg",
             "tier": "tier3",
-            "date": "2026-12-14"
+            "date": "2026-12-15"
           },
           {
-            "title": "내년 1월 FOMC 25bp 인상 확률 80% 상회",
-            "summary": "CME FedWatch 기준 내년 1월 FOMC에서 25bp 금리를 인상할 확률이 80.4%로 반영되었으며, 4월 추가 인상 가능성(78%)까지 반영되는 등 연준의 긴축 우려가 지속되고 있습니다. 한편 연준 월러 이사는 트럼프 대통령의 금리 인하 이메",
-            "room": "[하나증권 ETF] 박승진",
-            "tier": "tier3",
-            "date": "2026-12-13"
+            "title": "연준 주요 인사들의 매파적 발언과 추가 인상 시사",
+            "summary": "크리스토퍼 월러와 리사 쿡 연준 이사 및 굴스비 총재는 인플레이션 압력이 지속되고 있어 추가적인 2~3회 금리 인상이 필요하다고 강조했습니다. 월러 이사는 12월 25bp 인상에 이어 1월 추가 25bp 인상이 빅스텝과 유사한 긴축 효과를 낸다고 설명",
+            "room": "KB 채권 - 임재균&박문현&이정욱🙂",
+            "tier": "tier1",
+            "date": "2026-12-14"
           }
         ]
       }
@@ -1089,7 +1095,7 @@
       "side_a": {
         "stance": "dovish_rates_down",
         "label": "금리 하락(비둘기)",
-        "count": 7,
+        "count": 9,
         "points": [
           {
             "title": "연준, 1개월간 지준금 관리 매입(RMP) 100억 달러 단행",
@@ -1099,16 +1105,16 @@
             "date": "2026-12-12"
           },
           {
-            "title": "미 10년물 금리 하락 및 데이터센터 ABS 크레딧 스프레드 급등",
-            "summary": "미 10년물 국채 금리가 인플레이션 지표 대기 속 4.85%로 하락한 가운데, AI 데이터센터 및 네오클라우드 관련 ABS/하이일드 채권의 크레딧 스프레드는 자금 조달 경색 우려로 급등세를 보이고 있습니다.",
-            "room": "Polaristimes",
-            "tier": "tier3",
+            "title": "연준의 단기 국채 매입(RMP) 재개 및 유동성 공급",
+            "summary": "연준은 4개월간 중단되었던 100억 달러 규모의 준비금 관리 매입(RMP)을 재개하여 단기 국채(T-bills) 순매입에 나섰습니다. 이는 공식적인 QE는 아니나 사실상 유동성 공급 성격을 지니며 단기 자금시장 안정화 요인으로 작용하고 있습니다.",
+            "room": "대신증권 원자재 최진영",
+            "tier": "tier1",
             "date": "2026-12-15"
           },
           {
-            "title": "뉴욕증시 약세 속 위험 회피 수요 유입으로 미 국채금리 하락",
-            "summary": "뉴욕증시와 국제유가 상승세가 둔화되고 위험자산 변동성이 커지면서 안전자산 선호에 따라 미 국채금리가 전반적으로 하락했습니다. 10년물 금리는 4.88%대(장중 4.85% 선)로 내렸으며, 장단기 금리차는 약 2년 만에 최저 수준으로 축소되었습니다.",
-            "room": "투자의 빅 픽처를 위한 퍼즐 한 조각",
+            "title": "미 10년물 금리 하락 및 데이터센터 ABS 크레딧 스프레드 급등",
+            "summary": "미 10년물 국채 금리가 인플레이션 지표 대기 속 4.85%로 하락한 가운데, AI 데이터센터 및 네오클라우드 관련 ABS/하이일드 채권의 크레딧 스프레드는 자금 조달 경색 우려로 급등세를 보이고 있습니다.",
+            "room": "Polaristimes",
             "tier": "tier3",
             "date": "2026-12-15"
           }
@@ -1117,28 +1123,28 @@
       "side_b": {
         "stance": "hawkish_rates_up",
         "label": "금리 상승(매파)",
-        "count": 13,
+        "count": 10,
         "points": [
           {
-            "title": "12월 FOMC 만장일치 25bp 인상 및 매파적 점도표",
-            "summary": "미 연준은 12월 FOMC에서 기준금리를 4.00~4.25%로 25bp 만장일치 인상했습니다. 수정된 점도표는 2027년 말 중간값 4.625%를 제시하여 내년 중 2~3차례 추가 인상 가능성을 시사했으나, 워시 의장은 금융여건 긴축과 인플레 통제에 ",
-            "room": "[미래에셋증권 채권/경제] 민지희, 정형기",
+            "title": "연준 12월 FOMC 25bp 인상 및 매파적 점도표",
+            "summary": "연준은 만장일치로 기준금리를 4.00~4.25%로 25bp 인상했으며, 2027년 점도표 중간값을 4.6%로 상향해 내년 추가 2회 인상을 시사했습니다. 케빈 워시 연준 의장은 기자회견에서 강한 경제와 고용을 바탕으로 물가 안정을 최우선으로 하겠다는 ",
+            "room": "[하나 매크로/자산배분] 이재만/박승진/이영주/전규연",
             "tier": "tier1",
-            "date": "2026-12-10"
+            "date": "2026-12-13"
           },
           {
-            "title": "12월 FOMC: 25bp 인상 및 점도표 4.6% 상향",
-            "summary": "연준은 12월 FOMC에서 기준금리를 25bp 인상하여 4.00~4.25%로 상향했습니다. 2027년말 기준금리 중간값 전망치는 기존 4.1%에서 4.6%로 상향 조정되었으나, 시장은 이를 대체로 예상 범위 내의 매파적 결과로 소화했습니다.",
-            "room": "🗽엄브렐라(Umbrella Research) 리서치+",
-            "tier": "tier2",
-            "date": "2026-12-10"
+            "title": "연준 기준금리 25bp 인상 및 2027년 추가 인상 시사",
+            "summary": "미 연준이 기준금리를 4.00~4.25%로 25bp 인상하고 점도표를 통해 2027년 추가 50bp 인상을 예고했습니다. 케빈 워시 연준 의장은 AI 생산성 향상이 단기 금리 결정과 무관하다고 발언해 AI 성장주 멀티플 프리미엄에 부담을 주었습니다.",
+            "room": "연수르 해외주식",
+            "tier": "tier1",
+            "date": "2026-12-13"
           },
           {
-            "title": "미 연준, 기준금리 25bp 인상…내년 2차례 추가 인상 시사",
-            "summary": "미 연준이 만장일치로 기준금리를 25bp 인상하고, 점도표를 통해 2027년 말 금리 전망을 기존 4.1%에서 4.6%로 상향하며 내년 두 차례 추가 인상을 예고했습니다. 케빈 워시 연준 의장은 물가 안정이 우선이며 아직 피벗을 논할 때가 아니라고 강",
-            "room": "노랑오리 재테크 텔레그램",
+            "title": "미 금리선물 1월 인상 확률 85% 상회 및 연준 유동성 공급",
+            "summary": "미 금리선물 시장에서 1월 25bp 추가 금리 인상 확률이 85.2%로 상승했습니다. 한편 연준의 RP를 통한 100억 달러 재정증권 매입 등 자금 공급 소식에 미 10년물 국채금리는 4.8%대까지 하락했습니다.",
+            "room": "Rafiki research",
             "tier": "tier3",
-            "date": "2026-12-10"
+            "date": "2026-12-14"
           }
         ]
       }
@@ -1150,7 +1156,7 @@
       "side_a": {
         "stance": "dovish_rates_down",
         "label": "금리 하락(비둘기)",
-        "count": 2,
+        "count": 3,
         "points": [
           {
             "title": "미 증시 급락 및 위험회피에 국채 금리 하락·선물 상승",
@@ -1158,6 +1164,13 @@
             "room": "키움증권 해외선물 톡톡",
             "tier": "tier3",
             "date": "2026-12-11"
+          },
+          {
+            "title": "한·미 주요 채권시장 동향 및 11월 수입물가 둔화",
+            "summary": "미국 채권금리는 증시 위험회피 분위기 속에서 하락세를 기록했고, 한국 채권시장은 국고채 10년 입찰 호조와 외국인 선물 순매수에 힘입어 강세(금리 하락)로 마감했습니다.",
+            "room": "KB 채권 - 임재균&박문현&이정욱🙂",
+            "tier": "tier1",
+            "date": "2026-12-15"
           },
           {
             "title": "급락한 국제유가와 낮아지는 물가 우려",
@@ -1221,15 +1234,15 @@
             "date": "2026-12-14"
           },
           {
-            "title": "정부, 2027년 국고채 장기물 비중 30%로 축소…커브 플래트닝 압력",
-            "summary": "기획재정부가 발표한 2027년 국고채 발행 계획에서 장기물 비중을 기존 35%에서 30%로 축소하기로 결정했습니다. 이로 인해 국고채 10년 이상 장기물 금리가 하락하며 장단기 금리차가 축소(커브 플래트닝)되었습니다.",
-            "room": "[미래에셋증권 시황] 김석환, 김주연",
-            "tier": "tier2",
+            "title": "2027년 국고채 발행 계획 및 연물별 비중 가이던스",
+            "summary": "정부가 발표한 내년 국고채 총 발행량은 219.8조원(순발행 91.3조원)이며, 연물별로는 중기물 35%, 장기물 30% 안팎으로 배정되었습니다. 상반기에 전체의 55~60%를 집중 발행할 예정입니다.",
+            "room": "KB 채권 - 임재균&박문현&이정욱🙂",
+            "tier": "tier1",
             "date": "2026-12-09"
           },
           {
-            "title": "정부 2027년 국고채 발행 계획 발표 및 장기물 비중 축소",
-            "summary": "정부가 발표한 '2027년 국고채 발행 계획'에 따르면 내년 총 219조 8천억 원 규모의 국고채가 발행될 예정입니다. 특히 장기물 발행 비중을 기존 35%에서 30%로 축소하기로 결정하면서 장기물 금리가 하락하며 커브 플래트닝이 발생했습니다.",
+            "title": "정부, 2027년 국고채 장기물 비중 30%로 축소…커브 플래트닝 압력",
+            "summary": "기획재정부가 발표한 2027년 국고채 발행 계획에서 장기물 비중을 기존 35%에서 30%로 축소하기로 결정했습니다. 이로 인해 국고채 10년 이상 장기물 금리가 하락하며 장단기 금리차가 축소(커브 플래트닝)되었습니다.",
             "room": "[미래에셋증권 시황] 김석환, 김주연",
             "tier": "tier2",
             "date": "2026-12-09"
@@ -1247,15 +1260,15 @@
         "count": 7,
         "points": [
           {
-            "title": "26년 4분기 일본 단칸(Tankan) 결과 분석 및 BOJ 시사점",
-            "summary": "4분기 일본 단칸 업황은 컨센서스를 상회했으나 기업 기대인플레는 소폭 하락하여 12월 인상은 확실시되나 27년 추가 인상 페이스를 가속할 재료는 부족하다. 가격 전가 압력은 완만하며, 고용 부족 심화 및 대출태도 유지 등 전반적으로 시장 예상에 부합하",
+            "title": "4분기 일본 단칸(Tankan) 결과 분석 및 BOJ 시사점",
+            "summary": "4분기 일본 단칸 업황은 컨센서스를 상회했으나 기업 기대인플레이션은 소폭 하락했습니다. 12월 금리 인상은 거의 확정적이나 27년 인상 페이스를 앞당길 재료는 제한적이며, 향후 1월 전망보고서와 춘투 초기 집계가 관건입니다.",
             "room": "리앤리 12월 3주차 (26년)",
             "tier": "tier0",
             "date": "2026-12-14"
           },
           {
-            "title": "일본 재무성(MOF), 2년물 국채 발행 축소 검토",
-            "summary": "로이터 통신에 따르면 일본 재무성(MOF)이 2년물 국채(2-Year Bond) 발행 규모 축소를 논의할 예정인 것으로 전해졌다.",
+            "title": "일본 재무성(MOF), 2년 국채 발행 축소 논의",
+            "summary": "로이터 통신에 따르면 일본 재무성(MOF)이 2년 국채 발행 축소를 논의할 예정입니다.",
             "room": "리앤리 12월 3주차 (26년)",
             "tier": "tier0",
             "date": "2026-12-14"
@@ -1282,18 +1295,18 @@
             "date": "2026-12-13"
           },
           {
-            "title": "BOJ 이번 주 금리 인상 예상 속 추가 긴축 시사",
-            "summary": "일본은행(BOJ)이 이번 주 기준금리를 1.25%에서 1.5%로 인상할 것으로 예상되는 가운데, 정책위원들은 그동안의 인상에도 금융여건이 여전히 완화적이라고 평가하며 추가 긴축 가능성을 열어두고 있습니다. 상당수 이코노미스트는 최종 금리를 약 2%로 ",
-            "room": "타점 읽어주는 여자(타자)",
-            "tier": "tier3",
-            "date": "2026-12-14"
-          },
-          {
             "title": "아시아 주요국 금리 결정 및 바젤3 개편안 연기",
             "summary": "일본, 필리핀, 인도네시아, 대만 등의 금리 결정을 앞둔 가운데, 일본과 대만 등의 금리 인상 예상과 함께 바젤3 자본규제 개편안 시행이 2028년 1월 1일로 확정됨.",
             "room": "📡외신 스크랩",
             "tier": "tier2",
             "date": "2026-12-11"
+          },
+          {
+            "title": "BOJ 이번 주 금리 인상 예상 속 추가 긴축 시사",
+            "summary": "일본은행(BOJ)이 이번 주 기준금리를 1.25%에서 1.5%로 인상할 것으로 예상되는 가운데, 정책위원들은 그동안의 인상에도 금융여건이 여전히 완화적이라고 평가하며 추가 긴축 가능성을 열어두고 있습니다. 상당수 이코노미스트는 최종 금리를 약 2%로 ",
+            "room": "타점 읽어주는 여자(타자)",
+            "tier": "tier3",
+            "date": "2026-12-14"
           }
         ]
       }
@@ -1308,10 +1321,10 @@
         "count": 1,
         "points": [
           {
-            "title": "이스라엘 정권 교체 및 이란전 제한 결의로 국제유가 5~6% 급락",
-            "summary": "이스라엘 정권 교체와 미 하원의 이란전 제한 결의 영향으로 국제유가가 5~6% 급락하며 70달러대 진입 압력을 받고 있습니다. 이는 인플레이션 및 금리 인상 우려를 일부 완화시키는 요인으로 작용하고 있습니다.",
-            "room": "Pluto Research",
-            "tier": "tier3",
+            "title": "이스라엘 정권 교체 및 휴전 결의로 국제유가 5~6% 급락",
+            "summary": "이스라엘 정권 교체와 미 하원의 이란전 제한 결의 등의 영향으로 지정학적 프리미엄이 완화되며 국제유가가 5~6% 급락했습니다. 유가 안정이 연준의 통화정책 압박을 일부 덜어줄 수 있다는 분석입니다.",
+            "room": "허재환 유진증권 전략",
+            "tier": "tier2",
             "date": "2026-12-13"
           }
         ]
@@ -1319,15 +1332,8 @@
       "side_b": {
         "stance": "hawkish_rates_up",
         "label": "금리 상승(매파)",
-        "count": 4,
+        "count": 5,
         "points": [
-          {
-            "title": "한국은행 총재: 2% 수렴 확신 전까지 긴축 기조 유지",
-            "summary": "신현송 한국은행 총재는 한국 경제가 K자형 양극화 양상을 보이고 있으며, 물가상승률이 목표치 2%로 확실히 수렴할 때까지 긴축 기조를 유지하겠다고 밝혔습니다.",
-            "room": "KB 채권 - 임재균&박문현&이정욱🙂",
-            "tier": "tier1",
-            "date": "2026-12-09"
-          },
           {
             "title": "피치, 韓·美 모두 내년 상반기 두 차례 금리 인상 전망",
             "summary": "글로벌 신용평가사 피치는 한국과 미국 모두 내년 상반기 중 두 차례의 기준금리 인상을 단행할 것으로 전망했다.",
@@ -1336,11 +1342,18 @@
             "date": "2026-12-14"
           },
           {
-            "title": "미 11월 CPI 대기 속 연준 긴축 경계감 지속",
-            "summary": "미국 11월 소비자물가(CPI) 발표를 앞두고 연준의 추가 금리 인상 기대감이 부각되며 아시아 증시와 통화 가치가 전반적인 하방 압력을 받고 있음. 연준 인사들은 노동시장 견조함과 인플레 압력을 근거로 긴축 기조 유지 시그널을 발신 중.",
-            "room": "실시간 역외 첩보망 PRO",
-            "tier": "tier3",
+            "title": "12월 FOMC 연내 3회 인상 경로 및 주요국 통화정책 주간",
+            "summary": "12월 FOMC에서 27년 연내 3회 인상 의견을 제시한 위원이 8명에 달했으며, 서비스 부문 인플레이션 경직성과 AI 레버리지 조달 부담이 맞물려 긴축 경계감이 지속됨.",
+            "room": "[미래에셋증권 채권/경제] 민지희, 정형기",
+            "tier": "tier1",
             "date": "2026-12-11"
+          },
+          {
+            "title": "한국은행 총재: 2% 수렴 확신 전까지 긴축 기조 유지",
+            "summary": "신현송 한국은행 총재는 한국 경제가 K자형 양극화 양상을 보이고 있으며, 물가상승률이 목표치 2%로 확실히 수렴할 때까지 긴축 기조를 유지하겠다고 밝혔습니다.",
+            "room": "KB 채권 - 임재균&박문현&이정욱🙂",
+            "tier": "tier1",
+            "date": "2026-12-09"
           }
         ]
       }
@@ -1352,8 +1365,15 @@
       "side_a": {
         "stance": "usd_bull",
         "label": "달러 강세·환율 상승",
-        "count": 31,
+        "count": 23,
         "points": [
+          {
+            "title": "달러인덱스 21개월 내 최고치 근접 및 강세 지속",
+            "summary": "주요국 통화정책 회의를 앞둔 경계감과 글로벌 위험회피 심리가 겹치면서 달러인덱스가 105.9대(+0.4% 상회)로 상승하며 21개월 만의 최고치 부근에 도달했습니다.",
+            "room": "신영증권 박소연",
+            "tier": "tier2",
+            "date": "2026-12-15"
+          },
           {
             "title": "달러 인덱스 소폭 상승 및 유로화 약세 심화",
             "summary": "달러 인덱스는 인플레이션 지표 대기 속에서 0.3% 상승한 반면, 유로/달러 및 유로/위안 환율은 나란히 연중 최저치를 경신하며 유로화 약세 국면이 지속되고 있습니다.",
@@ -1362,18 +1382,11 @@
             "date": "2026-12-15"
           },
           {
-            "title": "블룸버그 달러 지수 7주 연속 상승…트럼프 당선 이후 최장 기록",
-            "summary": "블룸버그 달러 현물지수가 매파적인 연준의 금리 인상 기대와 글로벌 투자자들의 미 증시 매수에 따른 자금 유입에 힘입어 7주 연속 상승세를 기록했습니다. 이는 트럼프 당선 이후 최장 기간 주간 연속 상승 기록입니다.",
-            "room": "하나 중국/신흥국 전략 김경환",
+            "title": "연준 매파적 기조와 통화정책 차별화에 달러인덱스 강세 지속",
+            "summary": "연준 위원들의 매파적 발언과 주요국 간 통화정책 차별화 전망이 맞물리면서 달러인덱스가 105.9 선으로 상승했습니다. 이로 인해 유로화가 21개월 만에 최저치로 밀리고 달러·엔 환율은 상승 압력을 받는 등 달러 전반의 강세 흐름이 이어졌습니다.",
+            "room": "한국투자증권/기관영업부/이민근",
             "tier": "tier3",
-            "date": "2026-12-12"
-          },
-          {
-            "title": "달러화, 위험 회피 심리와 연준 긴축 우려 속 21개월 최고치 경신",
-            "summary": "글로벌 증시 폭락에 따른 위험 회피 심리와 연준의 추가 금리 인상 전망이 맞물리며 달러 인덱스가 21개월 최고치 수준으로 치솟았습니다. 글로벌 환시에서 강한 달러 독주가 이어지고 있습니다.",
-            "room": "📡외신 스크랩",
-            "tier": "tier2",
-            "date": "2026-12-11"
+            "date": "2026-12-15"
           }
         ]
       },
@@ -1383,6 +1396,13 @@
         "count": 6,
         "points": [
           {
+            "title": "달러인덱스 소폭 약세 및 주요국 환율 동향",
+            "summary": "국제유가 급락과 연준의 유동성 공급 재개 여파로 달러인덱스(DXY)는 105.50대로 소폭 하락했습니다. 엔/달러 환율은 161엔 대에서 보합세를 보이고 있으며, 이번 주 BOJ 통화정책회의를 앞두고 관망세가 우세합니다.",
+            "room": "[미래에셋증권 시황] 김석환, 김주연",
+            "tier": "tier2",
+            "date": "2026-12-14"
+          },
+          {
             "title": "안전자산 선호 완화 및 차익실현에 달러인덱스 하락",
             "summary": "지정학적 리스크 완화와 국채 금리 하락 영향으로 안전자산 선호가 약화되면서 달러인덱스가 0.24% 하락한 105.51을 기록했습니다. 다만 주간 기준으로는 7주 연속 상승세를 유지했습니다.",
             "room": "한국투자증권/기관영업부/이민근",
@@ -1390,18 +1410,11 @@
             "date": "2026-12-13"
           },
           {
-            "title": "주식시장 안정과 함께 미 국채 수익률 및 달러화 하락",
-            "summary": "목요일 주가 폭락 이후 증시가 안정세를 찾으면서 달러화(USD)와 국채 수익률이 동반 하락세를 기록했습니다.",
-            "room": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)",
-            "tier": "tier2",
-            "date": "2026-12-11"
-          },
-          {
-            "title": "달러인덱스 소폭 약세 및 주요국 환율 동향",
-            "summary": "국제유가 급락과 연준의 유동성 공급 재개 여파로 달러인덱스(DXY)는 105.50대로 소폭 하락했습니다. 엔/달러 환율은 161엔 대에서 보합세를 보이고 있으며, 이번 주 BOJ 통화정책회의를 앞두고 관망세가 우세합니다.",
-            "room": "[미래에셋증권 시황] 김석환, 김주연",
-            "tier": "tier2",
-            "date": "2026-12-14"
+            "title": "내년 원·달러 환율 전망 엇갈림 속 기업 외화예금 변수 부각",
+            "summary": "글로벌 IB와 국내 기관 간 내년 원·달러 환율 전망이 1,230원 대와 1,460원 대로 크게 엇갈리는 가운데 기업의 달러 예금 규모가 핵심 변수로 지목됨.",
+            "room": "Fact and Truth",
+            "tier": "tier3",
+            "date": "2026-12-13"
           }
         ]
       }
@@ -1413,7 +1426,7 @@
       "side_a": {
         "stance": "dovish_rates_down",
         "label": "금리 하락(비둘기)",
-        "count": 5,
+        "count": 4,
         "points": [
           {
             "title": "미 10년물 국채금리 4.937%로 소폭 하락… 변동성 소화",
@@ -1423,17 +1436,17 @@
             "date": "2026-12-10"
           },
           {
+            "title": "국제유가 급락과 인플레이션 완화… 금값 3,740달러 보합",
+            "summary": "국제유가가 8월 이후 최저 수준으로 급락하면서 인플레이션 우려가 완화되었습니다. 국채 금리와 달러화 약세 속에서 금값은 온스당 3,740달러 부근에서 보합세를 나타냈습니다.",
+            "room": "실시간 역외 첩보망 PRO",
+            "tier": "tier3",
+            "date": "2026-12-14"
+          },
+          {
             "title": "중동 긴장 완화 기대 속 국제유가 8월 이후 최저 수준 급락",
             "summary": "이스라엘 지도부 교체 및 외교적 해결 움직임으로 지정학적 프리미엄이 축소되면서 WTI와 브렌트유가 8월 이후 최저 수준으로 급락했습니다. 이는 물가 상방 압력을 완화시키는 요인으로 작용하고 있습니다.",
             "room": "[미래에셋증권 시황] 김석환, 김주연",
             "tier": "tier2",
-            "date": "2026-12-14"
-          },
-          {
-            "title": "국제유가 급락 및 중동 지정학적 리스크 완화 조짐",
-            "summary": "미국 하원의 이란전 종료 촉구 결의안 통과 및 이스라엘 정권 교체 등으로 중동 지정학적 리스크 프리미엄이 축소되며 WTI가 77달러대, 브렌트유가 84~85달러선으로 급락했습니다. 유가 하락은 글로벌 인플레이션 압력 완화와 주요국 금리 하락 압력으로 ",
-            "room": "타점 읽어주는 여자(타자)",
-            "tier": "tier3",
             "date": "2026-12-14"
           }
         ]
@@ -1441,28 +1454,28 @@
       "side_b": {
         "stance": "hawkish_rates_up",
         "label": "금리 상승(매파)",
-        "count": 23,
+        "count": 11,
         "points": [
           {
-            "title": "미 연준 12월 FOMC 25bp 인상 및 2027년 점도표 매파적 상향",
-            "summary": "미 연준은 12월 FOMC에서 기준금리를 25bp 인상하고, 2027년 점도표 중간값을 4.625%로 제시하며 2차례 추가 인상 가능성을 시사했습니다. 케빈 워시 연준 의장은 기자회견에서 물가 안정을 위한 선제적 대응 기조를 재확인했습니다.",
-            "room": "메모장",
-            "tier": "tier3",
-            "date": "2026-12-10"
-          },
-          {
-            "title": "연준, 기준금리 25bp 인상… 2027년 50bp 추가 예고",
-            "summary": "미 연준(FOMC)이 기준금리를 4.00~4.25%로 25bp 인상하며 만장일치(12-0)로 통과시켰습니다. 케빈 워시 연준 의장은 점도표를 통해 2027년 50bp 추가 인상을 시사하며 'Higher for longer' 기조를 재확인했습니다.",
-            "room": "연수르 해외주식",
-            "tier": "tier3",
-            "date": "2026-12-10"
-          },
-          {
-            "title": "연준 만장일치 금리 인상 및 2027년 추가 인상 시사",
-            "summary": "연준이 만장일치로 금리를 인상했으며, 점도표를 통해 2027년까지 두 차례 추가 인상을 시사했습니다. 시장 전문가들은 이를 연준의 매파적 기조와 달러 가치의 정점으로 평가하고 있습니다.",
-            "room": "실시간 역외 첩보망 PRO",
-            "tier": "tier3",
+            "title": "연준 12월 FOMC 25bp 인상 및 매파적 점도표",
+            "summary": "연준은 만장일치로 기준금리를 4.00~4.25%로 25bp 인상했으며, 2027년 점도표 중간값을 4.6%로 상향해 내년 추가 2회 인상을 시사했습니다. 케빈 워시 연준 의장은 기자회견에서 강한 경제와 고용을 바탕으로 물가 안정을 최우선으로 하겠다는 ",
+            "room": "[하나 매크로/자산배분] 이재만/박승진/이영주/전규연",
+            "tier": "tier1",
             "date": "2026-12-13"
+          },
+          {
+            "title": "연준 기준금리 25bp 인상 및 2027년 추가 인상 시사",
+            "summary": "미 연준이 기준금리를 4.00~4.25%로 25bp 인상하고 점도표를 통해 2027년 추가 50bp 인상을 예고했습니다. 케빈 워시 연준 의장은 AI 생산성 향상이 단기 금리 결정과 무관하다고 발언해 AI 성장주 멀티플 프리미엄에 부담을 주었습니다.",
+            "room": "연수르 해외주식",
+            "tier": "tier1",
+            "date": "2026-12-13"
+          },
+          {
+            "title": "12월 FOMC 연내 3회 인상 경로 및 주요국 통화정책 주간",
+            "summary": "12월 FOMC에서 27년 연내 3회 인상 의견을 제시한 위원이 8명에 달했으며, 서비스 부문 인플레이션 경직성과 AI 레버리지 조달 부담이 맞물려 긴축 경계감이 지속됨.",
+            "room": "[미래에셋증권 채권/경제] 민지희, 정형기",
+            "tier": "tier1",
+            "date": "2026-12-11"
           }
         ]
       }
@@ -1474,7 +1487,7 @@
       "side_a": {
         "stance": "usd_bull",
         "label": "달러 강세·환율 상승",
-        "count": 42,
+        "count": 33,
         "points": [
           {
             "title": "ING: 연준 매파적 기조 속 G10 통화 및 경기민감 통화 취약",
@@ -1491,10 +1504,10 @@
             "date": "2026-12-11"
           },
           {
-            "title": "달러 인덱스 소폭 상승 및 유로화 약세 심화",
-            "summary": "달러 인덱스는 인플레이션 지표 대기 속에서 0.3% 상승한 반면, 유로/달러 및 유로/위안 환율은 나란히 연중 최저치를 경신하며 유로화 약세 국면이 지속되고 있습니다.",
-            "room": "Walter Bloomberg",
-            "tier": "tier3",
+            "title": "달러인덱스 21개월 내 최고치 근접 및 강세 지속",
+            "summary": "주요국 통화정책 회의를 앞둔 경계감과 글로벌 위험회피 심리가 겹치면서 달러인덱스가 105.9대(+0.4% 상회)로 상승하며 21개월 만의 최고치 부근에 도달했습니다.",
+            "room": "신영증권 박소연",
+            "tier": "tier2",
             "date": "2026-12-15"
           }
         ]
@@ -1505,6 +1518,13 @@
         "count": 9,
         "points": [
           {
+            "title": "달러인덱스 소폭 약세 및 주요국 환율 동향",
+            "summary": "국제유가 급락과 연준의 유동성 공급 재개 여파로 달러인덱스(DXY)는 105.50대로 소폭 하락했습니다. 엔/달러 환율은 161엔 대에서 보합세를 보이고 있으며, 이번 주 BOJ 통화정책회의를 앞두고 관망세가 우세합니다.",
+            "room": "[미래에셋증권 시황] 김석환, 김주연",
+            "tier": "tier2",
+            "date": "2026-12-14"
+          },
+          {
             "title": "안전자산 선호 완화 및 차익실현에 달러인덱스 하락",
             "summary": "지정학적 리스크 완화와 국채 금리 하락 영향으로 안전자산 선호가 약화되면서 달러인덱스가 0.24% 하락한 105.51을 기록했습니다. 다만 주간 기준으로는 7주 연속 상승세를 유지했습니다.",
             "room": "한국투자증권/기관영업부/이민근",
@@ -1512,18 +1532,11 @@
             "date": "2026-12-13"
           },
           {
-            "title": "주식시장 안정과 함께 미 국채 수익률 및 달러화 하락",
-            "summary": "목요일 주가 폭락 이후 증시가 안정세를 찾으면서 달러화(USD)와 국채 수익률이 동반 하락세를 기록했습니다.",
-            "room": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)",
-            "tier": "tier2",
-            "date": "2026-12-11"
-          },
-          {
-            "title": "달러인덱스 소폭 약세 및 주요국 환율 동향",
-            "summary": "국제유가 급락과 연준의 유동성 공급 재개 여파로 달러인덱스(DXY)는 105.50대로 소폭 하락했습니다. 엔/달러 환율은 161엔 대에서 보합세를 보이고 있으며, 이번 주 BOJ 통화정책회의를 앞두고 관망세가 우세합니다.",
-            "room": "[미래에셋증권 시황] 김석환, 김주연",
-            "tier": "tier2",
-            "date": "2026-12-14"
+            "title": "내년 원·달러 환율 전망 엇갈림 속 기업 외화예금 변수 부각",
+            "summary": "글로벌 IB와 국내 기관 간 내년 원·달러 환율 전망이 1,230원 대와 1,460원 대로 크게 엇갈리는 가운데 기업의 달러 예금 규모가 핵심 변수로 지목됨.",
+            "room": "Fact and Truth",
+            "tier": "tier3",
+            "date": "2026-12-13"
           }
         ]
       }
@@ -1535,11 +1548,11 @@
       "side_a": {
         "stance": "dovish_rates_down",
         "label": "금리 하락(비둘기)",
-        "count": 2,
+        "count": 3,
         "points": [
           {
-            "title": "26년 4분기 일본 단칸(Tankan) 결과 분석 및 BOJ 시사점",
-            "summary": "4분기 일본 단칸 업황은 컨센서스를 상회했으나 기업 기대인플레는 소폭 하락하여 12월 인상은 확실시되나 27년 추가 인상 페이스를 가속할 재료는 부족하다. 가격 전가 압력은 완만하며, 고용 부족 심화 및 대출태도 유지 등 전반적으로 시장 예상에 부합하",
+            "title": "4분기 일본 단칸(Tankan) 결과 분석 및 BOJ 시사점",
+            "summary": "4분기 일본 단칸 업황은 컨센서스를 상회했으나 기업 기대인플레이션은 소폭 하락했습니다. 12월 금리 인상은 거의 확정적이나 27년 인상 페이스를 앞당길 재료는 제한적이며, 향후 1월 전망보고서와 춘투 초기 집계가 관건입니다.",
             "room": "리앤리 12월 3주차 (26년)",
             "tier": "tier0",
             "date": "2026-12-14"
@@ -1547,6 +1560,13 @@
           {
             "title": "일본 국채 장단기 금리 하락세 지속",
             "summary": "일본 20년물 국채 금리가 5.5bp 하락한 3.495%, 30년물이 5bp 하락한 3.840%를 기록했으며, 단기 2년물 금리도 1.790%~1.810% 구간으로 하락함. BOJ의 정책 정상화 경로에 대한 시장의 신중한 베팅과 엔화 약세·미일 금리차",
+            "room": "실시간 역외 첩보망 PRO",
+            "tier": "tier3",
+            "date": "2026-12-11"
+          },
+          {
+            "title": "일본 국채 금리 단·장기물 전반 큰 폭 하락",
+            "summary": "일본 국채(JGB) 시장에서 2년물 및 10년물, 20년/30년 장기물 금리가 모두 큰 폭으로 하락했습니다. 글로벌 안전자산 선호와 BOJ 추가 인상 경계감 완화가 복합적으로 작용했습니다.",
             "room": "실시간 역외 첩보망 PRO",
             "tier": "tier3",
             "date": "2026-12-11"
@@ -1575,28 +1595,28 @@
       "side_a": {
         "stance": "usd_bull",
         "label": "달러 강세·환율 상승",
-        "count": 17,
+        "count": 12,
         "points": [
           {
-            "title": "블룸버그 달러 지수 7주 연속 상승…트럼프 당선 이후 최장 기록",
-            "summary": "블룸버그 달러 현물지수가 매파적인 연준의 금리 인상 기대와 글로벌 투자자들의 미 증시 매수에 따른 자금 유입에 힘입어 7주 연속 상승세를 기록했습니다. 이는 트럼프 당선 이후 최장 기간 주간 연속 상승 기록입니다.",
-            "room": "하나 중국/신흥국 전략 김경환",
+            "title": "달러인덱스 21개월 내 최고치 근접 및 강세 지속",
+            "summary": "주요국 통화정책 회의를 앞둔 경계감과 글로벌 위험회피 심리가 겹치면서 달러인덱스가 105.9대(+0.4% 상회)로 상승하며 21개월 만의 최고치 부근에 도달했습니다.",
+            "room": "신영증권 박소연",
+            "tier": "tier2",
+            "date": "2026-12-15"
+          },
+          {
+            "title": "연준 매파적 기조와 통화정책 차별화에 달러인덱스 강세 지속",
+            "summary": "연준 위원들의 매파적 발언과 주요국 간 통화정책 차별화 전망이 맞물리면서 달러인덱스가 105.9 선으로 상승했습니다. 이로 인해 유로화가 21개월 만에 최저치로 밀리고 달러·엔 환율은 상승 압력을 받는 등 달러 전반의 강세 흐름이 이어졌습니다.",
+            "room": "한국투자증권/기관영업부/이민근",
             "tier": "tier3",
-            "date": "2026-12-12"
+            "date": "2026-12-15"
           },
           {
-            "title": "달러화, 위험 회피 심리와 연준 긴축 우려 속 21개월 최고치 경신",
-            "summary": "글로벌 증시 폭락에 따른 위험 회피 심리와 연준의 추가 금리 인상 전망이 맞물리며 달러 인덱스가 21개월 최고치 수준으로 치솟았습니다. 글로벌 환시에서 강한 달러 독주가 이어지고 있습니다.",
-            "room": "📡외신 스크랩",
-            "tier": "tier2",
-            "date": "2026-12-11"
-          },
-          {
-            "title": "위험 회피 심리 확산에 따른 12월 달러 강세",
-            "summary": "글로벌 시장에서 위험 회피 심리가 확산되면서 달러화가 이례적인 강세를 보이며 '기억에 남을 12월'을 보내고 있습니다.",
-            "room": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)",
-            "tier": "tier2",
-            "date": "2026-12-11"
+            "title": "달러/엔 161엔대 유지 속 일본은행(BOJ) 금리 인상 및 개입 경계감",
+            "summary": "달러/엔 환율이 유가 하락 등 엔화 강세 재료에도 불구하고 161엔대 고점 부근을 유지하고 있습니다. 다음 주 1.5%로 예상되는 BOJ 금리 인상과 크리스마스 앞둔 얇은 시장 환경 속에서 당국 개입 경계감이 고조되고 있습니다.",
+            "room": "[하나증권 해외채권] 허성우",
+            "tier": "tier1",
+            "date": "2026-12-13"
           }
         ]
       },
@@ -1606,18 +1626,18 @@
         "count": 5,
         "points": [
           {
-            "title": "안전자산 선호 완화 및 차익실현에 달러인덱스 하락",
-            "summary": "지정학적 리스크 완화와 국채 금리 하락 영향으로 안전자산 선호가 약화되면서 달러인덱스가 0.24% 하락한 105.51을 기록했습니다. 다만 주간 기준으로는 7주 연속 상승세를 유지했습니다.",
-            "room": "한국투자증권/기관영업부/이민근",
-            "tier": "tier3",
-            "date": "2026-12-13"
-          },
-          {
             "title": "달러인덱스 소폭 약세 및 주요국 환율 동향",
             "summary": "국제유가 급락과 연준의 유동성 공급 재개 여파로 달러인덱스(DXY)는 105.50대로 소폭 하락했습니다. 엔/달러 환율은 161엔 대에서 보합세를 보이고 있으며, 이번 주 BOJ 통화정책회의를 앞두고 관망세가 우세합니다.",
             "room": "[미래에셋증권 시황] 김석환, 김주연",
             "tier": "tier2",
             "date": "2026-12-14"
+          },
+          {
+            "title": "안전자산 선호 완화 및 차익실현에 달러인덱스 하락",
+            "summary": "지정학적 리스크 완화와 국채 금리 하락 영향으로 안전자산 선호가 약화되면서 달러인덱스가 0.24% 하락한 105.51을 기록했습니다. 다만 주간 기준으로는 7주 연속 상승세를 유지했습니다.",
+            "room": "한국투자증권/기관영업부/이민근",
+            "tier": "tier3",
+            "date": "2026-12-13"
           },
           {
             "title": "일본 엔화 160엔대 중반 신뢰 시험대 및 AI 개입 예측",
@@ -1697,21 +1717,14 @@
       "side_a": {
         "stance": "dovish_rates_down",
         "label": "금리 하락(비둘기)",
-        "count": 30,
+        "count": 25,
         "points": [
           {
-            "title": "26년 4분기 일본 단칸(Tankan) 결과 분석 및 BOJ 시사점",
-            "summary": "4분기 일본 단칸 업황은 컨센서스를 상회했으나 기업 기대인플레는 소폭 하락하여 12월 인상은 확실시되나 27년 추가 인상 페이스를 가속할 재료는 부족하다. 가격 전가 압력은 완만하며, 고용 부족 심화 및 대출태도 유지 등 전반적으로 시장 예상에 부합하",
+            "title": "4분기 일본 단칸(Tankan) 결과 분석 및 BOJ 시사점",
+            "summary": "4분기 일본 단칸 업황은 컨센서스를 상회했으나 기업 기대인플레이션은 소폭 하락했습니다. 12월 금리 인상은 거의 확정적이나 27년 인상 페이스를 앞당길 재료는 제한적이며, 향후 1월 전망보고서와 춘투 초기 집계가 관건입니다.",
             "room": "리앤리 12월 3주차 (26년)",
             "tier": "tier0",
             "date": "2026-12-14"
-          },
-          {
-            "title": "빌 애크먼, 연준 금리 인상 비판 및 3% 물가 목표 제안",
-            "summary": "퍼싱스퀘어 CEO 빌 애크먼은 연준의 최근 금리 인상이 경기침체를 유발할 정책적 실수라고 비판함. 지정학적 리스크, 탈세계화, 관세, 대규모 AI 투자 등 구조적 변화를 고려할 때 기존 2% 대신 3% 물가 목표가 현실적이라고 주장함.",
-            "room": "BacurasHouse",
-            "tier": "tier3",
-            "date": "2026-12-11"
           },
           {
             "title": "트럼프 연준 비판 및 금리 인하 요구",
@@ -1719,33 +1732,40 @@
             "room": "도널드 J. 트럼프 대통령",
             "tier": "tier3",
             "date": "2026-12-13"
+          },
+          {
+            "title": "빌 애크먼, 연준 금리 인상 비판 및 3% 물가 목표 제안",
+            "summary": "퍼싱스퀘어 CEO 빌 애크먼은 연준의 최근 금리 인상이 경기침체를 유발할 정책적 실수라고 비판함. 지정학적 리스크, 탈세계화, 관세, 대규모 AI 투자 등 구조적 변화를 고려할 때 기존 2% 대신 3% 물가 목표가 현실적이라고 주장함.",
+            "room": "BacurasHouse",
+            "tier": "tier3",
+            "date": "2026-12-11"
           }
         ]
       },
       "side_b": {
         "stance": "hawkish_rates_up",
         "label": "금리 상승(매파)",
-        "count": 87,
+        "count": 40,
         "points": [
           {
-            "title": "연준 내부 매파적 목소리 및 지급준비금 국채 매입",
-            "summary": "굴스비, 월러, 쿡 등 연준 인사이더들이 인플레이션 고착화와 추가 긴축 필요성을 연이어 경고했습니다. 뉴욕연은은 연말 단기 자금시장 긴축 압력을 완화하기 위해 100억 달러 규모의 단기 국채 매입을 재개했습니다.",
-            "room": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)",
-            "tier": "tier2",
-            "date": "2026-12-14"
+            "title": "무살렘 연은 총재: 내년 봄까지 추가 인상 필요",
+            "summary": "세인트루이스 연은 무살렘 총재는 근원 PCE 물가 상승률이 3.5%에 육박하는 등 인플레이션 압력이 광범위하며, 물가를 2%로 되돌리기 위해 내년 봄까지 몇 차례 추가 금리 인상이 필요하다고 밝혔습니다.",
+            "room": "미래에셋증권 채권/경제",
+            "tier": "tier1",
+            "date": "2026-12-15"
           },
           {
-            "title": "시타델 시큐리티의 연준 통화정책 및 금리 경로 전망",
-            "summary": "시타델 시큐리티는 연준이 12월 25bp 인상에 이어 내년 1월과 3월에 각각 추가 인상을 단행하여 누적 100bp 인상한 뒤 관망세로 전환할 것으로 전망했습니다. 미국 증시 매도세는 긴축 계획의 일부이며, 경기 둔화가 앞당겨질 경우 내년 3월이 마지",
-            "room": "호그니엘",
+            "title": "연준 1월 추가 금리 인상 확률 80% 급등",
+            "summary": "12월 25bp 인하 이후 연준 무살렘 발언 및 고물가 여파로 2027년 1월 FOMC에서 25bp 추가 금리 인상 확률이 80%까지 급등했습니다. JP모건과 도이체방크 등 주요 IB는 1·3월 추가 인상을 전망하고 있습니다.",
+            "room": "Walter Bloomberg",
             "tier": "tier3",
-            "date": "2026-12-14"
+            "date": "2026-12-15"
           },
           {
-            "title": "골드먼삭스, 영란은행(BOE) 금리 인상 전망 시점 앞당겨",
-            "summary": "골드먼삭스는 인플레이션 고착화와 임금 상승 압력을 반영하여 영란은행(BOE)의 금리 인상 시점을 당초 2027년 2월에서 2026년 12월로 앞당겼습니다. 다만 유가 약세와 임금 전망 악화로 인해 BOE의 실제 인상 가능성이 흔들린다는 시각도 공존합니",
-            "room": "실시간 역외 첩보망 PRO",
-            "tier": "tier3",
+            "title": "연준 주요 인사들의 매파적 발언과 추가 인상 시사",
+            "summary": "크리스토퍼 월러와 리사 쿡 연준 이사 및 굴스비 총재는 인플레이션 압력이 지속되고 있어 추가적인 2~3회 금리 인상이 필요하다고 강조했습니다. 월러 이사는 12월 25bp 인상에 이어 1월 추가 25bp 인상이 빅스텝과 유사한 긴축 효과를 낸다고 설명",
+            "room": "KB 채권 - 임재균&박문현&이정욱🙂",
+            "tier": "tier1",
             "date": "2026-12-14"
           }
         ]
@@ -1758,7 +1778,7 @@
       "side_a": {
         "stance": "usd_bull",
         "label": "달러 강세·환율 상승",
-        "count": 33,
+        "count": 24,
         "points": [
           {
             "title": "ING: 연준 매파적 기조 속 G10 통화 및 경기민감 통화 취약",
@@ -1775,11 +1795,11 @@
             "date": "2026-12-11"
           },
           {
-            "title": "블룸버그 달러 지수 7주 연속 상승…트럼프 당선 이후 최장 기록",
-            "summary": "블룸버그 달러 현물지수가 매파적인 연준의 금리 인상 기대와 글로벌 투자자들의 미 증시 매수에 따른 자금 유입에 힘입어 7주 연속 상승세를 기록했습니다. 이는 트럼프 당선 이후 최장 기간 주간 연속 상승 기록입니다.",
-            "room": "하나 중국/신흥국 전략 김경환",
+            "title": "연준 매파적 기조와 통화정책 차별화에 달러인덱스 강세 지속",
+            "summary": "연준 위원들의 매파적 발언과 주요국 간 통화정책 차별화 전망이 맞물리면서 달러인덱스가 105.9 선으로 상승했습니다. 이로 인해 유로화가 21개월 만에 최저치로 밀리고 달러·엔 환율은 상승 압력을 받는 등 달러 전반의 강세 흐름이 이어졌습니다.",
+            "room": "한국투자증권/기관영업부/이민근",
             "tier": "tier3",
-            "date": "2026-12-12"
+            "date": "2026-12-15"
           }
         ]
       },
@@ -1812,35 +1832,35 @@
       "side_a": {
         "stance": "dovish_rates_down",
         "label": "금리 하락(비둘기)",
-        "count": 15,
+        "count": 9,
         "points": [
           {
-            "title": "일본 재무성(MOF), 2년물 국채 발행 축소 검토",
-            "summary": "로이터 통신에 따르면 일본 재무성(MOF)이 2년물 국채(2-Year Bond) 발행 규모 축소를 논의할 예정인 것으로 전해졌다.",
-            "room": "리앤리 12월 3주차 (26년)",
-            "tier": "tier0",
+            "title": "미 연준, 연말 단기자금시장 유동성 압박에 RMP 재개",
+            "summary": "미 연준이 연말 단기자금시장 유동성 압박에 대응해 5개월 만에 지급준비금 관리 매입(RMP)을 재개합니다. 뉴욕 연은은 14일부터 내년 1월 14일까지 약 100억 달러 규모의 T-bill을 매입할 예정입니다.",
+            "room": "대신 전략. 돌직구",
+            "tier": "tier3",
             "date": "2026-12-14"
           },
           {
-            "title": "연준, 100억달러 단기채 매입 재개",
-            "summary": "연준이 연말 시장 불균형 방지를 위해 12월 14일부터 내년 1월 14일까지 단기채 매입(RMP) 및 124억달러 재투자를 재개합니다. 월가는 이를 11월 말 조달 시장 경색에 대응하기 위한 절충안으로 평가하며 내년 대폭 확대를 전망하고 있습니다.",
+            "title": "뉴욕연은, 100억 달러 규모 RMP 재개",
+            "summary": "뉴욕 연은이 연말 결제 수요 및 지급준비금 관리 목적으로 14일부터 한 달간 약 100억 달러 규모의 재정증권 매입(RMP)을 재개한다고 공식 발표했습니다. 절대 규모는 미미하나 4개월 만의 순매입 재개라는 점에서 연준 대차대조표 정책의 뉘앙스 변화를",
             "room": "한투증권 미국/중국전략 정정영",
             "tier": "tier2",
             "date": "2026-12-12"
           },
           {
-            "title": "연준의 단기국채 매입(RMP) 재개와 유동성 공급 의미",
-            "summary": "연준이 월 100억 달러 규모의 단기국채 매입(RMP)을 재개한 것은 금융회사들의 자금 사정을 개선하고 장기국채 발행 증가에 따른 장기금리 상승 압력을 완화하기 위한 조치로 해석된다.",
-            "room": "선진짱 주식공부방",
+            "title": "연준, 1개월간 지준금 관리 매입(RMP) 100억 달러 단행",
+            "summary": "연준이 향후 1개월간 100억 달러 규모의 지준금 관리 매입(RMP)을 실시한다고 밝힘.",
+            "room": "Polaristimes",
             "tier": "tier3",
-            "date": "2026-12-15"
+            "date": "2026-12-12"
           }
         ]
       },
       "side_b": {
         "stance": "hawkish_rates_up",
         "label": "금리 상승(매파)",
-        "count": 23,
+        "count": 17,
         "points": [
           {
             "title": "연준 내부 매파적 목소리 및 지급준비금 국채 매입",
@@ -1850,18 +1870,18 @@
             "date": "2026-12-14"
           },
           {
-            "title": "바젤3 개편안과 연준의 소규모 대차대조표 전략",
-            "summary": "바젤3 개편안(28년 초 시행) 발표와 파월 체제의 적정 지급준비금(LCLoR) 수준 도달에도 불구하고, 케빈 워시의 소규모 대차대조표(Small B/S) 전략이 유지될 가능성이 제기됨. 부채한도 협상 고착 시 TGA 지출로 인한 지준 증가 가능성이 ",
-            "room": "MZ타뇽 긴축모드 ON",
-            "tier": "tier3",
-            "date": "2026-12-11"
-          },
-          {
             "title": "아시아 주요국 금리 결정 및 바젤3 개편안 연기",
             "summary": "일본, 필리핀, 인도네시아, 대만 등의 금리 결정을 앞둔 가운데, 일본과 대만 등의 금리 인상 예상과 함께 바젤3 자본규제 개편안 시행이 2028년 1월 1일로 확정됨.",
             "room": "📡외신 스크랩",
             "tier": "tier2",
             "date": "2026-12-11"
+          },
+          {
+            "title": "미 금리선물 1월 인상 확률 85% 상회 및 연준 유동성 공급",
+            "summary": "미 금리선물 시장에서 1월 25bp 추가 금리 인상 확률이 85.2%로 상승했습니다. 한편 연준의 RP를 통한 100억 달러 재정증권 매입 등 자금 공급 소식에 미 10년물 국채금리는 4.8%대까지 하락했습니다.",
+            "room": "Rafiki research",
+            "tier": "tier3",
+            "date": "2026-12-14"
           }
         ]
       }
@@ -1873,11 +1893,11 @@
       "side_a": {
         "stance": "dovish_rates_down",
         "label": "금리 하락(비둘기)",
-        "count": 23,
+        "count": 19,
         "points": [
           {
-            "title": "26년 4분기 일본 단칸(Tankan) 결과 분석 및 BOJ 시사점",
-            "summary": "4분기 일본 단칸 업황은 컨센서스를 상회했으나 기업 기대인플레는 소폭 하락하여 12월 인상은 확실시되나 27년 추가 인상 페이스를 가속할 재료는 부족하다. 가격 전가 압력은 완만하며, 고용 부족 심화 및 대출태도 유지 등 전반적으로 시장 예상에 부합하",
+            "title": "4분기 일본 단칸(Tankan) 결과 분석 및 BOJ 시사점",
+            "summary": "4분기 일본 단칸 업황은 컨센서스를 상회했으나 기업 기대인플레이션은 소폭 하락했습니다. 12월 금리 인상은 거의 확정적이나 27년 인상 페이스를 앞당길 재료는 제한적이며, 향후 1월 전망보고서와 춘투 초기 집계가 관건입니다.",
             "room": "리앤리 12월 3주차 (26년)",
             "tier": "tier0",
             "date": "2026-12-14"
@@ -1901,34 +1921,106 @@
       "side_b": {
         "stance": "hawkish_rates_up",
         "label": "금리 상승(매파)",
-        "count": 58,
+        "count": 29,
         "points": [
           {
-            "title": "연준 내부 매파적 목소리 및 지급준비금 국채 매입",
-            "summary": "굴스비, 월러, 쿡 등 연준 인사이더들이 인플레이션 고착화와 추가 긴축 필요성을 연이어 경고했습니다. 뉴욕연은은 연말 단기 자금시장 긴축 압력을 완화하기 위해 100억 달러 규모의 단기 국채 매입을 재개했습니다.",
-            "room": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)",
-            "tier": "tier2",
-            "date": "2026-12-14"
+            "title": "무살렘 연은 총재: 내년 봄까지 추가 인상 필요",
+            "summary": "세인트루이스 연은 무살렘 총재는 근원 PCE 물가 상승률이 3.5%에 육박하는 등 인플레이션 압력이 광범위하며, 물가를 2%로 되돌리기 위해 내년 봄까지 몇 차례 추가 금리 인상이 필요하다고 밝혔습니다.",
+            "room": "미래에셋증권 채권/경제",
+            "tier": "tier1",
+            "date": "2026-12-15"
           },
           {
-            "title": "골드먼삭스, 영란은행(BOE) 금리 인상 전망 시점 앞당겨",
-            "summary": "골드먼삭스는 인플레이션 고착화와 임금 상승 압력을 반영하여 영란은행(BOE)의 금리 인상 시점을 당초 2027년 2월에서 2026년 12월로 앞당겼습니다. 다만 유가 약세와 임금 전망 악화로 인해 BOE의 실제 인상 가능성이 흔들린다는 시각도 공존합니",
-            "room": "실시간 역외 첩보망 PRO",
+            "title": "연준 1월 추가 금리 인상 확률 80% 급등",
+            "summary": "12월 25bp 인하 이후 연준 무살렘 발언 및 고물가 여파로 2027년 1월 FOMC에서 25bp 추가 금리 인상 확률이 80%까지 급등했습니다. JP모건과 도이체방크 등 주요 IB는 1·3월 추가 인상을 전망하고 있습니다.",
+            "room": "Walter Bloomberg",
             "tier": "tier3",
-            "date": "2026-12-14"
+            "date": "2026-12-15"
           },
           {
-            "title": "유럽·영국·일본, 다음 주 동반 금리 인상 전망",
-            "summary": "다가오는 주에 유럽중앙은행(ECB), 영란은행(BoE), 일본은행(BOJ)이 동시에 금리를 인상할 것으로 예상됩니다. 주요 선진국들이 인플레이션을 전면적으로 통제하기 위해 연말까지 동반 매파적 기조를 강화하고 있습니다.",
-            "room": "하나 중국/신흥국 전략 김경환",
-            "tier": "tier3",
-            "date": "2026-12-13"
+            "title": "연준 주요 인사들의 매파적 발언과 추가 인상 시사",
+            "summary": "크리스토퍼 월러와 리사 쿡 연준 이사 및 굴스비 총재는 인플레이션 압력이 지속되고 있어 추가적인 2~3회 금리 인상이 필요하다고 강조했습니다. 월러 이사는 12월 25bp 인상에 이어 1월 추가 25bp 인상이 빅스텝과 유사한 긴축 효과를 낸다고 설명",
+            "room": "KB 채권 - 임재균&박문현&이정욱🙂",
+            "tier": "tier1",
+            "date": "2026-12-14"
           }
         ]
       }
     }
   ],
   "thesis_deltas": [
+    {
+      "id": "it-20261215-9b4c5171d0",
+      "title": "무살렘 연은 총재: 내년 봄까지 추가 인상 필요",
+      "delta_note": "연준 고위 인사가 내년 봄까지의 구체적인 추가 인상 경로를 재차 시사하며 긴축 경계감 강화",
+      "date": "2026-12-15",
+      "tier": "tier1",
+      "stance": "hawkish_rates_up",
+      "stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "ust-10y",
+        "ust-2y",
+        "central-banks",
+        "inflation-labor"
+      ],
+      "room": "미래에셋증권 채권/경제"
+    },
+    {
+      "id": "it-20261212-371f1cc22a",
+      "title": "연준의 단기 국채 매입(RMP) 재개 및 유동성 공급",
+      "delta_note": "RMP 재개를 통해 단기물 중심의 사실상 유동성 공급 메커니즘이 다시 가동됨",
+      "date": "2026-12-15",
+      "tier": "tier1",
+      "stance": "dovish_rates_down",
+      "stance_label": "금리 하락 / Dovish",
+      "assets": [
+        "liquidity-credit",
+        "ust-2y",
+        "ust-curve",
+        "central-banks",
+        "ust-10y"
+      ],
+      "room": "대신증권 원자재 최진영"
+    },
+    {
+      "id": "it-20261215-456e24589b",
+      "title": "미국 전략비축유(SPR) 재고 역사적 하단 진입과 상방 리스크",
+      "delta_note": "SPR 재고의 역사적 하단 진입에 따른 유가 상방 변동성 확대 경고",
+      "date": "2026-12-15",
+      "tier": "tier1",
+      "stance": "neutral",
+      "stance_label": "중립 / 팩트",
+      "assets": [],
+      "room": "대신증권 원자재 최진영"
+    },
+    {
+      "id": "it-20261215-7f2db13cc1",
+      "title": "신한 리서치: AI 암호 해독 시대와 실물 금의 전략적 가치 부각",
+      "delta_note": "AI 보안 취약성에 따른 디지털 금융 인프라 리스크 헤지 수단으로 실물 금의 중장기 목표가 시나리오 제시",
+      "date": "2026-12-15",
+      "tier": "tier1",
+      "stance": "neutral",
+      "stance_label": "중립 / 팩트",
+      "assets": [
+        "dxy"
+      ],
+      "room": "[신한 리서치본부] 매크로"
+    },
+    {
+      "id": "it-20261215-fdb043f104",
+      "title": "미 국채 금리 하락 및 커브 플래트닝 전개",
+      "delta_note": "2년물과 5년물 금리 역전 발생 및 플래트닝 베팅 가속",
+      "date": "2026-12-15",
+      "tier": "tier2",
+      "stance": "flattener",
+      "stance_label": "플래트닝",
+      "assets": [
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "room": "신영증권 박소연"
+    },
     {
       "id": "it-20261215-1407e9b5cf",
       "title": "중국 11월 신규위안화대출 2200억위안, 예상치 큰 폭 상회",
@@ -1942,6 +2034,33 @@
         "liquidity-credit"
       ],
       "room": "한투증권 미국/중국전략 정정영"
+    },
+    {
+      "id": "it-20261215-dd47892b7b",
+      "title": "중국 중앙재경위, 2027년 재정지출 확대 및 완화 기조 시사",
+      "delta_note": "중국 정부가 2027년 재정지출 확대 방침을 공식화하며 경기 방어 의지 피력",
+      "date": "2026-12-15",
+      "tier": "tier2",
+      "stance": "neutral",
+      "stance_label": "중립 / 팩트",
+      "assets": [
+        "eur-cnh",
+        "central-banks"
+      ],
+      "room": "허재환 유진증권 전략"
+    },
+    {
+      "id": "it-20261215-d839069975",
+      "title": "오라클 실적 예상 상회 및 AI 인프라 자금조달·수주 잔고 점검",
+      "delta_note": "오라클의 호실적 발표에도 수주잔고 감소와 규제 영향으로 AI 투자 지속성에 대한 경계감 상존",
+      "date": "2026-12-15",
+      "tier": "tier2",
+      "stance": "neutral",
+      "stance_label": "중립 / 팩트",
+      "assets": [
+        "liquidity-credit"
+      ],
+      "room": "허재환 유진증권 전략"
     },
     {
       "id": "it-20261215-2b02580a07",
@@ -1962,8 +2081,25 @@
       "tier": "tier2",
       "stance": "neutral",
       "stance_label": "중립 / 팩트",
-      "assets": [],
+      "assets": [
+        "liquidity-credit",
+        "ust-10y"
+      ],
       "room": "한투증권 미국/중국전략 정정영"
+    },
+    {
+      "id": "it-20261215-15fc7fd473",
+      "title": "유진투자증권 허재환: AI 신용위험 완화 흐름과 자금조달 변화 점검",
+      "delta_note": "AI 관련 신용위험은 진정세를 보이고 있으나 자금조달 방식이 부채에서 주식으로 전환되는 국면 분석",
+      "date": "2026-12-15",
+      "tier": "tier2",
+      "stance": "neutral",
+      "stance_label": "중립 / 팩트",
+      "assets": [
+        "liquidity-credit",
+        "ust-10y"
+      ],
+      "room": "허재환 유진증권 전략"
     },
     {
       "id": "it-20261215-ee70fc1a03",
@@ -1980,129 +2116,6 @@
         "inflation-labor"
       ],
       "room": "Walter Bloomberg"
-    },
-    {
-      "id": "it-20261215-1a28344099",
-      "title": "연준의 단기국채 매입(RMP) 재개와 유동성 공급 의미",
-      "delta_note": "연준의 유동성 공급 재개(RMP)가 장기금리 상승 압력을 제어하는 수단으로 작용",
-      "date": "2026-12-15",
-      "tier": "tier3",
-      "stance": "dovish_rates_down",
-      "stance_label": "금리 하락 / Dovish",
-      "assets": [
-        "ust-10y",
-        "ust-2y",
-        "central-banks",
-        "liquidity-credit"
-      ],
-      "room": "선진짱 주식공부방"
-    },
-    {
-      "id": "it-20261215-a323b9c914",
-      "title": "미 10년물 금리 하락 및 데이터센터 ABS 크레딧 스프레드 급등",
-      "delta_note": "장기물 금리가 하락하는 동시 하이일드·데이터센터 부문 크레딧 리스크는 심화",
-      "date": "2026-12-15",
-      "tier": "tier3",
-      "stance": "dovish_rates_down",
-      "stance_label": "금리 하락 / Dovish",
-      "assets": [
-        "ust-10y",
-        "ust-2y",
-        "ust-curve",
-        "liquidity-credit",
-        "central-banks",
-        "inflation-labor"
-      ],
-      "room": "Polaristimes"
-    },
-    {
-      "id": "it-20261215-5ba8515d75",
-      "title": "코어위브 43억불 대출 완료…조달금리 7.4%로 하락",
-      "delta_note": "AI 인프라 기업의 고금리 조달 우려가 메타 담보 대출을 통해 7.4% 수준으로 크게 완화됨",
-      "date": "2026-12-15",
-      "tier": "tier3",
-      "stance": "neutral",
-      "stance_label": "중립 / 팩트",
-      "assets": [
-        "liquidity-credit",
-        "ust-10y",
-        "central-banks"
-      ],
-      "room": "잠실개미&10X’s N.E.R.D.S"
-    },
-    {
-      "id": "it-20261215-14d38b4b30",
-      "title": "G20 정상회의 개막 및 미·베트남·인도 무역협정 체결",
-      "delta_note": "골드만삭스 미국 성장률 하향 및 G20 계기 아시아 지역 무역 협정 급진전",
-      "date": "2026-12-15",
-      "tier": "tier3",
-      "stance": "neutral",
-      "stance_label": "중립 / 팩트",
-      "assets": [
-        "central-banks",
-        "inflation-labor"
-      ],
-      "room": "도널드 J. 트럼프 대통령"
-    },
-    {
-      "id": "it-20261215-27daeb1ead",
-      "title": "연준 무살렘 총재, 인플레이션 억제 위해 내년 봄까지 추가 금리 인상 필요 시사",
-      "delta_note": "연준 위원의 추가 금리 인상 주장이 내년 봄까지 이어질 수 있음을 재확인하며 매파적 기조 강화",
-      "date": "2026-12-15",
-      "tier": "tier3",
-      "stance": "hawkish_rates_up",
-      "stance_label": "금리 상승 / Hawkish",
-      "assets": [
-        "ust-10y",
-        "ust-2y",
-        "central-banks",
-        "inflation-labor"
-      ],
-      "room": "미국 제약-바이오 주식/약장수"
-    },
-    {
-      "id": "it-20261214-39ca738d26",
-      "title": "Global ETF: AI 자금조달 부담 속 제한적 반등",
-      "delta_note": "12월 FOMC 점도표 중간값 4.6%로 상향 반영",
-      "date": "2026-12-14",
-      "tier": "tier1",
-      "stance": "hawkish_rates_up",
-      "stance_label": "금리 상승 / Hawkish",
-      "assets": [
-        "ust-10y",
-        "ust-2y",
-        "central-banks"
-      ],
-      "room": "하나 매크로/자산배분"
-    },
-    {
-      "id": "it-20261214-d945948c51",
-      "title": "시타델 시큐리티: 연준, 자산시장 매도세에 양보 없을 것",
-      "delta_note": "시장 매도세에도 연준이 통화정책 완화로 돌아서지 않을 것이라는 시타델의 경고 및 FCI 급등 확인",
-      "date": "2026-12-14",
-      "tier": "tier1",
-      "stance": "hawkish_rates_up",
-      "stance_label": "금리 상승 / Hawkish",
-      "assets": [
-        "liquidity-credit",
-        "ust-10y",
-        "central-banks"
-      ],
-      "room": "대신증권 원자재 최진영"
-    },
-    {
-      "id": "it-20261214-3b0ed4773e",
-      "title": "AI 버블 붕괴 시 한국·대만 GDP 최대 타격 전망",
-      "delta_note": "AI 버블 붕괴 시 한국·대만의 거시 충격이 미국/유로존 대비 압도적으로 큼을 구체적 수치로 제시",
-      "date": "2026-12-14",
-      "tier": "tier1",
-      "stance": "usd_bull",
-      "stance_label": "달러 강세 / 환율 상승",
-      "assets": [
-        "usdkrw",
-        "ktb"
-      ],
-      "room": "대신증권 원자재 최진영"
     }
   ],
   "house_views": [
@@ -2118,22 +2131,21 @@
         "central-banks",
         "inflation-labor",
         "jgb-bund",
-        "liquidity-credit",
         "usdjpy"
       ],
       "highlights": [
+        {
+          "title": "4분기 일본 단칸(Tankan) 결과 분석 및 BOJ 시사점",
+          "stance": "dovish_rates_down",
+          "date": "2026-12-14"
+        },
         {
           "title": "2026년 12월 3주차 주요 경제 지표 및 중앙은행 회의 일정",
           "stance": "neutral",
           "date": "2026-12-14"
         },
         {
-          "title": "26년 4분기 일본 단칸(Tankan) 결과 분석 및 BOJ 시사점",
-          "stance": "dovish_rates_down",
-          "date": "2026-12-14"
-        },
-        {
-          "title": "일본 재무성(MOF), 2년물 국채 발행 축소 검토",
+          "title": "일본 재무성(MOF), 2년 국채 발행 축소 논의",
           "stance": "dovish_rates_down",
           "date": "2026-12-14"
         }
@@ -2157,28 +2169,11 @@
       ]
     },
     {
-      "room_id": "-1001282130134",
-      "room_name": "허재환 유진증권 전략",
-      "tier": "tier0",
-      "item_count": 1,
-      "latest_date": "2026-12-10",
-      "dominant_stance": "neutral",
-      "dominant_stance_label": "중립 / 팩트",
-      "assets": [],
-      "highlights": [
-        {
-          "title": "엔비디아 내부통제 신뢰 철회 및 우회 유출 조사 관련 공시",
-          "stance": "neutral",
-          "date": "2026-12-10"
-        }
-      ]
-    },
-    {
       "room_id": "-1001461811362",
       "room_name": "KB 채권 - 임재균&박문현&이정욱🙂",
       "tier": "tier1",
-      "item_count": 24,
-      "latest_date": "2026-12-14",
+      "item_count": 25,
+      "latest_date": "2026-12-15",
       "dominant_stance": "hawkish_rates_up",
       "dominant_stance_label": "금리 상승 / Hawkish",
       "assets": [
@@ -2189,21 +2184,22 @@
         "liquidity-credit",
         "usdkrw",
         "ust-10y",
-        "ust-2y"
+        "ust-2y",
+        "ust-curve"
       ],
       "highlights": [
         {
-          "title": "한은 신현송 총재 공동세미나 특별대담: 선제적 대응과 통화정책 재량",
-          "stance": "neutral",
-          "date": "2026-12-11"
-        },
-        {
-          "title": "한국은행 총재: 2% 수렴 확신 전까지 긴축 기조 유지",
+          "title": "무살렘 연은 총재: 내년 봄까지 추가 인상 필요",
           "stance": "hawkish_rates_up",
-          "date": "2026-12-09"
+          "date": "2026-12-15"
         },
         {
-          "title": "연준 주요 인사들의 매파적 발언 및 추가 인상 시사",
+          "title": "연준 주요 인사들의 매파적 발언과 추가 인상 시사",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-14"
+        },
+        {
+          "title": "연준 주요 인사들의 매파적 발언과 추가 인상 시사",
           "stance": "hawkish_rates_up",
           "date": "2026-12-14"
         }
@@ -2213,7 +2209,7 @@
       "room_id": "-1001124055511",
       "room_name": "대신증권 원자재 최진영",
       "tier": "tier1",
-      "item_count": 21,
+      "item_count": 22,
       "latest_date": "2026-12-15",
       "dominant_stance": "hawkish_rates_up",
       "dominant_stance_label": "금리 상승 / Hawkish",
@@ -2236,51 +2232,13 @@
           "date": "2026-12-11"
         },
         {
+          "title": "연준의 단기 국채 매입(RMP) 재개 및 유동성 공급",
+          "stance": "dovish_rates_down",
+          "date": "2026-12-15"
+        },
+        {
           "title": "미국 소기업 경기 전망 지수 급락과 채권 강세 요인",
           "stance": "dovish_rates_down",
-          "date": "2026-12-11"
-        },
-        {
-          "title": "연준의 단기 국채 매입(RMP) 재개 및 유동성 공급",
-          "stance": "neutral",
-          "date": "2026-12-12"
-        }
-      ]
-    },
-    {
-      "room_id": "-1002084941123",
-      "room_name": "[하나증권 해외채권] 허성우",
-      "tier": "tier1",
-      "item_count": 11,
-      "latest_date": "2026-12-14",
-      "dominant_stance": "hawkish_rates_up",
-      "dominant_stance_label": "금리 상승 / Hawkish",
-      "assets": [
-        "central-banks",
-        "dxy",
-        "inflation-labor",
-        "jgb-bund",
-        "liquidity-credit",
-        "usdjpy",
-        "usdkrw",
-        "ust-10y",
-        "ust-2y",
-        "ust-curve"
-      ],
-      "highlights": [
-        {
-          "title": "12월 FOMC 만장일치 25bp 인상 및 매파적 점도표",
-          "stance": "hawkish_rates_up",
-          "date": "2026-12-10"
-        },
-        {
-          "title": "12월 FOMC 25bp 인상 및 매파적 점도표",
-          "stance": "hawkish_rates_up",
-          "date": "2026-12-10"
-        },
-        {
-          "title": "미 국채 금리 하락 및 불 플랫 마감, 장기물 중심 안정세",
-          "stance": "flattener",
           "date": "2026-12-11"
         }
       ]
@@ -2289,7 +2247,7 @@
       "room_id": "-1001547478059",
       "room_name": "[미래에셋증권 채권/경제] 민지희, 정형기",
       "tier": "tier1",
-      "item_count": 9,
+      "item_count": 10,
       "latest_date": "2026-12-15",
       "dominant_stance": "hawkish_rates_up",
       "dominant_stance_label": "금리 상승 / Hawkish",
@@ -2306,19 +2264,92 @@
       ],
       "highlights": [
         {
-          "title": "한은 신현송 총재 공동세미나 특별대담: 선제적 대응과 통화정책 재량",
-          "stance": "neutral",
+          "title": "연준 12월 FOMC 25bp 인상 및 매파적 점도표",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "12월 FOMC 연내 3회 인상 경로 및 주요국 통화정책 주간",
+          "stance": "hawkish_rates_up",
           "date": "2026-12-11"
         },
         {
-          "title": "12월 FOMC 만장일치 25bp 인상 및 매파적 점도표",
+          "title": "한은 신현송 총재 공동세미나 특별대담: 선제적 대응과 통화정책 재량",
+          "stance": "neutral",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "room_id": "-1002084941123",
+      "room_name": "[하나증권 해외채권] 허성우",
+      "tier": "tier1",
+      "item_count": 8,
+      "latest_date": "2026-12-14",
+      "dominant_stance": "usd_bull",
+      "dominant_stance_label": "달러 강세 / 환율 상승",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "jgb-bund",
+        "liquidity-credit",
+        "usdjpy",
+        "usdkrw",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 12월 FOMC 25bp 인상 및 매파적 점도표",
           "stance": "hawkish_rates_up",
-          "date": "2026-12-10"
+          "date": "2026-12-13"
         },
         {
-          "title": "한국은행 총재: 2% 수렴 확신 전까지 긴축 기조 유지",
+          "title": "미 국채 금리 하락 및 불 플랫 마감, 장기물 중심 안정세",
+          "stance": "flattener",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "달러/엔 161엔대 유지 속 일본은행(BOJ) 금리 인상 및 개입 경계감",
+          "stance": "usd_bull",
+          "date": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001547478059",
+      "room_name": "미래에셋증권 채권/경제",
+      "tier": "tier1",
+      "item_count": 7,
+      "latest_date": "2026-12-15",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "ktb",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "무살렘 연은 총재: 내년 봄까지 추가 인상 필요",
           "stance": "hawkish_rates_up",
-          "date": "2026-12-09"
+          "date": "2026-12-15"
+        },
+        {
+          "title": "연준 주요 인사들의 매파적 발언과 추가 인상 시사",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-14"
+        },
+        {
+          "title": "연준 기준금리 25bp 인상 및 2027년 추가 인상 시사",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
         }
       ]
     },
@@ -2326,8 +2357,8 @@
       "room_id": "-1001362296697",
       "room_name": "NH 리서치[투자전략]",
       "tier": "tier1",
-      "item_count": 8,
-      "latest_date": "2026-12-11",
+      "item_count": 6,
+      "latest_date": "2026-12-15",
       "dominant_stance": "hawkish_rates_up",
       "dominant_stance_label": "금리 상승 / Hawkish",
       "assets": [
@@ -2335,24 +2366,26 @@
         "dxy",
         "inflation-labor",
         "liquidity-credit",
+        "usdkrw",
         "ust-10y",
-        "ust-2y"
+        "ust-2y",
+        "ust-curve"
       ],
       "highlights": [
         {
-          "title": "12월 FOMC 25bp 인상 및 매파적 점도표",
+          "title": "연준 12월 FOMC 25bp 인상 및 매파적 점도표",
           "stance": "hawkish_rates_up",
-          "date": "2026-12-10"
+          "date": "2026-12-13"
         },
         {
-          "title": "12월 FOMC: 25bp 인상 및 매파적 점도표",
-          "stance": "hawkish_rates_up",
-          "date": "2026-12-10"
-        },
-        {
-          "title": "미국 11월 CPI 예상치 부합 및 헤드라인 둔화",
+          "title": "미국 11월 CPI 예상치 부합, 에너지 하락 주도",
           "stance": "neutral",
-          "date": "2026-12-10"
+          "date": "2026-12-11"
+        },
+        {
+          "title": "AI 인프라 자금 조달 병목 우려 및 뉴욕증시 급락",
+          "stance": "usd_bull",
+          "date": "2026-12-11"
         }
       ]
     },
@@ -2360,8 +2393,8 @@
       "room_id": "-1001524602240",
       "room_name": "LS증권 리서치센터 매크로",
       "tier": "tier1",
-      "item_count": 6,
-      "latest_date": "2026-12-11",
+      "item_count": 5,
+      "latest_date": "2026-12-13",
       "dominant_stance": "hawkish_rates_up",
       "dominant_stance_label": "금리 상승 / Hawkish",
       "assets": [
@@ -2369,18 +2402,53 @@
         "dxy",
         "inflation-labor",
         "ust-10y",
-        "ust-2y"
+        "ust-2y",
+        "ust-curve"
       ],
       "highlights": [
         {
-          "title": "12월 FOMC: 25bp 인상 및 매파적 점도표",
+          "title": "연준 12월 FOMC 25bp 인상 및 매파적 점도표",
           "stance": "hawkish_rates_up",
-          "date": "2026-12-10"
+          "date": "2026-12-13"
         },
         {
-          "title": "미국 11월 CPI: 예상 부합 및 서비스 물가 경직성 지속",
+          "title": "미국 11월 CPI 예상치 부합, 에너지 하락 주도",
           "stance": "neutral",
           "date": "2026-12-11"
+        },
+        {
+          "title": "미국 11월 CPI: 헤드라인 전월비 하락이나 근원 3%대 유지",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001347629401",
+      "room_name": "[신한 리서치본부] 매크로",
+      "tier": "tier1",
+      "item_count": 4,
+      "latest_date": "2026-12-15",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 12월 FOMC 25bp 인상 및 매파적 점도표",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "연준 기준금리 25bp 인상 및 2027년 추가 인상 시사",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
         },
         {
           "title": "미국 11월 CPI 예상치 부합, 에너지 하락 주도",
@@ -2393,7 +2461,7 @@
       "room_id": "-1001350548354",
       "room_name": "하나 매크로/자산배분",
       "tier": "tier1",
-      "item_count": 6,
+      "item_count": 4,
       "latest_date": "2026-12-14",
       "dominant_stance": "hawkish_rates_up",
       "dominant_stance_label": "금리 상승 / Hawkish",
@@ -2404,13 +2472,14 @@
         "inflation-labor",
         "liquidity-credit",
         "ust-10y",
-        "ust-2y"
+        "ust-2y",
+        "ust-curve"
       ],
       "highlights": [
         {
-          "title": "12월 FOMC: 25bp 인상 및 내년 추가 인상 시사",
+          "title": "연준 기준금리 25bp 인상 및 2027년 추가 인상 시사",
           "stance": "hawkish_rates_up",
-          "date": "2026-12-10"
+          "date": "2026-12-13"
         },
         {
           "title": "유로존 프·독 스프레드 축소에도 유로화 약세 지속 배경",
@@ -2425,10 +2494,10 @@
       ]
     },
     {
-      "room_id": "-1001547478059",
-      "room_name": "미래에셋증권 채권/경제",
+      "room_id": "-1001350548354",
+      "room_name": "[하나 매크로/자산배분] 이재만/박승진/이영주/전규연",
       "tier": "tier1",
-      "item_count": 5,
+      "item_count": 3,
       "latest_date": "2026-12-14",
       "dominant_stance": "hawkish_rates_up",
       "dominant_stance_label": "금리 상승 / Hawkish",
@@ -2443,73 +2512,9 @@
       ],
       "highlights": [
         {
-          "title": "연준 주요 인사들의 매파적 발언 및 추가 인상 시사",
-          "stance": "hawkish_rates_up",
-          "date": "2026-12-14"
-        },
-        {
-          "title": "12월 FOMC: 25bp 인상 및 내년 추가 인상 시사",
-          "stance": "hawkish_rates_up",
-          "date": "2026-12-10"
-        },
-        {
-          "title": "중동 긴장 완화에 따른 유가 급락과 국내외 금리 동향",
-          "stance": "flattener",
-          "date": "2026-12-14"
-        }
-      ]
-    },
-    {
-      "room_id": "-1001347629401",
-      "room_name": "[신한 리서치본부] 매크로",
-      "tier": "tier1",
-      "item_count": 4,
-      "latest_date": "2026-12-11",
-      "dominant_stance": "hawkish_rates_up",
-      "dominant_stance_label": "금리 상승 / Hawkish",
-      "assets": [
-        "central-banks",
-        "dxy",
-        "inflation-labor",
-        "ust-10y",
-        "ust-2y"
-      ],
-      "highlights": [
-        {
-          "title": "12월 FOMC 25bp 인상 및 내년 추가 인상 시사",
-          "stance": "hawkish_rates_up",
-          "date": "2026-12-10"
-        },
-        {
-          "title": "미국 11월 CPI 예상 부합, 헤드라인 하락은 에너지 주도",
-          "stance": "neutral",
-          "date": "2026-12-11"
-        },
-        {
-          "title": "미국 11월 CPI 전년대비 3.7% 상승, 예상치 부합",
-          "stance": "neutral",
-          "date": "2026-12-11"
-        }
-      ]
-    },
-    {
-      "room_id": "-1001350548354",
-      "room_name": "[하나 매크로/자산배분] 이재만/박승진/이영주/전규연",
-      "tier": "tier1",
-      "item_count": 3,
-      "latest_date": "2026-12-14",
-      "dominant_stance": "neutral",
-      "dominant_stance_label": "중립 / 팩트",
-      "assets": [
-        "central-banks",
-        "inflation-labor",
-        "ktb"
-      ],
-      "highlights": [
-        {
           "title": "연준 12월 FOMC 25bp 인상 및 매파적 점도표",
-          "stance": "neutral",
-          "date": "2026-12-10"
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
         },
         {
           "title": "신규 상장 코스피 액티브 및 커버드콜 ETF",
@@ -2520,6 +2525,126 @@
           "title": "미국 AI광통신 TOP2+ ETF 신규 상장",
           "stance": "neutral",
           "date": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001589472530",
+      "room_name": "YIELD & SPREAD",
+      "tier": "tier1",
+      "item_count": 2,
+      "latest_date": "2026-12-13",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 기준금리 25bp 인상 및 2027년 추가 인상 시사",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "미국 11월 CPI: 헤드라인 전월비 하락이나 근원 3%대 유지",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001298416162",
+      "room_name": "미국 제약-바이오 주식/약장수",
+      "tier": "tier1",
+      "item_count": 2,
+      "latest_date": "2026-12-13",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "liquidity-credit",
+        "usdkrw",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 기준금리 25bp 인상 및 2027년 추가 인상 시사",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "엔스케일 데이터센터 공사 중단 및 AI 자금조달 병목 우려",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "room_id": "-1002471352838",
+      "room_name": "미국 주식 인사이더 🇺🇸 (US Stocks Insider)",
+      "tier": "tier1",
+      "item_count": 2,
+      "latest_date": "2026-12-13",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "liquidity-credit",
+        "usdkrw",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 12월 FOMC 25bp 인상 및 매파적 점도표",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "엔스케일 데이터센터 공사 중단 및 AI 자금조달 병목 우려",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001219549285",
+      "room_name": "미국주식과 투자이야기",
+      "tier": "tier1",
+      "item_count": 2,
+      "latest_date": "2026-12-13",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 기준금리 25bp 인상 및 2027년 추가 인상 시사",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "미국 11월 CPI 예상치 부합, 에너지 하락 주도",
+          "stance": "neutral",
+          "date": "2026-12-11"
         }
       ]
     },
@@ -2555,23 +2680,58 @@
       "room_name": "생각 정리하는 방",
       "tier": "tier1",
       "item_count": 2,
-      "latest_date": "2026-12-10",
-      "dominant_stance": "neutral",
-      "dominant_stance_label": "중립 / 팩트",
+      "latest_date": "2026-12-13",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
       "assets": [
         "central-banks",
-        "inflation-labor"
+        "dxy",
+        "inflation-labor",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
       ],
       "highlights": [
         {
-          "title": "12월 FOMC 25bp 인상 및 매파적 점도표",
-          "stance": "neutral",
-          "date": "2026-12-10"
+          "title": "연준 12월 FOMC 25bp 인상 및 매파적 점도표",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
         },
         {
-          "title": "미국 11월 CPI 예상치 부합, 근원물가 둔화",
+          "title": "미국 11월 CPI 예상치 부합, 에너지 하락 주도",
           "stance": "neutral",
-          "date": "2026-12-10"
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001545256759",
+      "room_name": "석학들의 마켓 (인)사이트 PRO",
+      "tier": "tier1",
+      "item_count": 2,
+      "latest_date": "2026-12-13",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "liquidity-credit",
+        "usdkrw",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 기준금리 25bp 인상 및 2027년 추가 인상 시사",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "엔스케일 데이터센터 공사 중단 및 AI 자금조달 병목 우려",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-11"
         }
       ]
     },
@@ -2580,7 +2740,7 @@
       "room_name": "신한 리서치본부 매크로",
       "tier": "tier1",
       "item_count": 2,
-      "latest_date": "2026-12-11",
+      "latest_date": "2026-12-13",
       "dominant_stance": "hawkish_rates_up",
       "dominant_stance_label": "금리 상승 / Hawkish",
       "assets": [
@@ -2591,13 +2751,14 @@
         "usdjpy",
         "usdkrw",
         "ust-10y",
-        "ust-2y"
+        "ust-2y",
+        "ust-curve"
       ],
       "highlights": [
         {
-          "title": "신한: 연준 인상 경로 상향 및 내년 추가 인상 시사",
+          "title": "연준 기준금리 25bp 인상 및 2027년 추가 인상 시사",
           "stance": "hawkish_rates_up",
-          "date": "2026-12-11"
+          "date": "2026-12-13"
         },
         {
           "title": "신한: AI 불안에 따른 강달러 재개와 원화 수급 공방",
@@ -2607,16 +2768,21 @@
       ]
     },
     {
-      "room_id": "-1001557746295",
-      "room_name": "지식 책꽂이 (이대호 기자)",
+      "room_id": "-1001892942610",
+      "room_name": "조기주식회 공부방",
       "tier": "tier1",
       "item_count": 2,
       "latest_date": "2026-12-11",
-      "dominant_stance": "neutral",
-      "dominant_stance_label": "중립 / 팩트",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
       "assets": [
         "central-banks",
-        "inflation-labor"
+        "dxy",
+        "inflation-labor",
+        "liquidity-credit",
+        "usdkrw",
+        "ust-10y",
+        "ust-curve"
       ],
       "highlights": [
         {
@@ -2625,9 +2791,68 @@
           "date": "2026-12-11"
         },
         {
-          "title": "12월 FOMC 25bp 인상 및 내년 추가 인상 시사",
+          "title": "엔스케일 데이터센터 공사 중단 및 AI 자금조달 병목 우려",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001242341370",
+      "room_name": "주식소리통 NEO by Bilanx Research",
+      "tier": "tier1",
+      "item_count": 2,
+      "latest_date": "2026-12-11",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "liquidity-credit",
+        "usdkrw",
+        "ust-10y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "미국 11월 CPI 예상치 부합, 에너지 하락 주도",
           "stance": "neutral",
-          "date": "2026-12-10"
+          "date": "2026-12-11"
+        },
+        {
+          "title": "엔스케일 데이터센터 공사 중단 및 AI 자금조달 병목 우려",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001557746295",
+      "room_name": "지식 책꽂이 (이대호 기자)",
+      "tier": "tier1",
+      "item_count": 2,
+      "latest_date": "2026-12-13",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 기준금리 25bp 인상 및 2027년 추가 인상 시사",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "미국 11월 CPI 예상치 부합, 에너지 하락 주도",
+          "stance": "neutral",
+          "date": "2026-12-11"
         }
       ]
     },
@@ -2637,13 +2862,20 @@
       "tier": "tier1",
       "item_count": 2,
       "latest_date": "2026-12-11",
-      "dominant_stance": "neutral",
-      "dominant_stance_label": "중립 / 팩트",
-      "assets": [],
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "liquidity-credit",
+        "usdkrw",
+        "ust-10y",
+        "ust-curve"
+      ],
       "highlights": [
         {
           "title": "엔스케일 데이터센터 공사 중단 및 AI 자금조달 병목 우려",
-          "stance": "neutral",
+          "stance": "hawkish_rates_up",
           "date": "2026-12-11"
         },
         {
@@ -2654,147 +2886,96 @@
       ]
     },
     {
-      "room_id": "-1001221021505",
-      "room_name": "HS아카데미 대표 이효석",
+      "room_id": "-1001743846586",
+      "room_name": "프리라이프",
       "tier": "tier1",
-      "item_count": 1,
-      "latest_date": "2026-12-10",
-      "dominant_stance": "neutral",
-      "dominant_stance_label": "중립 / 팩트",
-      "assets": [
-        "central-banks"
-      ],
-      "highlights": [
-        {
-          "title": "연준 기준금리 25bp 인상 및 2027년 추가 인상 시사",
-          "stance": "neutral",
-          "date": "2026-12-10"
-        }
-      ]
-    },
-    {
-      "room_id": "-1001583243887",
-      "room_name": "Macro History Archive",
-      "tier": "tier1",
-      "item_count": 1,
-      "latest_date": "2026-12-10",
-      "dominant_stance": "neutral",
-      "dominant_stance_label": "중립 / 팩트",
-      "assets": [
-        "central-banks",
-        "inflation-labor"
-      ],
-      "highlights": [
-        {
-          "title": "연준 12월 FOMC 25bp 인상 및 매파적 점도표",
-          "stance": "neutral",
-          "date": "2026-12-10"
-        }
-      ]
-    },
-    {
-      "room_id": "-1001108342152",
-      "room_name": "[DAOL퀀트 김경훈] 탑다운 전략",
-      "tier": "tier1",
-      "item_count": 1,
-      "latest_date": "2026-12-11",
-      "dominant_stance": "neutral",
-      "dominant_stance_label": "중립 / 팩트",
-      "assets": [
-        "central-banks",
-        "inflation-labor"
-      ],
-      "highlights": [
-        {
-          "title": "12월 FOMC 25bp 인상 및 11월 CPI 결과",
-          "stance": "neutral",
-          "date": "2026-12-11"
-        }
-      ]
-    },
-    {
-      "room_id": "-1001926884456",
-      "room_name": "[미래에셋증권 시황] 김석환, 김주연",
-      "tier": "tier1",
-      "item_count": 1,
-      "latest_date": "2026-12-11",
-      "dominant_stance": "neutral",
-      "dominant_stance_label": "중립 / 팩트",
-      "assets": [
-        "central-banks",
-        "inflation-labor"
-      ],
-      "highlights": [
-        {
-          "title": "12월 FOMC 25bp 인상 및 11월 CPI 결과",
-          "stance": "neutral",
-          "date": "2026-12-11"
-        }
-      ]
-    },
-    {
-      "room_id": "-1001301021388",
-      "room_name": "노랑오리 재테크 텔레그램",
-      "tier": "tier1",
-      "item_count": 1,
-      "latest_date": "2026-12-10",
-      "dominant_stance": "neutral",
-      "dominant_stance_label": "중립 / 팩트",
-      "assets": [
-        "central-banks",
-        "inflation-labor"
-      ],
-      "highlights": [
-        {
-          "title": "연준 12월 FOMC 25bp 인상 및 매파적 점도표",
-          "stance": "neutral",
-          "date": "2026-12-10"
-        }
-      ]
-    },
-    {
-      "room_id": "-1001768492017",
-      "room_name": "메리츠 윤여삼 채권/자산 이야기",
-      "tier": "tier1",
-      "item_count": 1,
-      "latest_date": "2026-12-10",
-      "dominant_stance": "neutral",
-      "dominant_stance_label": "중립 / 팩트",
-      "assets": [
-        "central-banks"
-      ],
-      "highlights": [
-        {
-          "title": "연준 기준금리 25bp 인상 및 2027년 추가 인상 시사",
-          "stance": "neutral",
-          "date": "2026-12-10"
-        }
-      ]
-    },
-    {
-      "room_id": "-1001375730394",
-      "room_name": "메리츠증권 투자전략팀",
-      "tier": "tier1",
-      "item_count": 1,
-      "latest_date": "2026-12-10",
+      "item_count": 2,
+      "latest_date": "2026-12-13",
       "dominant_stance": "hawkish_rates_up",
       "dominant_stance_label": "금리 상승 / Hawkish",
       "assets": [
         "central-banks",
+        "dxy",
+        "inflation-labor",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 기준금리 25bp 인상 및 2027년 추가 인상 시사",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "미국 11월 CPI: 헤드라인 전월비 하락이나 근원 3%대 유지",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001282130134",
+      "room_name": "허재환 유진증권 전략",
+      "tier": "tier1",
+      "item_count": 2,
+      "latest_date": "2026-12-11",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
         "ust-10y",
         "ust-2y"
       ],
       "highlights": [
         {
-          "title": "12월 FOMC 25bp 인상 및 매파적 점도표",
+          "title": "미국 11월 CPI: 헤드라인 전월비 하락이나 근원 3%대 유지",
           "stance": "hawkish_rates_up",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "엔비디아 내부통제 신뢰 철회 및 우회 유출 조사 관련 공시",
+          "stance": "neutral",
           "date": "2026-12-10"
         }
       ]
     },
     {
-      "room_id": "-1001219549285",
-      "room_name": "미국주식과 투자이야기",
+      "room_id": "-1003705927824",
+      "room_name": "현대차 시황/전략 김재승",
+      "tier": "tier1",
+      "item_count": 2,
+      "latest_date": "2026-12-13",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "liquidity-credit",
+        "usdkrw",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 12월 FOMC 25bp 인상 및 매파적 점도표",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "엔스케일 데이터센터 공사 중단 및 AI 자금조달 병목 우려",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "room_id": "-1002082919471",
+      "room_name": "FOMO 4가투",
       "tier": "tier1",
       "item_count": 1,
       "latest_date": "2026-12-11",
@@ -2802,45 +2983,9 @@
       "dominant_stance_label": "중립 / 팩트",
       "assets": [
         "central-banks",
-        "inflation-labor"
-      ],
-      "highlights": [
-        {
-          "title": "미국 11월 CPI 예상치 부합, 그러나 긴축 경계 지속",
-          "stance": "neutral",
-          "date": "2026-12-11"
-        }
-      ]
-    },
-    {
-      "room_id": "-1001884573458",
-      "room_name": "연수르 해외주식",
-      "tier": "tier1",
-      "item_count": 1,
-      "latest_date": "2026-12-10",
-      "dominant_stance": "neutral",
-      "dominant_stance_label": "중립 / 팩트",
-      "assets": [
-        "central-banks"
-      ],
-      "highlights": [
-        {
-          "title": "연준 기준금리 25bp 인상 및 2027년 추가 인상 시사",
-          "stance": "neutral",
-          "date": "2026-12-10"
-        }
-      ]
-    },
-    {
-      "room_id": "-1001892942610",
-      "room_name": "조기주식회 공부방",
-      "tier": "tier1",
-      "item_count": 1,
-      "latest_date": "2026-12-11",
-      "dominant_stance": "neutral",
-      "dominant_stance_label": "중립 / 팩트",
-      "assets": [
-        "inflation-labor"
+        "dxy",
+        "inflation-labor",
+        "ust-10y"
       ],
       "highlights": [
         {
@@ -2851,21 +2996,698 @@
       ]
     },
     {
+      "room_id": "-1003846900067",
+      "room_name": "Fact and Truth",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-11",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "liquidity-credit",
+        "usdkrw",
+        "ust-10y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "엔스케일 데이터센터 공사 중단 및 AI 자금조달 병목 우려",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001221021505",
+      "room_name": "HS아카데미 대표 이효석",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-13",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 기준금리 25bp 인상 및 2027년 추가 인상 시사",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "room_id": "-1002005128544",
+      "room_name": "Kael Playground",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-11",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "liquidity-credit",
+        "usdkrw",
+        "ust-10y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "엔스케일 데이터센터 공사 중단 및 AI 자금조달 병목 우려",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001583243887",
+      "room_name": "Macro History Archive",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-13",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 12월 FOMC 25bp 인상 및 매파적 점도표",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001563539882",
+      "room_name": "Macrotrader - 금융치료",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-13",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 12월 FOMC 25bp 인상 및 매파적 점도표",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001232678782",
+      "room_name": "MagazinE.",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-11",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "liquidity-credit",
+        "usdkrw",
+        "ust-10y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "엔스케일 데이터센터 공사 중단 및 AI 자금조달 병목 우려",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001976111514",
+      "room_name": "Walter Bloomberg",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-13",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 12월 FOMC 25bp 인상 및 매파적 점도표",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001108342152",
+      "room_name": "[DAOL퀀트 김경훈] 탑다운 전략",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-13",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 12월 FOMC 25bp 인상 및 매파적 점도표",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001699344066",
+      "room_name": "[미래에셋박수진] 중국/홍콩 증시를 봅니다",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-13",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 기준금리 25bp 인상 및 2027년 추가 인상 시사",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001926884456",
+      "room_name": "[미래에셋증권 시황] 김석환, 김주연",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-13",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 12월 FOMC 25bp 인상 및 매파적 점도표",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001301021388",
+      "room_name": "노랑오리 재테크 텔레그램",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-13",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 12월 FOMC 25bp 인상 및 매파적 점도표",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001471585517",
+      "room_name": "도널드 J. 트럼프 대통령",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-13",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 12월 FOMC 25bp 인상 및 매파적 점도표",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001248528687",
+      "room_name": "돌다리🚦",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-13",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 12월 FOMC 25bp 인상 및 매파적 점도표",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001768492017",
+      "room_name": "메리츠 윤여삼 채권/자산 이야기",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-13",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 기준금리 25bp 인상 및 2027년 추가 인상 시사",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001375730394",
+      "room_name": "메리츠증권 투자전략팀",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-13",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 12월 FOMC 25bp 인상 및 매파적 점도표",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001936992599",
+      "room_name": "메모장",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-11",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "liquidity-credit",
+        "usdkrw",
+        "ust-10y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "엔스케일 데이터센터 공사 중단 및 AI 자금조달 병목 우려",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001157157231",
+      "room_name": "사제콩이_서상영",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-13",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 12월 FOMC 25bp 인상 및 매파적 점도표",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "room_id": "-1002009765098",
+      "room_name": "서화백의 그림놀이 🚀",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-11",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "liquidity-credit",
+        "usdkrw",
+        "ust-10y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "엔스케일 데이터센터 공사 중단 및 AI 자금조달 병목 우려",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001278234374",
+      "room_name": "시황맨의 주식이야기",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-11",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "liquidity-credit",
+        "usdkrw",
+        "ust-10y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "엔스케일 데이터센터 공사 중단 및 AI 자금조달 병목 우려",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001544462049",
+      "room_name": "신호와소음 (투자)",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-11",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "liquidity-credit",
+        "usdkrw",
+        "ust-10y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "엔스케일 데이터센터 공사 중단 및 AI 자금조달 병목 우려",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001884573458",
+      "room_name": "연수르 해외주식",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-13",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 기준금리 25bp 인상 및 2027년 추가 인상 시사",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001635206504",
+      "room_name": "캠프 레드클라우드",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-13",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 기준금리 25bp 인상 및 2027년 추가 인상 시사",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        }
+      ]
+    },
+    {
       "room_id": "-1001128988821",
       "room_name": "캬오의 공부방",
       "tier": "tier1",
       "item_count": 1,
-      "latest_date": "2026-12-10",
-      "dominant_stance": "neutral",
-      "dominant_stance_label": "중립 / 팩트",
+      "latest_date": "2026-12-13",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
       "assets": [
-        "central-banks"
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
       ],
       "highlights": [
         {
-          "title": "12월 FOMC 25bp 인상 및 내년 추가 인상 시사",
-          "stance": "neutral",
-          "date": "2026-12-10"
+          "title": "연준 기준금리 25bp 인상 및 2027년 추가 인상 시사",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001603630466",
+      "room_name": "테크밸리 Insight",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-11",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "liquidity-credit",
+        "usdkrw",
+        "ust-10y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "엔스케일 데이터센터 공사 중단 및 AI 자금조달 병목 우려",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001124650657",
+      "room_name": "투자의 빅 픽처를 위한 퍼즐 한 조각",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-11",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "liquidity-credit",
+        "usdkrw",
+        "ust-10y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "엔스케일 데이터센터 공사 중단 및 AI 자금조달 병목 우려",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001306052516",
+      "room_name": "하나 중국/신흥국 전략 김경환",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-11",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "liquidity-credit",
+        "usdkrw",
+        "ust-10y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "엔스케일 데이터센터 공사 중단 및 AI 자금조달 병목 우려",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "room_id": "-1003325455725",
+      "room_name": "하루살이Ver.2",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-13",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 기준금리 25bp 인상 및 2027년 추가 인상 시사",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001447445455",
+      "room_name": "현대차증권_리서치센터_채널",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-13",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 기준금리 25bp 인상 및 2027년 추가 인상 시사",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001821932169",
+      "room_name": "회색인간의 매크로 + 투자",
+      "tier": "tier1",
+      "item_count": 1,
+      "latest_date": "2026-12-13",
+      "dominant_stance": "hawkish_rates_up",
+      "dominant_stance_label": "금리 상승 / Hawkish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "연준 기준금리 25bp 인상 및 2027년 추가 인상 시사",
+          "stance": "hawkish_rates_up",
+          "date": "2026-12-13"
         }
       ]
     }
@@ -2873,71 +3695,80 @@
   "catalyst_calendar": [
     {
       "date": "2026-12-15",
-      "event": "미국 12월 PPI(생산자물가지수) 발표",
+      "event": "미국 11월 PPI 발표",
       "region": "US",
       "assets": [
         "ust-10y",
-        "dxy",
-        "us-ppi"
+        "dxy"
       ],
-      "watch_point": "인플레이션 압력 지속 여부 및 연준 추가 금리 인상 프라이싱에 미치는 영향 주목",
+      "watch_point": "생산자물가 상승 압력 지속 여부 및 인플레이션 고착화 경계감 반영",
       "source_room": "리앤리 12월 3주차 (26년)"
     },
     {
       "date": "2026-12-16",
-      "event": "미국 12월 소매판매 및 영국 물가지표 발표",
+      "event": "영국 11월 인플레이션 발표",
+      "region": "EU",
+      "assets": [
+        "gbp",
+        "gilt-10y"
+      ],
+      "watch_point": "물가 압력에 따른 BOE의 추가 금리 인상 경로 프라이싱 변화 주시",
+      "source_room": "리앤리 12월 3주차 (26년)"
+    },
+    {
+      "date": "2026-12-16",
+      "event": "미국 11월 소매판매 발표",
       "region": "US",
       "assets": [
         "ust-10y",
         "dxy",
-        "gbp"
+        "us-equities"
       ],
-      "watch_point": "미국 소비 경기 견조함 확인 및 영국의 인플레이션 고착화 압력 점검",
+      "watch_point": "견고한 소비 수요가 연준의 추가 금리 인상 전망에 미치는 영향 확인",
+      "source_room": "리앤리 12월 3주차 (26년)"
+    },
+    {
+      "date": "2026-12-16",
+      "event": "스웨덴(Riksbank) 통화정책 회의",
+      "region": "EU",
+      "assets": [
+        "sek"
+      ],
+      "watch_point": "글로벌 중앙은행 통화정책 기조 변화 및 유로존 주변국 금리 동향 점검",
       "source_room": "리앤리 12월 3주차 (26년)"
     },
     {
       "date": "2026-12-17",
-      "event": "영국 BoE 통화정책회의 및 정책금리 발표",
+      "event": "영국(BoE) 통화정책 회의 및 금리 결정",
       "region": "EU",
       "assets": [
         "gbp",
-        "uk-gilts"
+        "gilt-10y"
       ],
-      "watch_point": "골드먼삭스 등의 전망대로 금리 인상이 단행될지, 임금 및 물가 압력에 따른 매파적 기조 확인",
-      "source_room": "지엘리서치 독립리서치 [총, 균, 쇠]"
+      "watch_point": "금리 인상 단행 여부 및 인플레이션 고착화에 따른 매파적 스탠스 확인",
+      "source_room": "리앤리 12월 3주차 (26년)"
     },
     {
       "date": "2026-12-17",
-      "event": "유로존 ECB 통화정책 회의 및 기자회견",
+      "event": "유럽(ECB) 통화정책 회의 및 기자회견",
       "region": "EU",
       "assets": [
         "eur",
-        "bunds"
+        "bund-10y"
       ],
-      "watch_point": "예금금리 인상 전망(2.75% 예상)과 라가르드 총재의 향후 통화정책 경로 시사점 주목",
-      "source_room": "지엘리서치 독립리서치 [총, 균, 쇠]"
-    },
-    {
-      "date": "2026-12-17",
-      "event": "호주 고용 지표 및 뉴질랜드 GDP 발표",
-      "region": "GLOBAL",
-      "assets": [
-        "aud",
-        "nzd"
-      ],
-      "watch_point": "오세아니아 주요국의 실물 경기 및 노동시장 과열 여부 확인",
+      "watch_point": "예금금리 인상 전망(2.50%->2.75%) 및 라가르드 총재의 향후 통화정책 시그널",
       "source_room": "리앤리 12월 3주차 (26년)"
     },
     {
       "date": "2026-12-18",
-      "event": "일본 BOJ 통화정책회의 및 금리 결정",
+      "event": "일본(BOJ) 통화정책 회의 및 금리 결정",
       "region": "JP",
       "assets": [
         "jpy",
-        "jgb"
+        "jgb-10y"
       ],
-      "watch_point": "정책금리 1.50%로의 25bp 인상 여부 및 1995년 이후 최고 수준 금리에 따른 엔화 방어력 점검",
-      "source_room": "지엘리서치 독립리서치 [총, 균, 쇠]"
+      "watch_point": "정책금리 25bp 인상(1.25%->1.50%) 확정 여부와 추가 긴축 시사 발언 주목",
+      "source_room": "리앤리 12월 3주차 (26년)"
     }
   ]
 }
