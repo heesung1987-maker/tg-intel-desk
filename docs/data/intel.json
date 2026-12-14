@@ -1,25 +1,24 @@
 {
   "is_sample": false,
-  "updated_at": "2026-12-14T09:14:17.549297+09:00",
-  "last_checked_at": "2026-12-14T09:14:17.549297+09:00",
+  "updated_at": "2026-12-14T11:14:41.095967+09:00",
+  "last_checked_at": "2026-12-14T11:14:41.095967+09:00",
   "sync_mode": "incremental",
   "stats": {
     "total_categories": 7,
-    "total_subcategories": 108,
-    "total_items": 488,
-    "new_items": 21,
-    "high_items": 277,
-    "tier1_items": 75,
-    "delta_items": 184,
+    "total_subcategories": 109,
+    "total_items": 499,
+    "new_items": 13,
+    "high_items": 281,
+    "tier1_items": 79,
+    "delta_items": 187,
     "scanned_rooms": 293,
-    "active_rooms": 141
+    "active_rooms": 142
   },
   "daily_brief": [
-    "연준 주요 인사들이 인플레이션 둔화 정체와 높은 근원물가를 근거로 추가 금리 인상 필요성을 강조했습니다.",
-    "중동 긴장 완화로 국제유가가 8월 이후 최저 수준으로 급락하며 물가 상방 압력을 완화시켰습니다.",
-    "연준은 연말 단기 자금시장 긴축 압력을 완화하기 위해 100억 달러 규모의 단기 국채 매입(RMP)을 재개했습니다.",
-    "미 10년물 국채금리는 4.88% 수준을 기록하며 5% 하단에서 안정적인 흐름을 유지하고 있습니다.",
-    "원/달러 환율은 반도체 수출 호조에 따른 경상수지 흑자로 하락세를 보이며 원화 강세 기조를 나타냈습니다."
+    "국제유가 급락과 인플레이션 우려 완화 속에서 기준금리 인상 가능성은 이미 시장에 선반영되었습니다.",
+    "미국 상무부는 수입 배터리 및 고성능 ESS에 대한 무역확장법 232조 국가안보 조사에 착수했습니다.",
+    "일본 30년 만기 국채 금리가 상승하며 BOJ의 완화 정책 정상화 기대와 재정 확장 우려를 반영했습니다.",
+    "일본 재무성(MOF)이 2년물 국채 발행 축소를 논의 중인 것으로 전해졌습니다."
   ],
   "tree": [
     {
@@ -31,38 +30,38 @@
           "label": "매크로·통화정책",
           "items": [
             {
-              "id": "it-20261214-e005cfeeef",
-              "title": "2026년 12월 3주차 주요 경제지표 캘린더",
-              "summary": "12월 3주차에는 일본 단칸지수를 시작으로 미국 PPI 및 소매판매, 영국 및 유로존 물가, 그리고 Riksbank·BoE·ECB·BOJ 등 주요국 중앙은행 통화정책회의가 집중되어 있습니다.",
+              "id": "it-20261214-12d9a6efed",
+              "title": "2026년 12월 3주차 주요 경제 지표 및 통화정책 일정",
+              "summary": "12월 3주차에는 일본 단칸지수를 시작으로 캐나다·미국 PPI, 영국 및 미국 물가·소매판매, 릭스뱅크·BoE·ECB·BOJ의 통화정책 회의 등 굵직한 중앙은행 이벤트와 실물 지표 발표가 집중됩니다.",
               "bullets": [
-                "월요일: 일본 4분기 단칸지수, 캐나다 11월 CPI",
-                "화요일: 중국 11월 실물지표, 미국 11월 PPI",
-                "수요일: 영국 11월 물가, 미국 11월 소매판매 및 PMI, 스웨덴 중앙은행(Riksbank) 정책금리",
-                "목요일: 영국 BoE, 유로존 ECB 통화정책회의, 호주 고용",
-                "금요일: 일본 BOJ 통화정책회의(금리 결정)"
+                "12월 15일 미국 PPI 및 16일 미국 소매판매·CPI 등 핵심 인플레이션 지표 발표",
+                "12월 17~18일 BoE, ECB, BOJ의 통화정책회의 릴레이 개최",
+                "일본 BOJ 금리 결정을 앞두고 실시간 대응 및 데이터 확인 필요"
               ],
               "importance": "high",
               "tier": "tier0",
               "stance": "neutral",
               "assets": [
                 "central-banks",
-                "ust-10y",
+                "inflation-labor",
                 "usdjpy",
-                "inflation-labor"
+                "usdkrw"
               ],
               "is_delta": false,
               "delta_note": "",
               "has_media": false,
               "tags": [
-                "경제지표",
                 "주간캘린더",
-                "중앙은행회의",
+                "BOJ",
+                "ECB",
+                "BoE",
+                "미국PPI",
                 "Fed · BOK · BOJ",
-                "UST 10Y",
+                "CPI · PCE · 고용",
                 "USD/JPY (엔화)"
               ],
               "date": "2026-12-14",
-              "added_at": "2026-12-14T09:15:20.411300+09:00",
+              "added_at": "2026-12-14T11:15:20.750808+09:00",
               "is_new": true,
               "sources": [
                 {
@@ -70,7 +69,7 @@
                   "room_name": "리앤리 12월 3주차 (26년)",
                   "room_type": "channel",
                   "tier": "tier0",
-                  "excerpt": "26년 12월 3주차 캘린더 Bold 실시간으로 봐야함 😜 중요 🔥 매우 중요 ✨ 중앙은행...",
+                  "excerpt": "26년 12월 3주차 캘린더 Bold 실시간으로 봐야함 😜 중요 🔥 매우 중요 ✨ 중앙은행 1214 월 ... 1218 금 ✨12:00 BOJ Monetary Policy",
                   "link": null
                 }
               ]
@@ -82,38 +81,37 @@
           "label": "리포트·차트",
           "items": [
             {
-              "id": "it-20261214-8c4927a57b",
-              "title": "26년 4분기 일본 단칸(Tankan) 지수 분석 및 BOJ 시사점",
-              "summary": "4분기 일본 단칸 업황은 컨센서스를 상회했으나 기업 기대인플레는 오히려 소폭 하락하여 12월 BOJ 인상은 확정적이되 27년 추가 인상 페이스를 앞당길 요인은 부재합니다.",
+              "id": "it-20261214-a046b7284e",
+              "title": "4분기 일본 단칸(Tankan) 결과 분석 및 BOJ 시사점",
+              "summary": "4분기 일본 단칸 업황은 컨센서스를 상회했으나 기업 기대인플레는 소폭 하락하며 12월 인상 이후 27년 추가 인상 페이스를 급격히 당길 재료는 부재한 것으로 평가됩니다.",
               "bullets": [
-                "대기업 제조업 DI 27(컨센 26), 비제조업 DI 36으로 양호했으나 Q1-27 전망은 모두 하향",
-                "기대인플레 1Y·3Y 모두 2.6%에서 2.5%로 하락하며 다소 Dovish한 신호 제공",
-                "중소기업 제조업의 Q1-27 판매가격 전망이 상승해 가격 전가 압력은 일부 존재",
-                "다음 주요 시그널은 1월 전망보고서와 춘투 초기 집계에 달려 있음"
+                "대기업 제조업 DI 27(컨센 26), 비제조업 DI 36으로 업황은 양호하나 Q1-27 전망은 보수적으로 하향",
+                "기대인플레 1Y·3Y 모두 2.5%로 유지 및 판매가격 전망 소폭 하락으로 물가 압력은 중립적",
+                "중소기업 제조업의 Q1-27 가격 인상 계획(40->45) 등 일부 호키시 요소 존재하나 전체적으로 서프라이즈는 아님"
               ],
               "importance": "high",
               "tier": "tier0",
-              "stance": "dovish_rates_down",
+              "stance": "hawkish_rates_up",
               "assets": [
                 "usdjpy",
-                "jgb-bund",
                 "central-banks",
+                "jgb-bund",
                 "inflation-labor"
               ],
               "is_delta": false,
               "delta_note": "",
               "has_media": false,
               "tags": [
-                "일본단칸",
+                "단칸지수",
                 "BOJ",
+                "일본경제",
                 "기대인플레이션",
-                "엔화",
                 "USD/JPY (엔화)",
-                "JGB · Bund",
-                "Fed · BOK · BOJ"
+                "Fed · BOK · BOJ",
+                "JGB · Bund"
               ],
               "date": "2026-12-14",
-              "added_at": "2026-12-14T09:15:20.411300+09:00",
+              "added_at": "2026-12-14T11:15:20.750808+09:00",
               "is_new": true,
               "sources": [
                 {
@@ -127,6 +125,52 @@
               ]
             }
           ]
+        },
+        {
+          "id": "rates-bonds",
+          "label": "금리·채권",
+          "items": [
+            {
+              "id": "it-20261214-44a9ccf364",
+              "title": "일본 MOF, 2년물 국채 발행 축소 논의",
+              "summary": "로이터 통신에 따르면 일본 재무성(MOF)이 2년물 국채(2-Year Bond) 발행 축소를 논의 중인 것으로 전해졌습니다.",
+              "bullets": [
+                "일본 재무성(MOF)의 2년물 국채 발행 물량 축소 검토",
+                "JGB 단기 구간 수급 및 채권 시장에 미치는 영향 주시 필요"
+              ],
+              "importance": "medium",
+              "tier": "tier0",
+              "stance": "dovish_rates_down",
+              "assets": [
+                "jgb-bund",
+                "liquidity-credit"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "MOF",
+                "JGB",
+                "국채발행",
+                "일본금리",
+                "JGB · Bund",
+                "유동성·크레딧·스왑"
+              ],
+              "date": "2026-12-14",
+              "added_at": "2026-12-14T11:15:20.750808+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005607832684",
+                  "room_name": "리앤리 12월 3주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "*JAPAN MOF TO DISCUSS TRIMMING 2-YEAR BOND ISSUANCE: REUTERS",
+                  "link": null
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -134,6 +178,1084 @@
       "id": "central-bank",
       "label": "중앙은행·통화정책",
       "children": [
+        {
+          "id": "us-fomc-rate",
+          "label": "연준 금리 및 통화정책",
+          "items": [
+            {
+              "id": "it-20261214-d0f4c293e4",
+              "title": "연준 주요 인사들의 매파적 발언 및 추가 인상 시사",
+              "summary": "월러 이사, 쿡 이사, 굴스비 총재 등 연준 주요 인사들이 인플레이션 둔화 정체와 높은 근원물가를 근거로 추가 2~3회 금리 인상 필요성을 강조했습니다.",
+              "bullets": [
+                "크리스토퍼 월러 이사는 12월 SEP가 내년 2~3회 추가 인상 경로를 시사해 25bp 인상에 찬성했으며, 물가 둔화가 더디면 추가 긴축이 필요하다고 언급",
+                "리사 쿡 이사는 긴축이 아직 충분하지 않으며 인플레이션 장기화를 막기 위해 2~3차례 추가 금리 인상이 필요하다고 강조",
+                "오스탄 굴스비 총재는 서비스 물가 상승과 AI 데이터센터 등 초과수요로 인플레이션 개선세가 정체되었다고 진단"
+              ],
+              "importance": "high",
+              "tier": "tier1",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "central-banks",
+                "ust-10y",
+                "ust-2y",
+                "inflation-labor"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "연준",
+                "FOMC",
+                "기준금리",
+                "매파",
+                "Fed · BOK · BOJ",
+                "UST 10Y",
+                "UST 2Y"
+              ],
+              "date": "2026-12-14",
+              "added_at": "2026-12-14T09:15:20.413376+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001547478059",
+                  "room_name": "미래에셋증권 채권/경제",
+                  "room_type": "channel",
+                  "tier": "tier1",
+                  "excerpt": "월러 이사는 12월 경제전망이 2027년 중 2~3회 추가 인상을 시사해 12월 25bp 인상 결정 지지.",
+                  "link": "https://t.me/miraebond/3655"
+                },
+                {
+                  "room_id": "-1001461811362",
+                  "room_name": "KB 채권 - 임재균&박문현&이정욱🙂",
+                  "room_type": "channel",
+                  "tier": "tier1",
+                  "excerpt": "쿡 이사는 인플레이션이 5년 넘게 2% 목표치를 웃돌고 있으며 2~3회 추가 금리 인상이 필요하다고 강조.",
+                  "link": "https://t.me/jk_bond/23735"
+                }
+              ]
+            },
+            {
+              "id": "it-20261214-73dcacaf7e",
+              "title": "카시카리 총재: AI 거품 징후 부재 및 인플레이션 점검",
+              "summary": "카시카리 연은 총재는 AI 투자가 실제 경제에 기여하고 있어 닷컴버블과 같은 완전한 거품으로 보이지 않는다고 진단했으며, 유가 상승 전이로 인한 근원 인플레이션 압력을 주시하고 있습니다.",
+              "bullets": [
+                "기업들의 AI 실제 활용 사례가 발견되고 있어 장기적 경제 기여 낙관, 단기적 차질은 있으나 완전한 닷컴버블 징후는 미발견",
+                "최근 6개월간 유가 상승이 다른 상품·서비스 가격으로 전이되면서 근원 인플레이션이 서서히 높아지는 움직임 관측",
+                "최근 유가 하락세가 시작됨에 따라 인플레이션 압력 완화 반전 기대"
+              ],
+              "importance": "medium",
+              "tier": "tier1",
+              "stance": "neutral",
+              "assets": [
+                "central-banks",
+                "inflation-labor",
+                "ust-10y"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "카시카리",
+                "연준",
+                "인플레이션",
+                "AI버블",
+                "Fed · BOK · BOJ",
+                "CPI · PCE · 고용",
+                "UST 10Y"
+              ],
+              "date": "2026-12-14",
+              "added_at": "2026-12-14T07:19:41.509658+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001461811362",
+                  "room_name": "KB 채권 - 임재균&박문현&이정욱🙂",
+                  "room_type": "channel",
+                  "tier": "tier1",
+                  "excerpt": "지금으로서는 완전한 거품으로 보이는 징후를 발견하지 못했다고 밝혔다.",
+                  "link": "https://t.me/jk_bond/23733"
+                }
+              ]
+            },
+            {
+              "id": "it-20261214-8003d47aa6",
+              "title": "연준 카시카리: 인플레이션 여전히 높아… AI 거품론 일축",
+              "summary": "닐 카시카리 미니애폴리스 연은 총재는 물가 안정을 위한 연준의 강력한 긴축 의지를 재확인하며 인플레이션이 여전히 지나치게 높다고 강조했습니다. 한편 최근 AI 투자 열풍에 대해서는 투기적 거품이 아니라고 평가했습니다.",
+              "bullets": [
+                "카시카리 총재, 인플레이션 압력 지속 강조하며 물가 목표치 달성 의지 표명",
+                "연준의 추가 금리 인상 경로 및 매파적 기대감 유지",
+                "AI 투자 열풍에 대해 실질적 생산성 향상이 이루어지고 있어 거품 단계가 아니라고 진단"
+              ],
+              "importance": "medium",
+              "tier": "tier3",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "central-banks",
+                "inflation-labor",
+                "ust-10y"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "연준",
+                "카시카리",
+                "금리인상",
+                "인플레이션",
+                "AI거품",
+                "Fed · BOK · BOJ",
+                "CPI · PCE · 고용",
+                "UST 10Y"
+              ],
+              "date": "2026-12-14",
+              "added_at": "2026-12-14T11:15:20.752666+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001298416162",
+                  "room_name": "미국 제약-바이오 주식/약장수",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "카시카리 미니애폴리스 연은 총재, 금리 인상 후 물가 억제 의지 재확인 및 AI 거품론 일축",
+                  "link": "https://t.me/yakjangsu/25954"
+                },
+                {
+                  "room_id": "-1003576755279",
+                  "room_name": "김치터미널",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "연준 카시카리가 인플레이션 여전히 너무 높다고 언급하며 매파적 기조 시사",
+                  "link": "https://t.me/KimchiTerminal/98190"
+                }
+              ]
+            },
+            {
+              "id": "it-20261213-af315a5c8f",
+              "title": "2027년 연준 금리 전망: 추가 금리 인상 가능성 대두",
+              "summary": "2027년 연준 통화정책과 관련해 2차례 금리 인상 확률이 66.5%로 반영되고 있으며, 다가오는 1월(25bp 인상 확률 74.5%)과 3월(57.5%) FOMC에서 추가 인상 가능성이 높게 점쳐지고 있습니다.",
+              "bullets": [
+                "2027년 중 총 2차례 금리 인상 확률: 66.5%",
+                "2027년 1월 FOMC 25bp 인상 확률: 74.5%",
+                "2027년 3월 FOMC 25bp 인상 확률: 57.5%",
+                "4월 및 6월 FOMC는 동결 전망이 우세 (각각 68.5%, 65.5%)"
+              ],
+              "importance": "high",
+              "tier": "tier2",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "ust-10y",
+                "ust-2y",
+                "central-banks",
+                "inflation-labor"
+              ],
+              "is_delta": true,
+              "delta_note": "연준의 추가 금리 인상 경로(1월, 3월 연속 25bp 인상 가능성)가 시장 컨센서스로 부각됨",
+              "has_media": false,
+              "tags": [
+                "연준",
+                "금리인상",
+                "FOMC",
+                "통화정책",
+                "UST 10Y",
+                "UST 2Y",
+                "Fed · BOK · BOJ"
+              ],
+              "date": "2026-12-13",
+              "added_at": "2026-12-13T18:20:22.353999+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1002894638397",
+                  "room_name": "Fed Rate Cuts | CPI PPI FOMC",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "Fed Rates Outlook 2027: 2 hikes (66.5% probability), January 25 bps hike (74.5%), March 25 bps hike (57.5%)",
+                  "link": "https://t.me/fedevents/1056"
+                }
+              ]
+            },
+            {
+              "id": "it-20261213-91994c01e8",
+              "title": "연준 만장일치 금리 인상 및 2027년 추가 인상 시사",
+              "summary": "연준이 만장일치로 금리를 인상했으며, 점도표를 통해 2027년까지 두 차례 추가 인상을 시사했습니다. 시장 전문가들은 이를 연준의 매파적 기조와 달러 가치의 정점으로 평가하고 있습니다.",
+              "bullets": [
+                "연준 만장일치 금리 인상 단행",
+                "2027년까지 2차례 추가 금리 인상 경로 시사",
+                "누스바우머 등 전문가들은 이를 '매파 정점 및 달러 정점'으로 진단"
+              ],
+              "importance": "high",
+              "tier": "tier3",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "central-banks",
+                "ust-10y",
+                "dxy"
+              ],
+              "is_delta": true,
+              "delta_note": "연준이 예상보다 매파적인 경로(2027년 추가 2회 인상)를 만장일치로 제시하며 긴축 장기화 우려 부각",
+              "has_media": false,
+              "tags": [
+                "연준",
+                "금리인상",
+                "점도표",
+                "매파정점",
+                "달러정점",
+                "Fed · BOK · BOJ",
+                "UST 10Y",
+                "DXY (달러)"
+              ],
+              "date": "2026-12-13",
+              "added_at": "2026-12-13T18:20:22.353999+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1002595233360",
+                  "room_name": "실시간 역외 첩보망 PRO",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "연준이 만장일치로 금리를 인상했다. 점도표는 2027년까지 두 차례 추가 인상을 가리킨다. 누스바우머는 이를 연준의 매파 정점이자 달러의 정점이라고 평가했다.",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261213-f5de330b2d",
+              "title": "트럼프 연준 비판 및 금리 인하 요구",
+              "summary": "도널드 트럼프 대통령이 연준이 너무 높은 금리로 시장을 죽이고 있다며 금리를 훨씬 낮춰야 한다고 강력하게 비판함.",
+              "bullets": [
+                "연준이 높은 금리로 시장을 완전히 압박하고 있다고 지적",
+                "이자 비용으로 낭비되는 자금을 국가부채 축소에 사용해야 한다고 주장"
+              ],
+              "importance": "high",
+              "tier": "tier3",
+              "stance": "dovish_rates_down",
+              "assets": [
+                "ust-10y",
+                "ust-2y",
+                "central-banks"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "트럼프",
+                "연준",
+                "금리인하",
+                "통화정책",
+                "UST 10Y",
+                "UST 2Y",
+                "Fed · BOK · BOJ"
+              ],
+              "date": "2026-12-13",
+              "added_at": "2026-12-13T10:44:05.219136+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001471585517",
+                  "room_name": "도널드 J. 트럼프 대통령",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "연준이 시장을 완전히 죽이고 있다. 금리가 너무 높다. 훨씬 낮아야 한다",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261212-32491be331",
+              "title": "연준 주요 인사들의 매파적 발언과 추가 인상 시사",
+              "summary": "크리스토퍼 월러와 리사 쿡 연준 이사 및 굴스비 총재는 인플레이션 압력이 지속되고 있어 추가적인 2~3회 금리 인상이 필요하다고 강조했습니다. 월러 이사는 12월 25bp 인상에 이어 1월 추가 25bp 인상이 빅스텝과 유사한 긴축 효과를 낸다고 설명했습니다.",
+              "bullets": [
+                "월러 이사: 점도표상 매파적 신호 반영 및 12월에 이어 내년 1월 25bp 추가 인상 가능성 시사",
+                "쿡 이사: 인플레이션이 5년 넘게 2%를 상회하여 긴축이 충분하지 않으며 2~3회 추가 인상 필요 주장",
+                "굴스비 총재: 인플레이션 억제 대응이 뒤처지고 있다는 위험 진단"
+              ],
+              "importance": "high",
+              "tier": "tier1",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "central-banks",
+                "ust-10y",
+                "ust-2y",
+                "inflation-labor"
+              ],
+              "is_delta": true,
+              "delta_note": "연준 주요 인사들이 연쇄적으로 내년 2~3회 추가 인상 필요성을 강조하며 매파적 색채를 더욱 강화함",
+              "has_media": false,
+              "tags": [
+                "연준",
+                "금리인상",
+                "매파",
+                "인플레이션",
+                "Fed · BOK · BOJ",
+                "UST 10Y",
+                "UST 2Y"
+              ],
+              "date": "2026-12-12",
+              "added_at": "2026-12-12T11:45:20.275386+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001461811362",
+                  "room_name": "KB 채권 - 임재균&박문현&이정욱🙂",
+                  "room_type": "channel",
+                  "tier": "tier1",
+                  "excerpt": "월러 이사 '12월 25bp 인상에 이어 내년 1월 25탭를 더 올리는 것은 12월에 더 크게 인상하는 것과 같은 효과'",
+                  "link": "https://t.me/jk_bond/23726"
+                },
+                {
+                  "room_id": "-1001461811362",
+                  "room_name": "KB 채권 - 임재균&박문현&이정욱🙂",
+                  "room_type": "channel",
+                  "tier": "tier1",
+                  "excerpt": "굴스비 총재 '인플레이션이 멈추지 않고 여러 지표가 악화... 우리가 뒤처지고 있다는 위험이 있다고 생각'",
+                  "link": "https://t.me/jk_bond/23727"
+                }
+              ]
+            },
+            {
+              "id": "it-20261212-16f0e0ad26",
+              "title": "연준, 100억달러 단기채 매입 재개",
+              "summary": "연준이 연말 시장 불균형 방지를 위해 12월 14일부터 내년 1월 14일까지 단기채 매입(RMP) 및 124억달러 재투자를 재개합니다. 월가는 이를 11월 말 조달 시장 경색에 대응하기 위한 절충안으로 평가하며 내년 대폭 확대를 전망하고 있습니다.",
+              "bullets": [
+                "12/14~1/14 기간 RMP 재개 및 124억달러 재투자 시행",
+                "100억달러 단기채 매입은 8월 중단 이전 흐름과 일치하는 '하한선' 수준의 조치",
+                "케빈 워시의 성향상 대규모 펀딩은 어렵지만 자금 조달 압박으로 인해 불가피한 선택"
+              ],
+              "importance": "high",
+              "tier": "tier2",
+              "stance": "dovish_rates_down",
+              "assets": [
+                "ust-10y",
+                "ust-2y",
+                "central-banks",
+                "liquidity-credit"
+              ],
+              "is_delta": true,
+              "delta_note": "자산 축소를 강조하던 연준이 연말 자금 조달 경색 대응을 위해 단기채 매입(RMP)을 전격 재개함",
+              "has_media": false,
+              "tags": [
+                "연준",
+                "RMP",
+                "단기채매입",
+                "유동성",
+                "UST 10Y",
+                "UST 2Y",
+                "Fed · BOK · BOJ"
+              ],
+              "date": "2026-12-12",
+              "added_at": "2026-12-12T20:22:44.434835+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001250493882",
+                  "room_name": "한투증권 미국/중국전략 정정영",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "연준은 연말 시장 불균형 방지 위해 12/14일부터 내년 1/14일까지 RMP 재개 & 124억달러 재투자 예정. 100억달러는 이번 채권 매입의 '하한선'",
+                  "link": "https://wallstreetcn.com/articles/3787936"
+                }
+              ]
+            },
+            {
+              "id": "it-20261211-5c02b6df18",
+              "title": "미국 CPI 이후 스왑시장의 연준 금리 인상 프라이싱 상향",
+              "summary": "CPI 발표 후 오버나잇 스왑 금리가 내년 중 2~3차례(총 50~75bp) 추가 인상을 반영하며 상향 조정되었습니다. 이는 고금리 장기화 우려를 키우며 채권 금리와 달러화에 상방 압력으로 작용하고 있습니다.",
+              "bullets": [
+                "CPI 발표 후 오버나잇 스왑 시장의 연준 추가 금리 인상 프라이싱 상향 (총 50~75bp 반영)",
+                "인플레이션 압력 지속으로 최종 금리 도달 시점 지연 및 고금리 장기화 우려 확대",
+                "채권 금리 상방 압력 및 달러화 강세 요인으로 작용"
+              ],
+              "importance": "high",
+              "tier": "tier1",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "ust-10y",
+                "ust-2y",
+                "dxy",
+                "central-banks",
+                "inflation-labor"
+              ],
+              "is_delta": true,
+              "delta_note": "CPI 발표 이후 스왑 시장의 연준 추가 금리 인상 프라이싱이 50~75bp 수준으로 상향 조정됨",
+              "has_media": false,
+              "tags": [
+                "연준",
+                "금리인상",
+                "오버나잇스왑",
+                "인플레이션",
+                "고금리장기화",
+                "UST 10Y",
+                "UST 2Y",
+                "DXY (달러)"
+              ],
+              "date": "2026-12-11",
+              "added_at": "2026-12-11T11:14:55.025928+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001124055511",
+                  "room_name": "대신증권 원자재 최진영",
+                  "room_type": "channel",
+                  "tier": "tier1",
+                  "excerpt": "CPI 발표 이후 스왑 시장은 내년 중 추가적으로 2~3차례(총 50~75bp)의 금리 인상을 반영(Post CPI pricing)하며 상향 조정되었습니다.",
+                  "link": "https://t.me/akacommodity/25821"
+                }
+              ]
+            },
+            {
+              "id": "it-20261211-bdf91e7642",
+              "title": "미 연준 2027년 추가 금리 인상 전망 및 경로",
+              "summary": "고착화된 근원 인플레이션과 견조한 노동시장 속에서 연준의 최신 전망은 2027년 추가 금리 인상 가능성을 시사하고 있습니다. 시장에서는 내년 초 금리 인상 확률을 높게 반영하고 있습니다.",
+              "bullets": [
+                "2027년 연준 2회 인상 확률 63.1% 반영",
+                "1월 FOMC 25bp 인상 확률 66.5%, 3월 25bp 인상 확률 61.5%",
+                "근원 인플레이션 고착화와 견조한 고용 지표가 추가 긴축 압력으로 작용"
+              ],
+              "importance": "high",
+              "tier": "tier2",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "ust-10y",
+                "ust-2y",
+                "central-banks",
+                "inflation-labor"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "FOMC",
+                "금리인상",
+                "연준",
+                "인플레이션",
+                "UST 10Y",
+                "UST 2Y",
+                "Fed · BOK · BOJ"
+              ],
+              "date": "2026-12-11",
+              "added_at": "2026-12-11T22:22:05.238045+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1002894638397",
+                  "room_name": "Fed Rate Cuts | CPI PPI FOMC",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "Fed Rates Outlook 2027: 2 hikes (63.1% probability), January 25 bps hike (66.5%)",
+                  "link": "https://t.me/fedevents/1053"
+                },
+                {
+                  "room_id": "-1002777059376",
+                  "room_name": "홀로서기 [주식, 경제, 매크로]",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "근원 인플레이션이 여전히 고착화되어 있고 노동시장도 견조한 가운데, 연준의 최신 전망은 2027년 추가 금리 인상 가능성 시사",
+                  "link": "https://t.me/mmstere/13700"
+                }
+              ]
+            },
+            {
+              "id": "it-20261211-e30d8d797d",
+              "title": "연준, 25bp 추가 인상 및 2027년 추가 긴축 예고",
+              "summary": "연준이 기준금리를 4.00~4.25%로 25bp 인상했으며, 점도표를 통해 2027년 추가 금리 인상 경로를 시사했습니다. 워시 의장은 강력한 경제와 균형 잡힌 노동시장을 근거로 매파적 기조를 유지했습니다.",
+              "bullets": [
+                "기준금리 4.00~4.25%로 25bp 인상 (만장일치 결정)",
+                "점도표상 위원 대다수가 2027년 추가 인상 전망 (18명 중 17명이 최소 2차례 이상 예상)",
+                "케빈 워시 연준 의장: 주식시장보다는 안정적인 인플레이션 통제와 실물경제 안정에 집중"
+              ],
+              "importance": "high",
+              "tier": "tier2",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "ust-10y",
+                "ust-2y",
+                "central-banks",
+                "inflation-labor"
+              ],
+              "is_delta": true,
+              "delta_note": "연준이 추가 긴축과 2027년 연이은 금리 인상 경로를 시사하며 시장의 기존 피벗 기대를 정면 반박함",
+              "has_media": false,
+              "tags": [
+                "FOMC",
+                "기준금리인상",
+                "연준",
+                "케빈워시",
+                "점도표",
+                "UST 10Y",
+                "UST 2Y",
+                "Fed · BOK · BOJ"
+              ],
+              "date": "2026-12-11",
+              "added_at": "2026-12-11T16:18:32.869611+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1002777059376",
+                  "room_name": "홀로서기 [주식, 경제, 매크로]",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "연준, 기준금리를 4.00–4.25%로 인상. 정책 입안자들, 2027년에 추가로 50bp 금리 인상 전망. 정책 결정은 만장일치로 이루어짐.",
+                  "link": "https://t.me/mmstere/13661"
+                }
+              ]
+            },
+            {
+              "id": "it-20261210-4f7881aebe",
+              "title": "12월 FOMC 25bp 인상 및 내년 추가 인상 시사",
+              "summary": "연준이 12월 FOMC에서 기준금리를 4.00~4.25%로 25bp 인상하고, 2027년 점도표 중간값을 4.6%로 상향하며 내년 2~3차례 추가 인상 가능성을 시사함.",
+              "bullets": [
+                "12대 0 만장일치로 25bp 인상 단행, FFR 목표범위 4.00~4.25%",
+                "2027년 점도표 중간값 4.6%로 상향(내년 2~3차례 추가 인상 시사)",
+                "2026년 GDP 성장률 전망치 2.5%, 핵심 PCE 전망치 2.7%로 상향 조정"
+              ],
+              "importance": "high",
+              "tier": "tier1",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "central-banks",
+                "ust-10y",
+                "ust-2y",
+                "inflation-labor"
+              ],
+              "is_delta": true,
+              "delta_note": "기존 '내년 동결' 컨센서스에서 '내년 2~3차례 추가 인상' 경로로 점도표 상향 조정",
+              "has_media": false,
+              "tags": [
+                "FOMC",
+                "금리인상",
+                "점도표",
+                "연준",
+                "Fed · BOK · BOJ",
+                "UST 10Y",
+                "UST 2Y"
+              ],
+              "date": "2026-12-10",
+              "added_at": "2026-12-11T16:18:32.869611+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001461811362",
+                  "room_name": "KB 채권 - 임재균&박문현&이정욱🙂",
+                  "room_type": "channel",
+                  "tier": "tier1",
+                  "excerpt": "연준은 12월 FOMC에서 연방기금금리 목표범위를 만장일치 4.00~4.25%로 25bp 인상, 내년 두 번의 추가 금리 인상 시사",
+                  "link": null
+                },
+                {
+                  "room_id": "-1001347629401",
+                  "room_name": "[신한 리서치본부] 매크로",
+                  "room_type": "channel",
+                  "tier": "tier1",
+                  "excerpt": "성장률 대폭 상향. 2027년 2~3차례 추가 인상 반영한 점도표",
+                  "link": "http://bbs2.shinhansec.com/board/message/file.pdf.do?attachmentId=355446"
+                }
+              ]
+            },
+            {
+              "id": "it-20261210-c246d38a4e",
+              "title": "12월 FOMC: 25bp 인상 및 내년 추가 인상 시사",
+              "summary": "연준은 12월 FOMC에서 기준금리를 4.00~4.25%로 25bp 인상(만장일치)하였으며, 점도표를 통해 2027년 중 2차례 추가 인상 가능성을 시사함. 워시 의장은 인플레이션 통제에 대한 자신감과 함께 금융여건 긴축을 통한 물가 안정을 강조함.",
+              "bullets": [
+                "기준금리 4.00~4.25%로 25bp 인상 (만장일치 결정)",
+                "2027년 말 정책금리 전망 중간값 4.6%로 상향 (내년 2차례 추가 인상 시사)",
+                "달러 강세 및 금융여건 긴축이 인플레이션 둔화에 기여하고 있다고 평가"
+              ],
+              "importance": "high",
+              "tier": "tier1",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "central-banks",
+                "ust-10y",
+                "ust-2y",
+                "dxy",
+                "inflation-labor"
+              ],
+              "is_delta": true,
+              "delta_note": "2027년 기준금리 전망 중간값을 4.1%에서 4.6%로 상향하며 매파적 기조 강화",
+              "has_media": false,
+              "tags": [
+                "FOMC",
+                "기준금리인상",
+                "점도표",
+                "연준",
+                "Fed · BOK · BOJ",
+                "UST 10Y",
+                "UST 2Y"
+              ],
+              "date": "2026-12-10",
+              "added_at": "2026-12-11T16:18:32.869611+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001547478059",
+                  "room_name": "미래에셋증권 채권/경제",
+                  "room_type": "channel",
+                  "tier": "tier1",
+                  "excerpt": "12월 FOMC는 만장일치 25bp 금리 인상, 점도표는 내년 2차례 추가 인상을 시사했습니다.",
+                  "link": "https://t.me/miraebond/3639"
+                },
+                {
+                  "room_id": "-1001350548354",
+                  "room_name": "하나 매크로/자산배분",
+                  "room_type": "channel",
+                  "tier": "tier1",
+                  "excerpt": "연준은 만장일치로 기준금리를 4.00~4.25%로 25bp 인상. 내년 말 정책금리 전망 중간값은 4.1%→4.6%로 상향",
+                  "link": "https://t.me/HANA_Macro/2167"
+                }
+              ]
+            },
+            {
+              "id": "it-20261210-feb35f3508",
+              "title": "12월 FOMC 25bp 인상 및 매파적 점도표",
+              "summary": "12월 FOMC에서 연준이 기준금리를 25bp 인상한 4.00~4.25%로 결정하고, 점도표상 2027년 말 금리 전망을 상향하며 추가 인상을 시사했습니다. 다만 시장은 불확실성 해소에 주목하며 주가는 장중 낙폭을 회복했습니다.",
+              "bullets": [
+                "기준금리 25bp 인상(4.00~4.25%), 위원 12명 전원 찬성",
+                "2027년 말 금리 전망 중간값 4.625%로 상향 (내년 최소 두 차례 추가 인상 시사)",
+                "파월/워시 의장은 금융환경 긴축과 기존 인상의 시차 효과를 인정하며 과도한 긴축 경계감 완화"
+              ],
+              "importance": "high",
+              "tier": "tier1",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "ust-10y",
+                "ust-2y",
+                "central-banks"
+              ],
+              "is_delta": true,
+              "delta_note": "점도표상 2027년 말 금리 전망이 상향되며 연내/내년 추가 인상 경로가 구체화됨",
+              "has_media": false,
+              "tags": [
+                "FOMC",
+                "기준금리인상",
+                "점도표",
+                "매파적",
+                "UST 10Y",
+                "UST 2Y",
+                "Fed · BOK · BOJ"
+              ],
+              "date": "2026-12-10",
+              "added_at": "2026-12-11T16:18:32.869611+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001362296697",
+                  "room_name": "NH 리서치[투자전략]",
+                  "room_type": "channel",
+                  "tier": "tier1",
+                  "excerpt": "12월 FOMC에서 연준은 기준금리를 25bp 인상한 4.00~4.25%로 결정. 점도표상 2027년 말 금리 전망을 4.1%에서 4.6%로 상향해 내년 두 차례 추가 인상 시사.",
+                  "link": "https://m.nhsec.com/c/2rm3c"
+                },
+                {
+                  "room_id": "-1002084941123",
+                  "room_name": "[하나증권 해외채권] 허성우",
+                  "room_type": "channel",
+                  "tier": "tier1",
+                  "excerpt": "12월 점도표의 2027년 중간값은 4.625%로 내년 두 차례 추가 인상을 시사. 18명 중 17명이 최소 두 차례 추가 인상 예상.",
+                  "link": null
+                },
+                {
+                  "room_id": "-1001375730394",
+                  "room_name": "메리츠증권 투자전략팀",
+                  "room_type": "channel",
+                  "tier": "tier1",
+                  "excerpt": "연방금리 4.25% 인상은 예상된 경로, 점도표 중위값 4.75%까지 상향은 매파적. 당사는 내년 1분기 4.50%까지 인상까지는 인정하나 그 이상은 쉽지 않다고 판단.",
+                  "link": "https://tinyurl.com/muxrj3v4"
+                }
+              ]
+            },
+            {
+              "id": "it-20261210-c4529bfd1e",
+              "title": "12월 FOMC: 25bp 인상 및 매파적 점도표",
+              "summary": "연준은 12월 FOMC에서 기준금리를 4.00~4.25%로 25bp 인상했으며, 만장일치로 결정되었습니다. 점도표를 통해 내년 중 2차례 추가 인상 가능성을 시사하고 장기 기준금리 전망치를 3.4%로 상향 조정했습니다.",
+              "bullets": [
+                "연방기금금리 목표범위 4.00~4.25%로 25bp 인상 (위원 12명 전원 찬성)",
+                "점도표상 내년(2027년) 중 최소 2차례 추가 인상 가능성 시사 및 장기 중립금리(Longer-run) 3.438%로 상향",
+                "워시 의장은 높은 물가와 견조한 경제를 근거로 연속 인상(Back-to-back hikes) 가능성도 언급"
+              ],
+              "importance": "high",
+              "tier": "tier1",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "ust-10y",
+                "ust-2y",
+                "central-banks",
+                "inflation-labor"
+              ],
+              "is_delta": true,
+              "delta_note": "연준 점도표 상향 및 내년 추가 인상(2회 이상) 시사로 매파적 색채 강화",
+              "tags": [
+                "FOMC",
+                "기준금리인상",
+                "점도표",
+                "연준",
+                "UST 10Y",
+                "UST 2Y",
+                "Fed · BOK · BOJ"
+              ],
+              "date": "2026-12-10",
+              "added_at": "2026-12-11T10:33:56.672005+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001461811362",
+                  "room_name": "KB 채권 - 임재균&박문현&이정욱🙂",
+                  "room_type": "channel",
+                  "tier": "tier1",
+                  "excerpt": "연준은 12월 FOMC에서 연방기금금리(FFR) 목표범위를 만장일치 4.00~4.25%로 25bp 인상. 점도표의 경우, 내년 두 번의 추가 금리 인상을 시사",
+                  "link": null
+                },
+                {
+                  "room_id": "-1001524602240",
+                  "room_name": "LS증권 리서치센터 매크로",
+                  "room_type": "channel",
+                  "tier": "tier1",
+                  "excerpt": "12월 FOMC 회의에서 정책금리는 4.00%~4.25%로 인상. 12월 점도표는 내년 중 최소 2차례 추가 인상을 시사.",
+                  "link": "https://vo.la/aDjzCMJ"
+                },
+                {
+                  "room_id": "-1001362296697",
+                  "room_name": "NH 리서치[투자전략]",
+                  "room_type": "channel",
+                  "tier": "tier1",
+                  "excerpt": "점도표상 2027년 말 금리 전망을 4.1%에서 4.6%로 상향해 내년 두 차례 추가 인상 시사.",
+                  "link": "https://m.nhsec.com/c/2rm3c"
+                }
+              ]
+            },
+            {
+              "id": "it-20261210-b16eaf3871",
+              "title": "12월 FOMC: 25bp 인상 및 점도표 4.6% 상향",
+              "summary": "연준은 12월 FOMC에서 기준금리를 25bp 인상하여 4.00~4.25%로 상향했습니다. 2027년말 기준금리 중간값 전망치는 기존 4.1%에서 4.6%로 상향 조정되었으나, 시장은 이를 대체로 예상 범위 내의 매파적 결과로 소화했습니다.",
+              "bullets": [
+                "12월 FOMC 기준금리 25bp 인상 단행 (목표범위 4.00~4.25%)",
+                "2027년 말 기준금리 전망치(점도표 중간값) 4.1% → 4.6%로 상향",
+                "성장률(2.4%→2.5%) 및 근원 PCE 물가 전망(2.5%→2.7%) 동반 상향"
+              ],
+              "importance": "high",
+              "tier": "tier2",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "ust-10y",
+                "ust-2y",
+                "ust-curve",
+                "central-banks",
+                "inflation-labor"
+              ],
+              "is_delta": true,
+              "delta_note": "2027년 말 점도표 중간값이 4.1%에서 4.6%로 상향 조정되며 긴축 기조 장기화 시사",
+              "has_media": false,
+              "tags": [
+                "FOMC",
+                "기준금리",
+                "점도표",
+                "연준",
+                "통화정책",
+                "UST 10Y",
+                "UST 2Y",
+                "커브·텀프리미엄"
+              ],
+              "date": "2026-12-10",
+              "added_at": "2026-12-11T16:18:32.869611+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001044908414",
+                  "room_name": "🗽엄브렐라(Umbrella Research) 리서치+",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "점도표에서 나타난 내년 기준금리 중간값은 2회 인상(4.5~4.75%)이었습니다. 3회 인상 예상 의원 8명.",
+                  "link": "https://t.me/umbrellaresearch/43958"
+                },
+                {
+                  "room_id": "-1001721051400",
+                  "room_name": "투자자문 와이즈리서치 경제공부방",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "점도표상 27년말 기준금리 중간값 기존 4.1%에서 4.6%로 상향. 성장률 및 물가 전망 동반 상향.",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261210-58d9f9f2ed",
+              "title": "12월 FOMC 25bp 인상 및 2027년 추가 인상 시사",
+              "summary": "미 연준은 12월 FOMC에서 기준금리를 25bp 인상하여 4.00~4.25%로 상향 조정했으며, 점도표 중간값을 통해 2027년 중 추가 2회 인상 가능성을 시사했습니다. 워시 의장은 인플레이션이 여전히 높은 수준이지만 악화되지는 않고 있다고 평가했습니다.",
+              "bullets": [
+                "12월 FOMC 기준금리 4.00~4.25%로 25bp 인상 (만장일치)",
+                "2027년 점도표 중간값 4.6%로 상향, 추가 2회 인상 시사",
+                "워시 의장 기자회견에서 금융여건 긴축 인정 및 인플레이션 가속화 부인"
+              ],
+              "importance": "high",
+              "tier": "tier2",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "ust-10y",
+                "ust-2y",
+                "central-banks",
+                "inflation-labor"
+              ],
+              "is_delta": true,
+              "delta_note": "연준이 2027년 금리 전망치를 추가 인상 경로로 상향 조정하며 매파적 기조를 강화함",
+              "has_media": false,
+              "tags": [
+                "FOMC",
+                "기준금리",
+                "연준",
+                "점도표",
+                "UST 10Y",
+                "UST 2Y",
+                "Fed · BOK · BOJ"
+              ],
+              "date": "2026-12-10",
+              "added_at": "2026-12-11T16:18:32.869611+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001563539882",
+                  "room_name": "Macrotrader - 금융치료",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "U.S. (DEC) FED INTEREST RATE DECISION ACTUAL: 4.25%, FED PROJECTIONS IMPLY 50 BASIS POINTS OF RATE HIKES IN 2027",
+                  "link": "https://t.me/slsyphus/10999"
+                },
+                {
+                  "room_id": "-1001282130134",
+                  "room_name": "허재환 유진증권 전략",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "이번 FOMC회의에서 점도표는 다소 매파적이었으나, 워시 의장의 기자회견은 그렇지 않았음. 내년 기준금리 중간값은 2회 인상",
+                  "link": "https://t.me/huhjae/4782"
+                },
+                {
+                  "room_id": "-1002894638397",
+                  "room_name": "Fed Rate Cuts | CPI PPI FOMC",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "BREAKING: 🇺🇸 Federal Reserve raises interest rates by 25bps to 4.00% - 4.25%",
+                  "link": "https://t.me/fedevents/1047"
+                }
+              ]
+            },
+            {
+              "id": "it-20261210-4e9515e40c",
+              "title": "연준 12월 FOMC 25bp 인상 및 점도표 상향",
+              "summary": "연준은 12월 FOMC에서 기준금리를 4.00~4.25%로 25bp 인상했으며 만장일치로 결정되었습니다. 그러나 2027년 말 금리 전망 중간값을 기존 4.1%에서 4.6%로 50bp 상향 조정하여 시장 예상보다 매파적인 경로를 시사했습니다.",
+              "bullets": [
+                "기준금리 4.00~4.25%로 25bp 인상 (12대 0 만장일치)",
+                "2027년 말 금리 전망 중간값 4.6%로 상향 (추가 인상 2회 시사, 위원 8명은 3회 인상 예상)",
+                "워시 의장 기자회견에서 점도표 개편 가능성을 언급하며 2027년 새해부터 새로운 소통 방식 도입 예고"
+              ],
+              "importance": "high",
+              "tier": "tier2",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "ust-2y",
+                "ust-10y",
+                "dxy",
+                "central-banks"
+              ],
+              "is_delta": true,
+              "delta_note": "2027년 말 금리 전망 중간값이 4.6%로 상향되며 시장 컨센서스보다 매파적인 경로 확인",
+              "tags": [
+                "FOMC",
+                "기준금리인상",
+                "점도표",
+                "연준",
+                "UST 2Y",
+                "UST 10Y",
+                "DXY (달러)"
+              ],
+              "date": "2026-12-10",
+              "added_at": "2026-12-11T10:33:56.672005+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001926884456",
+                  "room_name": "[미래에셋증권 시황] 김석환, 김주연",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "연준 기준금리 25bp 인상(~4.00% → ~4.25%). 2027년 말 기준금리 4.1%에서 4.6%로 약 50bp 상향 조정",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261210-f2b43156b1",
+              "title": "연준, 12월 FOMC서 25bp 인상 및 2027년 점도표 4.6% 상향",
+              "summary": "연방공개시장위원회(FOMC)는 만장일치로 기준금리를 4.00~4.25%로 25bp 인상하고, 2027년 말 금리 중간값을 기존 4.1%에서 4.6%로 상향하며 추가 인상 가능성을 시사했습니다. 케빈 워시 연준 의장은 기자회견에서 금융여건이 긴축적이나 경제가 강하다며 조기 피봇 기대를 일축했습니다.",
+              "bullets": [
+                "기준금리 4.00~4.25%로 25bp 인상 (위원 12명 전원 찬성)",
+                "2027년말 점도표 중간값 4.6%로 상향 (내년 중 추가 2차례 인상 시사)",
+                "워시 의장: 인플레이션 악화는 없으나 목표치 상회로 선제적 대응 기조 유지"
+              ],
+              "importance": "high",
+              "tier": "tier3",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "ust-10y",
+                "ust-2y",
+                "central-banks",
+                "inflation-labor"
+              ],
+              "is_delta": true,
+              "delta_note": "2027년 점도표 중간값이 4.1%에서 4.6%로 상향되며 내년 추가 긴축 경로가 구체화됨",
+              "has_media": false,
+              "tags": [
+                "FOMC",
+                "기준금리인상",
+                "점도표상향",
+                "케빈워시",
+                "UST 10Y",
+                "UST 2Y",
+                "Fed · BOK · BOJ"
+              ],
+              "date": "2026-12-10",
+              "added_at": "2026-12-11T16:18:32.869611+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001576521642",
+                  "room_name": "투자자윤의 투자일지",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "연준 기준금리 0.25%P 인상 및 내년 두 차례 추가 인상 시사",
+                  "link": null
+                },
+                {
+                  "room_id": "-1001304649917",
+                  "room_name": "키움증권 전략/시황 한지영",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "12월 FOMC 점도표상 27년말 기준금리 중간값 기존 4.1%에서 4.6%로 상향",
+                  "link": null
+                },
+                {
+                  "room_id": "-1001128988821",
+                  "room_name": "캬오의 공부방",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "연준 25bp 인상, 2027년 점도표 중간값 4.625%로 상향",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261210-c9562ee4df",
+              "title": "미 연준, 기준금리 25bp 인상…내년 2차례 추가 인상 시사",
+              "summary": "미 연준이 만장일치로 기준금리를 25bp 인상하고, 점도표를 통해 2027년 말 금리 전망을 기존 4.1%에서 4.6%로 상향하며 내년 두 차례 추가 인상을 예고했습니다. 케빈 워시 연준 의장은 물가 안정이 우선이며 아직 피벗을 논할 때가 아니라고 강조했습니다.",
+              "bullets": [
+                "기준금리 25bp 인상 단행 (투표 결과 12:0 만장일치)",
+                "2027년 말 점도표 중앙값 4.6%로 상향, 내년 중 추가 2회 인상 시사",
+                "케빈 워시 의장 '물가 목표 복귀가 최우선이며, 주가 등 금융여건보다 실물 인플레이션 대응이 먼저'라고 발언"
+              ],
+              "importance": "high",
+              "tier": "tier3",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "ust-10y",
+                "ust-2y",
+                "ust-curve",
+                "dxy",
+                "central-banks",
+                "inflation-labor"
+              ],
+              "is_delta": true,
+              "delta_note": "연준이 10월 한 템포 쉬어간 뒤 만장일치로 추가 25bp 인상을 단행하고, 2027년 점도표 중앙값을 대폭 상향하며 매파적 기조를 재확인함",
+              "has_media": false,
+              "tags": [
+                "FOMC",
+                "기준금리인상",
+                "점도표",
+                "케빈워시",
+                "연준",
+                "UST 10Y",
+                "UST 2Y",
+                "커브·텀프리미엄"
+              ],
+              "date": "2026-12-10",
+              "added_at": "2026-12-11T16:18:32.869611+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001301021388",
+                  "room_name": "노랑오리 재테크 텔레그램",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "미연준은 만장일치로 0.25%p 금리를 인상했습니다. 원자재 가격 추이 및 반도체 등 일부 섹터를 제외한 경기상황을 고려하면 1차례 추가 금리인상 이후 금리동결 또는 금리인하 시기가 올 것으로...",
+                  "link": "https://t.me/yellowducktele/8559"
+                },
+                {
+                  "room_id": "-1001782102113",
+                  "room_name": "졸업준비위원회🎓",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "2027년 말 4.1% -> 4.6%로 큰 폭 상향. 9월엔 내년 동결이 기본 경로였는데 이제 내년에도 두 번 더 인상 시사. 2028년 말 3.9% -> 4.1%...",
+                  "link": "https://t.me/officialunivercityofcrypto/26263"
+                },
+                {
+                  "room_id": "-1001221021505",
+                  "room_name": "HS아카데미 대표 이효석",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "기준금리는 25bp 인상했고, 만장일치였습니다. 점도표에서는 내년에도 두 차례 추가 인상을 예고했구요. 케빈워시는 아직은 피봇을 이야기할 때가 아니라고 보는 것 같습니다.",
+                  "link": "https://t.me/HS_academy/11224"
+                }
+              ]
+            },
+            {
+              "id": "it-20261210-cf8a274391",
+              "title": "연준, 12월 FOMC서 기준금리 25bp 인상… 4.00~4.25% 단행",
+              "summary": "연방준비제도(Fed)는 9일 FOMC 정례회의를 열고 기준금리를 25bp 인상해 4.00~4.25%로 결정했습니다. 위원 12명 전원 찬성으로 만장일치 가결되었으며, 월시 의장은 기자회견에서 물가가 여전히 높다고 평가했습니다.",
+              "bullets": [
+                "기준금리 목표 범위: 4.00~4.25% (25bp 인상, 12명 전원 찬성)",
+                "2027년 점도표 중간값 4.625%로 50bp 상향 조정",
+                "케빈 월시 의장: 인플레이션이 여전히 높으며 2027년 실물경제 결과가 시험대가 될 것"
+              ],
+              "importance": "high",
+              "tier": "tier3",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "central-banks",
+                "ust-10y",
+                "ust-2y",
+                "dxy",
+                "inflation-labor"
+              ],
+              "is_delta": true,
+              "delta_note": "2027년 점도표 중간값이 4.125%에서 4.625%로 50bp 상향되며 매파적 경로 강화",
+              "tags": [
+                "FOMC",
+                "기준금리인상",
+                "연준",
+                "케빈월시",
+                "Fed · BOK · BOJ",
+                "UST 10Y",
+                "UST 2Y"
+              ],
+              "date": "2026-12-10",
+              "added_at": "2026-12-11T10:33:56.672005+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1003622372496",
+                  "room_name": "해탈투자클럽",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "연준은 기준금리를 25bp 인상한 4.00~4.25%로 결정. 2027년 점도표 중간값을 기존 4.125%에서 4.625%로 50bp 상향",
+                  "link": "https://t.me/butdahandsome/11860"
+                },
+                {
+                  "room_id": "-1001471585517",
+                  "room_name": "도널드 J. 트럼프 대통령",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "미국 연방준비제도(연준)가 9일 연방공개시장위원회(FOMC) 회의를 마치고 기준금리를 0.25%포인트 인상. 4.00~4.25%",
+                  "link": "https://t.me/goddessTTF/87991"
+                }
+              ]
+            }
+          ]
+        },
         {
           "id": "central-banks",
           "label": "Fed · BOK · BOJ",
@@ -171,7 +1293,7 @@
               ],
               "date": "2026-12-14",
               "added_at": "2026-12-14T09:15:20.413376+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001616157655",
@@ -1107,1032 +2229,6 @@
           ]
         },
         {
-          "id": "us-fomc-rate",
-          "label": "연준 금리 및 통화정책",
-          "items": [
-            {
-              "id": "it-20261214-d0f4c293e4",
-              "title": "연준 주요 인사들의 매파적 발언 및 추가 인상 시사",
-              "summary": "월러 이사, 쿡 이사, 굴스비 총재 등 연준 주요 인사들이 인플레이션 둔화 정체와 높은 근원물가를 근거로 추가 2~3회 금리 인상 필요성을 강조했습니다.",
-              "bullets": [
-                "크리스토퍼 월러 이사는 12월 SEP가 내년 2~3회 추가 인상 경로를 시사해 25bp 인상에 찬성했으며, 물가 둔화가 더디면 추가 긴축이 필요하다고 언급",
-                "리사 쿡 이사는 긴축이 아직 충분하지 않으며 인플레이션 장기화를 막기 위해 2~3차례 추가 금리 인상이 필요하다고 강조",
-                "오스탄 굴스비 총재는 서비스 물가 상승과 AI 데이터센터 등 초과수요로 인플레이션 개선세가 정체되었다고 진단"
-              ],
-              "importance": "high",
-              "tier": "tier1",
-              "stance": "hawkish_rates_up",
-              "assets": [
-                "central-banks",
-                "ust-10y",
-                "ust-2y",
-                "inflation-labor"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "has_media": false,
-              "tags": [
-                "연준",
-                "FOMC",
-                "기준금리",
-                "매파",
-                "Fed · BOK · BOJ",
-                "UST 10Y",
-                "UST 2Y"
-              ],
-              "date": "2026-12-14",
-              "added_at": "2026-12-14T09:15:20.413376+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1001547478059",
-                  "room_name": "미래에셋증권 채권/경제",
-                  "room_type": "channel",
-                  "tier": "tier1",
-                  "excerpt": "월러 이사는 12월 경제전망이 2027년 중 2~3회 추가 인상을 시사해 12월 25bp 인상 결정 지지.",
-                  "link": "https://t.me/miraebond/3655"
-                },
-                {
-                  "room_id": "-1001461811362",
-                  "room_name": "KB 채권 - 임재균&박문현&이정욱🙂",
-                  "room_type": "channel",
-                  "tier": "tier1",
-                  "excerpt": "쿡 이사는 인플레이션이 5년 넘게 2% 목표치를 웃돌고 있으며 2~3회 추가 금리 인상이 필요하다고 강조.",
-                  "link": "https://t.me/jk_bond/23735"
-                }
-              ]
-            },
-            {
-              "id": "it-20261214-73dcacaf7e",
-              "title": "카시카리 총재: AI 거품 징후 부재 및 인플레이션 점검",
-              "summary": "카시카리 연은 총재는 AI 투자가 실제 경제에 기여하고 있어 닷컴버블과 같은 완전한 거품으로 보이지 않는다고 진단했으며, 유가 상승 전이로 인한 근원 인플레이션 압력을 주시하고 있습니다.",
-              "bullets": [
-                "기업들의 AI 실제 활용 사례가 발견되고 있어 장기적 경제 기여 낙관, 단기적 차질은 있으나 완전한 닷컴버블 징후는 미발견",
-                "최근 6개월간 유가 상승이 다른 상품·서비스 가격으로 전이되면서 근원 인플레이션이 서서히 높아지는 움직임 관측",
-                "최근 유가 하락세가 시작됨에 따라 인플레이션 압력 완화 반전 기대"
-              ],
-              "importance": "medium",
-              "tier": "tier1",
-              "stance": "neutral",
-              "assets": [
-                "central-banks",
-                "inflation-labor",
-                "ust-10y"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "has_media": false,
-              "tags": [
-                "카시카리",
-                "연준",
-                "인플레이션",
-                "AI버블",
-                "Fed · BOK · BOJ",
-                "CPI · PCE · 고용",
-                "UST 10Y"
-              ],
-              "date": "2026-12-14",
-              "added_at": "2026-12-14T07:19:41.509658+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1001461811362",
-                  "room_name": "KB 채권 - 임재균&박문현&이정욱🙂",
-                  "room_type": "channel",
-                  "tier": "tier1",
-                  "excerpt": "지금으로서는 완전한 거품으로 보이는 징후를 발견하지 못했다고 밝혔다.",
-                  "link": "https://t.me/jk_bond/23733"
-                }
-              ]
-            },
-            {
-              "id": "it-20261213-af315a5c8f",
-              "title": "2027년 연준 금리 전망: 추가 금리 인상 가능성 대두",
-              "summary": "2027년 연준 통화정책과 관련해 2차례 금리 인상 확률이 66.5%로 반영되고 있으며, 다가오는 1월(25bp 인상 확률 74.5%)과 3월(57.5%) FOMC에서 추가 인상 가능성이 높게 점쳐지고 있습니다.",
-              "bullets": [
-                "2027년 중 총 2차례 금리 인상 확률: 66.5%",
-                "2027년 1월 FOMC 25bp 인상 확률: 74.5%",
-                "2027년 3월 FOMC 25bp 인상 확률: 57.5%",
-                "4월 및 6월 FOMC는 동결 전망이 우세 (각각 68.5%, 65.5%)"
-              ],
-              "importance": "high",
-              "tier": "tier2",
-              "stance": "hawkish_rates_up",
-              "assets": [
-                "ust-10y",
-                "ust-2y",
-                "central-banks",
-                "inflation-labor"
-              ],
-              "is_delta": true,
-              "delta_note": "연준의 추가 금리 인상 경로(1월, 3월 연속 25bp 인상 가능성)가 시장 컨센서스로 부각됨",
-              "has_media": false,
-              "tags": [
-                "연준",
-                "금리인상",
-                "FOMC",
-                "통화정책",
-                "UST 10Y",
-                "UST 2Y",
-                "Fed · BOK · BOJ"
-              ],
-              "date": "2026-12-13",
-              "added_at": "2026-12-13T18:20:22.353999+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1002894638397",
-                  "room_name": "Fed Rate Cuts | CPI PPI FOMC",
-                  "room_type": "channel",
-                  "tier": "tier2",
-                  "excerpt": "Fed Rates Outlook 2027: 2 hikes (66.5% probability), January 25 bps hike (74.5%), March 25 bps hike (57.5%)",
-                  "link": "https://t.me/fedevents/1056"
-                }
-              ]
-            },
-            {
-              "id": "it-20261213-91994c01e8",
-              "title": "연준 만장일치 금리 인상 및 2027년 추가 인상 시사",
-              "summary": "연준이 만장일치로 금리를 인상했으며, 점도표를 통해 2027년까지 두 차례 추가 인상을 시사했습니다. 시장 전문가들은 이를 연준의 매파적 기조와 달러 가치의 정점으로 평가하고 있습니다.",
-              "bullets": [
-                "연준 만장일치 금리 인상 단행",
-                "2027년까지 2차례 추가 금리 인상 경로 시사",
-                "누스바우머 등 전문가들은 이를 '매파 정점 및 달러 정점'으로 진단"
-              ],
-              "importance": "high",
-              "tier": "tier3",
-              "stance": "hawkish_rates_up",
-              "assets": [
-                "central-banks",
-                "ust-10y",
-                "dxy"
-              ],
-              "is_delta": true,
-              "delta_note": "연준이 예상보다 매파적인 경로(2027년 추가 2회 인상)를 만장일치로 제시하며 긴축 장기화 우려 부각",
-              "has_media": false,
-              "tags": [
-                "연준",
-                "금리인상",
-                "점도표",
-                "매파정점",
-                "달러정점",
-                "Fed · BOK · BOJ",
-                "UST 10Y",
-                "DXY (달러)"
-              ],
-              "date": "2026-12-13",
-              "added_at": "2026-12-13T18:20:22.353999+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1002595233360",
-                  "room_name": "실시간 역외 첩보망 PRO",
-                  "room_type": "channel",
-                  "tier": "tier3",
-                  "excerpt": "연준이 만장일치로 금리를 인상했다. 점도표는 2027년까지 두 차례 추가 인상을 가리킨다. 누스바우머는 이를 연준의 매파 정점이자 달러의 정점이라고 평가했다.",
-                  "link": null
-                }
-              ]
-            },
-            {
-              "id": "it-20261213-f5de330b2d",
-              "title": "트럼프 연준 비판 및 금리 인하 요구",
-              "summary": "도널드 트럼프 대통령이 연준이 너무 높은 금리로 시장을 죽이고 있다며 금리를 훨씬 낮춰야 한다고 강력하게 비판함.",
-              "bullets": [
-                "연준이 높은 금리로 시장을 완전히 압박하고 있다고 지적",
-                "이자 비용으로 낭비되는 자금을 국가부채 축소에 사용해야 한다고 주장"
-              ],
-              "importance": "high",
-              "tier": "tier3",
-              "stance": "dovish_rates_down",
-              "assets": [
-                "ust-10y",
-                "ust-2y",
-                "central-banks"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "has_media": false,
-              "tags": [
-                "트럼프",
-                "연준",
-                "금리인하",
-                "통화정책",
-                "UST 10Y",
-                "UST 2Y",
-                "Fed · BOK · BOJ"
-              ],
-              "date": "2026-12-13",
-              "added_at": "2026-12-13T10:44:05.219136+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1001471585517",
-                  "room_name": "도널드 J. 트럼프 대통령",
-                  "room_type": "channel",
-                  "tier": "tier3",
-                  "excerpt": "연준이 시장을 완전히 죽이고 있다. 금리가 너무 높다. 훨씬 낮아야 한다",
-                  "link": null
-                }
-              ]
-            },
-            {
-              "id": "it-20261212-32491be331",
-              "title": "연준 주요 인사들의 매파적 발언과 추가 인상 시사",
-              "summary": "크리스토퍼 월러와 리사 쿡 연준 이사 및 굴스비 총재는 인플레이션 압력이 지속되고 있어 추가적인 2~3회 금리 인상이 필요하다고 강조했습니다. 월러 이사는 12월 25bp 인상에 이어 1월 추가 25bp 인상이 빅스텝과 유사한 긴축 효과를 낸다고 설명했습니다.",
-              "bullets": [
-                "월러 이사: 점도표상 매파적 신호 반영 및 12월에 이어 내년 1월 25bp 추가 인상 가능성 시사",
-                "쿡 이사: 인플레이션이 5년 넘게 2%를 상회하여 긴축이 충분하지 않으며 2~3회 추가 인상 필요 주장",
-                "굴스비 총재: 인플레이션 억제 대응이 뒤처지고 있다는 위험 진단"
-              ],
-              "importance": "high",
-              "tier": "tier1",
-              "stance": "hawkish_rates_up",
-              "assets": [
-                "central-banks",
-                "ust-10y",
-                "ust-2y",
-                "inflation-labor"
-              ],
-              "is_delta": true,
-              "delta_note": "연준 주요 인사들이 연쇄적으로 내년 2~3회 추가 인상 필요성을 강조하며 매파적 색채를 더욱 강화함",
-              "has_media": false,
-              "tags": [
-                "연준",
-                "금리인상",
-                "매파",
-                "인플레이션",
-                "Fed · BOK · BOJ",
-                "UST 10Y",
-                "UST 2Y"
-              ],
-              "date": "2026-12-12",
-              "added_at": "2026-12-12T11:45:20.275386+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1001461811362",
-                  "room_name": "KB 채권 - 임재균&박문현&이정욱🙂",
-                  "room_type": "channel",
-                  "tier": "tier1",
-                  "excerpt": "월러 이사 '12월 25bp 인상에 이어 내년 1월 25탭를 더 올리는 것은 12월에 더 크게 인상하는 것과 같은 효과'",
-                  "link": "https://t.me/jk_bond/23726"
-                },
-                {
-                  "room_id": "-1001461811362",
-                  "room_name": "KB 채권 - 임재균&박문현&이정욱🙂",
-                  "room_type": "channel",
-                  "tier": "tier1",
-                  "excerpt": "굴스비 총재 '인플레이션이 멈추지 않고 여러 지표가 악화... 우리가 뒤처지고 있다는 위험이 있다고 생각'",
-                  "link": "https://t.me/jk_bond/23727"
-                }
-              ]
-            },
-            {
-              "id": "it-20261212-16f0e0ad26",
-              "title": "연준, 100억달러 단기채 매입 재개",
-              "summary": "연준이 연말 시장 불균형 방지를 위해 12월 14일부터 내년 1월 14일까지 단기채 매입(RMP) 및 124억달러 재투자를 재개합니다. 월가는 이를 11월 말 조달 시장 경색에 대응하기 위한 절충안으로 평가하며 내년 대폭 확대를 전망하고 있습니다.",
-              "bullets": [
-                "12/14~1/14 기간 RMP 재개 및 124억달러 재투자 시행",
-                "100억달러 단기채 매입은 8월 중단 이전 흐름과 일치하는 '하한선' 수준의 조치",
-                "케빈 워시의 성향상 대규모 펀딩은 어렵지만 자금 조달 압박으로 인해 불가피한 선택"
-              ],
-              "importance": "high",
-              "tier": "tier2",
-              "stance": "dovish_rates_down",
-              "assets": [
-                "ust-10y",
-                "ust-2y",
-                "central-banks",
-                "liquidity-credit"
-              ],
-              "is_delta": true,
-              "delta_note": "자산 축소를 강조하던 연준이 연말 자금 조달 경색 대응을 위해 단기채 매입(RMP)을 전격 재개함",
-              "has_media": false,
-              "tags": [
-                "연준",
-                "RMP",
-                "단기채매입",
-                "유동성",
-                "UST 10Y",
-                "UST 2Y",
-                "Fed · BOK · BOJ"
-              ],
-              "date": "2026-12-12",
-              "added_at": "2026-12-12T20:22:44.434835+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1001250493882",
-                  "room_name": "한투증권 미국/중국전략 정정영",
-                  "room_type": "channel",
-                  "tier": "tier2",
-                  "excerpt": "연준은 연말 시장 불균형 방지 위해 12/14일부터 내년 1/14일까지 RMP 재개 & 124억달러 재투자 예정. 100억달러는 이번 채권 매입의 '하한선'",
-                  "link": "https://wallstreetcn.com/articles/3787936"
-                }
-              ]
-            },
-            {
-              "id": "it-20261211-5c02b6df18",
-              "title": "미국 CPI 이후 스왑시장의 연준 금리 인상 프라이싱 상향",
-              "summary": "CPI 발표 후 오버나잇 스왑 금리가 내년 중 2~3차례(총 50~75bp) 추가 인상을 반영하며 상향 조정되었습니다. 이는 고금리 장기화 우려를 키우며 채권 금리와 달러화에 상방 압력으로 작용하고 있습니다.",
-              "bullets": [
-                "CPI 발표 후 오버나잇 스왑 시장의 연준 추가 금리 인상 프라이싱 상향 (총 50~75bp 반영)",
-                "인플레이션 압력 지속으로 최종 금리 도달 시점 지연 및 고금리 장기화 우려 확대",
-                "채권 금리 상방 압력 및 달러화 강세 요인으로 작용"
-              ],
-              "importance": "high",
-              "tier": "tier1",
-              "stance": "hawkish_rates_up",
-              "assets": [
-                "ust-10y",
-                "ust-2y",
-                "dxy",
-                "central-banks",
-                "inflation-labor"
-              ],
-              "is_delta": true,
-              "delta_note": "CPI 발표 이후 스왑 시장의 연준 추가 금리 인상 프라이싱이 50~75bp 수준으로 상향 조정됨",
-              "has_media": false,
-              "tags": [
-                "연준",
-                "금리인상",
-                "오버나잇스왑",
-                "인플레이션",
-                "고금리장기화",
-                "UST 10Y",
-                "UST 2Y",
-                "DXY (달러)"
-              ],
-              "date": "2026-12-11",
-              "added_at": "2026-12-11T11:14:55.025928+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1001124055511",
-                  "room_name": "대신증권 원자재 최진영",
-                  "room_type": "channel",
-                  "tier": "tier1",
-                  "excerpt": "CPI 발표 이후 스왑 시장은 내년 중 추가적으로 2~3차례(총 50~75bp)의 금리 인상을 반영(Post CPI pricing)하며 상향 조정되었습니다.",
-                  "link": "https://t.me/akacommodity/25821"
-                }
-              ]
-            },
-            {
-              "id": "it-20261211-bdf91e7642",
-              "title": "미 연준 2027년 추가 금리 인상 전망 및 경로",
-              "summary": "고착화된 근원 인플레이션과 견조한 노동시장 속에서 연준의 최신 전망은 2027년 추가 금리 인상 가능성을 시사하고 있습니다. 시장에서는 내년 초 금리 인상 확률을 높게 반영하고 있습니다.",
-              "bullets": [
-                "2027년 연준 2회 인상 확률 63.1% 반영",
-                "1월 FOMC 25bp 인상 확률 66.5%, 3월 25bp 인상 확률 61.5%",
-                "근원 인플레이션 고착화와 견조한 고용 지표가 추가 긴축 압력으로 작용"
-              ],
-              "importance": "high",
-              "tier": "tier2",
-              "stance": "hawkish_rates_up",
-              "assets": [
-                "ust-10y",
-                "ust-2y",
-                "central-banks",
-                "inflation-labor"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "has_media": false,
-              "tags": [
-                "FOMC",
-                "금리인상",
-                "연준",
-                "인플레이션",
-                "UST 10Y",
-                "UST 2Y",
-                "Fed · BOK · BOJ"
-              ],
-              "date": "2026-12-11",
-              "added_at": "2026-12-11T22:22:05.238045+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1002894638397",
-                  "room_name": "Fed Rate Cuts | CPI PPI FOMC",
-                  "room_type": "channel",
-                  "tier": "tier2",
-                  "excerpt": "Fed Rates Outlook 2027: 2 hikes (63.1% probability), January 25 bps hike (66.5%)",
-                  "link": "https://t.me/fedevents/1053"
-                },
-                {
-                  "room_id": "-1002777059376",
-                  "room_name": "홀로서기 [주식, 경제, 매크로]",
-                  "room_type": "channel",
-                  "tier": "tier2",
-                  "excerpt": "근원 인플레이션이 여전히 고착화되어 있고 노동시장도 견조한 가운데, 연준의 최신 전망은 2027년 추가 금리 인상 가능성 시사",
-                  "link": "https://t.me/mmstere/13700"
-                }
-              ]
-            },
-            {
-              "id": "it-20261211-e30d8d797d",
-              "title": "연준, 25bp 추가 인상 및 2027년 추가 긴축 예고",
-              "summary": "연준이 기준금리를 4.00~4.25%로 25bp 인상했으며, 점도표를 통해 2027년 추가 금리 인상 경로를 시사했습니다. 워시 의장은 강력한 경제와 균형 잡힌 노동시장을 근거로 매파적 기조를 유지했습니다.",
-              "bullets": [
-                "기준금리 4.00~4.25%로 25bp 인상 (만장일치 결정)",
-                "점도표상 위원 대다수가 2027년 추가 인상 전망 (18명 중 17명이 최소 2차례 이상 예상)",
-                "케빈 워시 연준 의장: 주식시장보다는 안정적인 인플레이션 통제와 실물경제 안정에 집중"
-              ],
-              "importance": "high",
-              "tier": "tier2",
-              "stance": "hawkish_rates_up",
-              "assets": [
-                "ust-10y",
-                "ust-2y",
-                "central-banks",
-                "inflation-labor"
-              ],
-              "is_delta": true,
-              "delta_note": "연준이 추가 긴축과 2027년 연이은 금리 인상 경로를 시사하며 시장의 기존 피벗 기대를 정면 반박함",
-              "has_media": false,
-              "tags": [
-                "FOMC",
-                "기준금리인상",
-                "연준",
-                "케빈워시",
-                "점도표",
-                "UST 10Y",
-                "UST 2Y",
-                "Fed · BOK · BOJ"
-              ],
-              "date": "2026-12-11",
-              "added_at": "2026-12-11T16:18:32.869611+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1002777059376",
-                  "room_name": "홀로서기 [주식, 경제, 매크로]",
-                  "room_type": "channel",
-                  "tier": "tier2",
-                  "excerpt": "연준, 기준금리를 4.00–4.25%로 인상. 정책 입안자들, 2027년에 추가로 50bp 금리 인상 전망. 정책 결정은 만장일치로 이루어짐.",
-                  "link": "https://t.me/mmstere/13661"
-                }
-              ]
-            },
-            {
-              "id": "it-20261210-4f7881aebe",
-              "title": "12월 FOMC 25bp 인상 및 내년 추가 인상 시사",
-              "summary": "연준이 12월 FOMC에서 기준금리를 4.00~4.25%로 25bp 인상하고, 2027년 점도표 중간값을 4.6%로 상향하며 내년 2~3차례 추가 인상 가능성을 시사함.",
-              "bullets": [
-                "12대 0 만장일치로 25bp 인상 단행, FFR 목표범위 4.00~4.25%",
-                "2027년 점도표 중간값 4.6%로 상향(내년 2~3차례 추가 인상 시사)",
-                "2026년 GDP 성장률 전망치 2.5%, 핵심 PCE 전망치 2.7%로 상향 조정"
-              ],
-              "importance": "high",
-              "tier": "tier1",
-              "stance": "hawkish_rates_up",
-              "assets": [
-                "central-banks",
-                "ust-10y",
-                "ust-2y",
-                "inflation-labor"
-              ],
-              "is_delta": true,
-              "delta_note": "기존 '내년 동결' 컨센서스에서 '내년 2~3차례 추가 인상' 경로로 점도표 상향 조정",
-              "has_media": false,
-              "tags": [
-                "FOMC",
-                "금리인상",
-                "점도표",
-                "연준",
-                "Fed · BOK · BOJ",
-                "UST 10Y",
-                "UST 2Y"
-              ],
-              "date": "2026-12-10",
-              "added_at": "2026-12-11T16:18:32.869611+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1001461811362",
-                  "room_name": "KB 채권 - 임재균&박문현&이정욱🙂",
-                  "room_type": "channel",
-                  "tier": "tier1",
-                  "excerpt": "연준은 12월 FOMC에서 연방기금금리 목표범위를 만장일치 4.00~4.25%로 25bp 인상, 내년 두 번의 추가 금리 인상 시사",
-                  "link": null
-                },
-                {
-                  "room_id": "-1001347629401",
-                  "room_name": "[신한 리서치본부] 매크로",
-                  "room_type": "channel",
-                  "tier": "tier1",
-                  "excerpt": "성장률 대폭 상향. 2027년 2~3차례 추가 인상 반영한 점도표",
-                  "link": "http://bbs2.shinhansec.com/board/message/file.pdf.do?attachmentId=355446"
-                }
-              ]
-            },
-            {
-              "id": "it-20261210-c246d38a4e",
-              "title": "12월 FOMC: 25bp 인상 및 내년 추가 인상 시사",
-              "summary": "연준은 12월 FOMC에서 기준금리를 4.00~4.25%로 25bp 인상(만장일치)하였으며, 점도표를 통해 2027년 중 2차례 추가 인상 가능성을 시사함. 워시 의장은 인플레이션 통제에 대한 자신감과 함께 금융여건 긴축을 통한 물가 안정을 강조함.",
-              "bullets": [
-                "기준금리 4.00~4.25%로 25bp 인상 (만장일치 결정)",
-                "2027년 말 정책금리 전망 중간값 4.6%로 상향 (내년 2차례 추가 인상 시사)",
-                "달러 강세 및 금융여건 긴축이 인플레이션 둔화에 기여하고 있다고 평가"
-              ],
-              "importance": "high",
-              "tier": "tier1",
-              "stance": "hawkish_rates_up",
-              "assets": [
-                "central-banks",
-                "ust-10y",
-                "ust-2y",
-                "dxy",
-                "inflation-labor"
-              ],
-              "is_delta": true,
-              "delta_note": "2027년 기준금리 전망 중간값을 4.1%에서 4.6%로 상향하며 매파적 기조 강화",
-              "has_media": false,
-              "tags": [
-                "FOMC",
-                "기준금리인상",
-                "점도표",
-                "연준",
-                "Fed · BOK · BOJ",
-                "UST 10Y",
-                "UST 2Y"
-              ],
-              "date": "2026-12-10",
-              "added_at": "2026-12-11T16:18:32.869611+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1001547478059",
-                  "room_name": "미래에셋증권 채권/경제",
-                  "room_type": "channel",
-                  "tier": "tier1",
-                  "excerpt": "12월 FOMC는 만장일치 25bp 금리 인상, 점도표는 내년 2차례 추가 인상을 시사했습니다.",
-                  "link": "https://t.me/miraebond/3639"
-                },
-                {
-                  "room_id": "-1001350548354",
-                  "room_name": "하나 매크로/자산배분",
-                  "room_type": "channel",
-                  "tier": "tier1",
-                  "excerpt": "연준은 만장일치로 기준금리를 4.00~4.25%로 25bp 인상. 내년 말 정책금리 전망 중간값은 4.1%→4.6%로 상향",
-                  "link": "https://t.me/HANA_Macro/2167"
-                }
-              ]
-            },
-            {
-              "id": "it-20261210-feb35f3508",
-              "title": "12월 FOMC 25bp 인상 및 매파적 점도표",
-              "summary": "12월 FOMC에서 연준이 기준금리를 25bp 인상한 4.00~4.25%로 결정하고, 점도표상 2027년 말 금리 전망을 상향하며 추가 인상을 시사했습니다. 다만 시장은 불확실성 해소에 주목하며 주가는 장중 낙폭을 회복했습니다.",
-              "bullets": [
-                "기준금리 25bp 인상(4.00~4.25%), 위원 12명 전원 찬성",
-                "2027년 말 금리 전망 중간값 4.625%로 상향 (내년 최소 두 차례 추가 인상 시사)",
-                "파월/워시 의장은 금융환경 긴축과 기존 인상의 시차 효과를 인정하며 과도한 긴축 경계감 완화"
-              ],
-              "importance": "high",
-              "tier": "tier1",
-              "stance": "hawkish_rates_up",
-              "assets": [
-                "ust-10y",
-                "ust-2y",
-                "central-banks"
-              ],
-              "is_delta": true,
-              "delta_note": "점도표상 2027년 말 금리 전망이 상향되며 연내/내년 추가 인상 경로가 구체화됨",
-              "has_media": false,
-              "tags": [
-                "FOMC",
-                "기준금리인상",
-                "점도표",
-                "매파적",
-                "UST 10Y",
-                "UST 2Y",
-                "Fed · BOK · BOJ"
-              ],
-              "date": "2026-12-10",
-              "added_at": "2026-12-11T16:18:32.869611+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1001362296697",
-                  "room_name": "NH 리서치[투자전략]",
-                  "room_type": "channel",
-                  "tier": "tier1",
-                  "excerpt": "12월 FOMC에서 연준은 기준금리를 25bp 인상한 4.00~4.25%로 결정. 점도표상 2027년 말 금리 전망을 4.1%에서 4.6%로 상향해 내년 두 차례 추가 인상 시사.",
-                  "link": "https://m.nhsec.com/c/2rm3c"
-                },
-                {
-                  "room_id": "-1002084941123",
-                  "room_name": "[하나증권 해외채권] 허성우",
-                  "room_type": "channel",
-                  "tier": "tier1",
-                  "excerpt": "12월 점도표의 2027년 중간값은 4.625%로 내년 두 차례 추가 인상을 시사. 18명 중 17명이 최소 두 차례 추가 인상 예상.",
-                  "link": null
-                },
-                {
-                  "room_id": "-1001375730394",
-                  "room_name": "메리츠증권 투자전략팀",
-                  "room_type": "channel",
-                  "tier": "tier1",
-                  "excerpt": "연방금리 4.25% 인상은 예상된 경로, 점도표 중위값 4.75%까지 상향은 매파적. 당사는 내년 1분기 4.50%까지 인상까지는 인정하나 그 이상은 쉽지 않다고 판단.",
-                  "link": "https://tinyurl.com/muxrj3v4"
-                }
-              ]
-            },
-            {
-              "id": "it-20261210-c4529bfd1e",
-              "title": "12월 FOMC: 25bp 인상 및 매파적 점도표",
-              "summary": "연준은 12월 FOMC에서 기준금리를 4.00~4.25%로 25bp 인상했으며, 만장일치로 결정되었습니다. 점도표를 통해 내년 중 2차례 추가 인상 가능성을 시사하고 장기 기준금리 전망치를 3.4%로 상향 조정했습니다.",
-              "bullets": [
-                "연방기금금리 목표범위 4.00~4.25%로 25bp 인상 (위원 12명 전원 찬성)",
-                "점도표상 내년(2027년) 중 최소 2차례 추가 인상 가능성 시사 및 장기 중립금리(Longer-run) 3.438%로 상향",
-                "워시 의장은 높은 물가와 견조한 경제를 근거로 연속 인상(Back-to-back hikes) 가능성도 언급"
-              ],
-              "importance": "high",
-              "tier": "tier1",
-              "stance": "hawkish_rates_up",
-              "assets": [
-                "ust-10y",
-                "ust-2y",
-                "central-banks",
-                "inflation-labor"
-              ],
-              "is_delta": true,
-              "delta_note": "연준 점도표 상향 및 내년 추가 인상(2회 이상) 시사로 매파적 색채 강화",
-              "tags": [
-                "FOMC",
-                "기준금리인상",
-                "점도표",
-                "연준",
-                "UST 10Y",
-                "UST 2Y",
-                "Fed · BOK · BOJ"
-              ],
-              "date": "2026-12-10",
-              "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1001461811362",
-                  "room_name": "KB 채권 - 임재균&박문현&이정욱🙂",
-                  "room_type": "channel",
-                  "tier": "tier1",
-                  "excerpt": "연준은 12월 FOMC에서 연방기금금리(FFR) 목표범위를 만장일치 4.00~4.25%로 25bp 인상. 점도표의 경우, 내년 두 번의 추가 금리 인상을 시사",
-                  "link": null
-                },
-                {
-                  "room_id": "-1001524602240",
-                  "room_name": "LS증권 리서치센터 매크로",
-                  "room_type": "channel",
-                  "tier": "tier1",
-                  "excerpt": "12월 FOMC 회의에서 정책금리는 4.00%~4.25%로 인상. 12월 점도표는 내년 중 최소 2차례 추가 인상을 시사.",
-                  "link": "https://vo.la/aDjzCMJ"
-                },
-                {
-                  "room_id": "-1001362296697",
-                  "room_name": "NH 리서치[투자전략]",
-                  "room_type": "channel",
-                  "tier": "tier1",
-                  "excerpt": "점도표상 2027년 말 금리 전망을 4.1%에서 4.6%로 상향해 내년 두 차례 추가 인상 시사.",
-                  "link": "https://m.nhsec.com/c/2rm3c"
-                }
-              ]
-            },
-            {
-              "id": "it-20261210-b16eaf3871",
-              "title": "12월 FOMC: 25bp 인상 및 점도표 4.6% 상향",
-              "summary": "연준은 12월 FOMC에서 기준금리를 25bp 인상하여 4.00~4.25%로 상향했습니다. 2027년말 기준금리 중간값 전망치는 기존 4.1%에서 4.6%로 상향 조정되었으나, 시장은 이를 대체로 예상 범위 내의 매파적 결과로 소화했습니다.",
-              "bullets": [
-                "12월 FOMC 기준금리 25bp 인상 단행 (목표범위 4.00~4.25%)",
-                "2027년 말 기준금리 전망치(점도표 중간값) 4.1% → 4.6%로 상향",
-                "성장률(2.4%→2.5%) 및 근원 PCE 물가 전망(2.5%→2.7%) 동반 상향"
-              ],
-              "importance": "high",
-              "tier": "tier2",
-              "stance": "hawkish_rates_up",
-              "assets": [
-                "ust-10y",
-                "ust-2y",
-                "ust-curve",
-                "central-banks",
-                "inflation-labor"
-              ],
-              "is_delta": true,
-              "delta_note": "2027년 말 점도표 중간값이 4.1%에서 4.6%로 상향 조정되며 긴축 기조 장기화 시사",
-              "has_media": false,
-              "tags": [
-                "FOMC",
-                "기준금리",
-                "점도표",
-                "연준",
-                "통화정책",
-                "UST 10Y",
-                "UST 2Y",
-                "커브·텀프리미엄"
-              ],
-              "date": "2026-12-10",
-              "added_at": "2026-12-11T16:18:32.869611+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1001044908414",
-                  "room_name": "🗽엄브렐라(Umbrella Research) 리서치+",
-                  "room_type": "channel",
-                  "tier": "tier2",
-                  "excerpt": "점도표에서 나타난 내년 기준금리 중간값은 2회 인상(4.5~4.75%)이었습니다. 3회 인상 예상 의원 8명.",
-                  "link": "https://t.me/umbrellaresearch/43958"
-                },
-                {
-                  "room_id": "-1001721051400",
-                  "room_name": "투자자문 와이즈리서치 경제공부방",
-                  "room_type": "channel",
-                  "tier": "tier2",
-                  "excerpt": "점도표상 27년말 기준금리 중간값 기존 4.1%에서 4.6%로 상향. 성장률 및 물가 전망 동반 상향.",
-                  "link": null
-                }
-              ]
-            },
-            {
-              "id": "it-20261210-58d9f9f2ed",
-              "title": "12월 FOMC 25bp 인상 및 2027년 추가 인상 시사",
-              "summary": "미 연준은 12월 FOMC에서 기준금리를 25bp 인상하여 4.00~4.25%로 상향 조정했으며, 점도표 중간값을 통해 2027년 중 추가 2회 인상 가능성을 시사했습니다. 워시 의장은 인플레이션이 여전히 높은 수준이지만 악화되지는 않고 있다고 평가했습니다.",
-              "bullets": [
-                "12월 FOMC 기준금리 4.00~4.25%로 25bp 인상 (만장일치)",
-                "2027년 점도표 중간값 4.6%로 상향, 추가 2회 인상 시사",
-                "워시 의장 기자회견에서 금융여건 긴축 인정 및 인플레이션 가속화 부인"
-              ],
-              "importance": "high",
-              "tier": "tier2",
-              "stance": "hawkish_rates_up",
-              "assets": [
-                "ust-10y",
-                "ust-2y",
-                "central-banks",
-                "inflation-labor"
-              ],
-              "is_delta": true,
-              "delta_note": "연준이 2027년 금리 전망치를 추가 인상 경로로 상향 조정하며 매파적 기조를 강화함",
-              "has_media": false,
-              "tags": [
-                "FOMC",
-                "기준금리",
-                "연준",
-                "점도표",
-                "UST 10Y",
-                "UST 2Y",
-                "Fed · BOK · BOJ"
-              ],
-              "date": "2026-12-10",
-              "added_at": "2026-12-11T16:18:32.869611+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1001563539882",
-                  "room_name": "Macrotrader - 금융치료",
-                  "room_type": "channel",
-                  "tier": "tier2",
-                  "excerpt": "U.S. (DEC) FED INTEREST RATE DECISION ACTUAL: 4.25%, FED PROJECTIONS IMPLY 50 BASIS POINTS OF RATE HIKES IN 2027",
-                  "link": "https://t.me/slsyphus/10999"
-                },
-                {
-                  "room_id": "-1001282130134",
-                  "room_name": "허재환 유진증권 전략",
-                  "room_type": "channel",
-                  "tier": "tier2",
-                  "excerpt": "이번 FOMC회의에서 점도표는 다소 매파적이었으나, 워시 의장의 기자회견은 그렇지 않았음. 내년 기준금리 중간값은 2회 인상",
-                  "link": "https://t.me/huhjae/4782"
-                },
-                {
-                  "room_id": "-1002894638397",
-                  "room_name": "Fed Rate Cuts | CPI PPI FOMC",
-                  "room_type": "channel",
-                  "tier": "tier2",
-                  "excerpt": "BREAKING: 🇺🇸 Federal Reserve raises interest rates by 25bps to 4.00% - 4.25%",
-                  "link": "https://t.me/fedevents/1047"
-                }
-              ]
-            },
-            {
-              "id": "it-20261210-4e9515e40c",
-              "title": "연준 12월 FOMC 25bp 인상 및 점도표 상향",
-              "summary": "연준은 12월 FOMC에서 기준금리를 4.00~4.25%로 25bp 인상했으며 만장일치로 결정되었습니다. 그러나 2027년 말 금리 전망 중간값을 기존 4.1%에서 4.6%로 50bp 상향 조정하여 시장 예상보다 매파적인 경로를 시사했습니다.",
-              "bullets": [
-                "기준금리 4.00~4.25%로 25bp 인상 (12대 0 만장일치)",
-                "2027년 말 금리 전망 중간값 4.6%로 상향 (추가 인상 2회 시사, 위원 8명은 3회 인상 예상)",
-                "워시 의장 기자회견에서 점도표 개편 가능성을 언급하며 2027년 새해부터 새로운 소통 방식 도입 예고"
-              ],
-              "importance": "high",
-              "tier": "tier2",
-              "stance": "hawkish_rates_up",
-              "assets": [
-                "ust-2y",
-                "ust-10y",
-                "dxy",
-                "central-banks"
-              ],
-              "is_delta": true,
-              "delta_note": "2027년 말 금리 전망 중간값이 4.6%로 상향되며 시장 컨센서스보다 매파적인 경로 확인",
-              "tags": [
-                "FOMC",
-                "기준금리인상",
-                "점도표",
-                "연준",
-                "UST 2Y",
-                "UST 10Y",
-                "DXY (달러)"
-              ],
-              "date": "2026-12-10",
-              "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1001926884456",
-                  "room_name": "[미래에셋증권 시황] 김석환, 김주연",
-                  "room_type": "channel",
-                  "tier": "tier2",
-                  "excerpt": "연준 기준금리 25bp 인상(~4.00% → ~4.25%). 2027년 말 기준금리 4.1%에서 4.6%로 약 50bp 상향 조정",
-                  "link": null
-                }
-              ]
-            },
-            {
-              "id": "it-20261210-f2b43156b1",
-              "title": "연준, 12월 FOMC서 25bp 인상 및 2027년 점도표 4.6% 상향",
-              "summary": "연방공개시장위원회(FOMC)는 만장일치로 기준금리를 4.00~4.25%로 25bp 인상하고, 2027년 말 금리 중간값을 기존 4.1%에서 4.6%로 상향하며 추가 인상 가능성을 시사했습니다. 케빈 워시 연준 의장은 기자회견에서 금융여건이 긴축적이나 경제가 강하다며 조기 피봇 기대를 일축했습니다.",
-              "bullets": [
-                "기준금리 4.00~4.25%로 25bp 인상 (위원 12명 전원 찬성)",
-                "2027년말 점도표 중간값 4.6%로 상향 (내년 중 추가 2차례 인상 시사)",
-                "워시 의장: 인플레이션 악화는 없으나 목표치 상회로 선제적 대응 기조 유지"
-              ],
-              "importance": "high",
-              "tier": "tier3",
-              "stance": "hawkish_rates_up",
-              "assets": [
-                "ust-10y",
-                "ust-2y",
-                "central-banks",
-                "inflation-labor"
-              ],
-              "is_delta": true,
-              "delta_note": "2027년 점도표 중간값이 4.1%에서 4.6%로 상향되며 내년 추가 긴축 경로가 구체화됨",
-              "has_media": false,
-              "tags": [
-                "FOMC",
-                "기준금리인상",
-                "점도표상향",
-                "케빈워시",
-                "UST 10Y",
-                "UST 2Y",
-                "Fed · BOK · BOJ"
-              ],
-              "date": "2026-12-10",
-              "added_at": "2026-12-11T16:18:32.869611+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1001576521642",
-                  "room_name": "투자자윤의 투자일지",
-                  "room_type": "channel",
-                  "tier": "tier3",
-                  "excerpt": "연준 기준금리 0.25%P 인상 및 내년 두 차례 추가 인상 시사",
-                  "link": null
-                },
-                {
-                  "room_id": "-1001304649917",
-                  "room_name": "키움증권 전략/시황 한지영",
-                  "room_type": "channel",
-                  "tier": "tier3",
-                  "excerpt": "12월 FOMC 점도표상 27년말 기준금리 중간값 기존 4.1%에서 4.6%로 상향",
-                  "link": null
-                },
-                {
-                  "room_id": "-1001128988821",
-                  "room_name": "캬오의 공부방",
-                  "room_type": "channel",
-                  "tier": "tier3",
-                  "excerpt": "연준 25bp 인상, 2027년 점도표 중간값 4.625%로 상향",
-                  "link": null
-                }
-              ]
-            },
-            {
-              "id": "it-20261210-c9562ee4df",
-              "title": "미 연준, 기준금리 25bp 인상…내년 2차례 추가 인상 시사",
-              "summary": "미 연준이 만장일치로 기준금리를 25bp 인상하고, 점도표를 통해 2027년 말 금리 전망을 기존 4.1%에서 4.6%로 상향하며 내년 두 차례 추가 인상을 예고했습니다. 케빈 워시 연준 의장은 물가 안정이 우선이며 아직 피벗을 논할 때가 아니라고 강조했습니다.",
-              "bullets": [
-                "기준금리 25bp 인상 단행 (투표 결과 12:0 만장일치)",
-                "2027년 말 점도표 중앙값 4.6%로 상향, 내년 중 추가 2회 인상 시사",
-                "케빈 워시 의장 '물가 목표 복귀가 최우선이며, 주가 등 금융여건보다 실물 인플레이션 대응이 먼저'라고 발언"
-              ],
-              "importance": "high",
-              "tier": "tier3",
-              "stance": "hawkish_rates_up",
-              "assets": [
-                "ust-10y",
-                "ust-2y",
-                "ust-curve",
-                "dxy",
-                "central-banks",
-                "inflation-labor"
-              ],
-              "is_delta": true,
-              "delta_note": "연준이 10월 한 템포 쉬어간 뒤 만장일치로 추가 25bp 인상을 단행하고, 2027년 점도표 중앙값을 대폭 상향하며 매파적 기조를 재확인함",
-              "has_media": false,
-              "tags": [
-                "FOMC",
-                "기준금리인상",
-                "점도표",
-                "케빈워시",
-                "연준",
-                "UST 10Y",
-                "UST 2Y",
-                "커브·텀프리미엄"
-              ],
-              "date": "2026-12-10",
-              "added_at": "2026-12-11T16:18:32.869611+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1001301021388",
-                  "room_name": "노랑오리 재테크 텔레그램",
-                  "room_type": "channel",
-                  "tier": "tier3",
-                  "excerpt": "미연준은 만장일치로 0.25%p 금리를 인상했습니다. 원자재 가격 추이 및 반도체 등 일부 섹터를 제외한 경기상황을 고려하면 1차례 추가 금리인상 이후 금리동결 또는 금리인하 시기가 올 것으로...",
-                  "link": "https://t.me/yellowducktele/8559"
-                },
-                {
-                  "room_id": "-1001782102113",
-                  "room_name": "졸업준비위원회🎓",
-                  "room_type": "channel",
-                  "tier": "tier3",
-                  "excerpt": "2027년 말 4.1% -> 4.6%로 큰 폭 상향. 9월엔 내년 동결이 기본 경로였는데 이제 내년에도 두 번 더 인상 시사. 2028년 말 3.9% -> 4.1%...",
-                  "link": "https://t.me/officialunivercityofcrypto/26263"
-                },
-                {
-                  "room_id": "-1001221021505",
-                  "room_name": "HS아카데미 대표 이효석",
-                  "room_type": "channel",
-                  "tier": "tier3",
-                  "excerpt": "기준금리는 25bp 인상했고, 만장일치였습니다. 점도표에서는 내년에도 두 차례 추가 인상을 예고했구요. 케빈워시는 아직은 피봇을 이야기할 때가 아니라고 보는 것 같습니다.",
-                  "link": "https://t.me/HS_academy/11224"
-                }
-              ]
-            },
-            {
-              "id": "it-20261210-cf8a274391",
-              "title": "연준, 12월 FOMC서 기준금리 25bp 인상… 4.00~4.25% 단행",
-              "summary": "연방준비제도(Fed)는 9일 FOMC 정례회의를 열고 기준금리를 25bp 인상해 4.00~4.25%로 결정했습니다. 위원 12명 전원 찬성으로 만장일치 가결되었으며, 월시 의장은 기자회견에서 물가가 여전히 높다고 평가했습니다.",
-              "bullets": [
-                "기준금리 목표 범위: 4.00~4.25% (25bp 인상, 12명 전원 찬성)",
-                "2027년 점도표 중간값 4.625%로 50bp 상향 조정",
-                "케빈 월시 의장: 인플레이션이 여전히 높으며 2027년 실물경제 결과가 시험대가 될 것"
-              ],
-              "importance": "high",
-              "tier": "tier3",
-              "stance": "hawkish_rates_up",
-              "assets": [
-                "central-banks",
-                "ust-10y",
-                "ust-2y",
-                "dxy",
-                "inflation-labor"
-              ],
-              "is_delta": true,
-              "delta_note": "2027년 점도표 중간값이 4.125%에서 4.625%로 50bp 상향되며 매파적 경로 강화",
-              "tags": [
-                "FOMC",
-                "기준금리인상",
-                "연준",
-                "케빈월시",
-                "Fed · BOK · BOJ",
-                "UST 10Y",
-                "UST 2Y"
-              ],
-              "date": "2026-12-10",
-              "added_at": "2026-12-11T10:33:56.672005+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1003622372496",
-                  "room_name": "해탈투자클럽",
-                  "room_type": "channel",
-                  "tier": "tier3",
-                  "excerpt": "연준은 기준금리를 25bp 인상한 4.00~4.25%로 결정. 2027년 점도표 중간값을 기존 4.125%에서 4.625%로 50bp 상향",
-                  "link": "https://t.me/butdahandsome/11860"
-                },
-                {
-                  "room_id": "-1001471585517",
-                  "room_name": "도널드 J. 트럼프 대통령",
-                  "room_type": "channel",
-                  "tier": "tier3",
-                  "excerpt": "미국 연방준비제도(연준)가 9일 연방공개시장위원회(FOMC) 회의를 마치고 기준금리를 0.25%포인트 인상. 4.00~4.25%",
-                  "link": "https://t.me/goddessTTF/87991"
-                }
-              ]
-            }
-          ]
-        },
-        {
           "id": "fomc-interest-rate",
           "label": "기준금리 경로",
           "items": [
@@ -2729,7 +2825,7 @@
               ],
               "date": "2026-12-14",
               "added_at": "2026-12-14T09:15:20.413376+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001716499799",
@@ -2781,7 +2877,7 @@
               ],
               "date": "2026-12-14",
               "added_at": "2026-12-14T09:15:20.413376+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001128204136",
@@ -3528,7 +3624,7 @@
               ],
               "date": "2026-12-14",
               "added_at": "2026-12-14T09:15:20.413376+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001716499799",
@@ -3729,7 +3825,7 @@
               ],
               "date": "2026-12-14",
               "added_at": "2026-12-14T09:15:20.413376+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001547478059",
@@ -3773,7 +3869,7 @@
               ],
               "date": "2026-12-14",
               "added_at": "2026-12-14T09:15:20.413376+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001616157655",
@@ -3790,6 +3886,55 @@
                   "tier": "tier2",
                   "excerpt": "미국 국채시장 2년물 4.7590% (+0.7bp), 10년물 4.8931% (-1.8bp), 10Y-2Y 13.41bp (2.48bp 축소)",
                   "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261214-c49fc811b2",
+              "title": "일본 초장기 국채 금리 상승… 30년물 3.860% 기록",
+              "summary": "일본 30년 만기 국채 금리가 3.5bp 상승한 3.860%를 기록했습니다. 5년물과 20년물 등 주요 테너 금리도 동반 상승하며 BOJ의 완화 정책 정상화 기대와 재정 확장 우려를 반영했습니다.",
+              "bullets": [
+                "일본 30년물 국채 금리 3.5bp 상승한 3.860% 기록",
+                "5년물(+4.0bp, 2.045%), 20년물(+3.5bp, 3.495%) 등 전반적 JGB 금리 상승세",
+                "BOJ 통화정책 정상화 기대 및 장기물 기간 프리미엄 재평가 압력"
+              ],
+              "importance": "medium",
+              "tier": "tier3",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "jgb-bund",
+                "central-banks"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "JGB",
+                "일본국채",
+                "장기금리",
+                "BOJ",
+                "JGB · Bund",
+                "Fed · BOK · BOJ"
+              ],
+              "date": "2026-12-14",
+              "added_at": "2026-12-14T11:15:20.752666+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1002595233360",
+                  "room_name": "실시간 역외 첩보망 PRO",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "일본 30년물 국채 금리 3.5bp 상승, 3.860% 기록",
+                  "link": "https://t.me/hyperspect/418271"
+                },
+                {
+                  "room_id": "-1003576755279",
+                  "room_name": "김치터미널",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "일본 30년 만기 국채 수익률 3.5bp 상승, 5년물 및 20년물 금리 동반 상승",
+                  "link": "https://t.me/KimchiTerminal/98182"
                 }
               ]
             },
@@ -3822,7 +3967,7 @@
               ],
               "date": "2026-12-14",
               "added_at": "2026-12-14T09:15:20.413376+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1003846900067",
@@ -4475,7 +4620,7 @@
               ],
               "date": "2026-12-14",
               "added_at": "2026-12-14T09:15:20.413376+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001589472530",
@@ -5857,7 +6002,7 @@
               ],
               "date": "2026-12-14",
               "added_at": "2026-12-14T09:15:20.413376+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001565272987",
@@ -6650,7 +6795,7 @@
               ],
               "date": "2026-12-14",
               "added_at": "2026-12-14T09:15:20.413376+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001926884456",
@@ -7280,7 +7425,7 @@
               ],
               "date": "2026-12-14",
               "added_at": "2026-12-14T09:15:20.413376+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002084941123",
@@ -7681,7 +7826,7 @@
               ],
               "date": "2026-12-14",
               "added_at": "2026-12-14T09:15:20.413376+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001461811362",
@@ -7745,6 +7890,94 @@
               ]
             },
             {
+              "id": "it-20261214-413de66059",
+              "title": "미 상무부, 수입 배터리 및 ESS 232조 국가안보 조사 착수",
+              "summary": "미국 상무부가 무역확장법 232조를 근거로 수입 배터리와 고성능 ESS, 관련 부품(양·음극재, 전해질 등)에 대한 국가안보 조사에 착수했습니다. 이는 중국산 의존도를 낮추고 배터리 공급망을 재편하려는 조치로, 한국산 배터리 및 소재 기업들의 반사 수혜가 기대됩니다.",
+              "bullets": [
+                "조사 대상: 양극재·음극재·전해질, 배터리 셀, ESS, 인버터 등 전력변환시스템 포함",
+                "배경: 중국 기업이 글로벌 배터리 생산의 약 80%, 정제 소재의 60~90%를 점유",
+                "시사점: 미국 내 수입산 배제 확대에 따른 한국 배터리·소재·ESS 관련주 반사 수혜 전망"
+              ],
+              "importance": "high",
+              "tier": "tier2",
+              "stance": "neutral",
+              "assets": [
+                "liquidity-credit"
+              ],
+              "is_delta": true,
+              "delta_note": "미국 상무부의 수입 배터리·ESS 대상 무역확장법 232조 국가안보 조사 공식화",
+              "has_media": false,
+              "tags": [
+                "배터리",
+                "232조",
+                "미국상무부",
+                "ESS",
+                "공급망",
+                "유동성·크레딧·스왑"
+              ],
+              "date": "2026-12-14",
+              "added_at": "2026-12-14T11:15:20.752666+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001926884456",
+                  "room_name": "[미래에셋증권 시황] 김석환, 김주연",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "미국, 수입산 배터리에 대한 국가 안보 조사 착수..중국산 배제 확대, 한국산 배터리 반사 수혜 기대",
+                  "link": "https://securities.miraeasset.com/bbs/download/2149029.pdf?attachmentId=2149029"
+                },
+                {
+                  "room_id": "-1001563539882",
+                  "room_name": "Macrotrader - 금융치료",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "미국 상무부가 무역확장법 232조에 근거해 수입 배터리와 고성능 ESS 및 관련 부품에 대한 국가안보 조사에 착수.",
+                  "link": "https://www.reuters.com/world/us/us-opens-tariff-probes-into-imported-batteries-storage-systems-2026-12-11/"
+                }
+              ]
+            },
+            {
+              "id": "it-20261214-065eb58b94",
+              "title": "키움증권: 4Q26 범용 메모리 수요 부진 및 가격 전망 하향",
+              "summary": "PC와 스마트폰 등 전방 수요가 예상보다 부진한 흐름을 보이면서 범용 메모리 계약 가격이 당초 예상치를 밑돌 것으로 전망됩니다. 특히 PC 유통 재고가 2개 분기 이상으로 치솟았고 스마트폰 유통 재고도 2개월 수준으로 확대되어 2027~2028년 범용 메모리 가격 전망치의 하향 조정이 불가피합니다.",
+              "bullets": [
+                "수요 부진: PC·스마트폰 전방 수요가 보수적 예상보다도 부진한 양상",
+                "재고 부담: PC 유통 재고 2개 분기 이상, 스마트폰 유통 재고 2개월 수준으로 정상 재고 상회",
+                "전망 수정: 2027~2028년 범용 메모리 가격 전망치 하향 조정 필요성 대두"
+              ],
+              "importance": "medium",
+              "tier": "tier2",
+              "stance": "neutral",
+              "assets": [
+                "ktb"
+              ],
+              "is_delta": true,
+              "delta_note": "PC·스마트폰 재고 급증에 따른 2027~2028년 범용 메모리 가격 전망치 하향 조정 필요성 제기",
+              "has_media": false,
+              "tags": [
+                "메모리",
+                "반도체",
+                "재고",
+                "키움증권",
+                "실적전망",
+                "KTB (국고채)"
+              ],
+              "date": "2026-12-14",
+              "added_at": "2026-12-14T11:15:20.752666+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001821932169",
+                  "room_name": "회색인간의 매크로 + 투자",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "PC와 스마트폰의 전방 수요가 보수적 예상보다도 안 좋은 흐름을 보이고 있어, 범용 메모리의 계약 가격이 당초 예상치를 하회할 것으로 판단",
+                  "link": "https://n.news.naver.com/article/018/0006424727"
+                }
+              ]
+            },
+            {
               "id": "it-20261214-7e34ff002b",
               "title": "중동 긴장 완화 기대 속 국제유가 8월 이후 최저 수준 급락",
               "summary": "이스라엘 지도부 교체 및 외교적 해결 움직임으로 지정학적 프리미엄이 축소되면서 WTI와 브렌트유가 8월 이후 최저 수준으로 급락했습니다. 이는 물가 상방 압력을 완화시키는 요인으로 작용하고 있습니다.",
@@ -7776,7 +8009,7 @@
               ],
               "date": "2026-12-14",
               "added_at": "2026-12-14T09:15:20.413376+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001926884456",
@@ -7891,6 +8124,108 @@
               ]
             },
             {
+              "id": "it-20261214-1b2f4c1e77",
+              "title": "트럼프, 이란 공세 강화 시사 및 국방수권법(NDAA) 거부권 경고",
+              "summary": "트럼프 대통령이 민주당의 이란 공격 자금 제한 조항이 포함될 경우 NDAA에 거부권을 행사할 수 있다고 시사했습니다. 이란 분쟁 장기화 및 해상 봉쇄 우려가 지속되는 가운데, 내년 3월 19일 예산 마감 시한을 앞두고 워싱턴의 재정·전쟁 예산 공방이 격화되고 있습니다.",
+              "bullets": [
+                "트럼프 대통령의 '공격적 종결' 시사로 이란 분쟁 및 페르시아만 해상 봉쇄 단기 종결 가능성 축소",
+                "국방수권법(NDAA) 내 이란 전쟁 자금 제한 조항을 둘러싼 여야 대립으로 법안 처리 표류 및 지연",
+                "내년 3월 19일 셧다운 마감 시한이 전쟁 예산 및 헬스케어 예산 공방의 핵심 지렛대로 부각"
+              ],
+              "importance": "high",
+              "tier": "tier3",
+              "stance": "neutral",
+              "assets": [
+                "central-banks",
+                "liquidity-credit"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "트럼프",
+                "NDAA",
+                "이란전쟁",
+                "예산안",
+                "지정학",
+                "Fed · BOK · BOJ",
+                "유동성·크레딧·스왑"
+              ],
+              "date": "2026-12-14",
+              "added_at": "2026-12-14T11:15:20.752666+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1002098793993",
+                  "room_name": "KK Kontemporaries",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "트럼프 대통령이 민주당의 이란 공격 작전 자금 제한 수정안 포함 시 NDAA 거부권 시사",
+                  "link": "https://t.me/kkkontemp/2932"
+                },
+                {
+                  "room_id": "-1002149526642",
+                  "room_name": "제리 Of Wall Street 📈",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "트럼프, 이란 공격 작전 자금 제한 시 국방수권법 거부권 시사 및 워싱턴 갈등 심화",
+                  "link": "https://t.me/JerryofInvestment/46467"
+                }
+              ]
+            },
+            {
+              "id": "it-20261214-8e57b70d0f",
+              "title": "국제유가 급락과 인플레이션 완화… 금값 3,740달러 보합",
+              "summary": "국제유가가 8월 이후 최저 수준으로 급락하면서 인플레이션 우려가 완화되었습니다. 국채 금리와 달러화 약세 속에서 금값은 온스당 3,740달러 부근에서 보합세를 나타냈습니다.",
+              "bullets": [
+                "브렌트유 등 국제유가 급락 이후 85달러 부근 안착, 공급 과잉 전환 우려 대두",
+                "원유 하락에 따른 디스인플레이션 압력으로 연준의 금리 인하 여력 확대 기대 공존",
+                "금값은 온스당 3,739.80달러 기록하며 0.2% 소폭 상승, 연준 매파 기조로 연간으로는 부진"
+              ],
+              "importance": "medium",
+              "tier": "tier3",
+              "stance": "dovish_rates_down",
+              "assets": [
+                "ust-10y",
+                "dxy",
+                "inflation-labor",
+                "central-banks"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "국제유가",
+                "금값",
+                "인플레이션",
+                "디스인플레이션",
+                "UST 10Y",
+                "DXY (달러)",
+                "CPI · PCE · 고용"
+              ],
+              "date": "2026-12-14",
+              "added_at": "2026-12-14T11:15:20.752666+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1002595233360",
+                  "room_name": "실시간 역외 첩보망 PRO",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "금값 온스당 3,740달러 보합, 유가 급락에 인플레 우려 완화",
+                  "link": "https://t.me/hyperspect/418277"
+                },
+                {
+                  "room_id": "-1001506140857",
+                  "room_name": "Pluto Research",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "2027년 글로벌 원유 수급 공급 과잉 전환 전망 및 50달러 하락 가능성 제기",
+                  "link": "https://t.me/hedgehara/50997"
+                }
+              ]
+            },
+            {
               "id": "it-20261214-82a0c13231",
               "title": "미 하원 대이란 전쟁제한 결의안 통과 및 네타냐후 퇴진에 국제유가 6%대 급락",
               "summary": "미 하원의회 승인 없는 대이란 군사행동 제한 결의안 통과와 이스라엘 총리 교체(네타냐후에서 아이젠코트로 변경) 영향으로 중동 확전 리스크가 크게 축소되었습니다. 이에 WTI와 브렌트유 등 국제유가가 4개월 만에 최저 수준으로 급락하며 인플레이션 압력을 완화시켰습니다.",
@@ -7920,7 +8255,7 @@
               ],
               "date": "2026-12-14",
               "added_at": "2026-12-14T09:15:20.413376+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002595233360",
@@ -7967,7 +8302,7 @@
               ],
               "date": "2026-12-14",
               "added_at": "2026-12-14T09:15:20.413376+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001128204136",
@@ -10713,6 +11048,50 @@
           "id": "inflation-cpi",
           "label": "물가·인플레이션",
           "items": [
+            {
+              "id": "it-20261214-76d5c4c274",
+              "title": "급락한 국제유가와 낮아지는 물가 우려",
+              "summary": "국제유가 급락으로 인해 미국과 한국 모두 인플레이션 우려가 완화되는 국면이며, 기준금리 인상 가능성은 이미 시장에 선반영된 상태임.",
+              "bullets": [
+                "국제유가 급락세 지속으로 물가 상승 압력 완화",
+                "미국 및 한국 채권 시장에서 인플레이션 우려 후퇴",
+                "금리 인상 프라이싱은 이미 시장에 선반영 완료"
+              ],
+              "importance": "high",
+              "tier": "tier1",
+              "stance": "dovish_rates_down",
+              "assets": [
+                "ust-10y",
+                "ktb",
+                "inflation-labor",
+                "central-banks"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "국제유가",
+                "인플레이션",
+                "물가우려",
+                "KB채권",
+                "UST 10Y",
+                "KTB (국고채)",
+                "CPI · PCE · 고용"
+              ],
+              "date": "2026-12-14",
+              "added_at": "2026-12-14T11:15:20.752666+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001461811362",
+                  "room_name": "KB 채권 - 임재균&박문현&이정욱🙂",
+                  "room_type": "channel",
+                  "tier": "tier1",
+                  "excerpt": "급락한 국제유가. 낮아지는 물가 우려. 미국 한국 모두 인상은 선반영",
+                  "link": "https://bit.ly/4kbDfIG"
+                }
+              ]
+            },
             {
               "id": "it-20261212-5ecb052acb",
               "title": "WTI 유가 하락에 따른 헤드라인 인플레이션 압력 완화",
@@ -14103,7 +14482,7 @@
               ],
               "date": "2026-12-14",
               "added_at": "2026-12-14T09:15:20.413376+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002084941123",
@@ -14142,7 +14521,7 @@
               ],
               "date": "2026-12-14",
               "added_at": "2026-12-14T09:15:20.413376+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001616157655",
@@ -14254,7 +14633,7 @@
               ],
               "date": "2026-12-14",
               "added_at": "2026-12-14T09:15:20.413376+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001304649917",
@@ -15277,6 +15656,85 @@
           "id": "equity-sector",
           "label": "주식·변동성",
           "items": [
+            {
+              "id": "it-20261214-2a551adcf0",
+              "title": "신규 상장 코스피 액티브 및 커버드콜 ETF",
+              "summary": "코스피 대형주 및 성장·가치주를 혼합 편입한 코스피 액티브 ETF와 코스피200 커버드콜 액티브, 2029년 만기매칭 회사채 ETF가 신규 상장됨.",
+              "bullets": [
+                "더제이 코스피 액티브 ETF: 반도체·IT 및 밸류업 수혜주 중심으로 초과수익 추구",
+                "RISE 200 커버드콜 액티브: 코스피200 기반 위클리 고정 30% 커버드콜을 통해 월배당 추구",
+                "KODEX 29-12 회사채(AA-이상) 액티브: 2029년 12월 만기의 존속기한형 채권 ETF"
+              ],
+              "importance": "medium",
+              "tier": "tier1",
+              "stance": "neutral",
+              "assets": [
+                "ktb"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "ETF",
+                "코스피액티브",
+                "커버드콜",
+                "회사채",
+                "KTB (국고채)"
+              ],
+              "date": "2026-12-14",
+              "added_at": "2026-12-14T11:15:20.752666+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001350548354",
+                  "room_name": "[하나 매크로/자산배분] 이재만/박승진/이영주/전규연",
+                  "room_type": "channel",
+                  "tier": "tier1",
+                  "excerpt": "신규 상장 ETF(12/15): 더제이 코스피 액티브, RISE 200 커버드콜 액티브, KODEX 29-12 회사채 액티브",
+                  "link": "https://buly.kr/5UL7I4I"
+                }
+              ]
+            },
+            {
+              "id": "it-20261214-6754390bfa",
+              "title": "알리바바·텐센트 '28년 이후 AI 자본지출 감소 및 국산화 신호",
+              "summary": "알리바바와 텐센트가 실적 컨퍼런스콜을 통해 AI 자본지출(CapEx) 정점이 2027년~2028년 상반기에 집중될 것이며, 이후 국산 칩을 통한 추론 부하 처리 확대로 자본지출이 감소할 것이라고 밝혔습니다. 이는 중국산 컴퓨팅 파워가 해외 칩을 대체하며 클라우드 성장의 핵심 엔진으로 부상하고 있음을 시사합니다.",
+              "bullets": [
+                "AI CapEx 정점: 2027년 ~ 2028년 상반기 집중 후 감소세 전환 예상",
+                "재무적 영향: 알리바바는 2028년 하반기 잉여현금흐름(FCF) 흑자 전환 명시",
+                "기술적 변화: 중국산 컴퓨팅 파워가 효율적 추론을 주도하며 해외 칩 대체 가속"
+              ],
+              "importance": "high",
+              "tier": "tier2",
+              "stance": "neutral",
+              "assets": [
+                "jgb-bund"
+              ],
+              "is_delta": true,
+              "delta_note": "중국 빅테크(알리바바·텐센트)의 2028년 이후 AI 자본지출 축소 및 국산 칩 전환 공식화",
+              "has_media": false,
+              "tags": [
+                "알리바바",
+                "텐센트",
+                "AI",
+                "자본지출",
+                "국산화",
+                "JGB · Bund"
+              ],
+              "date": "2026-12-14",
+              "added_at": "2026-12-14T11:15:20.752666+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001250493882",
+                  "room_name": "한투증권 미국/중국전략 정정영",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "알리바바/텐센트, AI 자본지출 정점이 2027년부터 2028년 상반기에 집중될 것으로 신호. 2028년 이후 중국산 컴퓨팅 파워 대규모 확대 & 두 회사 자본지출 모두 감소 예상",
+                  "link": "https://wallstreetcn.com/articles/3786331#from=android"
+                }
+              ]
+            },
             {
               "id": "it-20261213-dc5556d2c3",
               "title": "블룸버그, 미국 은행주 약세장 진입 보도… 연준 긴축 등 복합 악재 지목",
@@ -17582,6 +18040,42 @@
           "id": "sector-ai-infrastructure",
           "label": "AI 인프라·자금조달",
           "items": [
+            {
+              "id": "it-20261214-97ce46ed65",
+              "title": "미국 AI광통신 TOP2+ ETF 신규 상장",
+              "summary": "AI 데이터센터 광통신 밸류체인(CPO, 레이저 광원, 광모듈 등) 핵심 기업 10개사에 투자하는 패시브 ETF가 상장됨.",
+              "bullets": [
+                "서버 랙 간(Scale-out)에서 GPU 간(Scale-up)으로 확대되는 AI 광통신 수요에 주목",
+                "TOP2 포지션으로 Lumentum(광원)과 Marvell(DSP) 편입, 비중 각각 25%",
+                "Coherent, Fabrinet, Corning, Ciena 등 광섬유 및 네트워크 장비사 다수 포함"
+              ],
+              "importance": "medium",
+              "tier": "tier1",
+              "stance": "neutral",
+              "assets": [],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "AI광통신",
+                "CPO",
+                "데이터센터",
+                "ETF"
+              ],
+              "date": "2026-12-14",
+              "added_at": "2026-12-14T11:15:20.752666+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001350548354",
+                  "room_name": "[하나 매크로/자산배분] 이재만/박승진/이영주/전규연",
+                  "room_type": "channel",
+                  "tier": "tier1",
+                  "excerpt": "신규 상장 ETF(12/15): SOL 미국 AI광통신 TOP2 플러스. CPO와 광원·제조 분야 대표 기업에 각각 25% 배분",
+                  "link": "https://buly.kr/7x9j1VI"
+                }
+              ]
+            },
             {
               "id": "it-20261214-e054d8b691",
               "title": "칩 담보 AI 부채 거래 규모 200억 달러 돌파 및 자금줄 주목",
@@ -22202,16 +22696,16 @@
       "name": "리앤리 12월 3주차 (26년)",
       "type": "channel",
       "tier": "tier0",
-      "item_count": 2,
-      "new_count": 2
+      "item_count": 3,
+      "new_count": 3
     },
     {
       "id": "-1001461811362",
       "name": "KB 채권 - 임재균&박문현&이정욱🙂",
       "type": "channel",
       "tier": "tier1",
-      "item_count": 20,
-      "new_count": 2
+      "item_count": 21,
+      "new_count": 1
     },
     {
       "id": "-1001124055511",
@@ -22227,7 +22721,7 @@
       "type": "channel",
       "tier": "tier1",
       "item_count": 15,
-      "new_count": 2
+      "new_count": 0
     },
     {
       "id": "-1002084941123",
@@ -22235,7 +22729,7 @@
       "type": "channel",
       "tier": "tier1",
       "item_count": 13,
-      "new_count": 2
+      "new_count": 0
     },
     {
       "id": "-1001362296697",
@@ -22254,19 +22748,19 @@
       "new_count": 0
     },
     {
+      "id": "-1001350548354",
+      "name": "[하나 매크로/자산배분] 이재만/박승진/이영주/전규연",
+      "type": "channel",
+      "tier": "tier1",
+      "item_count": 7,
+      "new_count": 2
+    },
+    {
       "id": "-1001524602240",
       "name": "LS증권 리서치센터 매크로",
       "type": "channel",
       "tier": "tier1",
       "item_count": 6,
-      "new_count": 0
-    },
-    {
-      "id": "-1001350548354",
-      "name": "[하나 매크로/자산배분] 이재만/박승진/이영주/전규연",
-      "type": "channel",
-      "tier": "tier1",
-      "item_count": 5,
       "new_count": 0
     },
     {
@@ -22314,8 +22808,8 @@
       "name": "한투증권 미국/중국전략 정정영",
       "type": "channel",
       "tier": "tier2",
-      "item_count": 20,
-      "new_count": 0
+      "item_count": 21,
+      "new_count": 1
     },
     {
       "id": "-1001616157655",
@@ -22323,15 +22817,23 @@
       "type": "channel",
       "tier": "tier2",
       "item_count": 20,
-      "new_count": 3
+      "new_count": 0
     },
     {
       "id": "-1001926884456",
       "name": "[미래에셋증권 시황] 김석환, 김주연",
       "type": "channel",
       "tier": "tier2",
-      "item_count": 18,
-      "new_count": 4
+      "item_count": 19,
+      "new_count": 1
+    },
+    {
+      "id": "-1001821932169",
+      "name": "회색인간의 매크로 + 투자",
+      "type": "channel",
+      "tier": "tier2",
+      "item_count": 14,
+      "new_count": 1
     },
     {
       "id": "-1002777059376",
@@ -22340,14 +22842,6 @@
       "tier": "tier2",
       "item_count": 13,
       "new_count": 0
-    },
-    {
-      "id": "-1001821932169",
-      "name": "회색인간의 매크로 + 투자",
-      "type": "channel",
-      "tier": "tier2",
-      "item_count": 13,
-      "new_count": 1
     },
     {
       "id": "-1001282130134",
@@ -22378,8 +22872,8 @@
       "name": "Macrotrader - 금융치료",
       "type": "channel",
       "tier": "tier2",
-      "item_count": 6,
-      "new_count": 0
+      "item_count": 7,
+      "new_count": 1
     },
     {
       "id": "-1001768167577",
@@ -22459,7 +22953,7 @@
       "type": "channel",
       "tier": "tier2",
       "item_count": 2,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001447445455",
@@ -22562,16 +23056,24 @@
       "name": "실시간 역외 첩보망 PRO",
       "type": "channel",
       "tier": "tier3",
-      "item_count": 27,
-      "new_count": 1
+      "item_count": 29,
+      "new_count": 2
     },
     {
       "id": "-1001298416162",
       "name": "미국 제약-바이오 주식/약장수",
       "type": "channel",
       "tier": "tier3",
-      "item_count": 25,
-      "new_count": 0
+      "item_count": 26,
+      "new_count": 1
+    },
+    {
+      "id": "-1003576755279",
+      "name": "김치터미널",
+      "type": "channel",
+      "tier": "tier3",
+      "item_count": 17,
+      "new_count": 2
     },
     {
       "id": "-1002471352838",
@@ -22590,20 +23092,12 @@
       "new_count": 0
     },
     {
-      "id": "-1003576755279",
-      "name": "김치터미널",
-      "type": "channel",
-      "tier": "tier3",
-      "item_count": 15,
-      "new_count": 0
-    },
-    {
       "id": "-1003846900067",
       "name": "Fact and Truth",
       "type": "channel",
       "tier": "tier3",
       "item_count": 12,
-      "new_count": 2
+      "new_count": 0
     },
     {
       "id": "-1001128204136",
@@ -22611,7 +23105,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 12,
-      "new_count": 2
+      "new_count": 0
     },
     {
       "id": "-1001378197756",
@@ -22683,7 +23177,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 8,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001232678782",
@@ -22811,7 +23305,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 5,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001184549031",
@@ -22875,7 +23369,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 5,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001565272987",
@@ -22883,7 +23377,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 4,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001724275859",
@@ -22892,6 +23386,14 @@
       "tier": "tier3",
       "item_count": 4,
       "new_count": 0
+    },
+    {
+      "id": "-1001506140857",
+      "name": "Pluto Research",
+      "type": "channel",
+      "tier": "tier3",
+      "item_count": 4,
+      "new_count": 1
     },
     {
       "id": "-1002231159139",
@@ -22955,7 +23457,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 4,
-      "new_count": 2
+      "new_count": 0
     },
     {
       "id": "-1001883361144",
@@ -22971,7 +23473,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 4,
-      "new_count": 2
+      "new_count": 0
     },
     {
       "id": "-1001124650657",
@@ -23008,14 +23510,6 @@
     {
       "id": "-1001578593040",
       "name": "Nihil's view of data & information",
-      "type": "channel",
-      "tier": "tier3",
-      "item_count": 3,
-      "new_count": 0
-    },
-    {
-      "id": "-1001506140857",
-      "name": "Pluto Research",
       "type": "channel",
       "tier": "tier3",
       "item_count": 3,
@@ -23070,6 +23564,14 @@
       "new_count": 0
     },
     {
+      "id": "-1002149526642",
+      "name": "제리 Of Wall Street 📈",
+      "type": "channel",
+      "tier": "tier3",
+      "item_count": 3,
+      "new_count": 1
+    },
+    {
       "id": "-1001892942610",
       "name": "조기주식회 공부방",
       "type": "channel",
@@ -23107,7 +23609,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 2,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001614920998",
@@ -23176,14 +23678,6 @@
     {
       "id": "-1001111987116",
       "name": "유진투자증권 코스닥벤처팀",
-      "type": "channel",
-      "tier": "tier3",
-      "item_count": 2,
-      "new_count": 0
-    },
-    {
-      "id": "-1002149526642",
-      "name": "제리 Of Wall Street 📈",
       "type": "channel",
       "tier": "tier3",
       "item_count": 2,
@@ -23276,6 +23770,14 @@
       "tier": "tier3",
       "item_count": 1,
       "new_count": 0
+    },
+    {
+      "id": "-1002098793993",
+      "name": "KK Kontemporaries",
+      "type": "channel",
+      "tier": "tier3",
+      "item_count": 1,
+      "new_count": 1
     },
     {
       "id": "-1001998501519",
@@ -23689,14 +24191,6 @@
       "id": "-5302895231",
       "name": "J, 교보증권 김문수 형님및한투증권 정희성 차장님",
       "type": "group",
-      "tier": "tier3",
-      "item_count": 0,
-      "new_count": 0
-    },
-    {
-      "id": "-1002098793993",
-      "name": "KK Kontemporaries",
-      "type": "channel",
       "tier": "tier3",
       "item_count": 0,
       "new_count": 0
