@@ -2,6 +2,7 @@
   const DEFAULT_OWNER = "heesung1987-maker";
   const DEFAULT_REPO = "tg-intel-desk";
   const WORKFLOW_FILE = "sync-telegram.yml";
+  const BB_BRIDGE = "http://127.0.0.1:8765";
   const STORAGE_KEYS = {
     owner: "tg_intel_owner",
     repo: "tg_intel_repo",
@@ -31,7 +32,7 @@
     signals: null,
     weeklyReports: [],
     selectedWeekIdx: 0,
-    activeView: "feed",
+    activeView: "feed", // 'feed' | 'signals' | 'weekly' | 'qa'
     flatItems: [],
     navMode: "tree",
     selected: { type: "all", l1: null, l2: null, roomId: null, label: "전체 인사이트" },
@@ -46,6 +47,10 @@
     sort: "date",
     briefCollapsed: false,
     pollTimer: null,
+    bbPollTimer: null,
+    bbHealth: null,
+    bbReports: [],
+    bbActiveReport: null,
   };
 
   const $ = (id) => document.getElementById(id);
@@ -102,6 +107,13 @@
     return "👤";
   }
 
+  function roomTypeLabel(type) {
+    if (type === "channel") return "채널";
+    if (type === "group") return "그룹방";
+    return "개인방";
+  }
+
+  // Theme
   function initTheme() {
     const saved = localStorage.getItem(STORAGE_KEYS.theme) || "dark";
     applyTheme(saved);
@@ -113,6 +125,7 @@
     $("themeIcon").textContent = theme === "dark" ? "☀️" : "🌙";
   }
 
+  // Data Loading
   async function fetchOptionalJson(url) {
     try {
       const res = await fetch(url, { cache: "no-store" });
@@ -172,6 +185,7 @@
     state.flatItems = list;
   }
 
+  // Filtering
   function getFilteredItems() {
     const q = state.search.trim().toLowerCase();
     const now = Date.now();
@@ -243,6 +257,7 @@
     return items;
   }
 
+  // Rendering
   function switchDeskView(view) {
     state.activeView = view;
     document.querySelectorAll(".desk-tab").forEach((btn) => {
@@ -251,10 +266,12 @@
     $("viewFeed").classList.toggle("hidden", view !== "feed");
     $("viewSignals").classList.toggle("hidden", view !== "signals");
     $("viewWeekly").classList.toggle("hidden", view !== "weekly");
+    $("viewBbResearch").classList.toggle("hidden", view !== "bb");
     $("viewQa").classList.toggle("hidden", view !== "qa");
 
     if (view === "signals") renderSignalsDesk();
     if (view === "weekly") renderWeeklyDesk();
+    if (view === "bb") initBbDeskView();
     if (view === "qa") updateQaKeyBanner();
   }
 
@@ -557,6 +574,7 @@
       .join("");
   }
 
+  // Signals Desk View
   function renderSignalsDesk() {
     const el = $("signalsContainer");
     const sig = state.signals;
@@ -569,6 +587,7 @@
       return;
     }
 
+    // 1. Consensus Radar
     const radarHtml = (sig.consensus_radar || [])
       .map((r) => {
         const diff = r.item_count_7d - (r.prev_count_7d || 0);
@@ -590,6 +609,7 @@
       })
       .join("");
 
+    // 2. View Divergence
     const divList = sig.view_divergence || [];
     const divHtml = divList.length
       ? divList
@@ -633,6 +653,7 @@
           .join("")
       : `<div class="signal-sub">최근 7일간 뚜렷한 양방향 뷰 충돌이 감지되지 않았습니다.</div>`;
 
+    // 3. Thesis Delta
     const deltas = sig.thesis_deltas || [];
     const deltaHtml = deltas.length
       ? deltas
@@ -649,6 +670,7 @@
           .join("")
       : `<div class="signal-sub">표시할 최근 Thesis Delta 항목이 없습니다.</div>`;
 
+    // 4. Tier 0/1 House Views
     const houses = sig.house_views || [];
     const houseHtml = houses.length
       ? `<div class="data-table-wrap">
@@ -678,6 +700,7 @@
         </div>`
       : `<div class="signal-sub">최근 7일 내 Tier 0/1 하우스 데이터가 없습니다.</div>`;
 
+    // 5. Catalyst Calendar
     const catalysts = sig.catalyst_calendar || [];
     const catHtml = catalysts.length
       ? catalysts
@@ -738,6 +761,7 @@
     `;
   }
 
+  // Weekly Deep-Dive View
   function renderWeeklyDesk() {
     const container = $("weeklyContainer");
     const select = $("weeklySelect");
@@ -803,6 +827,7 @@
     `;
   }
 
+  // Client-side Research Q&A (Browser -> Gemini API directly using user's localStorage key)
   function updateQaKeyBanner() {
     const cfg = getGitHubConfig();
     $("qaKeyWarning").classList.toggle("hidden", Boolean(cfg.geminiKey));
@@ -908,6 +933,448 @@ ${JSON.stringify(contextItems)}`;
     }
   }
 
+  // ===== BB Deep Research (Local Bridge: Bloomberg + Gemini 4 Neon + Web) =====
+  async function checkBbBridgeHealth() {
+    const badge = $("bbBridgeBadge");
+    const modalText = $("bbModalHealthText");
+    const offlineBox = $("bbOfflineWarning");
+    const startBtn = $("bbStartBtn");
+
+    try {
+      const res = await fetch(`${BB_BRIDGE}/health`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const h = await res.json();
+      state.bbHealth = h;
+      const bbOk = Boolean(h.bb_connected);
+      const agyOk = Boolean(h.agy_ready);
+
+      if (bbOk && agyOk) {
+        badge.textContent = "🟢 로컬 브리지 · Bloomberg · Gemini 4 Neon 연결됨";
+        badge.className = "bb-status-pill ok";
+        modalText.textContent = "🟢 Bloomberg(8194) & Antigravity CLI 준비 완료";
+      } else if (agyOk) {
+        badge.textContent = "🟡 브리지 연결됨 (Bloomberg 미감지)";
+        badge.className = "bb-status-pill warn";
+        modalText.textContent = "🟡 터미널 미실행 상태 (웹·텔레그램 중심으로 연구 가능)";
+      } else {
+        badge.textContent = "🟡 Antigravity CLI 확인 필요";
+        badge.className = "bb-status-pill warn";
+        modalText.textContent = "🟡 agy CLI가 감지되지 않았습니다.";
+      }
+      offlineBox.classList.add("hidden");
+      startBtn.disabled = !agyOk;
+      return h;
+    } catch {
+      state.bbHealth = null;
+      badge.textContent = "🔴 로컬 BB 브리지 미실행";
+      badge.className = "bb-status-pill offline";
+      modalText.textContent = "🔴 로컬 브리지(127.0.0.1:8765) 연결 안 됨";
+      offlineBox.classList.remove("hidden");
+      startBtn.disabled = true;
+      return null;
+    }
+  }
+
+  async function loadBbTopics(force = false) {
+    const listEl = $("bbTopicsList");
+    listEl.innerHTML = `<div class="signal-sub" style="padding:10px;">텔레그램 최신 핵심 주제를 분석하는 중...</div>`;
+    try {
+      const url = force ? `${BB_BRIDGE}/topics?force=1` : `${BB_BRIDGE}/topics`;
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      const topics = json.topics || [];
+      if (!topics.length) {
+        listEl.innerHTML = `<div class="signal-sub" style="padding:10px;">추천 주제가 없습니다. 아래에 직접 연구 주제를 입력해 주세요.</div>`;
+        return;
+      }
+      listEl.innerHTML = topics
+        .map(
+          (t, i) => `
+          <label class="bb-topic-item">
+            <input type="checkbox" name="bbTopicChk" value="${escapeHtml(t.title)}" ${i < 2 ? "checked" : ""} />
+            <div>
+              <div style="font-size:13.2px;font-weight:600;">${escapeHtml(t.title)}</div>
+              <div class="signal-sub">${escapeHtml(t.category || "FICC")} · ${escapeHtml(t.why_now || "")}</div>
+            </div>
+          </label>`
+        )
+        .join("");
+    } catch {
+      listEl.innerHTML = `<div class="signal-sub" style="padding:10px;">로컬 브리지 연결 후 주제가 표시됩니다.</div>`;
+    }
+  }
+
+  async function openBbModal() {
+    openModal("bbModal");
+    const h = await checkBbBridgeHealth();
+    if (h) loadBbTopics(false);
+  }
+
+  async function initBbDeskView() {
+    const h = await checkBbBridgeHealth();
+    if (!h) {
+      $("bbReportSelect").classList.add("hidden");
+      $("bbReportContainer").innerHTML = `
+        <div class="empty-state">
+          <p><strong>로컬 BB 심층 리서치 브리지가 실행 중이 아닙니다.</strong></p>
+          <p style="margin-top:8px;font-size:13px;">
+            PC에서 <code>local_bb\\start_bb_research_bridge.bat</code>를 실행하고 블룸버그 터미널에 로그인한 뒤
+            우측 상단 <strong>[🔬 BB 리서치]</strong> 버튼을 눌러 심층 연구를 시작해 주세요.
+          </p>
+        </div>`;
+      return;
+    }
+    await loadBbReports();
+  }
+
+  async function loadBbReports(selectId = null) {
+    try {
+      const res = await fetch(`${BB_BRIDGE}/reports`, { cache: "no-store" });
+      if (!res.ok) return;
+      const json = await res.json();
+      state.bbReports = json.reports || [];
+      const sel = $("bbReportSelect");
+
+      if (!state.bbReports.length) {
+        sel.classList.add("hidden");
+        if (!state.bbPollTimer) {
+          $("bbReportContainer").innerHTML = `
+            <div class="empty-state">
+              <p><strong>아직 생성된 BB 심층 리서치 보고서가 없습니다.</strong></p>
+              <p style="margin-top:6px;font-size:13px;">우측 상단 <strong>[🔬 새 심층 연구]</strong>를 눌러 텔레그램 핵심 주제 + 웹 문헌 + 블룸버그 실데이터 분석을 시작해 보세요.</p>
+            </div>`;
+        }
+        return;
+      }
+
+      sel.classList.remove("hidden");
+      const targetId = selectId || state.bbActiveReport?.id || state.bbReports[0].id;
+      sel.innerHTML = state.bbReports
+        .map(
+          (r) =>
+            `<option value="${escapeHtml(r.id)}" ${r.id === targetId ? "selected" : ""}>[${escapeHtml(
+              r.created_at.slice(5, 16)
+            )}] ${escapeHtml(r.report_title)}</option>`
+        )
+        .join("");
+
+      await loadBbReportDetail(targetId);
+    } catch {
+      // ignore
+    }
+  }
+
+  async function loadBbReportDetail(reportId) {
+    try {
+      const res = await fetch(`${BB_BRIDGE}/reports/${encodeURIComponent(reportId)}`, { cache: "no-store" });
+      if (!res.ok) return;
+      const report = await res.json();
+      state.bbActiveReport = report;
+      renderBbReport(report);
+    } catch {
+      // ignore
+    }
+  }
+
+  function renderSvgLineChart(ticker, dates, seriesObj) {
+    if (!seriesObj || !Array.isArray(seriesObj.values)) return "";
+    const pts = [];
+    seriesObj.values.forEach((v, i) => {
+      if (v !== null && v !== undefined && !Number.isNaN(Number(v))) {
+        pts.push({ i, v: Number(v), d: dates[i] || "" });
+      }
+    });
+    if (pts.length < 2) return "";
+
+    const vals = pts.map((p) => p.v);
+    const minV = Math.min(...vals);
+    const maxV = Math.max(...vals);
+    const span = maxV - minV || 1;
+    const W = 280;
+    const H = 84;
+    const pad = 6;
+
+    const poly = pts
+      .map((p, idx) => {
+        const x = pad + (idx / (pts.length - 1)) * (W - pad * 2);
+        const y = H - pad - ((p.v - minV) / span) * (H - pad * 2);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      })
+      .join(" ");
+
+    const first = pts[0];
+    const last = pts[pts.length - 1];
+    const diff = last.v - first.v;
+    const stroke = diff >= 0 ? "#38bdf8" : "#f43f5e";
+
+    return `
+      <div class="bb-chart-box">
+        <div class="bb-chart-head">
+          <strong>${escapeHtml(seriesObj.label || ticker)}</strong>
+          <span><strong>${last.v}</strong> <small class="signal-sub">(${first.d.slice(5)}~${last.d.slice(5)})</small></span>
+        </div>
+        <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" style="display:block;">
+          <polyline fill="none" stroke="${stroke}" stroke-width="2" points="${poly}" />
+        </svg>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim);margin-top:3px;">
+          <span>Min ${minV.toFixed(2)}</span>
+          <span>${escapeHtml(ticker)}</span>
+          <span>Max ${maxV.toFixed(2)}</span>
+        </div>
+      </div>`;
+  }
+
+  function renderBbReport(report) {
+    const container = $("bbReportContainer");
+    if (!report) return;
+
+    const execHtml = (report.executive_summary || []).length
+      ? `<ul style="padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:13.8px;">
+          ${report.executive_summary.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}
+        </ul>`
+      : "";
+
+    const chartsObj = report.charts || { dates: [], series: {} };
+
+    const sectionsHtml = (report.sections || [])
+      .map((sec, idx) => {
+        const deepBlocks = (sec.deep_analysis || [])
+          .map(
+            (b) => `
+            <div class="bb-sub-block">
+              <h4>${escapeHtml(b.heading)}</h4>
+              <p>${escapeHtml(b.body)}</p>
+              ${
+                (b.key_points || []).length
+                  ? `<ul>${b.key_points.map((k) => `<li>${escapeHtml(k)}</li>`).join("")}</ul>`
+                  : ""
+              }
+            </div>`
+          )
+          .join("");
+
+        const timelineHtml = (sec.speaker_timeline || []).length
+          ? `<div>
+              <h4 style="font-size:13.5px;margin-bottom:8px;">🎙️ 인물 성향 · 과거 발언 변화 타임라인</h4>
+              <div class="bb-timeline">
+                ${sec.speaker_timeline
+                  .map(
+                    (tl) => `
+                    <div class="bb-tl-item">
+                      <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:3px;">
+                        <strong>${escapeHtml(tl.date || "")} · ${escapeHtml(tl.speaker || "")}</strong>
+                        <span class="badge badge-tier1">${escapeHtml(tl.stance || "")}</span>
+                      </div>
+                      <div style="color:var(--text-muted);">${escapeHtml(tl.quote_or_summary || "")}</div>
+                    </div>`
+                  )
+                  .join("")}
+              </div>
+            </div>`
+          : "";
+
+        const evRows = (sec.bb_evidence_table || [])
+          .map(
+            (r) => `
+            <tr>
+              <td><strong>${escapeHtml(r.indicator)}</strong></td>
+              <td>${escapeHtml(r.latest)}</td>
+              <td>${escapeHtml(r.chg_5d)}</td>
+              <td>${escapeHtml(r.chg_20d)}</td>
+              <td>${escapeHtml(r.interpretation)}</td>
+            </tr>`
+          )
+          .join("");
+
+        const evidenceHtml = evRows
+          ? `<div>
+              <h4 style="font-size:13.5px;margin-bottom:8px;">📈 블룸버그 실데이터 근거</h4>
+              <div class="data-table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>지표</th><th>최신값</th><th>5D</th><th>20D</th><th>연구 해석</th></tr></thead>
+                  <tbody>${evRows}</tbody>
+                </table>
+              </div>
+            </div>`
+          : "";
+
+        const chartSvgs = (sec.chart_tickers || [])
+          .map((tk) => renderSvgLineChart(tk, chartsObj.dates || [], (chartsObj.series || {})[tk]))
+          .filter(Boolean)
+          .join("");
+
+        const chartsHtml = chartSvgs ? `<div class="bb-charts-grid">${chartSvgs}</div>` : "";
+
+        const scenHtml = (sec.scenarios || []).length
+          ? `<div>
+              <h4 style="font-size:13.5px;margin-bottom:8px;">🧭 향후 시나리오 &amp; 관찰 변수</h4>
+              <div class="bb-scenarios-grid">
+                ${sec.scenarios
+                  .map(
+                    (sc) => `
+                    <div class="bb-scenario-card">
+                      <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+                        <strong>${escapeHtml(sc.name)}</strong>
+                        <span class="radar-score">${escapeHtml(sc.probability || "")}</span>
+                      </div>
+                      <div style="color:var(--text-muted);margin-bottom:4px;"><strong>관찰 변수:</strong> ${escapeHtml(sc.trigger || "")}</div>
+                      <div><strong>시장 함의:</strong> ${escapeHtml(sc.market_implication || "")}</div>
+                    </div>`
+                  )
+                  .join("")}
+              </div>
+            </div>`
+          : "";
+
+        const refsHtml = (sec.web_references || []).length
+          ? `<div>
+              <h4 style="font-size:13.5px;margin-bottom:6px;">📚 외부 참고 문헌 · 공식 발언 · 보도</h4>
+              <div class="bb-refs">
+                ${sec.web_references
+                  .map((rf) =>
+                    rf.url
+                      ? `<a href="${escapeHtml(rf.url)}" target="_blank" rel="noopener">• [${escapeHtml(rf.source || "Web")}] ${escapeHtml(rf.title || rf.url)} ↗</a>`
+                      : `<span>• [${escapeHtml(rf.source || "Ref")}] ${escapeHtml(rf.title || "")}</span>`
+                  )
+                  .join("")}
+              </div>
+            </div>`
+          : "";
+
+        return `
+          <article class="bb-section-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <h3 style="font-size:17px;">${idx + 1}. ${escapeHtml(sec.topic)}</h3>
+              <span class="badge badge-tier0">${escapeHtml(sec.research_type || "심층 리서치")}</span>
+            </div>
+            <div class="bb-thesis-box">
+              <strong>핵심 결론:</strong> ${escapeHtml(sec.core_thesis || "")}
+            </div>
+            ${
+              sec.telegram_consensus
+                ? `<div class="bb-sub-block"><h4>💬 텔레그램 시장 논의 &amp; 하우스 시각</h4><p style="margin-bottom:0;">${escapeHtml(sec.telegram_consensus)}</p></div>`
+                : ""
+            }
+            ${deepBlocks}
+            ${timelineHtml}
+            ${evidenceHtml}
+            ${chartsHtml}
+            ${scenHtml}
+            ${refsHtml}
+          </article>`;
+      })
+      .join("");
+
+    const snapRows = (report.bb_snapshot_table || [])
+      .map(
+        (s) => `
+        <tr>
+          <td><strong>${escapeHtml(s.label)}</strong> <small class="signal-sub">${escapeHtml(s.ticker)}</small></td>
+          <td>${s.latest}</td>
+          <td>${s.chg_1d ?? "-"}</td>
+          <td>${s.chg_5d ?? "-"}</td>
+          <td>${s.chg_20d ?? "-"}</td>
+          <td>${s.z_20d ?? "-"}</td>
+          <td>${s.pct_1y ?? "-"}%</td>
+        </tr>`
+      )
+      .join("");
+
+    container.innerHTML = `
+      <article class="bb-section-card">
+        <div>
+          <h2 style="font-size:19px;margin-bottom:4px;">${escapeHtml(report.report_title)}</h2>
+          <div class="signal-sub">
+            생성 ${escapeHtml(report.created_at)} · 모델 <strong>${escapeHtml(report.model)}</strong> · Bloomberg 기준 ${escapeHtml(report.bb_as_of || "-")} · 로컬 전용 저장
+          </div>
+        </div>
+        <div>
+          <h3 style="font-size:14.5px;color:var(--primary);margin-bottom:8px;">Executive Summary</h3>
+          ${execHtml}
+        </div>
+      </article>
+      ${sectionsHtml}
+      ${
+        snapRows
+          ? `<details class="bb-section-card">
+              <summary style="cursor:pointer;font-weight:700;font-size:14px;">📊 부록: 블룸버그 핵심 FICC 22개 지표 스냅샷 펼쳐보기</summary>
+              <div class="data-table-wrap" style="margin-top:12px;">
+                <table class="data-table">
+                  <thead><tr><th>자산</th><th>최신</th><th>1D</th><th>5D</th><th>20D</th><th>Z(20D)</th><th>1Y 백분위</th></tr></thead>
+                  <tbody>${snapRows}</tbody>
+                </table>
+              </div>
+            </details>`
+          : ""
+      }
+    `;
+  }
+
+  async function startBbResearch() {
+    const selected = Array.from(document.querySelectorAll("input[name='bbTopicChk']:checked")).map((el) => el.value);
+    const custom = ($("bbCustomTopic").value || "").trim();
+    if (custom) selected.unshift(custom);
+
+    if (!selected.length) {
+      alert("연구할 주제를 1개 이상 선택하거나 직접 입력해 주세요.");
+      return;
+    }
+
+    const model = $("bbModelSelect").value || "gemini-4-neon-high";
+    closeModal("bbModal");
+    switchDeskView("bb");
+
+    const box = $("bbProgressBox");
+    box.classList.remove("hidden");
+    $("bbProgressStep").textContent = "로컬 심층 리서치 에이전트 시작 요청 중...";
+    $("bbProgressLogs").textContent = "";
+
+    try {
+      const res = await fetch(`${BB_BRIDGE}/research/start`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ topics: selected.slice(0, 4), model }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+      pollBbJob(json.job_id);
+    } catch (err) {
+      $("bbProgressStep").textContent = `시작 실패: ${err.message}`;
+    }
+  }
+
+  function pollBbJob(jobId) {
+    if (state.bbPollTimer) clearInterval(state.bbPollTimer);
+    state.bbPollTimer = setInterval(async () => {
+      try {
+        const res = await fetch(`${BB_BRIDGE}/research/status/${encodeURIComponent(jobId)}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const job = await res.json();
+        $("bbProgressStep").textContent = job.step || "연구 진행 중...";
+        $("bbProgressLogs").textContent = (job.logs || []).join("\n");
+        $("bbProgressLogs").scrollTop = $("bbProgressLogs").scrollHeight;
+
+        if (job.status === "done") {
+          clearInterval(state.bbPollTimer);
+          state.bbPollTimer = null;
+          setTimeout(() => $("bbProgressBox").classList.add("hidden"), 2500);
+          if (job.report) {
+            state.bbActiveReport = job.report;
+            renderBbReport(job.report);
+          }
+          await loadBbReports(job.report_id);
+        } else if (job.status === "error") {
+          clearInterval(state.bbPollTimer);
+          state.bbPollTimer = null;
+          $("bbProgressStep").textContent = `❌ 오류: ${job.error || "연구 실행 실패"}`;
+        }
+      } catch {
+        // retry next tick
+      }
+    }, 3000);
+  }
+
   function renderSettingsRoomList(rooms) {
     const el = $("settingsRoomList");
     if (!rooms.length) {
@@ -925,6 +1392,7 @@ ${JSON.stringify(contextItems)}`;
       .join("");
   }
 
+  // GitHub Actions Trigger & Polling
   function showProgress(text, runUrl = null, spinning = true) {
     const bar = $("progressBar");
     bar.classList.remove("hidden");
@@ -1026,6 +1494,7 @@ ${JSON.stringify(contextItems)}`;
     }, 5000);
   }
 
+  // Modals & Mobile Drawer
   function openModal(id) {
     const cfg = getGitHubConfig();
     if (id === "updateModal") {
@@ -1050,6 +1519,7 @@ ${JSON.stringify(contextItems)}`;
     $("sidebarBackdrop").classList.add("hidden");
   }
 
+  // Event Wiring
   function bindEvents() {
     $("themeToggleBtn").addEventListener("click", () => {
       const cur = document.documentElement.getAttribute("data-theme") || "dark";
@@ -1191,6 +1661,7 @@ ${JSON.stringify(contextItems)}`;
       } else if (e.key === "Escape") {
         closeModal("updateModal");
         closeModal("settingsModal");
+        closeModal("bbModal");
         closeMobileSidebar();
       }
     });
@@ -1245,6 +1716,11 @@ ${JSON.stringify(contextItems)}`;
     });
 
     $("updateBtn").addEventListener("click", () => openModal("updateModal"));
+    $("bbResearchBtn").addEventListener("click", openBbModal);
+    $("bbNewResearchBtn").addEventListener("click", openBbModal);
+    $("bbReloadTopicsBtn").addEventListener("click", () => loadBbTopics(true));
+    $("bbStartBtn").addEventListener("click", startBbResearch);
+    $("bbReportSelect").addEventListener("change", (e) => loadBbReportDetail(e.target.value));
     $("settingsBtn").addEventListener("click", () => openModal("settingsModal"));
     $("progressDismissBtn").addEventListener("click", () => $("progressBar").classList.add("hidden"));
 
