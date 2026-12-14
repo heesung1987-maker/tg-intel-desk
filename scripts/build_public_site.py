@@ -51,15 +51,7 @@ def flatten_tree_items(intel: dict[str, Any]) -> list[dict[str, Any]]:
     for l1 in intel.get("tree", []):
         for l2 in l1.get("children", []):
             for item in l2.get("items", []):
-                items.append(
-                    {
-                        **item,
-                        "l1_id": l1["id"],
-                        "l1_label": l1["label"],
-                        "l2_id": l2["id"],
-                        "l2_label": l2["label"],
-                    }
-                )
+                items.append({**item, "l1_id": l1["id"], "l1_label": l1["label"], "l2_id": l2["id"], "l2_label": l2["label"]})
     return items
 
 
@@ -443,12 +435,14 @@ def build_public_html(raw_html: str) -> str:
     html = html.replace("Tier 0/1 핵심", "Tier 1 핵심")
     html = html.replace("⭐ T0(R&amp;R) + T1 핵심", "⭐ T1 핵심 FICC")
     html = html.replace(" + 최신 R&amp;R 방 전체", "")
+    # 배포용에서는 설정·업데이트·Q&A 탭을 깔끔하게 숨기는 읽기 전용 스타일 주입
     readonly_css = (
         "<style>"
-        "#settingsBtn, #updateBtn, [data-view='qa'], #viewQa, #updateModal, #settingsModal { display: none !important; }"
+        "#settingsBtn, #updateBtn, #bbResearchBtn, [data-view='bb'], #viewBbResearch, #bbModal, [data-view='qa'], #viewQa, #updateModal, #settingsModal { display: none !important; }"
         "</style>\n</head>"
     )
     html = html.replace("</head>", readonly_css, 1)
+    # Q&A 프리셋 문구 등 잔여 참조 제거
     html = re.sub(r'<button class="qa-chip"[\s\S]*?</button>', "", html)
     return html
 
@@ -512,6 +506,7 @@ def build_public_site() -> None:
             encoding="utf-8",
         )
 
+    # 정적 프론트엔드 파일(읽기 전용 패치 적용) 복사
     (DIST_DIR / "index.html").write_text(
         build_public_html((DOCS_DIR / "index.html").read_text(encoding="utf-8")),
         encoding="utf-8",
