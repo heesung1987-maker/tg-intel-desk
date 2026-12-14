@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- 상단 헤더 -->
   <header class="topbar">
     <div class="topbar-left">
       <button id="mobileMenuBtn" class="icon-btn mobile-only" aria-label="트리 메뉴 열기" title="트리 메뉴">
@@ -43,6 +44,9 @@
       <button id="settingsBtn" class="btn btn-ghost" title="GitHub 연동 및 리서치 설정">
         ⚙️ <span class="hide-sm">설정</span>
       </button>
+      <button id="bbResearchBtn" class="btn btn-bb" title="로컬 블룸버그 + Gemini 4 Neon 심층 리서치">
+        🔬 <span class="hide-sm">BB 리서치</span>
+      </button>
       <button id="updateBtn" class="btn btn-primary">
         <span id="updateBtnIcon">🔄</span>
         <span>지금 업데이트</span>
@@ -50,10 +54,12 @@
     </div>
   </header>
 
+  <!-- 샘플 데이터 안내 배너 -->
   <div id="sampleBanner" class="sample-banner hidden">
     <span>🧪 현재 <strong>미리보기 샘플 데이터</strong>가 표시되고 있습니다. GitHub Secrets 등록 후 우측 상단 <strong>[지금 업데이트]</strong>를 실행하면 실제 텔레그램 데이터로 자동 교체됩니다.</span>
   </div>
 
+  <!-- 실시간 업데이트 진행 상태 바 -->
   <div id="progressBar" class="progress-banner hidden">
     <div class="progress-content">
       <span class="spinner"></span>
@@ -65,7 +71,9 @@
     </div>
   </div>
 
+  <!-- 메인 레이아웃 -->
   <div class="layout">
+    <!-- 좌측 트리 사이드바 -->
     <aside id="sidebar" class="sidebar">
       <div class="sidebar-header">
         <div class="segmented">
@@ -86,9 +94,12 @@
       <nav id="treeNav" class="tree-nav" aria-label="정보 트리 탐색"></nav>
     </aside>
 
+    <!-- 모바일 사이드바 백드롭 -->
     <div id="sidebarBackdrop" class="backdrop hidden"></div>
 
+    <!-- 우측 메인 콘텐츠 -->
     <main class="main">
+      <!-- KPI 통계 스트립 -->
       <section class="stats-grid" aria-label="요약 지표">
         <div class="stat-card">
           <span class="stat-label">누적 인사이트</span>
@@ -108,14 +119,18 @@
         </div>
       </section>
 
+      <!-- 데스크 메인 뷰 전환 탭 -->
       <nav class="desk-tabs" aria-label="리서치 데스크 뷰">
         <button class="desk-tab active" data-view="feed">📋 인사이트 피드</button>
         <button class="desk-tab" data-view="signals">📡 FICC 시그널</button>
         <button class="desk-tab" data-view="weekly">📑 주간 딥다이브</button>
+        <button class="desk-tab" data-view="bb">🔬 BB 리서치</button>
         <button class="desk-tab" data-view="qa">💬 리서치 Q&amp;A</button>
       </nav>
 
+      <!-- VIEW 1: 인사이트 피드 -->
       <div id="viewFeed" class="desk-view">
+        <!-- 오늘의 핵심 브리핑 -->
         <section id="briefSection" class="brief-card hidden">
           <div class="brief-header">
             <div class="brief-title">
@@ -127,8 +142,10 @@
           <ul id="briefList" class="brief-list"></ul>
         </section>
 
+        <!-- 채권·FX Watchlist 빠른 필터 -->
         <section id="watchlistStrip" class="watchlist-strip hidden" aria-label="채권·FX 관심 자산 필터"></section>
 
+        <!-- 브레드크럼 + 필터 바 -->
         <section class="filter-bar">
           <div class="breadcrumb-wrap">
             <span id="breadcrumb" class="breadcrumb">전체 인사이트</span>
@@ -173,13 +190,16 @@
           </div>
         </section>
 
+        <!-- 인사이트 카드 목록 -->
         <section id="cardsContainer" class="cards-container"></section>
       </div>
 
+      <!-- VIEW 2: FICC 시그널 데스크 -->
       <div id="viewSignals" class="desk-view hidden">
         <div id="signalsContainer" class="signals-container"></div>
       </div>
 
+      <!-- VIEW 3: 주간 딥다이브 리포트 -->
       <div id="viewWeekly" class="desk-view hidden">
         <div class="weekly-toolbar">
           <h2 class="section-heading">📑 주간 매크로 · 금리 · FX 딥다이브</h2>
@@ -188,6 +208,31 @@
         <div id="weeklyContainer" class="weekly-container"></div>
       </div>
 
+      <!-- VIEW 3.5: BB 심층 리서치 (로컬 블룸버그 + Gemini 4 Neon) -->
+      <div id="viewBbResearch" class="desk-view hidden">
+        <div class="weekly-toolbar">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h2 class="section-heading">🔬 BB 심층 리서치</h2>
+            <span id="bbBridgeBadge" class="bb-status-pill">로컬 브리지 확인 중...</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <select id="bbReportSelect" class="select-input hidden" aria-label="저장된 리서치 보고서 선택"></select>
+            <button id="bbNewResearchBtn" class="btn btn-bb">🔬 새 심층 연구</button>
+          </div>
+        </div>
+
+        <div id="bbProgressBox" class="bb-progress-card hidden">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span class="spinner"></span>
+            <strong id="bbProgressStep">연구 에이전트 준비 중...</strong>
+          </div>
+          <pre id="bbProgressLogs" class="bb-logs"></pre>
+        </div>
+
+        <div id="bbReportContainer" class="bb-report-container"></div>
+      </div>
+
+      <!-- VIEW 4: 리서치 Q&A -->
       <div id="viewQa" class="desk-view hidden">
         <section class="qa-panel">
           <div class="qa-header">
@@ -220,6 +265,7 @@
     </main>
   </div>
 
+  <!-- 지금 업데이트 모달 -->
   <div id="updateModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="updateModalTitle">
     <div class="modal-card">
       <div class="modal-header">
@@ -270,6 +316,66 @@
     </div>
   </div>
 
+  <!-- BB 심층 리서치 실행 모달 -->
+  <div id="bbModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="bbModalTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h3 id="bbModalTitle">🔬 BB 심층 리서치 (Gemini 4 Neon + 웹검색 + 블룸버그)</h3>
+        <button class="icon-btn small close-modal" data-close="bbModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          텔레그램 누적 아카이브, 외부 공식 연설·보고서 웹 검색, 로컬 블룸버그 실데이터를 종합해 심층 연구 보고서를 작성합니다.
+          모든 블룸버그 데이터와 보고서는 <strong>본인 PC 로컬에만 저장</strong>됩니다.
+        </p>
+
+        <div id="bbOfflineWarning" class="warning-box hidden" style="margin:10px 0;">
+          <strong>⚠️ 로컬 BB 리서치 브리지(127.0.0.1:8765)에 연결할 수 없습니다.</strong>
+          <p>PC에서 <code>start_bb_research_bridge.bat</code>를 실행하고 블룸버그 터미널에 로그인한 상태에서 다시 시도해 주세요.</p>
+        </div>
+
+        <div class="settings-section" style="margin-top:12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+            <h4>1. 텔레그램 핵심 연구 주제 선택 (복수 선택 가능)</h4>
+            <button id="bbReloadTopicsBtn" class="link-btn">주제 다시 추천 ↻</button>
+          </div>
+          <div id="bbTopicsList" class="bb-topics-list">
+            <div class="signal-sub" style="padding:10px;">텔레그램 핵심 주제를 불러오는 중...</div>
+          </div>
+        </div>
+
+        <div class="settings-section" style="margin-top:14px;">
+          <h4>2. 직접 연구 주제 입력 (선택)</h4>
+          <input
+            id="bbCustomTopic"
+            type="text"
+            class="qa-input"
+            style="width:100%;"
+            placeholder="예: FOMC 이후 장기금리 상승의 구조적 원인 분석 / 연준 월러 이사 최근 발언의 함의와 과거 성향 변화"
+          />
+        </div>
+
+        <div class="settings-section" style="margin-top:14px;">
+          <h4>3. AI 연구 모델 선택 (회사 Antigravity 계정)</h4>
+          <select id="bbModelSelect" class="select-input" style="width:100%;">
+            <option value="gemini-4-neon-high">Gemini 4 Neon (High · 추천)</option>
+            <option value="gemini-4-neon-xhigh">Gemini 4 Neon (Extra High · 최고 심층추론)</option>
+            <option value="gemini-4-neon-medium">Gemini 4 Neon (Medium · 균형)</option>
+            <option value="gemini-3.8-flash-high">Gemini 3.8 Flash (High · 빠른 분석)</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span id="bbModalHealthText" class="signal-sub">연결 상태 확인 중...</span>
+        <div class="modal-footer-right">
+          <button class="btn btn-ghost close-modal" data-close="bbModal">취소</button>
+          <button id="bbStartBtn" class="btn btn-bb">🔬 심층 연구 시작</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 설정 모달 -->
   <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
     <div class="modal-card modal-wide">
       <div class="modal-header">
