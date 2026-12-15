@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T13:48:28.668313+09:00",
+  "generated_at": "2026-12-15T15:21:33.275246+09:00",
   "window_days": 7,
   "watchlist": [
     {
@@ -218,7 +218,7 @@
       "label": "Fed · BOK · BOJ",
       "group": "Policy",
       "axis": "policy",
-      "item_count_7d": 157,
+      "item_count_7d": 160,
       "prev_count_7d": 2,
       "unique_rooms": 116,
       "tier1_rooms": [
@@ -229,26 +229,26 @@
         "Fact and Truth",
         "Fed Rate Cuts | CPI PPI FOMC"
       ],
-      "weighted_score": 310,
+      "weighted_score": 317,
       "stance_counts": {
         "dovish_rates_down": 26,
-        "hawkish_rates_up": 44,
+        "hawkish_rates_up": 45,
         "usd_bull": 24,
         "flattener": 11,
         "usd_bear": 2
       },
       "top_items": [
         {
-          "id": "it-20261214-12d9a6efed",
-          "title": "2026년 12월 3주차 주요 경제 지표 및 통화정책 일정",
+          "id": "it-20261214-dc0179f086",
+          "title": "26년 12월 3주차 주요 경제지표 및 중앙은행 일정",
           "date": "2026-12-14",
           "tier": "tier0",
           "stance": "neutral",
           "room": "리앤리 12월 3주차 (26년)"
         },
         {
-          "id": "it-20261214-a046b7284e",
-          "title": "4분기 일본 단칸(Tankan) 결과 분석 및 BOJ 시사점",
+          "id": "it-20261214-776d0b7d37",
+          "title": "일본 4분기 단칸(Tankan) 조사 결과 및 BOJ 시사점",
           "date": "2026-12-14",
           "tier": "tier0",
           "stance": "dovish_rates_down",
@@ -277,7 +277,7 @@
       "label": "UST 10Y",
       "group": "Rates",
       "axis": "rates",
-      "item_count_7d": 121,
+      "item_count_7d": 123,
       "prev_count_7d": 5,
       "unique_rooms": 110,
       "tier1_rooms": [
@@ -288,7 +288,7 @@
         "Fact and Truth",
         "Fed Rate Cuts | CPI PPI FOMC"
       ],
-      "weighted_score": 258,
+      "weighted_score": 264,
       "stance_counts": {
         "hawkish_rates_up": 38,
         "dovish_rates_down": 30,
@@ -336,7 +336,7 @@
       "label": "유동성·크레딧·스왑",
       "group": "Credit/Liq",
       "axis": "rates",
-      "item_count_7d": 98,
+      "item_count_7d": 104,
       "prev_count_7d": 3,
       "unique_rooms": 94,
       "tier1_rooms": [
@@ -347,8 +347,9 @@
         "Kael Playground",
         "MZ타뇽 긴축모드 ON"
       ],
-      "weighted_score": 218,
+      "weighted_score": 240,
       "stance_counts": {
+        "steepener": 1,
         "hawkish_rates_up": 17,
         "dovish_rates_down": 9,
         "flattener": 4,
@@ -356,11 +357,27 @@
       },
       "top_items": [
         {
-          "id": "it-20261214-3572fd318b",
-          "title": "일본 재무성(MOF), 2년물 국채 발행 축소 논의",
-          "date": "2026-12-14",
+          "id": "it-20261215-bdc7bd3460",
+          "title": "클라우드플레어(NET) 대규모 인프라 계약 분석 및 시사점",
+          "date": "2026-12-15",
           "tier": "tier0",
           "stance": "neutral",
+          "room": "리앤리 12월 3주차 (26년)"
+        },
+        {
+          "id": "it-20261215-9c63674680",
+          "title": "엔비디아, 아마존에 최대 1년 칩 대금 지급 연기 허용",
+          "date": "2026-12-15",
+          "tier": "tier0",
+          "stance": "neutral",
+          "room": "리앤리 12월 3주차 (26년)"
+        },
+        {
+          "id": "it-20261215-ee0a9a15c7",
+          "title": "일본 재무성(MOF), 2년물 국채 발행 축소 검토",
+          "date": "2026-12-15",
+          "tier": "tier0",
+          "stance": "steepener",
           "room": "리앤리 12월 3주차 (26년)"
         },
         {
@@ -370,22 +387,6 @@
           "tier": "tier1",
           "stance": "neutral",
           "room": "KB 채권 - 임재균&박문현&이정욱🙂"
-        },
-        {
-          "id": "it-20261215-049bfb5732",
-          "title": "한국 10월 M2 통화량 전년비 5.7% 증가",
-          "date": "2026-12-15",
-          "tier": "tier3",
-          "stance": "neutral",
-          "room": "실시간 역외 첩보망 PRO"
-        },
-        {
-          "id": "it-20261214-68f6ff3045",
-          "title": "연준 내부 매파적 목소리 및 지급준비금 국채 매입",
-          "date": "2026-12-14",
-          "tier": "tier05",
-          "stance": "hawkish_rates_up",
-          "room": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)"
         }
       ]
     },
@@ -394,9 +395,9 @@
       "label": "CPI · PCE · 고용",
       "group": "Macro",
       "axis": "macro",
-      "item_count_7d": 85,
+      "item_count_7d": 88,
       "prev_count_7d": 2,
-      "unique_rooms": 98,
+      "unique_rooms": 99,
       "tier1_rooms": [
         "(ㅇㅇ은행 등) 주요자료",
         "AWAKE - 마켓 브리핑",
@@ -405,25 +406,25 @@
         "Fact and Truth",
         "Fed Rate Cuts | CPI PPI FOMC"
       ],
-      "weighted_score": 187,
+      "weighted_score": 194,
       "stance_counts": {
         "dovish_rates_down": 21,
-        "hawkish_rates_up": 31,
+        "hawkish_rates_up": 32,
         "usd_bull": 6,
         "flattener": 5
       },
       "top_items": [
         {
-          "id": "it-20261214-12d9a6efed",
-          "title": "2026년 12월 3주차 주요 경제 지표 및 통화정책 일정",
+          "id": "it-20261214-dc0179f086",
+          "title": "26년 12월 3주차 주요 경제지표 및 중앙은행 일정",
           "date": "2026-12-14",
           "tier": "tier0",
           "stance": "neutral",
           "room": "리앤리 12월 3주차 (26년)"
         },
         {
-          "id": "it-20261214-a046b7284e",
-          "title": "4분기 일본 단칸(Tankan) 결과 분석 및 BOJ 시사점",
+          "id": "it-20261214-776d0b7d37",
+          "title": "일본 4분기 단칸(Tankan) 조사 결과 및 BOJ 시사점",
           "date": "2026-12-14",
           "tier": "tier0",
           "stance": "dovish_rates_down",
@@ -452,7 +453,7 @@
       "label": "DXY (달러)",
       "group": "FX",
       "axis": "fx",
-      "item_count_7d": 86,
+      "item_count_7d": 87,
       "prev_count_7d": 1,
       "unique_rooms": 98,
       "tier1_rooms": [
@@ -463,10 +464,10 @@
         "Fact and Truth",
         "Fed Rate Cuts | CPI PPI FOMC"
       ],
-      "weighted_score": 165,
+      "weighted_score": 166,
       "stance_counts": {
         "hawkish_rates_up": 11,
-        "usd_bull": 37,
+        "usd_bull": 38,
         "dovish_rates_down": 4,
         "flattener": 2,
         "usd_bear": 9
@@ -569,23 +570,23 @@
       "label": "USD/KRW",
       "group": "FX",
       "axis": "fx",
-      "item_count_7d": 56,
+      "item_count_7d": 59,
       "prev_count_7d": 0,
-      "unique_rooms": 75,
+      "unique_rooms": 77,
       "tier1_rooms": [
         "AWAKE - 마켓 브리핑",
         "Fact and Truth",
         "KB 채권 - 임재균&박문현&이정욱🙂",
+        "KK Kontemporaries",
         "Kael Playground",
-        "MagazinE.",
-        "NH 리서치[투자전략]"
+        "MagazinE."
       ],
-      "weighted_score": 101,
+      "weighted_score": 108,
       "stance_counts": {
         "hawkish_rates_up": 5,
         "dovish_rates_down": 3,
         "flattener": 1,
-        "usd_bull": 24,
+        "usd_bull": 27,
         "usd_bear": 6
       },
       "top_items": [
@@ -628,9 +629,9 @@
       "label": "커브·텀프리미엄",
       "group": "Rates",
       "axis": "curve",
-      "item_count_7d": 36,
+      "item_count_7d": 37,
       "prev_count_7d": 2,
-      "unique_rooms": 91,
+      "unique_rooms": 92,
       "tier1_rooms": [
         "AWAKE - 마켓 브리핑",
         "Fact and Truth",
@@ -639,14 +640,23 @@
         "KB 채권 - 임재균&박문현&이정욱🙂",
         "KK Kontemporaries"
       ],
-      "weighted_score": 90,
+      "weighted_score": 94,
       "stance_counts": {
+        "steepener": 1,
         "hawkish_rates_up": 9,
         "dovish_rates_down": 9,
         "flattener": 15,
         "usd_bull": 1
       },
       "top_items": [
+        {
+          "id": "it-20261215-ee0a9a15c7",
+          "title": "일본 재무성(MOF), 2년물 국채 발행 축소 검토",
+          "date": "2026-12-15",
+          "tier": "tier0",
+          "stance": "steepener",
+          "room": "리앤리 12월 3주차 (26년)"
+        },
         {
           "id": "it-20261210-7070454641",
           "title": "연준 12월 FOMC 25bp 인상 및 매파적 점도표",
@@ -670,14 +680,6 @@
           "tier": "tier05",
           "stance": "dovish_rates_down",
           "room": "Polaristimes"
-        },
-        {
-          "id": "it-20261215-a323b9c914",
-          "title": "미 10년물 금리 하락 및 데이터센터 ABS 크레딧 스프레드 급등",
-          "date": "2026-12-15",
-          "tier": "tier05",
-          "stance": "dovish_rates_down",
-          "room": "Polaristimes"
         }
       ]
     },
@@ -686,9 +688,9 @@
       "label": "KTB (국고채)",
       "group": "Rates",
       "axis": "rates",
-      "item_count_7d": 32,
+      "item_count_7d": 33,
       "prev_count_7d": 1,
-      "unique_rooms": 26,
+      "unique_rooms": 27,
       "tier1_rooms": [
         "KB 채권 - 임재균&박문현&이정욱🙂",
         "Polaristimes",
@@ -697,13 +699,13 @@
         "[하나 매크로/자산배분] 이재만/박승진/이영주/전규연",
         "대신증권 원자재 최진영"
       ],
-      "weighted_score": 79,
+      "weighted_score": 81,
       "stance_counts": {
         "hawkish_rates_up": 2,
         "flattener": 5,
         "dovish_rates_down": 4,
         "steepener": 1,
-        "usd_bull": 2
+        "usd_bull": 3
       },
       "top_items": [
         {
@@ -745,7 +747,7 @@
       "label": "EUR · CNH",
       "group": "FX",
       "axis": "fx",
-      "item_count_7d": 31,
+      "item_count_7d": 32,
       "prev_count_7d": 0,
       "unique_rooms": 17,
       "tier1_rooms": [
@@ -756,7 +758,7 @@
         "하나 매크로/자산배분",
         "허재환 유진증권 전략"
       ],
-      "weighted_score": 68,
+      "weighted_score": 70,
       "stance_counts": {
         "usd_bull": 10,
         "dovish_rates_down": 2,
@@ -769,6 +771,14 @@
           "date": "2026-12-14",
           "tier": "tier2",
           "stance": "usd_bull",
+          "room": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)"
+        },
+        {
+          "id": "it-20261215-bcfe785a7a",
+          "title": "이번 주 BOE·ECB·BOJ 연쇄 통화정책 회의 대기",
+          "date": "2026-12-15",
+          "tier": "tier2",
+          "stance": "neutral",
           "room": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)"
         },
         {
@@ -786,14 +796,6 @@
           "tier": "tier05",
           "stance": "usd_bull",
           "room": "Walter Bloomberg"
-        },
-        {
-          "id": "it-20261215-943483a532",
-          "title": "연준 매파적 기조와 통화정책 차별화에 달러인덱스 강세 지속",
-          "date": "2026-12-15",
-          "tier": "tier3",
-          "stance": "usd_bull",
-          "room": "한국투자증권/기관영업부/이민근"
         }
       ]
     },
@@ -820,8 +822,8 @@
       },
       "top_items": [
         {
-          "id": "it-20261214-a046b7284e",
-          "title": "4분기 일본 단칸(Tankan) 결과 분석 및 BOJ 시사점",
+          "id": "it-20261214-776d0b7d37",
+          "title": "일본 4분기 단칸(Tankan) 조사 결과 및 BOJ 시사점",
           "date": "2026-12-14",
           "tier": "tier0",
           "stance": "dovish_rates_down",
@@ -858,7 +860,7 @@
       "label": "JGB · Bund",
       "group": "Rates",
       "axis": "rates",
-      "item_count_7d": 19,
+      "item_count_7d": 21,
       "prev_count_7d": 0,
       "unique_rooms": 13,
       "tier1_rooms": [
@@ -867,19 +869,28 @@
         "리앤리 12월 3주차 (26년)",
         "📡외신 스크랩"
       ],
-      "weighted_score": 30,
+      "weighted_score": 36,
       "stance_counts": {
+        "dovish_rates_down": 6,
+        "steepener": 1,
         "hawkish_rates_up": 7,
-        "dovish_rates_down": 5,
         "usd_bull": 1
       },
       "top_items": [
         {
-          "id": "it-20261214-3572fd318b",
-          "title": "일본 재무성(MOF), 2년물 국채 발행 축소 논의",
+          "id": "it-20261214-776d0b7d37",
+          "title": "일본 4분기 단칸(Tankan) 조사 결과 및 BOJ 시사점",
           "date": "2026-12-14",
           "tier": "tier0",
-          "stance": "neutral",
+          "stance": "dovish_rates_down",
+          "room": "리앤리 12월 3주차 (26년)"
+        },
+        {
+          "id": "it-20261215-ee0a9a15c7",
+          "title": "일본 재무성(MOF), 2년물 국채 발행 축소 검토",
+          "date": "2026-12-15",
+          "tier": "tier0",
+          "stance": "steepener",
           "room": "리앤리 12월 3주차 (26년)"
         },
         {
@@ -897,14 +908,6 @@
           "tier": "tier3",
           "stance": "hawkish_rates_up",
           "room": "하나 중국/신흥국 전략 김경환"
-        },
-        {
-          "id": "it-20261211-90dbc5edd4",
-          "title": "아시아 주요국 금리 결정 및 바젤3 개편안 연기",
-          "date": "2026-12-11",
-          "tier": "tier05",
-          "stance": "hawkish_rates_up",
-          "room": "📡외신 스크랩"
         }
       ]
     }
@@ -1155,6 +1158,53 @@
       }
     },
     {
+      "asset_id": "ust-curve",
+      "asset_label": "커브·텀프리미엄",
+      "group": "Rates",
+      "side_a": {
+        "stance": "steepener",
+        "label": "커브 스티프닝",
+        "count": 1,
+        "points": [
+          {
+            "title": "일본 재무성(MOF), 2년물 국채 발행 축소 검토",
+            "summary": "로이터 통신에 따르면 일본 재무성(MOF)이 2년물 국채(JGB) 발행 규모 축소를 논의할 예정입니다.",
+            "room": "리앤리 12월 3주차 (26년)",
+            "tier": "tier0",
+            "date": "2026-12-15"
+          }
+        ]
+      },
+      "side_b": {
+        "stance": "flattener",
+        "label": "커브 플래트닝",
+        "count": 15,
+        "points": [
+          {
+            "title": "중동 긴장 완화에 따른 유가 급락과 국내외 금리 동향",
+            "summary": "이스라엘 정권 교체로 중동 긴장이 완화되며 유가가 급락하였으나, 연준 매파 발언과 기술주 반등으로 미 국채 커브는 불 플랫되었고 국내 금리는 하락 마감했습니다.",
+            "room": "미래에셋증권 채권/경제",
+            "tier": "tier1",
+            "date": "2026-12-14"
+          },
+          {
+            "title": "미 국채 금리 하락 및 커브 플래트닝 전개",
+            "summary": "뉴욕증시 기술주 약세와 안전자산 선호 유입으로 미 국채 금리가 전 구간 하락 마감했습니다. 2년물은 4.715%(-4.6bp), 10년물은 4.845%(-5.0bp)를 기록했으며, 무살렘 총재의 발언 속 커브는 불-플래트닝(Bull-Flattening",
+            "room": "신영증권 박소연",
+            "tier": "tier05",
+            "date": "2026-12-15"
+          },
+          {
+            "title": "골드만삭스의 5년물 국채 지지 및 텀프리미엄 동향",
+            "summary": "미 국채 금리가 혼조세를 보이는 가운데, 골드만삭스는 5년물 국채에 대해 연준의 인상 기조는 이미 반영되었으나 2027년 말 인하 프라이싱은 미반영되어 매력적이라고 평가했습니다. 한편 장단기 스프레드는 축소 압력을 받았습니다.",
+            "room": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)",
+            "tier": "tier2",
+            "date": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
       "asset_id": "ktb",
       "asset_label": "KTB (국고채)",
       "group": "Rates",
@@ -1262,8 +1312,15 @@
       "side_a": {
         "stance": "dovish_rates_down",
         "label": "금리 하락(비둘기)",
-        "count": 5,
+        "count": 6,
         "points": [
+          {
+            "title": "일본 4분기 단칸(Tankan) 조사 결과 및 BOJ 시사점",
+            "summary": "4분기 일본 단칸 업황은 컨센서스를 상회했으나 기업 기대인플레는 오히려 소폭 하락했습니다. 12월 금리 인상은 유력하나 27년 추가 인상 페이스를 앞당길 만한 가속 재료는 부족하며, 완화적 금융 환경이 유지되고 있음을 시사합니다.",
+            "room": "리앤리 12월 3주차 (26년)",
+            "tier": "tier0",
+            "date": "2026-12-14"
+          },
           {
             "title": "글로벌 안전자산 선호 및 AI 인프라 우려에 따른 미국·일본 장기금리 하락",
             "summary": "AI 투자 지속성에 대한 의구심, 지정학적 리스크(홍해 봉쇄·호르무즈 해협 긴장)로 인한 안전자산 선호 심리가 겹치면서 미국채 장기물 금리와 일본 10년물 국채 금리가 큰 폭으로 하락함. 특히 일본 10년물 금리는 10.5bp 급락해 2.530%를 기",
@@ -1277,13 +1334,6 @@
             "room": "실시간 역외 첩보망 PRO",
             "tier": "tier3",
             "date": "2026-12-11"
-          },
-          {
-            "title": "일본 2년물 JGB 금리 하락 및 재정·감세 정책 논란",
-            "summary": "일본 2년물 국채 금리가 1.785%(-0.5bp)로 하락하며 상승분을 일부 반납했습니다. 일본 의회가 2년간 식료품세 감면안을 통과시킨 가운데, 재무상은 법인세 수입 호조를 근거로 추가 적자국채 발행은 불필요하다며 시장 달래기에 나섰습니다.",
-            "room": "실시간 역외 첩보망 PRO",
-            "tier": "tier3",
-            "date": "2026-12-14"
           }
         ]
       },
@@ -1384,7 +1434,7 @@
       "side_a": {
         "stance": "usd_bull",
         "label": "달러 강세·환율 상승",
-        "count": 24,
+        "count": 27,
         "points": [
           {
             "title": "달러 인덱스 소폭 상승 및 유로화 약세 심화",
@@ -1506,7 +1556,7 @@
       "side_a": {
         "stance": "usd_bull",
         "label": "달러 강세·환율 상승",
-        "count": 37,
+        "count": 38,
         "points": [
           {
             "title": "ING: 연준 매파적 기조 속 G10 통화 및 경기민감 통화 취약",
@@ -1570,8 +1620,8 @@
         "count": 3,
         "points": [
           {
-            "title": "4분기 일본 단칸(Tankan) 결과 분석 및 BOJ 시사점",
-            "summary": "4분기 일본 단칸 업황 지수는 컨센서스를 상회했으나 기업 기대인플레는 소폭 하락하여 12월 인상 가능성은 유효하되 27년 조기 인상 압력은 제한적입니다.",
+            "title": "일본 4분기 단칸(Tankan) 조사 결과 및 BOJ 시사점",
+            "summary": "4분기 일본 단칸 업황은 컨센서스를 상회했으나 기업 기대인플레는 오히려 소폭 하락했습니다. 12월 금리 인상은 유력하나 27년 추가 인상 페이스를 앞당길 만한 가속 재료는 부족하며, 완화적 금융 환경이 유지되고 있음을 시사합니다.",
             "room": "리앤리 12월 3주차 (26년)",
             "tier": "tier0",
             "date": "2026-12-14"
@@ -1753,8 +1803,8 @@
         "count": 26,
         "points": [
           {
-            "title": "4분기 일본 단칸(Tankan) 결과 분석 및 BOJ 시사점",
-            "summary": "4분기 일본 단칸 업황 지수는 컨센서스를 상회했으나 기업 기대인플레는 소폭 하락하여 12월 인상 가능성은 유효하되 27년 조기 인상 압력은 제한적입니다.",
+            "title": "일본 4분기 단칸(Tankan) 조사 결과 및 BOJ 시사점",
+            "summary": "4분기 일본 단칸 업황은 컨센서스를 상회했으나 기업 기대인플레는 오히려 소폭 하락했습니다. 12월 금리 인상은 유력하나 27년 추가 인상 페이스를 앞당길 만한 가속 재료는 부족하며, 완화적 금융 환경이 유지되고 있음을 시사합니다.",
             "room": "리앤리 12월 3주차 (26년)",
             "tier": "tier0",
             "date": "2026-12-14"
@@ -1778,7 +1828,7 @@
       "side_b": {
         "stance": "hawkish_rates_up",
         "label": "금리 상승(매파)",
-        "count": 44,
+        "count": 45,
         "points": [
           {
             "title": "무살렘 연은 총재: 내년 봄까지 추가 인상 필요",
@@ -1920,6 +1970,53 @@
       }
     },
     {
+      "asset_id": "liquidity-credit",
+      "asset_label": "유동성·크레딧·스왑",
+      "group": "Credit/Liq",
+      "side_a": {
+        "stance": "steepener",
+        "label": "커브 스티프닝",
+        "count": 1,
+        "points": [
+          {
+            "title": "일본 재무성(MOF), 2년물 국채 발행 축소 검토",
+            "summary": "로이터 통신에 따르면 일본 재무성(MOF)이 2년물 국채(JGB) 발행 규모 축소를 논의할 예정입니다.",
+            "room": "리앤리 12월 3주차 (26년)",
+            "tier": "tier0",
+            "date": "2026-12-15"
+          }
+        ]
+      },
+      "side_b": {
+        "stance": "flattener",
+        "label": "커브 플래트닝",
+        "count": 4,
+        "points": [
+          {
+            "title": "미국채 2s10s 커브 플래트닝 지속 및 신용위험 모니터링",
+            "summary": "12월 FOMC 이후 2s10s 수익률 곡선이 3bps 추가 플래트닝되었으며, 하이일드(HY) 크레딧 스프레드는 과거 평균적인 금리인상기보다 빠른 속도로 확대되는 양상을 보임.",
+            "room": "대신증권 원자재 최진영",
+            "tier": "tier1",
+            "date": "2026-12-11"
+          },
+          {
+            "title": "국내 IRS 2년-10년 금리 스왑 커브 역전 발생",
+            "summary": "국내 원화 이자율스왑(IRS) 2년물과 10년물 금리가 수렴하며 2024년 말 이후 처음으로 역전 현상이 나타났습니다.",
+            "room": "회색인간의 매크로 + 투자",
+            "tier": "tier05",
+            "date": "2026-12-15"
+          },
+          {
+            "title": "국내 장단기 금리차(10Y-3Y) 음전 및 은행주 약세",
+            "summary": "국내 채권시장에서 디플레이션 우려를 반영하며 국고채 10년물과 3년물 스프레드가 역전(음전)되었으며, 이 여파로 국내 은행주가 급락세를 보이고 있습니다.",
+            "room": "🗽엄브렐라(Umbrella Research) 리서치+",
+            "tier": "tier2",
+            "date": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
       "asset_id": "inflation-labor",
       "asset_label": "CPI · PCE · 고용",
       "group": "Macro",
@@ -1929,8 +2026,8 @@
         "count": 21,
         "points": [
           {
-            "title": "4분기 일본 단칸(Tankan) 결과 분석 및 BOJ 시사점",
-            "summary": "4분기 일본 단칸 업황 지수는 컨센서스를 상회했으나 기업 기대인플레는 소폭 하락하여 12월 인상 가능성은 유효하되 27년 조기 인상 압력은 제한적입니다.",
+            "title": "일본 4분기 단칸(Tankan) 조사 결과 및 BOJ 시사점",
+            "summary": "4분기 일본 단칸 업황은 컨센서스를 상회했으나 기업 기대인플레는 오히려 소폭 하락했습니다. 12월 금리 인상은 유력하나 27년 추가 인상 페이스를 앞당길 만한 가속 재료는 부족하며, 완화적 금융 환경이 유지되고 있음을 시사합니다.",
             "room": "리앤리 12월 3주차 (26년)",
             "tier": "tier0",
             "date": "2026-12-14"
@@ -1954,7 +2051,7 @@
       "side_b": {
         "stance": "hawkish_rates_up",
         "label": "금리 상승(매파)",
-        "count": 31,
+        "count": 32,
         "points": [
           {
             "title": "무살렘 연은 총재: 내년 봄까지 추가 인상 필요",
@@ -2077,6 +2174,32 @@
       "room": "도널드 J. 트럼프 대통령"
     },
     {
+      "id": "it-20261215-7a18e1846f",
+      "title": "암호화폐 약세 속 테더(USDT) 시총이 이더리움(ETH) 추월",
+      "delta_note": "테더 시가총액이 이더리움을 역전하는 유동성 이동 발생",
+      "date": "2026-12-15",
+      "tier": "tier05",
+      "stance": "neutral",
+      "stance_label": "중립 / 팩트",
+      "assets": [
+        "liquidity-credit"
+      ],
+      "room": "Polaristimes"
+    },
+    {
+      "id": "it-20261215-5ae4c7140a",
+      "title": "엔비디아, 대중국 규제 대응 AI 칩 출하 중단 및 취소",
+      "delta_note": "엔비디아의 대중국 규제 대응 AI 칩 출하 전면 중단 및 계획 취소",
+      "date": "2026-12-15",
+      "tier": "tier05",
+      "stance": "neutral",
+      "stance_label": "중립 / 팩트",
+      "assets": [
+        "liquidity-credit"
+      ],
+      "room": "회색인간의 매크로 + 투자"
+    },
+    {
       "id": "it-20261215-ff3ba12e75",
       "title": "AI 에이전트 토큰 사용량 급증과 ROI 논쟁",
       "delta_note": "AI 도입에 대한 단순 낙관론에서 토큰 비용 대 성과 검증 및 SLM 병행 등 효율성 중심으로 평가 기준 변화",
@@ -2131,38 +2254,6 @@
         "liquidity-credit"
       ],
       "room": "Polaristimes"
-    },
-    {
-      "id": "it-20261212-371f1cc22a",
-      "title": "연준의 단기 국채 매입(RMP) 재개 및 유동성 공급",
-      "delta_note": "RMP 재개를 통해 단기물 중심의 사실상 유동성 공급 메커니즘이 다시 가동됨",
-      "date": "2026-12-15",
-      "tier": "tier1",
-      "stance": "dovish_rates_down",
-      "stance_label": "금리 하락 / Dovish",
-      "assets": [
-        "liquidity-credit",
-        "ust-2y",
-        "ust-curve",
-        "central-banks",
-        "ust-10y"
-      ],
-      "room": "대신증권 원자재 최진영"
-    },
-    {
-      "id": "it-20261215-55608d6a52",
-      "title": "미국 4분기 GDPNow 1.5%로 둔화…소비 및 순수출 부진",
-      "delta_note": "미국 4Q GDPNow 성장률이 1.5%로 하향 조정되며 경기 둔화 우려 반영",
-      "date": "2026-12-15",
-      "tier": "tier1",
-      "stance": "dovish_rates_down",
-      "stance_label": "금리 하락 / Dovish",
-      "assets": [
-        "ust-10y",
-        "ust-2y",
-        "inflation-labor"
-      ],
-      "room": "삼성리서치 매크로 정성태"
     }
   ],
   "house_views": [
@@ -2170,8 +2261,8 @@
       "room_id": "-1005607832684",
       "room_name": "리앤리 12월 3주차 (26년)",
       "tier": "tier0",
-      "item_count": 3,
-      "latest_date": "2026-12-14",
+      "item_count": 5,
+      "latest_date": "2026-12-15",
       "dominant_stance": "dovish_rates_down",
       "dominant_stance_label": "금리 하락 / Dovish",
       "assets": [
@@ -2179,23 +2270,24 @@
         "inflation-labor",
         "jgb-bund",
         "liquidity-credit",
-        "usdjpy"
+        "usdjpy",
+        "ust-curve"
       ],
       "highlights": [
         {
-          "title": "2026년 12월 3주차 주요 경제 지표 및 통화정책 일정",
+          "title": "26년 12월 3주차 주요 경제지표 및 중앙은행 일정",
           "stance": "neutral",
           "date": "2026-12-14"
         },
         {
-          "title": "4분기 일본 단칸(Tankan) 결과 분석 및 BOJ 시사점",
+          "title": "일본 4분기 단칸(Tankan) 조사 결과 및 BOJ 시사점",
           "stance": "dovish_rates_down",
           "date": "2026-12-14"
         },
         {
-          "title": "일본 재무성(MOF), 2년물 국채 발행 축소 논의",
+          "title": "클라우드플레어(NET) 대규모 인프라 계약 분석 및 시사점",
           "stance": "neutral",
-          "date": "2026-12-14"
+          "date": "2026-12-15"
         }
       ]
     },
@@ -2237,7 +2329,7 @@
       "room_id": "-1001821932169",
       "room_name": "회색인간의 매크로 + 투자",
       "tier": "tier05",
-      "item_count": 19,
+      "item_count": 21,
       "latest_date": "2026-12-15",
       "dominant_stance": "hawkish_rates_up",
       "dominant_stance_label": "금리 상승 / Hawkish",
@@ -2275,7 +2367,7 @@
       "room_id": "-1001393291031",
       "room_name": "Polaristimes",
       "tier": "tier05",
-      "item_count": 11,
+      "item_count": 13,
       "latest_date": "2026-12-15",
       "dominant_stance": "hawkish_rates_up",
       "dominant_stance_label": "금리 상승 / Hawkish",
@@ -2305,6 +2397,42 @@
         {
           "title": "미 10년물 금리 하락 및 데이터센터 ABS 크레딧 스프레드 급등",
           "stance": "dovish_rates_down",
+          "date": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "room_id": "-1001883361144",
+      "room_name": "카이에 de market",
+      "tier": "tier05",
+      "item_count": 6,
+      "latest_date": "2026-12-15",
+      "dominant_stance": "dovish_rates_down",
+      "dominant_stance_label": "금리 하락 / Dovish",
+      "assets": [
+        "central-banks",
+        "dxy",
+        "inflation-labor",
+        "liquidity-credit",
+        "usdkrw",
+        "ust-10y",
+        "ust-2y",
+        "ust-curve"
+      ],
+      "highlights": [
+        {
+          "title": "뉴욕연은, 100억 달러 규모 RMP 재개",
+          "stance": "dovish_rates_down",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "EWY 분배락일과 외국인 순매도에 따른 원화 투매",
+          "stance": "usd_bull",
+          "date": "2026-12-15"
+        },
+        {
+          "title": "AI 에이전트 토큰 사용량 급증과 ROI 논쟁",
+          "stance": "neutral",
           "date": "2026-12-15"
         }
       ]
@@ -2344,17 +2472,15 @@
       ]
     },
     {
-      "room_id": "-1001883361144",
-      "room_name": "카이에 de market",
+      "room_id": "-1002098793993",
+      "room_name": "KK Kontemporaries",
       "tier": "tier05",
-      "item_count": 5,
+      "item_count": 3,
       "latest_date": "2026-12-15",
-      "dominant_stance": "dovish_rates_down",
-      "dominant_stance_label": "금리 하락 / Dovish",
+      "dominant_stance": "flattener",
+      "dominant_stance_label": "플래트닝",
       "assets": [
         "central-banks",
-        "dxy",
-        "inflation-labor",
         "liquidity-credit",
         "usdkrw",
         "ust-10y",
@@ -2363,19 +2489,19 @@
       ],
       "highlights": [
         {
-          "title": "뉴욕연은, 100억 달러 규모 RMP 재개",
-          "stance": "dovish_rates_down",
-          "date": "2026-12-12"
-        },
-        {
-          "title": "AI 에이전트 토큰 사용량 급증과 ROI 논쟁",
-          "stance": "neutral",
+          "title": "미 국채 금리 하락 및 커브 플래트닝 전개",
+          "stance": "flattener",
           "date": "2026-12-15"
         },
         {
-          "title": "엔스케일 데이터센터 공사 중단 및 AI 자금조달 병목 우려",
-          "stance": "hawkish_rates_up",
-          "date": "2026-12-11"
+          "title": "EWY 분배락일과 외국인 순매도에 따른 원화 투매",
+          "stance": "usd_bull",
+          "date": "2026-12-15"
+        },
+        {
+          "title": "트럼프, 이란 공세 강화 시사 및 국방수권법(NDAA) 거부권 경고",
+          "stance": "neutral",
+          "date": "2026-12-14"
         }
       ]
     },
@@ -2398,34 +2524,6 @@
           "title": "AI 인프라 투자와 생산성 괴리: Capex 고점 논란 점검",
           "stance": "neutral",
           "date": "2026-12-15"
-        }
-      ]
-    },
-    {
-      "room_id": "-1002098793993",
-      "room_name": "KK Kontemporaries",
-      "tier": "tier05",
-      "item_count": 2,
-      "latest_date": "2026-12-15",
-      "dominant_stance": "flattener",
-      "dominant_stance_label": "플래트닝",
-      "assets": [
-        "central-banks",
-        "liquidity-credit",
-        "ust-10y",
-        "ust-2y",
-        "ust-curve"
-      ],
-      "highlights": [
-        {
-          "title": "미 국채 금리 하락 및 커브 플래트닝 전개",
-          "stance": "flattener",
-          "date": "2026-12-15"
-        },
-        {
-          "title": "트럼프, 이란 공세 강화 시사 및 국방수권법(NDAA) 거부권 경고",
-          "stance": "neutral",
-          "date": "2026-12-14"
         }
       ]
     },
@@ -2948,85 +3046,25 @@
   ],
   "catalyst_calendar": [
     {
-      "date": "2026-12-15",
-      "event": "미국 11월 PPI 발표",
-      "region": "US",
-      "assets": [
-        "ust-10y",
-        "dxy"
-      ],
-      "watch_point": "생산자물가 상승 압력 지속 여부 및 연준 추가 금리 인상 프라이싱 점검",
-      "source_room": "리앤리 12월 3주차 (26년)"
-    },
-    {
-      "date": "2026-12-15",
-      "event": "캐나다 11월 CPI 발표",
-      "region": "GLOBAL",
-      "assets": [
-        "dxy"
-      ],
-      "watch_point": "캐나다 인플레이션 둔화 속도 및 통화정책 경로 전망",
-      "source_room": "리앤리 12월 3주차 (26년)"
-    },
-    {
-      "date": "2026-12-15",
-      "event": "중국 실물지표 발표",
-      "region": "CN",
-      "assets": [
-        "dxy"
-      ],
-      "watch_point": "중국 내수 회복 및 실물 경기 모멘텀 확인",
-      "source_room": "리앤리 12월 3주차 (26년)"
-    },
-    {
-      "date": "2026-12-16",
-      "event": "미국 11월 소매판매 발표",
-      "region": "US",
-      "assets": [
-        "ust-10y",
-        "dxy"
-      ],
-      "watch_point": "미국 소비 경기 견조함 확인을 통한 연준 긴축 기조 정당성 점검",
-      "source_room": "리앤리 12월 3주차 (26년)"
-    },
-    {
-      "date": "2026-12-16",
-      "event": "영국 11월 인플레이션 지표 발표",
-      "region": "EU",
-      "assets": [
-        "dxy"
-      ],
-      "watch_point": "영국 물가 압력 고착화 여부 및 BOE 금리 인상 압력 평가",
-      "source_room": "리앤리 12월 3주차 (26년)"
-    },
-    {
-      "date": "2026-12-16",
-      "event": "릭스뱅크 통화정책 회의",
-      "region": "EU",
-      "assets": [
-        "dxy"
-      ],
-      "watch_point": "스웨덴 중앙은행의 금리 결정 및 글로벌 긴축 공조 여부",
-      "source_room": "리앤리 12월 3주차 (26년)"
-    },
-    {
       "date": "2026-12-17",
-      "event": "영란은행(BoE) 통화정책 회의 및 금리 결정",
+      "event": "유로존 ECB 통화정책 회의 및 금리 결정",
       "region": "EU",
       "assets": [
-        "dxy"
+        "eur-usd",
+        "bund-10y"
       ],
-      "watch_point": "인플레이션 고착화 반영한 25bp 금리 인상 단행 여부",
+      "watch_point": "예금금리 인상(2.50% -> 2.75%) 여부 및 라가르드 총재의 향후 통화정책 시그널 주시",
       "source_room": "지엘리서치 독립리서치 [총, 균, 쇠]"
     },
     {
       "date": "2026-12-17",
-      "event": "유럽중앙은행(ECB) 통화정책 회의 및 기자회견",
-      "region": "EU",
+      "event": "영국 영란은행(BOE) 정책금리 발표",
+      "region": "GLOBAL",
       "assets": [
-        "dxy"
+        "gbp-usd",
+        "gilt-10y"
       ],
-      "watch_point": "예금금리 인상 전망 및 라가르드 총재의 향후 통화정책 시그널",
+      "watch_point": "인플레이션 고착화 및 임금 상승 압력에 따른 금리 인상 단행 여부 확인",
       "source_room": "지엘리서치 독립리서치 [총, 균, 쇠]"
     },
     {
@@ -3034,9 +3072,10 @@
       "event": "일본은행(BOJ) 통화정책 회의 및 금리 결정",
       "region": "JP",
       "assets": [
-        "dxy"
+        "USD-JPY",
+        "jgb-10y"
       ],
-      "watch_point": "기준금리 1.5%로의 인상 여부 및 추가 긴축 관련 포워드가이드라인",
+      "watch_point": "정책금리 인상(1.25% -> 1.50%) 및 향후 추가 인상 페이스 관련 완화적 기조 유지 여부",
       "source_room": "지엘리서치 독립리서치 [총, 균, 쇠]"
     }
   ]
