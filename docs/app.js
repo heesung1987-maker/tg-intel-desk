@@ -16,7 +16,7 @@
 
   const TIER_RANK = { tier0: 0, tier05: 1, tier1: 2, tier2: 3, tier3: 4 };
   const TIER_BADGE = {
-    tier0: { label: "T0 R&R", cls: "badge-tier0" },
+    tier0: { label: "T0 HS", cls: "badge-tier0" },
     tier05: { label: "T0.5 오피니언", cls: "badge-tier05" },
     tier1: { label: "T1 핵심", cls: "badge-tier1" },
     tier2: { label: "T2 매크로", cls: "badge-tier2" },
@@ -96,8 +96,16 @@
     }
   }
 
+  const BRAND_MASK_RE = /(?:Risk\s*&\s*Return|R\s*&\s*R|R&amp;R|리앤리)/gi;
+
+  function maskBrand(str) {
+    const s = String(str ?? "");
+    if (/^https?:\/\//i.test(s.trim())) return s;
+    return s.replace(BRAND_MASK_RE, "HS");
+  }
+
   function escapeHtml(str) {
-    return String(str ?? "")
+    return maskBrand(str)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
@@ -434,7 +442,7 @@
     });
 
     const tierLabels = {
-      tier0: "⭐ Tier 0 · R&R 최신 주차",
+      tier0: "⭐ Tier 0 · HS 최신 주차",
       tier05: "✨ Tier 0.5 · 핵심 오피니언",
       tier1: "🏦 Tier 1 · 핵심 채권·FX·매크로",
       tier2: "🌐 Tier 2 · 글로벌 전략·외신",
@@ -483,7 +491,7 @@
             state.selectedAsset
           }]`
         : "";
-    $("breadcrumb").textContent = `${state.selected.label}${assetSuffix}`;
+    $("breadcrumb").textContent = maskBrand(`${state.selected.label}${assetSuffix}`);
     $("resultCount").textContent = `${items.length}건`;
 
     const container = $("cardsContainer");
@@ -813,7 +821,7 @@
         <div class="weekly-block"><h3>1. Executive Summary</h3>${renderList(r.executive_summary)}</div>
         <div class="weekly-block"><h3>2. 금리 · 채권 딥다이브 (Rates)</h3>${renderList(r.rates_deep_dive)}</div>
         <div class="weekly-block"><h3>3. 외환 딥다이브 (FX)</h3>${renderList(r.fx_deep_dive)}</div>
-        <div class="weekly-block"><h3>4. R&amp;R 주간 핵심</h3>${renderList(r.rnr_highlights)}</div>
+        <div class="weekly-block"><h3>4. HS 주간 핵심</h3>${renderList(r.rnr_highlights)}</div>
         ${
           matrixRows
             ? `<div class="weekly-block">
@@ -906,7 +914,8 @@
 
     const prompt = `당신은 매크로·금리·FX 수석 리서치 애널리스트입니다.
 반드시 아래 [수집된 리서치 자료]에 근거해서 사용자 질문에 구조화하여 한국어로 답변하세요.
-- Tier 0(R&R), Tier 0.5(핵심 오피니언), Tier 1 채권·FX·매크로 하우스 의견을 최우선으로 인용하고, 출처 채널명과 날짜를 괄호로 밝혀주세요.
+- Tier 0(HS), Tier 0.5(핵심 오피니언), Tier 1 채권·FX·매크로 하우스 의견을 최우선으로 인용하고, 출처 채널명과 날짜를 괄호로 밝혀주세요.
+- 본문에서 '리앤리'나 'Risk & Return' 대신 항상 'HS'로 표기하세요.
 - 의견이 엇갈리는 부분은 하우스별로 대비해 설명하세요.
 - 자료에 없는 내용은 추측하지 말고 자료 부재를 명시하세요.
 
@@ -934,7 +943,7 @@ ${JSON.stringify(contextItems)}`;
       const answer =
         data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("\n").trim() ||
         "응답을 생성하지 못했습니다.";
-      resBox.textContent = answer;
+      resBox.textContent = maskBrand(answer);
     } catch (err) {
       resBox.textContent = `질의 실패: ${err.message}\n(설정에서 Gemini API 키와 무료 티어 한도를 확인해 주세요.)`;
     }
@@ -1187,17 +1196,17 @@ ${JSON.stringify(contextItems)}`;
         lines.push("");
       }
       if (sec.rnr_lens_analysis) {
-        lines.push("### 🧠 R&R 매크로 관점 렌즈 분석");
+        lines.push("### 🧠 HS 매크로 관점 렌즈 분석");
         lines.push("");
         lines.push(sec.rnr_lens_analysis);
         lines.push("");
       }
       if ((sec.historical_rnr_parallels || []).length) {
-        lines.push("### 🕰️ 과거 R&R 유사 국면 & 블룸버그 사후 복기 대조");
+        lines.push("### 🕰️ 과거 HS 유사 국면 & 블룸버그 사후 복기 대조");
         lines.push("");
         sec.historical_rnr_parallels.forEach((p) => {
           lines.push(`- **[${p.week_date || "-"}] ${p.past_topic || ""}**`);
-          if (p.past_rnr_logic) lines.push(`  - **당시 R&R 논리:** ${p.past_rnr_logic}`);
+          if (p.past_rnr_logic) lines.push(`  - **당시 HS 논리:** ${p.past_rnr_logic}`);
           if (p.actual_bb_outcome) lines.push(`  - **사후 실제 결과:** ${p.actual_bb_outcome}`);
           if (p.lesson_for_now) lines.push(`  - **현재 적용 시사점:** ${p.lesson_for_now}`);
         });
@@ -1253,7 +1262,7 @@ ${JSON.stringify(contextItems)}`;
       }
     });
 
-    return lines.join("\n");
+    return lines.map((ln) => maskBrand(ln)).join("\n");
   }
 
   function downloadBbReportMarkdown(report) {
@@ -1348,10 +1357,10 @@ ${JSON.stringify(contextItems)}`;
             </div>
             ${sec.core_thesis ? `<div class="thesis"><strong>핵심 결론:</strong> ${escapeHtml(sec.core_thesis)}</div>` : ""}
             ${sec.telegram_consensus ? `<div class="block"><h3>텔레그램 시장 논의 &amp; 하우스 시각</h3><p>${escapeHtml(sec.telegram_consensus)}</p></div>` : ""}
-            ${sec.rnr_lens_analysis ? `<div class="block"><h3>R&amp;R 매크로 관점 렌즈 분석</h3><p>${escapeHtml(sec.rnr_lens_analysis)}</p></div>` : ""}
+            ${sec.rnr_lens_analysis ? `<div class="block"><h3>HS 매크로 관점 렌즈 분석</h3><p>${escapeHtml(sec.rnr_lens_analysis)}</p></div>` : ""}
             ${
               (sec.historical_rnr_parallels || []).length
-                ? `<div class="block"><h3>과거 R&amp;R 유사 국면 &amp; 사후 복기 대조</h3><ul>${sec.historical_rnr_parallels
+                ? `<div class="block"><h3>과거 HS 유사 국면 &amp; 사후 복기 대조</h3><ul>${sec.historical_rnr_parallels
                     .map(
                       (p) =>
                         `<li><strong>[${escapeHtml(p.week_date || "-")}] ${escapeHtml(p.past_topic || "")}</strong> — 논리: ${escapeHtml(p.past_rnr_logic || "")} / 사후 결과: ${escapeHtml(p.actual_bb_outcome || "")} / 시사점: ${escapeHtml(p.lesson_for_now || "")}</li>`
@@ -1552,13 +1561,13 @@ ${JSON.stringify(contextItems)}`;
             }
             ${
               sec.rnr_lens_analysis
-                ? `<div class="bb-sub-block" style="border-left:3px solid #a855f7;padding-left:12px;"><h4>🧠 R&amp;R 매크로 관점 렌즈 &amp; 핵심 반문</h4><p style="margin-bottom:0;">${escapeHtml(sec.rnr_lens_analysis)}</p></div>`
+                ? `<div class="bb-sub-block" style="border-left:3px solid #a855f7;padding-left:12px;"><h4>🧠 HS 매크로 관점 렌즈 &amp; 핵심 반문</h4><p style="margin-bottom:0;">${escapeHtml(sec.rnr_lens_analysis)}</p></div>`
                 : ""
             }
             ${
               (sec.historical_rnr_parallels || []).length
                 ? `<div>
-                    <h4 style="font-size:13.5px;margin-bottom:8px;">🕰️ 과거 R&amp;R 유사 국면 &amp; 사후 복기 대조</h4>
+                    <h4 style="font-size:13.5px;margin-bottom:8px;">🕰️ 과거 HS 유사 국면 &amp; 사후 복기 대조</h4>
                     <div class="bb-scenarios-grid">
                       ${sec.historical_rnr_parallels
                         .map(
@@ -1568,7 +1577,7 @@ ${JSON.stringify(contextItems)}`;
                               <strong>${escapeHtml(p.past_topic || "")}</strong>
                               <span class="signal-sub">${escapeHtml(p.week_date || "")}</span>
                             </div>
-                            <div style="color:var(--text-muted);margin-bottom:3px;"><strong>당시 R&amp;R 논리:</strong> ${escapeHtml(p.past_rnr_logic || "")}</div>
+                            <div style="color:var(--text-muted);margin-bottom:3px;"><strong>당시 HS 논리:</strong> ${escapeHtml(p.past_rnr_logic || "")}</div>
                             <div style="color:var(--text-muted);margin-bottom:3px;"><strong>사후 결과:</strong> ${escapeHtml(p.actual_bb_outcome || "")}</div>
                             <div><strong>현재 시사점:</strong> ${escapeHtml(p.lesson_for_now || "")}</div>
                           </div>`
@@ -1685,8 +1694,8 @@ ${JSON.stringify(contextItems)}`;
         const res = await fetch(`${BB_BRIDGE}/research/status/${encodeURIComponent(jobId)}`, { cache: "no-store" });
         if (!res.ok) return;
         const job = await res.json();
-        $("bbProgressStep").textContent = job.step || "연구 진행 중...";
-        $("bbProgressLogs").textContent = (job.logs || []).join("\n");
+        $("bbProgressStep").textContent = maskBrand(job.step || "연구 진행 중...");
+        $("bbProgressLogs").textContent = maskBrand((job.logs || []).join("\n"));
         $("bbProgressLogs").scrollTop = $("bbProgressLogs").scrollHeight;
 
         if (job.status === "done") {
