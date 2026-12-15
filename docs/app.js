@@ -1134,6 +1134,246 @@ ${JSON.stringify(contextItems)}`;
       </div>`;
   }
 
+  function buildBbReportMarkdown(report) {
+    const lines = [];
+    lines.push(`# ${report.report_title || "FICC 심층 리서치 보고서"}`);
+    lines.push("");
+    lines.push(`> - **생성일시:** ${report.created_at || "-"}`);
+    lines.push(`> - **분석 모델:** ${report.model || "-"}`);
+    lines.push(`> - **안내:** 본 문서는 블룸버그 원시 시계열(차트·스냅샷 테이블)을 제외한 텍스트 리서치 보고서입니다.`);
+    lines.push("");
+
+    const exec = report.executive_summary || [];
+    if (exec.length) {
+      lines.push("## Executive Summary");
+      lines.push("");
+      exec.forEach((x) => lines.push(`- ${x}`));
+      lines.push("");
+    }
+
+    (report.sections || []).forEach((sec, idx) => {
+      lines.push("---");
+      lines.push("");
+      lines.push(`## ${idx + 1}. ${sec.topic || "연구 주제"}`);
+      if (sec.research_type) {
+        lines.push(`*유형: ${sec.research_type}*`);
+      }
+      lines.push("");
+      if (sec.core_thesis) {
+        lines.push(`> **핵심 결론:** ${sec.core_thesis}`);
+        lines.push("");
+      }
+      if (sec.telegram_consensus) {
+        lines.push("### 텔레그램 시장 논의 & 하우스 시각");
+        lines.push("");
+        lines.push(sec.telegram_consensus);
+        lines.push("");
+      }
+      (sec.deep_analysis || []).forEach((d) => {
+        lines.push(`### ${d.heading || "심층 분석"}`);
+        lines.push("");
+        if (d.body) {
+          lines.push(d.body);
+          lines.push("");
+        }
+        (d.key_points || []).forEach((p) => lines.push(`- ${p}`));
+        if ((d.key_points || []).length) lines.push("");
+      });
+
+      if ((sec.speaker_timeline || []).length) {
+        lines.push("### 인물 성향 & 발언 스탠스 타임라인");
+        lines.push("");
+        lines.push("| 시점 | 인물 | 스탠스 | 발언 요지 및 변화 의미 |");
+        lines.push("|---|---|---|---|");
+        sec.speaker_timeline.forEach((tl) => {
+          const esc = (v) => String(v || "").replace(/\|/g, "\\|").replace(/\n/g, " ");
+          lines.push(`| ${esc(tl.date)} | ${esc(tl.speaker)} | ${esc(tl.stance)} | ${esc(tl.quote_or_summary)} |`);
+        });
+        lines.push("");
+      }
+
+      if ((sec.scenarios || []).length) {
+        lines.push("### 향후 시나리오 & 관찰 변수");
+        lines.push("");
+        sec.scenarios.forEach((sc) => {
+          const prob = sc.probability ? ` (${sc.probability})` : "";
+          lines.push(`- **${sc.name || "Scenario"}${prob}**`);
+          if (sc.trigger) lines.push(`  - **관찰 변수:** ${sc.trigger}`);
+          if (sc.market_implication) lines.push(`  - **시장 함의:** ${sc.market_implication}`);
+        });
+        lines.push("");
+      }
+
+      if ((sec.web_references || []).length) {
+        lines.push("### 외부 참고 문헌 · 공식 발언 · 보도");
+        lines.push("");
+        sec.web_references.forEach((rf) => {
+          const src = rf.source ? `[${rf.source}] ` : "";
+          if (rf.url) {
+            lines.push(`- ${src}[${rf.title || rf.url}](${rf.url})`);
+          } else {
+            lines.push(`- ${src}${rf.title || ""}`);
+          }
+        });
+        lines.push("");
+      }
+    });
+
+    return lines.join("\n");
+  }
+
+  function downloadBbReportMarkdown(report) {
+    const md = buildBbReportMarkdown(report);
+    const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const safeId = String(report.id || "ficc-research").replace(/[^a-zA-Z0-9_\-]/g, "");
+    a.href = url;
+    a.download = `${safeId}_text_report.md`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  function exportBbReportPdf(report) {
+    const win = window.open("", "_blank");
+    if (!win) {
+      alert("브라우저 팝업이 차단되었습니다. 이 사이트의 팝업을 허용한 뒤 다시 시도해 주세요.");
+      return;
+    }
+
+    const execItems = (report.executive_summary || []).map((x) => `<li>${escapeHtml(x)}</li>`).join("");
+    const secHtml = (report.sections || [])
+      .map((sec, idx) => {
+        const deep = (sec.deep_analysis || [])
+          .map(
+            (d) => `
+            <div class="block">
+              <h3>${escapeHtml(d.heading || "")}</h3>
+              <p>${escapeHtml(d.body || "")}</p>
+              ${(d.key_points || []).length ? `<ul>${d.key_points.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}</ul>` : ""}
+            </div>`
+          )
+          .join("");
+
+        const tl = (sec.speaker_timeline || []).length
+          ? `<div class="block">
+              <h3>인물 성향 &amp; 발언 스탠스 타임라인</h3>
+              <table>
+                <thead><tr><th style="width:14%">시점</th><th style="width:18%">인물</th><th style="width:12%">스탠스</th><th>발언 요지 및 변화 의미</th></tr></thead>
+                <tbody>
+                  ${sec.speaker_timeline
+                    .map(
+                      (t) => `<tr><td>${escapeHtml(t.date)}</td><td><strong>${escapeHtml(t.speaker)}</strong></td><td>${escapeHtml(t.stance)}</td><td>${escapeHtml(t.quote_or_summary)}</td></tr>`
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>`
+          : "";
+
+        const scen = (sec.scenarios || []).length
+          ? `<div class="block">
+              <h3>향후 시나리오 &amp; 관찰 변수</h3>
+              <div class="scen-grid">
+                ${sec.scenarios
+                  .map(
+                    (sc) => `
+                    <div class="scen-card">
+                      <div class="scen-head"><strong>${escapeHtml(sc.name)}</strong><span>${escapeHtml(sc.probability || "")}</span></div>
+                      <div class="muted"><strong>관찰 변수:</strong> ${escapeHtml(sc.trigger || "")}</div>
+                      <div><strong>시장 함의:</strong> ${escapeHtml(sc.market_implication || "")}</div>
+                    </div>`
+                  )
+                  .join("")}
+              </div>
+            </div>`
+          : "";
+
+        const refs = (sec.web_references || []).length
+          ? `<div class="block">
+              <h3>외부 참고 문헌 · 공식 발언 · 보도</h3>
+              <ul class="refs">
+                ${sec.web_references
+                  .map((rf) =>
+                    rf.url
+                      ? `<li>[${escapeHtml(rf.source || "Web")}] <a href="${escapeHtml(rf.url)}">${escapeHtml(rf.title || rf.url)}</a> <span class="url">(${escapeHtml(rf.url)})</span></li>`
+                      : `<li>[${escapeHtml(rf.source || "Ref")}] ${escapeHtml(rf.title || "")}</li>`
+                  )
+                  .join("")}
+              </ul>
+            </div>`
+          : "";
+
+        return `
+          <section class="section">
+            <div class="sec-head">
+              <h2>${idx + 1}. ${escapeHtml(sec.topic || "")}</h2>
+              ${sec.research_type ? `<span class="tag">${escapeHtml(sec.research_type)}</span>` : ""}
+            </div>
+            ${sec.core_thesis ? `<div class="thesis"><strong>핵심 결론:</strong> ${escapeHtml(sec.core_thesis)}</div>` : ""}
+            ${sec.telegram_consensus ? `<div class="block"><h3>텔레그램 시장 논의 &amp; 하우스 시각</h3><p>${escapeHtml(sec.telegram_consensus)}</p></div>` : ""}
+            ${deep}
+            ${tl}
+            ${scen}
+            ${refs}
+          </section>`;
+      })
+      .join("");
+
+    const docHtml = `<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>${escapeHtml(report.report_title || "FICC 심층 리서치 보고서")}</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; color: #111827; line-height: 1.62; font-size: 10.5pt; max-width: 820px; margin: 0 auto; padding: 18px; }
+  h1 { font-size: 17pt; line-height: 1.3; margin: 0 0 8px; color: #0f172a; }
+  h2 { font-size: 13pt; margin: 0; color: #0f172a; }
+  h3 { font-size: 10.8pt; margin: 0 0 6px; color: #1e3a8a; }
+  p { margin: 0 0 8px; text-align: justify; }
+  ul { margin: 4px 0 8px 18px; padding: 0; }
+  li { margin-bottom: 4px; }
+  .meta { font-size: 9pt; color: #475569; border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px; }
+  .notice { font-size: 8.5pt; color: #64748b; margin-top: 4px; }
+  .exec { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px 14px; margin-bottom: 16px; }
+  .section { margin-top: 18px; padding-top: 12px; border-top: 1px solid #cbd5e1; }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+  .tag { font-size: 8.5pt; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; white-space: nowrap; }
+  .thesis { background: #eff6ff; border-left: 3.5px solid #2563eb; padding: 10px 12px; border-radius: 4px; margin-bottom: 12px; font-size: 10.2pt; }
+  .block { margin-bottom: 12px; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.2pt; margin-top: 4px; }
+  th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 700; }
+  .scen-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .scen-card { border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; background: #fcfcfd; font-size: 9.6pt; }
+  .scen-head { display: flex; justify-content: space-between; margin-bottom: 4px; }
+  .muted { color: #475569; margin-bottom: 3px; }
+  .refs { font-size: 9pt; color: #334155; }
+  .refs a { color: #1d4ed8; text-decoration: none; }
+  .url { color: #64748b; word-break: break-all; font-size: 8.2pt; }
+  @media print { body { padding: 0; } }
+</style>
+</head>
+<body>
+  <h1>${escapeHtml(report.report_title || "FICC 심층 리서치 보고서")}</h1>
+  <div class="meta">
+    생성일시: ${escapeHtml(report.created_at || "-")} · 분석 모델: <strong>${escapeHtml(report.model || "-")}</strong>
+    <div class="notice">※ 본 PDF는 블룸버그 원시 시계열(차트·스냅샷 테이블)을 제외한 텍스트 리서치 요약본입니다.</div>
+  </div>
+  ${execItems ? `<div class="exec"><h3>Executive Summary</h3><ul>${execItems}</ul></div>` : ""}
+  ${secHtml}
+  <script>window.onload = function(){ setTimeout(function(){ window.print(); }, 250); };</script>
+</body>
+</html>`;
+
+    win.document.open();
+    win.document.write(docHtml);
+    win.document.close();
+  }
+
   function renderBbReport(report) {
     const container = $("bbReportContainer");
     if (!report) return;
@@ -1292,10 +1532,16 @@ ${JSON.stringify(contextItems)}`;
 
     container.innerHTML = `
       <article class="bb-section-card">
-        <div>
-          <h2 style="font-size:19px;margin-bottom:4px;">${escapeHtml(report.report_title)}</h2>
-          <div class="signal-sub">
-            생성 ${escapeHtml(report.created_at)} · 모델 <strong>${escapeHtml(report.model)}</strong> · Bloomberg 기준 ${escapeHtml(report.bb_as_of || "-")} · 로컬 전용 저장
+        <div class="bb-report-header-row">
+          <div>
+            <h2 style="font-size:19px;margin-bottom:4px;">${escapeHtml(report.report_title)}</h2>
+            <div class="signal-sub">
+              생성 ${escapeHtml(report.created_at)} · 모델 <strong>${escapeHtml(report.model)}</strong> · Bloomberg 기준 ${escapeHtml(report.bb_as_of || "-")} · 로컬 전용 저장
+            </div>
+          </div>
+          <div class="bb-export-actions">
+            <button id="bbExportMdBtn" type="button" class="btn btn-secondary btn-sm" title="블룸버그 원시 시계열·차트·스냅샷을 제외한 텍스트 연구 보고서만 마크다운(.md)으로 저장">📝 마크다운 저장</button>
+            <button id="bbExportPdfBtn" type="button" class="btn btn-secondary btn-sm" title="블룸버그 원시 시계열·차트·스냅샷을 제외한 텍스트 연구 보고서만 PDF로 인쇄·저장">🖨️ PDF 저장</button>
           </div>
         </div>
         <div>
@@ -1318,6 +1564,11 @@ ${JSON.stringify(contextItems)}`;
           : ""
       }
     `;
+
+    const mdBtn = container.querySelector("#bbExportMdBtn");
+    if (mdBtn) mdBtn.addEventListener("click", () => downloadBbReportMarkdown(report));
+    const pdfBtn = container.querySelector("#bbExportPdfBtn");
+    if (pdfBtn) pdfBtn.addEventListener("click", () => exportBbReportPdf(report));
   }
 
   async function startBbResearch() {
