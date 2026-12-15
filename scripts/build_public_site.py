@@ -113,7 +113,7 @@ def sanitize_intel(intel: dict[str, Any]) -> dict[str, Any]:
                     new_items += 1
                 if item_copy.get("importance") == "high":
                     high_items += 1
-                if item_copy.get("tier") == "tier1":
+                if item_copy.get("tier") in {"tier05", "tier1"}:
                     tier1_items += 1
                 if item_copy.get("is_delta"):
                     delta_items += 1
@@ -156,7 +156,7 @@ def sanitize_intel(intel: dict[str, Any]) -> dict[str, Any]:
                 }
             )
 
-    tier_order = {"tier1": 1, "tier2": 2, "tier3": 3}
+    tier_order = {"tier05": 0, "tier1": 1, "tier2": 2, "tier3": 3}
     clean_rooms_index = sorted(
         room_counts.values(),
         key=lambda r: (tier_order.get(r.get("tier", "tier3"), 3), -r["item_count"], r["name"]),
@@ -197,7 +197,7 @@ def rebuild_public_signals(
     now_kst = datetime.now(KST)
     cutoff_7d = now_kst - timedelta(days=7)
     cutoff_14d = now_kst - timedelta(days=14)
-    weights = config.get("tiers", {}).get("weights", {"tier1": 3, "tier2": 2, "tier3": 1})
+    weights = config.get("tiers", {}).get("weights", {"tier05": 4, "tier1": 3, "tier2": 2, "tier3": 1})
 
     all_items = flatten_tree_items(clean_intel)
     items_7d: list[dict[str, Any]] = []
@@ -231,7 +231,7 @@ def rebuild_public_signals(
                 rname = s.get("room_name", "")
                 if rid and rname:
                     unique_rooms[rid] = rname
-                if s.get("tier") == "tier1" or t == "tier1":
+                if s.get("tier") in {"tier05", "tier1"} or t in {"tier05", "tier1"}:
                     if rname:
                         tier1_rooms.add(rname)
             st = it.get("stance", "neutral")
@@ -308,7 +308,7 @@ def rebuild_public_signals(
 
     consensus_radar.sort(key=lambda x: (-x["weighted_score"], -x["unique_rooms"], x["label"]))
 
-    tier_rank = {"tier1": 1, "tier2": 2, "tier3": 3}
+    tier_rank = {"tier05": 0, "tier1": 1, "tier2": 2, "tier3": 3}
     delta_items = [it for it in items_7d if it.get("is_delta")]
     delta_items.sort(key=lambda x: (x.get("date", ""), -tier_rank.get(x.get("tier", "tier3"), 3)), reverse=True)
     thesis_deltas = [
@@ -328,11 +328,11 @@ def rebuild_public_signals(
 
     house_map: dict[str, dict[str, Any]] = {}
     for it in items_7d:
-        if it.get("tier") != "tier1":
+        if it.get("tier") not in {"tier05", "tier1"}:
             continue
         for s in it.get("sources") or []:
-            src_tier = s.get("tier") or "tier1"
-            if src_tier != "tier1":
+            src_tier = s.get("tier") or it.get("tier", "tier1")
+            if src_tier not in {"tier05", "tier1"}:
                 continue
             rname = s.get("room_name", "").strip()
             if not rname or is_rnr_text(rname):
@@ -342,7 +342,7 @@ def rebuild_public_signals(
                 {
                     "room_id": s.get("room_id", ""),
                     "room_name": rname,
-                    "tier": "tier1",
+                    "tier": src_tier,
                     "item_count": 0,
                     "latest_date": it.get("date", ""),
                     "stances": {},
@@ -368,7 +368,7 @@ def rebuild_public_signals(
             {
                 "room_id": h["room_id"],
                 "room_name": h["room_name"],
-                "tier": "tier1",
+                "tier": h["tier"],
                 "item_count": h["item_count"],
                 "latest_date": h["latest_date"],
                 "dominant_stance": dominant_stance,
@@ -377,7 +377,7 @@ def rebuild_public_signals(
                 "highlights": h["highlights"],
             }
         )
-    house_views.sort(key=lambda h: (-h["item_count"], h["room_name"]))
+    house_views.sort(key=lambda h: (tier_rank.get(h["tier"], 3), -h["item_count"], h["room_name"]))
 
     catalysts = [
         c
@@ -432,8 +432,10 @@ def build_public_html(raw_html: str) -> str:
     html = raw_html
     html = html.replace("TG Intel Desk — Macro · Rates · FX 리서치 데스크", "FICC Intel Desk — Macro · Rates · FX")
     html = html.replace("<h1>TG Intel Desk</h1>", "<h1>FICC Intel Desk</h1>")
-    html = html.replace("Tier 0/1 핵심", "Tier 1 핵심")
-    html = html.replace("⭐ T0(R&amp;R) + T1 핵심", "⭐ T1 핵심 FICC")
+    html = html.replace("Tier 0/0.5/1 핵심", "Tier 0.5/1 핵심")
+    html = html.replace("Tier 0/1 핵심", "Tier 0.5/1 핵심")
+    html = html.replace("⭐ T0(R&amp;R) + T0.5 + T1 핵심", "⭐ T0.5 오피니언 + T1 핵심")
+    html = html.replace("⭐ T0(R&amp;R) + T1 핵심", "⭐ T0.5 + T1 핵심")
     html = html.replace(" + 최신 R&amp;R 방 전체", "")
     # 배포용에서는 설정·업데이트·Q&A 탭을 깔끔하게 숨기는 읽기 전용 스타일 주입
     readonly_css = (
@@ -451,9 +453,12 @@ def build_public_js(raw_js: str) -> str:
     js = raw_js
     js = js.replace('tier0: { label: "T0 R&R", cls: "badge-tier0" },', "")
     js = js.replace('tier0: "⭐ Tier 0 · R&R 최신 주차",', "")
+    js = js.replace("Tier 0(R&R), Tier 0.5(핵심 오피니언), Tier 1", "Tier 0.5(핵심 오피니언)와 Tier 1")
     js = js.replace("Tier 0(R&R)과 Tier 1", "Tier 1")
-    js = js.replace("Tier 0/1:", "Tier 1:")
-    js = js.replace("Tier 0/1 하우스", "Tier 1 하우스")
+    js = js.replace("Tier 0/0.5/1:", "Tier 0.5/1:")
+    js = js.replace("Tier 0/1:", "Tier 0.5/1:")
+    js = js.replace("Tier 0/0.5/1 하우스·오피니언", "Tier 0.5/1 하우스·오피니언")
+    js = js.replace("Tier 0/1 하우스", "Tier 0.5/1 하우스")
     js = js.replace(
         '<div class="weekly-block"><h3>4. R&amp;R 주간 핵심</h3>${renderList(r.rnr_highlights)}</div>',
         "",
