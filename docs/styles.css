@@ -1750,3 +1750,53 @@ body {
   padding: 6px 11px;
   font-size: 12.5px;
 }
+
+.ic-verdict-box {
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid #f59e0b;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.ic-align-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.ic-align-full {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.ic-align-timing {
+  background: rgba(245, 158, 11, 0.16);
+  color: #d97706;
+}
+
+[data-theme="dark"] .ic-align-timing {
+  color: #fbbf24;
+}
+
+.ic-align-div {
+  background: var(--rose-soft);
+  color: var(--rose);
+}
+
+.ic-tactical-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+
+.ic-kill-switch {
+  color: var(--rose);
+  font-weight: 600;
+}
