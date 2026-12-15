@@ -995,6 +995,17 @@ ${JSON.stringify(contextItems)}`;
           }
         }
       }
+      const icEl = $("bbIcBrainStatus");
+      const icChk = $("bbUseIcDebate");
+      if (icEl && h.ic_brain) {
+        const ib = h.ic_brain;
+        if (ib.ready) {
+          icEl.textContent = `🟢 4-Panel Brain 가동 (인물 DB ${ib.speakers_tracked || 0}명 · 수급 촉매 ${ib.flow_catalysts_tracked || 0}건 · 누적 IC ${ib.ledger_debates || 0}건)`;
+          if (icChk) icChk.disabled = false;
+        } else {
+          icEl.textContent = "⏳ IC Brain 초기화 대기 중";
+        }
+      }
       return h;
     } catch {
       state.bbHealth = null;
@@ -1197,6 +1208,44 @@ ${JSON.stringify(contextItems)}`;
         lines.push(sec.telegram_consensus);
         lines.push("");
       }
+      if (sec.ic_verdict && sec.ic_verdict.alignment_status) {
+        const icv = sec.ic_verdict;
+        lines.push(`### ⚔️ Quantamental 4-Panel IC 판정 (${icv.alignment_status})`);
+        lines.push("");
+        if (icv.alignment_headline) {
+          lines.push(`> ${icv.alignment_headline}`);
+          lines.push("");
+        }
+        if ((icv.panel_scorecard || []).length) {
+          lines.push("| 전문 패널 | 방향성 | 확신도 | 레짐 가중치 | 핵심 논거 |");
+          lines.push("|---|---|---|---|---|");
+          icv.panel_scorecard.forEach((ps) => {
+            const esc = (v) => String(v || "").replace(/\|/g, "\\|").replace(/\n/g, " ");
+            lines.push(`| ${esc(ps.panel)} | ${esc(ps.direction)} | ${esc(ps.conviction)} | ${esc(ps.weight_pct)} | ${esc(ps.key_point)} |`);
+          });
+          lines.push("");
+        }
+        if ((icv.debate_verdicts || []).length) {
+          lines.push("#### 🥊 2라운드 교차 반박 & CIO 쟁점 판정");
+          lines.push("");
+          icv.debate_verdicts.forEach((dv) => {
+            lines.push(`- **쟁점: ${dv.issue || ""}**`);
+            if (dv.side_a) lines.push(`  - 발제 논거: ${dv.side_a}`);
+            if (dv.rebuttal) lines.push(`  - 교차 반박: ${dv.rebuttal}`);
+            if (dv.cio_ruling) lines.push(`  - **CIO 판정:** ${dv.cio_ruling}`);
+          });
+          lines.push("");
+        }
+        const tvs = icv.tactical_vs_structural || {};
+        if (tvs.short_term_1_2w || tvs.medium_term_1q || tvs.kill_switch) {
+          lines.push("#### 🎯 시계별 전략 & 정량 Kill Switch");
+          lines.push("");
+          if (tvs.short_term_1_2w) lines.push(`- **단기 전술 (1~2주):** ${tvs.short_term_1_2w}`);
+          if (tvs.medium_term_1q) lines.push(`- **중기 구조 (1분기):** ${tvs.medium_term_1q}`);
+          if (tvs.kill_switch) lines.push(`- **무효화 조건 (Kill Switch):** ${tvs.kill_switch}`);
+          lines.push("");
+        }
+      }
       if (sec.rnr_lens_analysis) {
         lines.push("### 🧠 HS 매크로 관점 렌즈 분석");
         lines.push("");
@@ -1359,6 +1408,33 @@ ${JSON.stringify(contextItems)}`;
             </div>
             ${sec.core_thesis ? `<div class="thesis"><strong>핵심 결론:</strong> ${escapeHtml(sec.core_thesis)}</div>` : ""}
             ${sec.telegram_consensus ? `<div class="block"><h3>텔레그램 시장 논의 &amp; 하우스 시각</h3><p>${escapeHtml(sec.telegram_consensus)}</p></div>` : ""}
+            ${
+              sec.ic_verdict && sec.ic_verdict.alignment_status
+                ? `<div class="block">
+                    <h3>Quantamental 4-Panel IC 판정 (${escapeHtml(sec.ic_verdict.alignment_status)})</h3>
+                    ${sec.ic_verdict.alignment_headline ? `<p><strong>${escapeHtml(sec.ic_verdict.alignment_headline)}</strong></p>` : ""}
+                    ${
+                      (sec.ic_verdict.panel_scorecard || []).length
+                        ? `<table><thead><tr><th>패널</th><th>방향</th><th>확신도</th><th>가중치</th><th>핵심 논거</th></tr></thead><tbody>${sec.ic_verdict.panel_scorecard
+                            .map((ps) => `<tr><td><strong>${escapeHtml(ps.panel)}</strong></td><td>${escapeHtml(ps.direction)}</td><td>${escapeHtml(ps.conviction)}</td><td>${escapeHtml(ps.weight_pct)}</td><td>${escapeHtml(ps.key_point)}</td></tr>`)
+                            .join("")}</tbody></table>`
+                        : ""
+                    }
+                    ${
+                      (sec.ic_verdict.debate_verdicts || []).length
+                        ? `<ul>${sec.ic_verdict.debate_verdicts
+                            .map((dv) => `<li><strong>${escapeHtml(dv.issue)}</strong> — 발제: ${escapeHtml(dv.side_a)} / 반박: ${escapeHtml(dv.rebuttal)} / <strong>CIO 판정:</strong> ${escapeHtml(dv.cio_ruling)}</li>`)
+                            .join("")}</ul>`
+                        : ""
+                    }
+                    ${
+                      sec.ic_verdict.tactical_vs_structural
+                        ? `<p><strong>단기(1~2주):</strong> ${escapeHtml(sec.ic_verdict.tactical_vs_structural.short_term_1_2w || "-")} | <strong>중기(1분기):</strong> ${escapeHtml(sec.ic_verdict.tactical_vs_structural.medium_term_1q || "-")} | <strong>Kill Switch:</strong> ${escapeHtml(sec.ic_verdict.tactical_vs_structural.kill_switch || "-")}</p>`
+                        : ""
+                    }
+                  </div>`
+                : ""
+            }
             ${sec.rnr_lens_analysis ? `<div class="block"><h3>HS 매크로 관점 렌즈 분석</h3><p>${escapeHtml(sec.rnr_lens_analysis)}</p></div>` : ""}
             ${
               (sec.historical_rnr_parallels || []).length
@@ -1582,6 +1658,68 @@ ${JSON.stringify(contextItems)}`;
                 ? `<div class="bb-sub-block"><h4>💬 텔레그램 시장 논의 &amp; 하우스 시각</h4><p style="margin-bottom:0;">${escapeHtml(sec.telegram_consensus)}</p></div>`
                 : ""
             }
+            ${(() => {
+              const icv = sec.ic_verdict;
+              if (!icv || (!icv.alignment_status && !(icv.panel_scorecard || []).length)) return "";
+              const alignMap = {
+                FULL_ALIGNMENT: { lbl: "🟢 FULL ALIGNMENT (매크로·수급·퀀트·HS 일치)", cls: "ic-align-full" },
+                TIMING_CONFLICT: { lbl: "🟡 TIMING CONFLICT (방향 일치 · 단기 모멘텀 타이밍 충돌)", cls: "ic-align-timing" },
+                REGIME_DIVERGENCE: { lbl: "🔴 REGIME DIVERGENCE (패널 간 정면 충돌 · 리스크 주의)", cls: "ic-align-div" },
+              };
+              const am = alignMap[icv.alignment_status] || { lbl: `⚔️ ${icv.alignment_status || "IC 판정"}`, cls: "ic-align-timing" };
+              const scRows = (icv.panel_scorecard || [])
+                .map(
+                  (ps) => `
+                  <tr>
+                    <td><strong>${escapeHtml(ps.panel)}</strong></td>
+                    <td>${escapeHtml(ps.direction)}</td>
+                    <td>${escapeHtml(ps.conviction)}</td>
+                    <td>${escapeHtml(ps.weight_pct)}</td>
+                    <td>${escapeHtml(ps.key_point)}</td>
+                  </tr>`
+                )
+                .join("");
+              const dvCards = (icv.debate_verdicts || [])
+                .map(
+                  (dv) => `
+                  <div class="bb-scenario-card">
+                    <div style="font-weight:700;margin-bottom:4px;">🥊 ${escapeHtml(dv.issue)}</div>
+                    <div style="color:var(--text-muted);margin-bottom:3px;"><strong>발제:</strong> ${escapeHtml(dv.side_a)}</div>
+                    <div style="color:var(--text-muted);margin-bottom:4px;"><strong>2R 반박:</strong> ${escapeHtml(dv.rebuttal)}</div>
+                    <div><strong>⚖️ CIO 판정:</strong> ${escapeHtml(dv.cio_ruling)}</div>
+                  </div>`
+                )
+                .join("");
+              const tvs = icv.tactical_vs_structural || {};
+              return `
+                <div class="ic-verdict-box">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                    <h4 style="font-size:14px;margin:0;">⚔️ Quantamental 4-Panel IC 정렬도 &amp; 2라운드 교차 반박 판정</h4>
+                    <span class="ic-align-pill ${am.cls}">${escapeHtml(am.lbl)}</span>
+                  </div>
+                  ${icv.alignment_headline ? `<p style="font-size:13.2px;font-weight:600;margin:0 0 10px;">${escapeHtml(icv.alignment_headline)}</p>` : ""}
+                  ${
+                    scRows
+                      ? `<div class="data-table-wrap" style="margin-bottom:10px;">
+                          <table class="data-table">
+                            <thead><tr><th>전문 패널</th><th>방향성</th><th>확신도</th><th>레짐 가중치</th><th>핵심 논거</th></tr></thead>
+                            <tbody>${scRows}</tbody>
+                          </table>
+                        </div>`
+                      : ""
+                  }
+                  ${dvCards ? `<div class="bb-scenarios-grid" style="margin-bottom:10px;">${dvCards}</div>` : ""}
+                  ${
+                    tvs.short_term_1_2w || tvs.medium_term_1q || tvs.kill_switch
+                      ? `<div class="ic-tactical-grid">
+                          <div><strong>⏱️ 단기 전술 (1~2주):</strong> ${escapeHtml(tvs.short_term_1_2w || "-")}</div>
+                          <div><strong>🏛️ 중기 구조 (1분기):</strong> ${escapeHtml(tvs.medium_term_1q || "-")}</div>
+                          <div class="ic-kill-switch"><strong>🛑 Kill Switch (무효화 조건):</strong> ${escapeHtml(tvs.kill_switch || "-")}</div>
+                        </div>`
+                      : ""
+                  }
+                </div>`;
+            })()}
             ${
               sec.rnr_lens_analysis
                 ? `<div class="bb-sub-block" style="border-left:3px solid #a855f7;padding-left:12px;"><h4>🧠 HS 매크로 관점 렌즈 &amp; 핵심 반문</h4><p style="margin-bottom:0;">${escapeHtml(sec.rnr_lens_analysis)}</p></div>`
@@ -1639,7 +1777,11 @@ ${JSON.stringify(contextItems)}`;
       (s) => (s.rnr_lens_analysis && s.rnr_lens_analysis.trim()) || (s.historical_rnr_parallels || []).length > 0
     );
     const hsBadgeHtml = hasHsLens
-      ? `<span class="badge badge-tier0" style="margin-left:6px;">🧠 HS Macro Brain v${escapeHtml(report.rnr_brain_meta?.version || 1)} (${escapeHtml(report.rnr_brain_meta?.weeks_covered || 119)}주) 적용</span>`
+      ? `<span class="badge badge-tier0" style="margin-left:6px;">🧠 HS Brain v${escapeHtml(report.rnr_brain_meta?.version || 1)} (${escapeHtml(report.rnr_brain_meta?.weeks_covered || 119)}주)</span>`
+      : "";
+    const hasIc = Boolean(report.ic_debate_used) || (report.sections || []).some((s) => s.ic_verdict && s.ic_verdict.alignment_status);
+    const icBadgeHtml = hasIc
+      ? `<span class="badge badge-tier05" style="margin-left:6px;">⚔️ Quantamental IC · ${escapeHtml(report.ic_debate_meta?.regime_code || "4-Panel")}</span>`
       : "";
 
     container.innerHTML = `
@@ -1648,7 +1790,7 @@ ${JSON.stringify(contextItems)}`;
           <div>
             <h2 style="font-size:19px;margin-bottom:4px;">${escapeHtml(report.report_title)}</h2>
             <div class="signal-sub">
-              생성 ${escapeHtml(report.created_at)} · 모델 <strong>${escapeHtml(report.model)}</strong> · Bloomberg 기준 ${escapeHtml(report.bb_as_of || "-")} · 로컬 전용 저장 ${hsBadgeHtml}
+              생성 ${escapeHtml(report.created_at)} · 모델 <strong>${escapeHtml(report.model)}</strong> · Bloomberg 기준 ${escapeHtml(report.bb_as_of || "-")} · 로컬 전용 저장 ${hsBadgeHtml}${icBadgeHtml}
             </div>
           </div>
           <div class="bb-export-actions">
@@ -1698,6 +1840,7 @@ ${JSON.stringify(contextItems)}`;
 
     const model = $("bbModelSelect").value || "gemini-4-neon-high";
     const useRnrLens = Boolean($("bbUseRnrLens") && !$("bbUseRnrLens").disabled && $("bbUseRnrLens").checked);
+    const useIcDebate = Boolean($("bbUseIcDebate") && !$("bbUseIcDebate").disabled && $("bbUseIcDebate").checked);
     closeModal("bbModal");
     switchDeskView("bb");
 
@@ -1710,7 +1853,12 @@ ${JSON.stringify(contextItems)}`;
       const res = await fetch(`${BB_BRIDGE}/research/start`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ topics: selected.slice(0, 4), model, use_rnr_lens: useRnrLens }),
+        body: JSON.stringify({
+          topics: selected.slice(0, 4),
+          model,
+          use_rnr_lens: useRnrLens,
+          use_ic_debate: useIcDebate,
+        }),
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
