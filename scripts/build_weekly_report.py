@@ -2,7 +2,7 @@
 최근 7일 아카이브 + R&R 최신 주차 + 시그널 데이터를 종합해
 주간 매크로·금리·FX 딥다이브 리포트를 생성합니다.
 출력:
-- docs/data/weekly_reports.json (대시보드 주간 딥다이브 탭용)
+- docs/data/weekly_reports.json (대시보드 주간 리포트 탭용)
 - docs/archive/weekly-YYYY-Www.md (독립 마크다운 리포트)
 """
 
@@ -57,9 +57,9 @@ def load_last_7d_records() -> list[dict[str, Any]]:
                     if str(it.get("date", "")) >= cutoff:
                         records.append({**it, "l1_id": l1["id"], "l1_label": l1["label"], "l2_label": l2["label"]})
 
-    tier_rank = {"tier0": 0, "tier1": 1, "tier2": 2, "tier3": 3}
+    tier_rank = {"tier0": 0, "tier05": 1, "tier1": 2, "tier2": 3, "tier3": 4}
     records.sort(
-        key=lambda r: (tier_rank.get(r.get("tier", "tier3"), 3), -(1 if r.get("importance") == "high" else 0), r.get("date", "")),
+        key=lambda r: (tier_rank.get(r.get("tier", "tier3"), 4), -(1 if r.get("importance") == "high" else 0), r.get("date", "")),
     )
     return records
 
@@ -130,7 +130,7 @@ def build_weekly_report(force: bool = False) -> dict[str, Any] | None:
 
 [반드시 포함할 내용]
 1. `executive_summary`: 이번 주 글로벌 금리·FX·매크로 핵심 내러티브 Top 5 (구체적 수치·금리/환율 레벨 포함)
-2. `rates_deep_dive`: UST(2Y/10Y/커브) · KTB(3Y/10Y/수급) · JGB/Bund 핵심 분석 (2~4개 불릿)
+2. `rates_deep_dive`: UST(2Y/10Y/커브) · KTB(3Y/10Y/수급) · JGB/Bund 핵심 분석 (2~3개 문단 불릿)
 3. `fx_deep_dive`: DXY · USD/KRW · USD/JPY · EUR/CNH 핵심 분석 및 개입/수급 포인트
 4. `rnr_highlights`: 이번 주차 R&R(리앤리) 방에서 반드시 기억해야 할 핵심 논점 3~5개
 5. `house_matrix`: 주요 하우스/채널별 스탠스 요약 (최대 8곳)
@@ -218,6 +218,7 @@ def build_weekly_report(force: bool = False) -> dict[str, Any] | None:
         encoding="utf-8",
     )
 
+    # 마크다운 아카이브 저장
     WEEKLY_MD_DIR.mkdir(parents=True, exist_ok=True)
     md_lines = [
         f"# {report_obj['title']} ({week_id})",
