@@ -326,8 +326,8 @@
       </div>
       <div class="modal-body">
         <p class="modal-desc">
-          텔레그램 누적 아카이브, 외부 공식 연설·보고서 웹 검색, 로컬 블룸버그 실데이터를 종합해 심층 연구 보고서를 작성합니다.
-          모든 블룸버그 데이터와 보고서는 <strong>본인 PC 로컬에만 저장</strong>됩니다.
+          시장 누적 아카이브, 외부 공식 연설·보고서 웹 검색, 로컬 블룸버그 실데이터를 종합해 심층 연구 보고서를 작성합니다.
+          모든 블룸버그 원시 데이터는 <strong>본인 PC 로컬에만 저장</strong>됩니다.
         </p>
 
         <div id="bbOfflineWarning" class="warning-box hidden" style="margin:10px 0;">
@@ -343,11 +343,11 @@
 
         <div class="settings-section" style="margin-top:12px;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-            <h4>1. 텔레그램 핵심 연구 주제 선택 (복수 선택 가능)</h4>
+            <h4>1. 시장 핵심 연구 주제 선택 (복수 선택 가능)</h4>
             <button id="bbReloadTopicsBtn" class="link-btn">주제 다시 추천 ↻</button>
           </div>
           <div id="bbTopicsList" class="bb-topics-list">
-            <div class="signal-sub" style="padding:10px;">텔레그램 핵심 주제를 불러오는 중...</div>
+            <div class="signal-sub" style="padding:10px;">시장 핵심 주제를 불러오는 중...</div>
           </div>
         </div>
 
@@ -390,6 +390,17 @@
             <div>
               <div style="font-size:13px;font-weight:600;">⚔️ 4대 전문 패널 2라운드 교차 반박 &amp; CIO 정렬도 판정 (보유 포지션 배제)</div>
               <div id="bbIcBrainStatus" class="signal-sub">자가 진화형 4-Panel IC Brain 상태 확인 중...</div>
+            </div>
+          </label>
+        </div>
+
+        <div class="settings-section" style="margin-top:14px;">
+          <h4>6. FITD Desk NOTE 탭 자동 업로드 (보안 정제)</h4>
+          <label class="bb-topic-item" style="margin-top:4px;">
+            <input id="bbAutoPublishFitd" type="checkbox" checked />
+            <div>
+              <div style="font-size:13px;font-weight:600;">📤 보고서 완성 시 FITD Desk NOTE 탭에 자동 게시</div>
+              <div class="signal-sub">블룸버그 원시 시계열·차트·스냅샷·티커 제외 · 텍스트 분석본만 자동 업로드</div>
             </div>
           </label>
         </div>
