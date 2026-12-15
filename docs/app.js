@@ -1868,6 +1868,10 @@ ${JSON.stringify(contextItems)}`;
     const icBadgeHtml = hasIc
       ? `<span class="badge badge-tier05" style="margin-left:6px;">⚔️ Quantamental IC · ${escapeHtml(report.ic_debate_meta?.regime_code || "4-Panel")}</span>`
       : "";
+    const attachedRefs = report.attached_refs || [];
+    const attachBadgeHtml = attachedRefs.length
+      ? `<span class="badge badge-tier1" style="margin-left:6px;" title="${escapeHtml(attachedRefs.join(", "))}">📎 첨부 자료 ${attachedRefs.length}건 반영</span>`
+      : "";
 
     const isOwner = state.isOwnerLocal !== false && !report.team_safe_view;
     container.innerHTML = `
@@ -1880,7 +1884,7 @@ ${JSON.stringify(contextItems)}`;
                 isOwner
                   ? `Bloomberg 기준 ${escapeHtml(report.bb_as_of || "-")} · 로컬 전용 저장`
                   : "팀 공유 텍스트 전용 (원시 시계열 제외)"
-              } ${hsBadgeHtml}${icBadgeHtml}
+              } ${hsBadgeHtml}${icBadgeHtml}${attachBadgeHtml}
             </div>
           </div>
           <div class="bb-export-actions">
@@ -1933,6 +1937,32 @@ ${JSON.stringify(contextItems)}`;
     if (delBtn) delBtn.addEventListener("click", () => deleteBbReport(report));
   }
 
+  state.bbRefFiles = [];
+
+  function renderBbRefChips() {
+    const listEl = $("bbRefFilesList");
+    if (!listEl) return;
+    if (!state.bbRefFiles.length) {
+      listEl.innerHTML = "";
+      return;
+    }
+    listEl.innerHTML = state.bbRefFiles
+      .map((f, idx) => {
+        const kb = f.size >= 1024 * 1024 ? `${(f.size / (1024 * 1024)).toFixed(1)}MB` : `${Math.max(1, Math.round(f.size / 1024))}KB`;
+        return `<span class="bb-ref-chip">📄 ${escapeHtml(f.name)} <small>(${kb})</small> <button type="button" data-remove-ref="${idx}" aria-label="제거">✕</button></span>`;
+      })
+      .join("");
+  }
+
+  function readFileAsBase64(file) {
+    return new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => resolve(String(fr.result || ""));
+      fr.onerror = () => reject(new Error(`파일 읽기 실패: ${file.name}`));
+      fr.readAsDataURL(file);
+    });
+  }
+
   async function startBbResearch() {
     const selected = Array.from(document.querySelectorAll("input[name='bbTopicChk']:checked")).map((el) => el.value);
     const custom = ($("bbCustomTopic").value || "").trim();
@@ -1946,7 +1976,29 @@ ${JSON.stringify(contextItems)}`;
     const model = $("bbModelSelect").value || "gemini-4-neon-high";
     const useRnrLens = Boolean($("bbUseRnrLens") && !$("bbUseRnrLens").disabled && $("bbUseRnrLens").checked);
     const useIcDebate = Boolean($("bbUseIcDebate") && !$("bbUseIcDebate").disabled && $("bbUseIcDebate").checked);
-    const autoPublishFitd = Boolean($("bbAutoPublishFitd") && $("bbAutoPublishFitd").checked);
+    const autoPublishFitd = Boolean($("bbAutoPublishFitd") && $("bbAutoPublishFitd").checked && state.isOwnerLocal !== false);
+    const refText = ($("bbRefText")?.value || "").trim();
+
+    let encodedFiles = [];
+    try {
+      for (const f of state.bbRefFiles.slice(0, 5)) {
+        if (f.size > 16 * 1024 * 1024) {
+          alert(`파일 크기가 16MB를 초과하여 제외됩니다: ${f.name}`);
+          continue;
+        }
+        const b64 = await readFileAsBase64(f);
+        encodedFiles.push({ name: f.name, content_b64: b64 });
+      }
+    } catch (fErr) {
+      alert(fErr.message);
+      return;
+    }
+
+    state.bbRefFiles = [];
+    renderBbRefChips();
+    if ($("bbRefText")) $("bbRefText").value = "";
+    if ($("bbRefFiles")) $("bbRefFiles").value = "";
+
     closeModal("bbModal");
     switchDeskView("bb");
 
@@ -1965,6 +2017,8 @@ ${JSON.stringify(contextItems)}`;
           use_rnr_lens: useRnrLens,
           use_ic_debate: useIcDebate,
           auto_publish_fitd: autoPublishFitd,
+          ref_files: encodedFiles,
+          ref_text: refText,
         }),
       });
       const json = await res.json();
@@ -2394,6 +2448,29 @@ ${JSON.stringify(contextItems)}`;
     $("bbReloadTopicsBtn").addEventListener("click", () => loadBbTopics(true));
     $("bbStartBtn").addEventListener("click", startBbResearch);
     $("bbReportSelect").addEventListener("change", (e) => loadBbReportDetail(e.target.value));
+    if ($("bbRefFiles")) {
+      $("bbRefFiles").addEventListener("change", (e) => {
+        const picked = Array.from(e.target.files || []);
+        picked.forEach((f) => {
+          if (state.bbRefFiles.length < 5 && !state.bbRefFiles.some((x) => x.name === f.name && x.size === f.size)) {
+            state.bbRefFiles.push(f);
+          }
+        });
+        e.target.value = "";
+        renderBbRefChips();
+      });
+    }
+    if ($("bbRefFilesList")) {
+      $("bbRefFilesList").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-remove-ref]");
+        if (!btn) return;
+        const idx = Number(btn.dataset.removeRef);
+        if (!Number.isNaN(idx)) {
+          state.bbRefFiles.splice(idx, 1);
+          renderBbRefChips();
+        }
+      });
+    }
     $("settingsBtn").addEventListener("click", () => openModal("settingsModal"));
     $("progressDismissBtn").addEventListener("click", () => $("progressBar").classList.add("hidden"));
 
