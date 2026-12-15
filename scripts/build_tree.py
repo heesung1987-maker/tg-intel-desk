@@ -35,7 +35,7 @@ RNR_WEEK_TAG_RE = re.compile(
     re.IGNORECASE,
 )
 
-TIER_PRIORITY = {"tier0": 0, "tier1": 1, "tier2": 2, "tier3": 3}
+TIER_PRIORITY = {"tier0": 0, "tier05": 1, "tier1": 2, "tier2": 3, "tier3": 4}
 IMPORTANCE_PRIORITY = {"high": 0, "medium": 1, "low": 2}
 
 VALID_STANCES = {
@@ -330,7 +330,7 @@ def _merge_item_into(survivor: dict[str, Any], dup: dict[str, Any]) -> None:
     survivor["tags"] = list(dict.fromkeys((survivor.get("tags") or []) + (dup.get("tags") or [])))[:8]
 
     # 4) 더 높은 티어·중요도·최신 날짜·Delta/Media 플래그 유지
-    if TIER_PRIORITY.get(dup.get("tier", "tier3"), 3) < TIER_PRIORITY.get(survivor.get("tier", "tier3"), 3):
+    if TIER_PRIORITY.get(dup.get("tier", "tier3"), 4) < TIER_PRIORITY.get(survivor.get("tier", "tier3"), 4):
         survivor["tier"] = dup["tier"]
     if IMPORTANCE_PRIORITY.get(dup.get("importance", "medium"), 1) < IMPORTANCE_PRIORITY.get(survivor.get("importance", "medium"), 1):
         survivor["importance"] = dup["importance"]
@@ -359,7 +359,7 @@ def deduplicate_records(
     ranked = sorted(
         records,
         key=lambda r: (
-            TIER_PRIORITY.get(r["item"].get("tier", "tier3"), 3),
+            TIER_PRIORITY.get(r["item"].get("tier", "tier3"), 4),
             0 if r["item"].get("has_media") else 1,
             -len(r["item"].get("sources") or []),
             -len(r["item"].get("bullets") or []),
@@ -413,8 +413,10 @@ def infer_tier_from_sources(
     config: dict[str, Any],
 ) -> str:
     tiers_cfg = config.get("tiers", {})
+    t05_ids = {str(x) for x in tiers_cfg.get("tier05_ids", [])}
     t1_ids = {str(x) for x in tiers_cfg.get("tier1_ids", [])}
     t2_ids = {str(x) for x in tiers_cfg.get("tier2_ids", [])}
+    t05_pats = [p.lower() for p in tiers_cfg.get("tier05_name_patterns", []) if p]
     t1_pats = [p.lower() for p in tiers_cfg.get("tier1_name_patterns", []) if p]
     t2_pats = [p.lower() for p in tiers_cfg.get("tier2_name_patterns", []) if p]
 
@@ -422,15 +424,20 @@ def infer_tier_from_sources(
     for s in sources:
         rid = str(s.get("room_id") or "")
         rname = str(s.get("room_name") or "").lower()
-        t = s.get("tier") or room_tier_map.get(rid)
-        if not t:
-            if rid in t1_ids or any(p in rname for p in t1_pats):
-                t = "tier1"
-            elif rid in t2_ids or any(p in rname for p in t2_pats):
-                t = "tier2"
-            else:
-                t = "tier3"
-        if TIER_PRIORITY.get(t, 3) < TIER_PRIORITY.get(best, 3):
+        if rid in t05_ids or any(p in rname for p in t05_pats):
+            t = "tier05"
+            s["tier"] = "tier05"
+        else:
+            t = room_tier_map.get(rid) or s.get("tier")
+            if not t:
+                if rid in t1_ids or any(p in rname for p in t1_pats):
+                    t = "tier1"
+                elif rid in t2_ids or any(p in rname for p in t2_pats):
+                    t = "tier2"
+                else:
+                    t = "tier3"
+            s["tier"] = t
+        if TIER_PRIORITY.get(t, 4) < TIER_PRIORITY.get(best, 4):
             best = t
     return best
 
@@ -566,7 +573,12 @@ def call_gemini_extract(
     tier_mode: str = "tier2",
     recent_titles_hint: str = "",
 ) -> list[dict[str, Any]]:
-    if tier_mode == "tier1":
+    if tier_mode == "tier05":
+        role_note = (
+            "이 배치는 **Tier 0.5 사용자가 최우선으로 신뢰하는 핵심 매크로·시장 오피니언 리더 방**의 메시지(PDF·차트 분석 포함)입니다. "
+            "단순 뉴스 요약보다 저자 특유의 독창적 프레임워크, 내러티브 변화, 시장 컨센서스 대비 차별화된 시각, 리스크 시나리오, 금리·FX·자산배분 함의를 **누락 없이 깊이 있게** 추출하세요."
+        )
+    elif tier_mode == "tier1":
         role_note = (
             "이 배치는 **Tier 1 핵심 채권·금리·FX·매크로 애널리스트 방**의 메시지(PDF 리포트·차트 분석 포함)입니다. "
             "하우스별 뷰, 금리/환율 타겟 레인지, 커브 방향, 국채 수급, 정책 경로 판단을 **정밀하게** 추출하세요."
@@ -814,6 +826,10 @@ def call_gemini_daily_brief(
     if not new_items:
         return []
 
+    sorted_brief_items = sorted(
+        [it for it in new_items if it.get("title")],
+        key=lambda x: (TIER_PRIORITY.get(x.get("tier", "tier3"), 4), -(1 if x.get("is_delta") else 0)),
+    )
     compact = [
         {
             "tier": it.get("tier", "tier3"),
@@ -825,15 +841,14 @@ def call_gemini_daily_brief(
             "summary": it.get("summary", ""),
             "rooms": [s.get("room_name", "") for s in (it.get("sources") or []) if isinstance(s, dict)],
         }
-        for it in new_items[:45]
-        if it.get("title")
+        for it in sorted_brief_items[:45]
     ]
     if not compact:
         return []
 
     prompt = f"""아래는 방금 수집·정리된 시장 인사이트 목록입니다.
 사용자의 메인 관심사는 **매크로 · 금리(채권) · FX(외환)**입니다.
-Tier 0(R&R)과 Tier 1 핵심 채권·매크로 채널을 최우선으로 반영해 **오늘의 FICC 핵심 브리핑 4~5줄**을 작성하세요.
+Tier 0(R&R), Tier 0.5(핵심 오피니언), Tier 1(핵심 채권·매크로 하우스) 채널을 최우선으로 반영해 **오늘의 FICC 핵심 브리핑 4~5줄**을 작성하세요.
 각 줄은 한 문장으로 간결하게 핵심 수치·방향성·뷰 변화(Delta)를 담아주세요.
 
 반드시 JSON 형식으로만 반환:
@@ -1073,10 +1088,13 @@ def merge_items_into_tree(
                         continue
                 item_copy = dict(item)
                 item_copy["is_new"] = False
-                if not item_copy.get("tier"):
+                if item_copy.get("tier") != "tier0" and (item_copy.get("sources") or []):
+                    item_copy["sources"] = [dict(s) for s in (item_copy.get("sources") or []) if isinstance(s, dict)]
                     item_copy["tier"] = infer_tier_from_sources(
-                        item_copy.get("sources") or [], room_tier_map, config
+                        item_copy["sources"], room_tier_map, config
                     )
+                elif not item_copy.get("tier"):
+                    item_copy["tier"] = "tier3"
                 if "assets" not in item_copy:
                     txt = " ".join(
                         [
@@ -1193,7 +1211,7 @@ def merge_items_into_tree(
             l2["items"].sort(
                 key=lambda x: (
                     x.get("date", ""),
-                    -TIER_PRIORITY.get(x.get("tier", "tier3"), 3),
+                    -TIER_PRIORITY.get(x.get("tier", "tier3"), 4),
                     len(x.get("sources") or []),
                     x.get("added_at", ""),
                 ),
@@ -1234,7 +1252,7 @@ def rebuild_rooms_index_and_stats(
                 total_items += 1
                 if item.get("importance") == "high":
                     high_items += 1
-                if item.get("tier") in {"tier0", "tier1"}:
+                if item.get("tier") in {"tier0", "tier05", "tier1"}:
                     tier1_items += 1
                 if item.get("is_delta"):
                     delta_items += 1
@@ -1259,7 +1277,7 @@ def rebuild_rooms_index_and_stats(
 
     rooms_index = sorted(
         room_counts.values(),
-        key=lambda r: (TIER_PRIORITY.get(r.get("tier", "tier3"), 3), -r["item_count"], r["name"]),
+        key=lambda r: (TIER_PRIORITY.get(r.get("tier", "tier3"), 4), -r["item_count"], r["name"]),
     )
 
     stats = {
@@ -1336,6 +1354,7 @@ def build_updated_intel(
     recent_titles_hint = extract_recent_titles_hint(existing_tree)
 
     for tier_key, batch_limit, use_model in (
+        ("tier05", TIER1_BATCH_CHARS, deep_model),
         ("tier1", TIER1_BATCH_CHARS, deep_model),
         ("tier2", MAX_BATCH_CHARS, fast_model),
         ("tier3", MAX_BATCH_CHARS, fast_model),
