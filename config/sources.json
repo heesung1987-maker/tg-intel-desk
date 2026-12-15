@@ -17,6 +17,29 @@
   "max_messages_per_room": 40,
   "min_message_length": 15,
   "tiers": {
+    "tier05_ids": [
+      -1002098793993,
+      -1002136188433,
+      -1001926559674,
+      -1001883361144,
+      -1001821932169,
+      -1001393291031,
+      -1001768680053,
+      -1001768167577,
+      -1001711141388
+    ],
+    "tier05_name_patterns": [
+      "KK Kontemporaries",
+      "검은 머리 한국인의 시장",
+      "검은머리 한국인의 시장",
+      "Narrative Wars",
+      "카이에 de market",
+      "회색인간의 매크로",
+      "Polaristimes",
+      "Harvey's Macro Story",
+      "Macro Jungle",
+      "Macro Trader"
+    ],
     "tier1_ids": [
       -1001461811362,
       -1002084941123,
@@ -42,7 +65,6 @@
     "tier2_ids": [
       -1001563539882,
       -1001583243887,
-      -1001821932169,
       -1001616157655,
       -1002894638397,
       -1001330236649,
@@ -52,9 +74,6 @@
       -1001626288209,
       -1001926884456,
       -1002777059376,
-      -1001768680053,
-      -1001768167577,
-      -1001711141388,
       -1001798170763
     ],
     "tier2_name_patterns": [
@@ -65,7 +84,8 @@
       "FOMC"
     ],
     "weights": {
-      "tier0": 3,
+      "tier0": 4,
+      "tier05": 4,
       "tier1": 3,
       "tier2": 2,
       "tier3": 1
@@ -73,7 +93,7 @@
   },
   "multimodal": {
     "enabled": true,
-    "allowed_tiers": ["tier0", "tier1"],
+    "allowed_tiers": ["tier0", "tier05", "tier1"],
     "max_pdf_mb": 15,
     "max_pdf_pages": 16,
     "max_media_per_run": 18,
