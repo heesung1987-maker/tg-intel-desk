@@ -2063,7 +2063,7 @@ ${JSON.stringify(contextItems)}`;
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-      pollBbResearchJob(data.job_id);
+      pollBbJob(data.job_id);
     } catch (err) {
       $("bbProgressStep").textContent = `개정 실패: ${err.message}`;
     }
