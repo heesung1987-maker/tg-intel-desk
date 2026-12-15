@@ -1671,11 +1671,11 @@ ${JSON.stringify(contextItems)}`;
 
   async function triggerGitHubUpdate(mode, days) {
     const cfg = getGitHubConfig();
-    if (!cfg.pat && !state.localGhSyncReady) {
+    if (!state.localGhSyncReady && (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost")) {
       await checkBbBridgeHealth();
     }
-    const useLocalBridge = !cfg.pat && Boolean(state.localGhSyncReady);
-    if (!cfg.pat && !useLocalBridge) {
+    const useLocalBridge = Boolean(state.localGhSyncReady);
+    if (!useLocalBridge && !cfg.pat) {
       openModal("settingsModal");
       return;
     }
