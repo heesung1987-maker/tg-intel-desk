@@ -99,15 +99,23 @@ def detect_room_type(entity: Any) -> str:
 
 def classify_room_tier(dialog_id: int, room_name: str, config: dict[str, Any]) -> str:
     tiers_cfg = config.get("tiers", {})
+    tier05_ids = {int(x) for x in tiers_cfg.get("tier05_ids", [])}
     tier1_ids = {int(x) for x in tiers_cfg.get("tier1_ids", [])}
     tier2_ids = {int(x) for x in tiers_cfg.get("tier2_ids", [])}
+
+    if dialog_id in tier05_ids:
+        return "tier05"
+
+    lower_name = room_name.lower()
+    for pat in tiers_cfg.get("tier05_name_patterns", []):
+        if pat and pat.lower() in lower_name:
+            return "tier05"
 
     if dialog_id in tier1_ids:
         return "tier1"
     if dialog_id in tier2_ids:
         return "tier2"
 
-    lower_name = room_name.lower()
     for pat in tiers_cfg.get("tier1_name_patterns", []):
         if pat and pat.lower() in lower_name:
             return "tier1"
@@ -195,6 +203,7 @@ async def _extract_message_media_text(
     if room_media_counter[0] >= int(media_cfg.get("max_media_per_room", 5)):
         return "", None
 
+    # 1) PDF 첨부파일 우선 처리
     doc = getattr(msg, "document", None)
     if doc is not None and media_cfg.get("enable_pdfs", True):
         mime = (getattr(doc, "mime_type", "") or "").lower()
@@ -236,6 +245,7 @@ async def _extract_message_media_text(
                 print(f"[경고] PDF 다운로드/분석 실패 ({room_name} #{msg.id}): {exc}", flush=True)
             return "", None
 
+    # 2) 차트/표 이미지 처리
     has_photo = getattr(msg, "photo", None) is not None
     is_img_doc = doc is not None and (getattr(doc, "mime_type", "") or "").lower().startswith("image/")
     if (has_photo or is_img_doc) and media_cfg.get("enable_images", True) and media_client is not None:
@@ -327,6 +337,7 @@ async def _fetch_room_messages(
         if not media_note and not is_meaningful_message(combined, min_length):
             continue
 
+        # Tier 3 일반 채널은 매크로·금리·FX·크로스에셋 관련 메시지만 통과 (무료 티어 429 방지)
         if tier3_ficc_only and not TIER3_FICC_RE.search(combined):
             continue
 
@@ -461,8 +472,16 @@ async def collect_messages(
             if not use_incremental and dialog_date and dialog_date < cutoff_utc:
                 continue
 
-            room_limit = max(max_per_room, 60) if room_tier == "tier1" else max_per_room
-            max_txt = 2800 if room_tier == "tier1" else (1500 if room_tier == "tier2" else 1000)
+            room_limit = (
+                max(max_per_room, 65)
+                if room_tier == "tier05"
+                else (max(max_per_room, 60) if room_tier == "tier1" else max_per_room)
+            )
+            max_txt = (
+                3000
+                if room_tier == "tier05"
+                else (2800 if room_tier == "tier1" else (1500 if room_tier == "tier2" else 1000))
+            )
             allow_media = room_tier in allowed_media_tiers
             timeout_sec = 75 if allow_media else ROOM_FETCH_TIMEOUT_SEC
 
@@ -619,14 +638,14 @@ async def collect_messages(
 
     cursors["last_run_at"] = datetime.now(KST).isoformat()
 
-    tier_counts = {"tier1": 0, "tier2": 0, "tier3": 0}
+    tier_counts = {"tier05": 0, "tier1": 0, "tier2": 0, "tier3": 0}
     for r in collected_rooms:
         t = r.get("tier", "tier3")
         tier_counts[t] = tier_counts.get(t, 0) + 1
 
     print(
         f"[수집 완료] 스캔 {len(scanned_dialogs)}개 / "
-        f"신규 방 T1={tier_counts['tier1']}, T2={tier_counts['tier2']}, T3={tier_counts['tier3']} / "
+        f"신규 방 T0.5={tier_counts['tier05']}, T1={tier_counts['tier1']}, T2={tier_counts['tier2']}, T3={tier_counts['tier3']} / "
         f"R&R={'있음' if rnr_room_payload else '없음'} / "
         f"총 메시지 {total_messages}건 / 미디어 분석 {media_state['used']}건",
         flush=True,
