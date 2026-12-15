@@ -31,7 +31,7 @@ jobs:
 
       - name: Clone private archive repository
         env:
-          RNR_PRIVATE_TOKEN: ${{ secrets.RNR_PRIVATE_TOKEN || secrets.PUBLIC_DESK_TOKEN }}
+          RNR_PRIVATE_TOKEN: ${{ secrets.RNR_PRIVATE_TOKEN || secrets.PUBLIC_REPO_TOKEN }}
         run: |
           if [ -z "$RNR_PRIVATE_TOKEN" ]; then
             echo "ERROR: RNR_PRIVATE_TOKEN secret is missing"
