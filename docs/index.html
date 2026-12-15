@@ -330,8 +330,14 @@
         </p>
 
         <div id="bbOfflineWarning" class="warning-box hidden" style="margin:10px 0;">
-          <strong>⚠️ 로컬 BB 리서치 브리지(127.0.0.1:8765)에 연결할 수 없습니다.</strong>
-          <p>PC에서 <code>start_bb_research_bridge.bat</code>를 실행하고 블룸버그 터미널에 로그인한 상태에서 다시 시도해 주세요.</p>
+          <strong>⚠️ 브라우저에서 로컬 BB 브리지(127.0.0.1:8765) 연결이 차단되었거나 미실행 상태입니다.</strong>
+          <p style="margin-top:6px;">
+            Chrome 보안 정책(HTTPS→로컬 차단)으로 막힌 경우 아래 버튼으로 <strong>로컬 주소</strong>에서 바로 열면 100% 동일 화면에서 BB 리서치가 즉시 작동합니다.<br/>
+            <a href="http://127.0.0.1:8765/" target="_blank" rel="noopener" class="btn btn-bb" style="display:inline-flex;margin-top:8px;padding:6px 12px;font-size:12.5px;text-decoration:none;">🖥️ 로컬 BB 데스크 열기 (http://127.0.0.1:8765) ↗</a>
+          </p>
+          <p style="margin-top:6px;font-size:12px;">
+            (또는 Chrome 주소창 왼쪽 <strong>설정 아이콘 → 사이트 설정 → 로컬 네트워크 액세스 허용</strong> 후 새로고침 / PC 재부팅 후에는 <code>start_bb_research_bridge.bat</code> 실행)
+          </p>
         </div>
 
         <div class="settings-section" style="margin-top:12px;">
