@@ -2,7 +2,10 @@
   const DEFAULT_OWNER = "heesung1987-maker";
   const DEFAULT_REPO = "tg-intel-desk";
   const WORKFLOW_FILE = "sync-telegram.yml";
-  const BB_BRIDGE = "http://127.0.0.1:8765";
+  const BB_BRIDGE =
+    window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost"
+      ? window.location.origin
+      : "http://127.0.0.1:8765";
   const STORAGE_KEYS = {
     owner: "tg_intel_owner",
     repo: "tg_intel_repo",
@@ -1017,10 +1020,12 @@ ${JSON.stringify(contextItems)}`;
       $("bbReportSelect").classList.add("hidden");
       $("bbReportContainer").innerHTML = `
         <div class="empty-state">
-          <p><strong>로컬 BB 심층 리서치 브리지가 실행 중이 아닙니다.</strong></p>
+          <p><strong>브라우저에서 로컬 BB 브리지(127.0.0.1:8765) 연결이 차단되었거나 미실행 상태입니다.</strong></p>
           <p style="margin-top:8px;font-size:13px;">
-            PC에서 <code>local_bb\\start_bb_research_bridge.bat</code>를 실행하고 블룸버그 터미널에 로그인한 뒤
-            우측 상단 <strong>[🔬 BB 리서치]</strong> 버튼을 눌러 심층 연구를 시작해 주세요.
+            Chrome의 HTTPS→로컬 보안 정책으로 막힌 경우, 아래 버튼으로 로컬 주소에서 열면 동일한 최신 대시보드 + 블룸버그 심층 리서치를 바로 쓰실 수 있습니다.
+          </p>
+          <p style="margin-top:12px;">
+            <a href="http://127.0.0.1:8765/" target="_blank" rel="noopener" class="btn btn-bb" style="display:inline-flex;text-decoration:none;">🖥️ 로컬 BB 데스크 열기 (http://127.0.0.1:8765) ↗</a>
           </p>
         </div>`;
       return;
