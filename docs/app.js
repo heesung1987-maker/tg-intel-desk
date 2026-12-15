@@ -14,9 +14,10 @@
     theme: "tg_intel_theme",
   };
 
-  const TIER_RANK = { tier0: 0, tier1: 1, tier2: 2, tier3: 3 };
+  const TIER_RANK = { tier0: 0, tier05: 1, tier1: 2, tier2: 3, tier3: 4 };
   const TIER_BADGE = {
     tier0: { label: "T0 R&R", cls: "badge-tier0" },
+    tier05: { label: "T0.5 오피니언", cls: "badge-tier05" },
     tier1: { label: "T1 핵심", cls: "badge-tier1" },
     tier2: { label: "T2 매크로", cls: "badge-tier2" },
   };
@@ -211,7 +212,8 @@
       }
 
       const itemTier = item.tier || "tier3";
-      if (state.tierFilter === "t1" && itemTier !== "tier0" && itemTier !== "tier1") return false;
+      if (state.tierFilter === "t05" && itemTier !== "tier05") return false;
+      if (state.tierFilter === "t1" && itemTier !== "tier0" && itemTier !== "tier05" && itemTier !== "tier1") return false;
       if (state.tierFilter === "t2" && itemTier === "tier3") return false;
 
       if (state.onlyNew && !item.is_new) return false;
@@ -248,7 +250,7 @@
     const impRank = { high: 0, medium: 1, low: 2 };
     items.sort((a, b) => {
       if (state.sort === "tier") {
-        const td = (TIER_RANK[a.tier || "tier3"] ?? 3) - (TIER_RANK[b.tier || "tier3"] ?? 3);
+        const td = (TIER_RANK[a.tier || "tier3"] ?? 4) - (TIER_RANK[b.tier || "tier3"] ?? 4);
         if (td !== 0) return td;
       } else if (state.sort === "importance") {
         const d = (impRank[a.importance] ?? 1) - (impRank[b.importance] ?? 1);
@@ -425,7 +427,7 @@
       return;
     }
 
-    const groups = { tier0: [], tier1: [], tier2: [], tier3: [] };
+    const groups = { tier0: [], tier05: [], tier1: [], tier2: [], tier3: [] };
     rooms.forEach((r) => {
       const t = r.tier || "tier3";
       (groups[t] || groups.tier3).push(r);
@@ -433,6 +435,7 @@
 
     const tierLabels = {
       tier0: "⭐ Tier 0 · R&R 최신 주차",
+      tier05: "✨ Tier 0.5 · 핵심 오피니언",
       tier1: "🏦 Tier 1 · 핵심 채권·FX·매크로",
       tier2: "🌐 Tier 2 · 글로벌 전략·외신",
       tier3: "💬 Tier 3 · 일반 채널",
@@ -444,7 +447,7 @@
         <span class="count-pill">${state.flatItems.length}</span>
       </div>`;
 
-    const sections = ["tier0", "tier1", "tier2", "tier3"]
+    const sections = ["tier0", "tier05", "tier1", "tier2", "tier3"]
       .filter((t) => groups[t].length > 0)
       .map((t) => {
         const rows = groups[t]
@@ -596,7 +599,7 @@
         const diff = r.item_count_7d - (r.prev_count_7d || 0);
         const diffStr = diff > 0 ? `+${diff}` : `${diff}`;
         const houses = (r.tier1_rooms || []).length
-          ? `Tier 0/1: ${r.tier1_rooms.slice(0, 3).join(", ")}`
+          ? `Tier 0/0.5/1: ${r.tier1_rooms.slice(0, 3).join(", ")}`
           : "Tier 2~3 중심 언급";
         return `
           <div class="radar-card" data-jump-asset="${escapeHtml(r.asset_id)}">
@@ -691,7 +694,7 @@
                 .map(
                   (h) => `
                   <tr>
-                    <td><strong>${escapeHtml(h.room_name)}</strong><div class="signal-sub">${escapeHtml(h.tier.toUpperCase())} · ${h.item_count}건</div></td>
+                    <td><strong>${escapeHtml(h.room_name)}</strong><div class="signal-sub">${escapeHtml(h.tier === "tier05" ? "TIER 0.5 · 오피니언" : h.tier.toUpperCase())} · ${h.item_count}건</div></td>
                     <td>${escapeHtml(h.dominant_stance_label)}</td>
                     <td>${escapeHtml((h.assets || []).join(", ") || "-")}</td>
                     <td>${(h.highlights || []).map((x) => `• ${escapeHtml(x.title)}`).join("<br/>")}</td>
@@ -701,7 +704,7 @@
             </tbody>
           </table>
         </div>`
-      : `<div class="signal-sub">최근 7일 내 Tier 0/1 하우스 데이터가 없습니다.</div>`;
+      : `<div class="signal-sub">최근 7일 내 Tier 0/0.5/1 하우스·오피니언 데이터가 없습니다.</div>`;
 
     // 5. Catalyst Calendar
     const catalysts = sig.catalyst_calendar || [];
@@ -740,8 +743,8 @@
 
       <section class="signal-section">
         <div class="signal-section-header">
-          <h3>🏦 Tier 0/1 하우스별 뷰 매트릭스</h3>
-          <span class="signal-sub">핵심 채권·FX·매크로 채널 7일 종합</span>
+          <h3>🏦 Tier 0/0.5/1 하우스·오피니언 뷰 매트릭스</h3>
+          <span class="signal-sub">핵심 오피니언 및 채권·FX·매크로 채널 7일 종합</span>
         </div>
         ${houseHtml}
       </section>
@@ -861,7 +864,8 @@
       tokens.forEach((tok) => {
         if (hay.includes(tok)) score += 3;
       });
-      if (it.tier === "tier0") score += 4;
+      if (it.tier === "tier0") score += 5;
+      else if (it.tier === "tier05") score += 4.5;
       else if (it.tier === "tier1") score += 3;
       else if (it.tier === "tier2") score += 1.5;
       if (it.is_delta) score += 1;
@@ -902,7 +906,7 @@
 
     const prompt = `당신은 매크로·금리·FX 수석 리서치 애널리스트입니다.
 반드시 아래 [수집된 리서치 자료]에 근거해서 사용자 질문에 구조화하여 한국어로 답변하세요.
-- Tier 0(R&R)과 Tier 1 채권·FX·매크로 하우스 의견을 최우선으로 인용하고, 출처 채널명과 날짜를 괄호로 밝혀주세요.
+- Tier 0(R&R), Tier 0.5(핵심 오피니언), Tier 1 채권·FX·매크로 하우스 의견을 최우선으로 인용하고, 출처 채널명과 날짜를 괄호로 밝혀주세요.
 - 의견이 엇갈리는 부분은 하우스별로 대비해 설명하세요.
 - 자료에 없는 내용은 추측하지 말고 자료 부재를 명시하세요.
 
