@@ -2,10 +2,11 @@
   const DEFAULT_OWNER = "heesung1987-maker";
   const DEFAULT_REPO = "tg-intel-desk";
   const WORKFLOW_FILE = "sync-telegram.yml";
-  const BB_BRIDGE =
-    window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost"
-      ? window.location.origin
-      : "http://127.0.0.1:8765";
+  const IS_BRIDGE_HOST =
+    window.location.port === "8765" ||
+    window.location.hostname === "127.0.0.1" ||
+    window.location.hostname === "localhost";
+  const BB_BRIDGE = IS_BRIDGE_HOST ? window.location.origin : "http://127.0.0.1:8765";
   const STORAGE_KEYS = {
     owner: "tg_intel_owner",
     repo: "tg_intel_repo",
@@ -860,7 +861,7 @@
   // Client-side Research Q&A (Browser -> Gemini API directly using user's localStorage key)
   function updateQaKeyBanner() {
     const cfg = getGitHubConfig();
-    $("qaKeyWarning").classList.toggle("hidden", Boolean(cfg.geminiKey));
+    $("qaKeyWarning").classList.toggle("hidden", Boolean(cfg.geminiKey || state.qaBridgeReady));
   }
 
   function rankItemsForQuestion(question) {
@@ -906,7 +907,11 @@
     $("qaInput").value = q;
 
     const cfg = getGitHubConfig();
-    if (!cfg.geminiKey) {
+    if (!state.qaBridgeReady && IS_BRIDGE_HOST) {
+      await checkBbBridgeHealth();
+    }
+    const useBridgeQa = Boolean(state.qaBridgeReady);
+    if (!useBridgeQa && !cfg.geminiKey) {
       updateQaKeyBanner();
       openModal("settingsModal");
       return;
@@ -914,7 +919,7 @@
 
     const resBox = $("qaResult");
     resBox.classList.remove("hidden");
-    resBox.textContent = "누적 인사이트에서 관련 자료를 검색해 Gemini가 분석 중입니다...";
+    resBox.textContent = "누적 시장 인사이트와 HS Macro Brain을 검색해 분석 중입니다...";
 
     const contextItems = rankItemsForQuestion(q).map((it) => ({
       date: it.date,
@@ -927,6 +932,22 @@
       bullets: (it.bullets || []).slice(0, 4),
       rooms: (it.sources || []).map((s) => s.room_name),
     }));
+
+    if (useBridgeQa) {
+      try {
+        const resp = await fetch(`${BB_BRIDGE}/qa/ask`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: q, context_items: contextItems }),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
+        resBox.textContent = maskMarket(data.answer || "응답을 생성하지 못했습니다.");
+      } catch (err) {
+        resBox.textContent = `질의 실패: ${err.message}`;
+      }
+      return;
+    }
 
     const prompt = `당신은 매크로·금리·FX 수석 리서치 애널리스트입니다.
 반드시 아래 [수집된 리서치 자료]에 근거해서 사용자 질문에 구조화하여 한국어로 답변하세요.
@@ -977,11 +998,27 @@ ${JSON.stringify(contextItems)}`;
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const h = await res.json();
       state.bbHealth = h;
+      state.isOwnerLocal = h.is_owner !== false;
+      state.qaBridgeReady = Boolean(h.qa_bridge_ready);
       state.localGhSyncReady = Boolean(h.gh_sync_ready);
+      updateQaKeyBanner();
+
+      // 팀원 사내망 접속 시 관리자 전용 버튼(설정·업데이트·FITD 자동게시) 안전하게 숨김
+      if (!state.isOwnerLocal) {
+        if ($("settingsBtn")) $("settingsBtn").classList.add("hidden");
+        if ($("updateBtn")) $("updateBtn").classList.add("hidden");
+        const autoPubWrap = $("bbAutoPublishFitd")?.closest(".settings-section");
+        if (autoPubWrap) autoPubWrap.classList.add("hidden");
+      }
+
       const bbOk = Boolean(h.bb_connected);
       const agyOk = Boolean(h.agy_ready);
 
-      if (bbOk && agyOk) {
+      if (!state.isOwnerLocal && agyOk) {
+        badge.textContent = "🟢 팀 공유 모드 · Q&A & 심층 IC 리서치 활성 (텍스트 전용)";
+        badge.className = "bb-status-pill ok";
+        modalText.textContent = "🟢 팀 공유 안전 모드 (원시 시계열 제외 · 텍스트 IC 리서치)";
+      } else if (bbOk && agyOk) {
         badge.textContent = "🟢 로컬 브리지 · Bloomberg · Gemini 4 Neon 연결됨";
         badge.className = "bb-status-pill ok";
         modalText.textContent = "🟢 Bloomberg(8194) & Antigravity CLI 준비 완료";
@@ -1832,24 +1869,37 @@ ${JSON.stringify(contextItems)}`;
       ? `<span class="badge badge-tier05" style="margin-left:6px;">⚔️ Quantamental IC · ${escapeHtml(report.ic_debate_meta?.regime_code || "4-Panel")}</span>`
       : "";
 
+    const isOwner = state.isOwnerLocal !== false && !report.team_safe_view;
     container.innerHTML = `
       <article class="bb-section-card">
         <div class="bb-report-header-row">
           <div>
-            <h2 style="font-size:19px;margin-bottom:4px;">${escapeHtml(report.report_title)}</h2>
+            <h2 style="font-size:19px;margin-bottom:4px;">${escapeMarketHtml(report.report_title)}</h2>
             <div class="signal-sub">
-              생성 ${escapeHtml(report.created_at)} · 모델 <strong>${escapeHtml(report.model)}</strong> · Bloomberg 기준 ${escapeHtml(report.bb_as_of || "-")} · 로컬 전용 저장 ${hsBadgeHtml}${icBadgeHtml}
+              생성 ${escapeHtml(report.created_at)} · 모델 <strong>${escapeHtml(report.model)}</strong> · ${
+                isOwner
+                  ? `Bloomberg 기준 ${escapeHtml(report.bb_as_of || "-")} · 로컬 전용 저장`
+                  : "팀 공유 텍스트 전용 (원시 시계열 제외)"
+              } ${hsBadgeHtml}${icBadgeHtml}
             </div>
           </div>
           <div class="bb-export-actions">
-            <button id="bbPublishFitdBtn" type="button" class="btn btn-primary btn-sm" title="블룸버그 원시 시계열·차트·스냅샷·티커를 제외한 텍스트 보고서를 FITD Desk NOTE 탭에 게시">${
-              report.fitd_note_published?.no
-                ? `✅ FITD Note #${escapeHtml(report.fitd_note_published.no)} 갱신`
-                : "📤 FITD Note 업로드"
-            }</button>
-            <button id="bbExportMdBtn" type="button" class="btn btn-secondary btn-sm" title="블룸버그 원시 시계열·차트·스냅샷을 제외한 텍스트 연구 보고서만 마크다운(.md)으로 저장">📝 마크다운 저장</button>
-            <button id="bbExportPdfBtn" type="button" class="btn btn-secondary btn-sm" title="블룸버그 원시 시계열·차트·스냅샷을 제외한 텍스트 연구 보고서만 PDF로 인쇄·저장">🖨️ PDF 저장</button>
-            <button id="bbDeleteReportBtn" type="button" class="btn btn-ghost danger-text btn-sm" title="현재 보고서를 로컬 PC에서 삭제">🗑️ 삭제</button>
+            ${
+              isOwner
+                ? `<button id="bbPublishFitdBtn" type="button" class="btn btn-primary btn-sm" title="블룸버그 원시 시계열·차트·스냅샷·티커를 제외한 텍스트 보고서를 FITD Desk NOTE 탭에 게시">${
+                    report.fitd_note_published?.no
+                      ? `✅ FITD Note #${escapeHtml(report.fitd_note_published.no)} 갱신`
+                      : "📤 FITD Note 업로드"
+                  }</button>`
+                : ""
+            }
+            <button id="bbExportMdBtn" type="button" class="btn btn-secondary btn-sm" title="텍스트 연구 보고서 마크다운(.md) 저장">📝 마크다운 저장</button>
+            <button id="bbExportPdfBtn" type="button" class="btn btn-secondary btn-sm" title="텍스트 연구 보고서 PDF 인쇄·저장">🖨️ PDF 저장</button>
+            ${
+              isOwner
+                ? `<button id="bbDeleteReportBtn" type="button" class="btn btn-ghost danger-text btn-sm" title="현재 보고서를 로컬 PC에서 삭제">🗑️ 삭제</button>`
+                : ""
+            }
           </div>
         </div>
         <div>
@@ -2396,4 +2446,5 @@ ${JSON.stringify(contextItems)}`;
   initTheme();
   bindEvents();
   loadData();
+  if (IS_BRIDGE_HOST) checkBbBridgeHealth();
 })();
