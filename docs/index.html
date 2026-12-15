@@ -431,6 +431,70 @@
     </div>
   </div>
 
+  <!-- BB 심층 보고서 의견 개진 · 자료 추가 개정 모달 -->
+  <div id="bbReviseModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="bbReviseModalTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h3 id="bbReviseModalTitle">✏️ 심층 보고서 의견 개진 · 자료 추가 보강</h3>
+        <button class="icon-btn small close-modal" data-close="bbReviseModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="bbReviseTargetLabel" class="modal-desc" style="font-weight:600;color:var(--text);"></p>
+
+        <div class="settings-section" style="margin-top:10px;">
+          <h4>1. 본인 의견 개진 · 수정 / 반론 / 보강 지시</h4>
+          <textarea
+            id="bbReviseFeedback"
+            class="bb-ref-textarea"
+            rows="4"
+            placeholder="예: 나는 2027년 ECB가 3.0%까지 올리기 어렵고 유가 하락으로 2.75% 동결이 기본 시나리오라고 보는데, 이 반론을 반영해 IC 판정과 시나리오 확률을 재조정하고 첨부한 외사 리포트의 독일 발행물량 수치를 반영해 줘"
+          ></textarea>
+        </div>
+
+        <div class="settings-section" style="margin-top:14px;">
+          <h4>2. 추가 외사 PDF · 참고 텍스트 첨부 (선택)</h4>
+          <div class="bb-attach-row">
+            <label for="bbReviseFiles" class="btn btn-secondary btn-sm" style="cursor:pointer;">📎 PDF / 텍스트 파일 추가 (최대 5개)</label>
+            <input id="bbReviseFiles" type="file" multiple accept=".pdf,.txt,.md,.csv" style="display:none;" />
+            <span class="signal-sub">새 외사 리포트·메모를 기존 보고서에 유기적으로 통합</span>
+          </div>
+          <div id="bbReviseFilesList" class="bb-ref-chips"></div>
+          <textarea
+            id="bbReviseRefText"
+            class="bb-ref-textarea"
+            rows="3"
+            placeholder="추가로 반영할 기사 발췌, 외사 코멘트, 회의 메모를 바로 붙여넣으세요 (선택)..."
+          ></textarea>
+        </div>
+
+        <div class="form-grid" style="margin-top:14px;">
+          <label class="form-field" id="bbReviseModeWrap">
+            <span>3. 저장 방식</span>
+            <select id="bbReviseMode" class="select-input" style="width:100%;">
+              <option value="overwrite">현재 보고서 버전업 (v1 → v2 · 개정 이력 보존)</option>
+              <option value="new_copy">원본 유지 · 새 보고서로 별도 저장</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span>4. 개정 AI 모델</span>
+            <select id="bbReviseModel" class="select-input" style="width:100%;">
+              <option value="gemini-4-neon-high">Gemini 4 Neon (High · 추천)</option>
+              <option value="gemini-4-neon-xhigh">Gemini 4 Neon (Extra High · 심층추론)</option>
+              <option value="gemini-3.8-flash-high">Gemini 3.8 Flash (High · 빠른 개정)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span class="signal-sub">기존 블룸버그 차트·스냅샷은 그대로 유지되며 개정 이력이 기록됩니다.</span>
+        <div class="modal-footer-right">
+          <button class="btn btn-ghost close-modal" data-close="bbReviseModal">취소</button>
+          <button id="bbSubmitReviseBtn" class="btn btn-bb">✨ 의견·자료 반영해 개정</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 설정 모달 -->
   <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
     <div class="modal-card modal-wide">
