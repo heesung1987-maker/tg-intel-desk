@@ -1156,7 +1156,7 @@ ${JSON.stringify(contextItems)}`;
           (r) =>
             `<option value="${escapeHtml(r.id)}" ${r.id === targetId ? "selected" : ""}>[${escapeHtml(
               r.created_at.slice(5, 16)
-            )}] ${escapeHtml(r.report_title)}</option>`
+            )}${r.revision > 1 ? ` · v${r.revision}` : ""}] ${escapeMarketHtml(r.report_title)}</option>`
         )
         .join("");
 
@@ -1873,6 +1873,33 @@ ${JSON.stringify(contextItems)}`;
       ? `<span class="badge badge-tier1" style="margin-left:6px;" title="${escapeHtml(attachedRefs.join(", "))}">📎 첨부 자료 ${attachedRefs.length}건 반영</span>`
       : "";
 
+    const revNum = Number(report.revision || 1);
+    const revBadgeHtml = revNum > 1 ? `<span class="badge badge-tier2" style="margin-left:6px;">v${revNum} 개정본</span>` : "";
+    const revHistory = report.revision_history || [];
+    const revHistoryHtml = revHistory.length
+      ? `<details class="bb-sub-block" style="background:var(--bg);padding:10px 12px;border-radius:8px;border:1px solid var(--border);">
+          <summary style="cursor:pointer;font-weight:700;font-size:13px;">📝 개정 이력 (${revHistory.length}회 · 의견/자료 보강 내역)</summary>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;font-size:12.5px;">
+            ${revHistory
+              .slice()
+              .reverse()
+              .map(
+                (rh) => `
+                <div style="padding:8px 10px;border-radius:6px;background:var(--bg-card);border:1px solid var(--border);">
+                  <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:3px;">
+                    <strong>v${escapeHtml(rh.version)} 개정</strong>
+                    <span class="signal-sub">${escapeHtml(rh.revised_at || "")} · ${escapeHtml(rh.model || "")}</span>
+                  </div>
+                  ${rh.user_feedback ? `<div style="color:var(--text-muted);margin-bottom:3px;"><strong>개진 의견:</strong> ${escapeMarketHtml(rh.user_feedback)}</div>` : ""}
+                  ${(rh.added_refs || []).length ? `<div style="color:var(--text-muted);margin-bottom:3px;"><strong>추가 자료:</strong> ${escapeHtml(rh.added_refs.join(", "))}</div>` : ""}
+                  <div><strong>반영 내용:</strong> ${escapeMarketHtml(rh.revision_note || "")}</div>
+                </div>`
+              )
+              .join("")}
+          </div>
+        </details>`
+      : "";
+
     const isOwner = state.isOwnerLocal !== false && !report.team_safe_view;
     container.innerHTML = `
       <article class="bb-section-card">
@@ -1884,10 +1911,11 @@ ${JSON.stringify(contextItems)}`;
                 isOwner
                   ? `Bloomberg 기준 ${escapeHtml(report.bb_as_of || "-")} · 로컬 전용 저장`
                   : "팀 공유 텍스트 전용 (원시 시계열 제외)"
-              } ${hsBadgeHtml}${icBadgeHtml}${attachBadgeHtml}
+              } ${revBadgeHtml}${hsBadgeHtml}${icBadgeHtml}${attachBadgeHtml}
             </div>
           </div>
           <div class="bb-export-actions">
+            <button id="bbReviseReportBtn" type="button" class="btn btn-bb btn-sm" title="이 보고서에 본인 의견을 개진하거나 추가 PDF/텍스트 자료를 첨부해 개정">✏️ 의견 · 자료 보강</button>
             ${
               isOwner
                 ? `<button id="bbPublishFitdBtn" type="button" class="btn btn-primary btn-sm" title="블룸버그 원시 시계열·차트·스냅샷·티커를 제외한 텍스트 보고서를 FITD Desk NOTE 탭에 게시">${
@@ -1910,6 +1938,7 @@ ${JSON.stringify(contextItems)}`;
           <h3 style="font-size:14.5px;color:var(--primary);margin-bottom:8px;">Executive Summary</h3>
           ${execHtml}
         </div>
+        ${revHistoryHtml}
       </article>
       ${sectionsHtml}
       ${
@@ -1927,6 +1956,8 @@ ${JSON.stringify(contextItems)}`;
       }
     `;
 
+    const revBtn = container.querySelector("#bbReviseReportBtn");
+    if (revBtn) revBtn.addEventListener("click", () => openBbReviseModal(report));
     const pubBtn = container.querySelector("#bbPublishFitdBtn");
     if (pubBtn) pubBtn.addEventListener("click", () => publishBbReportToFitd(report, pubBtn));
     const mdBtn = container.querySelector("#bbExportMdBtn");
@@ -1938,6 +1969,105 @@ ${JSON.stringify(contextItems)}`;
   }
 
   state.bbRefFiles = [];
+  state.bbReviseFiles = [];
+  state.bbReviseTargetId = null;
+
+  function renderBbReviseChips() {
+    const listEl = $("bbReviseFilesList");
+    if (!listEl) return;
+    if (!state.bbReviseFiles.length) {
+      listEl.innerHTML = "";
+      return;
+    }
+    listEl.innerHTML = state.bbReviseFiles
+      .map((f, idx) => {
+        const kb = f.size >= 1024 * 1024 ? `${(f.size / (1024 * 1024)).toFixed(1)}MB` : `${Math.max(1, Math.round(f.size / 1024))}KB`;
+        return `<span class="bb-ref-chip">📄 ${escapeHtml(f.name)} <small>(${kb})</small> <button type="button" data-remove-rev-ref="${idx}" aria-label="제거">✕</button></span>`;
+      })
+      .join("");
+  }
+
+  function openBbReviseModal(report) {
+    if (!report || !report.id) return;
+    state.bbReviseTargetId = report.id;
+    state.bbReviseFiles = [];
+    renderBbReviseChips();
+    if ($("bbReviseFeedback")) $("bbReviseFeedback").value = "";
+    if ($("bbReviseRefText")) $("bbReviseRefText").value = "";
+    if ($("bbReviseFiles")) $("bbReviseFiles").value = "";
+    const v = Number(report.revision || 1);
+    if ($("bbReviseTargetLabel")) {
+      $("bbReviseTargetLabel").textContent = `대상 보고서 (현재 v${v}): ${maskMarket(report.report_title || report.id)}`;
+    }
+    const modeWrap = $("bbReviseModeWrap");
+    if (modeWrap) {
+      if (state.isOwnerLocal === false) {
+        if ($("bbReviseMode")) $("bbReviseMode").value = "new_copy";
+        modeWrap.classList.add("hidden");
+      } else {
+        modeWrap.classList.remove("hidden");
+      }
+    }
+    openModal("bbReviseModal");
+  }
+
+  async function submitBbRevision() {
+    const rid = state.bbReviseTargetId || state.bbActiveReport?.id;
+    if (!rid) return;
+    const feedback = ($("bbReviseFeedback")?.value || "").trim();
+    const refText = ($("bbReviseRefText")?.value || "").trim();
+    if (!feedback && !state.bbReviseFiles.length && !refText) {
+      alert("의견을 입력하거나 추가 참고 자료(PDF/텍스트)를 첨부해 주세요.");
+      return;
+    }
+
+    let encodedFiles = [];
+    try {
+      for (const f of state.bbReviseFiles.slice(0, 5)) {
+        if (f.size > 16 * 1024 * 1024) {
+          alert(`파일 크기가 16MB를 초과하여 제외됩니다: ${f.name}`);
+          continue;
+        }
+        const b64 = await readFileAsBase64(f);
+        encodedFiles.push({ name: f.name, content_b64: b64 });
+      }
+    } catch (err) {
+      alert(err.message);
+      return;
+    }
+
+    const model = $("bbReviseModel")?.value || "gemini-4-neon-high";
+    const saveMode = state.isOwnerLocal === false ? "new_copy" : ($("bbReviseMode")?.value || "overwrite");
+
+    state.bbReviseFiles = [];
+    renderBbReviseChips();
+    closeModal("bbReviseModal");
+    switchDeskView("bb");
+
+    const box = $("bbProgressBox");
+    box.classList.remove("hidden");
+    $("bbProgressStep").textContent = "보고서 의견·자료 개정 요청 중...";
+    $("bbProgressLogs").textContent = "";
+
+    try {
+      const res = await fetch(`${BB_BRIDGE}/reports/${encodeURIComponent(rid)}/revise`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          feedback,
+          model,
+          save_mode: saveMode,
+          ref_files: encodedFiles,
+          ref_text: refText,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      pollBbResearchJob(data.job_id);
+    } catch (err) {
+      $("bbProgressStep").textContent = `개정 실패: ${err.message}`;
+    }
+  }
 
   function renderBbRefChips() {
     const listEl = $("bbRefFilesList");
@@ -2470,6 +2600,32 @@ ${JSON.stringify(contextItems)}`;
           renderBbRefChips();
         }
       });
+    }
+    if ($("bbReviseFiles")) {
+      $("bbReviseFiles").addEventListener("change", (e) => {
+        const picked = Array.from(e.target.files || []);
+        picked.forEach((f) => {
+          if (state.bbReviseFiles.length < 5 && !state.bbReviseFiles.some((x) => x.name === f.name && x.size === f.size)) {
+            state.bbReviseFiles.push(f);
+          }
+        });
+        e.target.value = "";
+        renderBbReviseChips();
+      });
+    }
+    if ($("bbReviseFilesList")) {
+      $("bbReviseFilesList").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-remove-rev-ref]");
+        if (!btn) return;
+        const idx = Number(btn.dataset.removeRevRef);
+        if (!Number.isNaN(idx)) {
+          state.bbReviseFiles.splice(idx, 1);
+          renderBbReviseChips();
+        }
+      });
+    }
+    if ($("bbSubmitReviseBtn")) {
+      $("bbSubmitReviseBtn").addEventListener("click", submitBbRevision);
     }
     $("settingsBtn").addEventListener("click", () => openModal("settingsModal"));
     $("progressDismissBtn").addEventListener("click", () => $("progressBar").classList.add("hidden"));
