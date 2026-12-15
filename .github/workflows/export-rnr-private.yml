@@ -1,0 +1,63 @@
+name: Export R&R Full History to Private Repo
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_msgs:
+        description: '방당 최대 수집 메시지 수'
+        required: false
+        default: '600'
+        type: string
+
+jobs:
+  export-private:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout collector script
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Telethon
+        run: |
+          python -m pip install --upgrade pip
+          pip install telethon
+
+      - name: Clone private archive repository
+        env:
+          RNR_PRIVATE_TOKEN: ${{ secrets.RNR_PRIVATE_TOKEN }}
+        run: |
+          if [ -z "$RNR_PRIVATE_TOKEN" ]; then
+            echo "ERROR: RNR_PRIVATE_TOKEN secret is missing"
+            exit 1
+          fi
+          git clone "https://x-access-token:${RNR_PRIVATE_TOKEN}@github.com/heesung1987-maker/rnr-brain-private.git" /tmp/rnr_private
+
+      - name: Collect full R&R weekly history into private workspace
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION: ${{ secrets.TG_SESSION }}
+        run: |
+          MAX_MSGS="${{ github.event.inputs.max_msgs || '600' }}"
+          python -u scripts/export_rnr_history.py --out-dir /tmp/rnr_private/raw --max-msgs "$MAX_MSGS"
+
+      - name: Push archive to private repository only
+        run: |
+          cd /tmp/rnr_private
+          git config user.name "rnr-brain-bot"
+          git config user.email "actions@github.com"
+          git add raw/
+          if git diff --cached --quiet; then
+            echo "No new R&R files to push."
+          else
+            git commit -m "chore: sync private R&R weekly archive"
+            git push origin HEAD
+          fi
+          rm -rf /tmp/rnr_private
