@@ -97,11 +97,27 @@
   }
 
   const BRAND_MASK_RE = /(?:Risk\s*&\s*Return|R\s*&\s*R|R&amp;R|리앤리)/gi;
+  const MARKET_WORD_RE = /(?:텔레그램\s*시장|텔레그램\s*방들?|텔레그램\s*대화방|텔레그램\s*채널|텔레그램|Telegram)/gi;
 
   function maskBrand(str) {
     const s = String(str ?? "");
     if (/^https?:\/\//i.test(s.trim())) return s;
     return s.replace(BRAND_MASK_RE, "HS");
+  }
+
+  function maskMarket(str) {
+    const s = maskBrand(str);
+    if (/^https?:\/\//i.test(s.trim())) return s;
+    return s.replace(MARKET_WORD_RE, "시장").replace(/시장\s+시장/g, "시장");
+  }
+
+  function escapeMarketHtml(str) {
+    return maskMarket(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   function escapeHtml(str) {
@@ -1203,7 +1219,7 @@ ${JSON.stringify(contextItems)}`;
         lines.push("");
       }
       if (sec.telegram_consensus) {
-        lines.push("### 텔레그램 시장 논의 & 하우스 시각");
+        lines.push("### 시장 논의 & 주요 하우스 시각");
         lines.push("");
         lines.push(sec.telegram_consensus);
         lines.push("");
@@ -1313,7 +1329,7 @@ ${JSON.stringify(contextItems)}`;
       }
     });
 
-    return lines.map((ln) => maskBrand(ln)).join("\n");
+    return lines.map((ln) => maskMarket(ln)).join("\n");
   }
 
   function downloadBbReportMarkdown(report) {
@@ -1337,16 +1353,16 @@ ${JSON.stringify(contextItems)}`;
       return;
     }
 
-    const execItems = (report.executive_summary || []).map((x) => `<li>${escapeHtml(x)}</li>`).join("");
+    const execItems = (report.executive_summary || []).map((x) => `<li>${escapeMarketHtml(x)}</li>`).join("");
     const secHtml = (report.sections || [])
       .map((sec, idx) => {
         const deep = (sec.deep_analysis || [])
           .map(
             (d) => `
             <div class="block">
-              <h3>${escapeHtml(d.heading || "")}</h3>
-              <p>${escapeHtml(d.body || "")}</p>
-              ${(d.key_points || []).length ? `<ul>${d.key_points.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}</ul>` : ""}
+              <h3>${escapeMarketHtml(d.heading || "")}</h3>
+              <p>${escapeMarketHtml(d.body || "")}</p>
+              ${(d.key_points || []).length ? `<ul>${d.key_points.map((p) => `<li>${escapeMarketHtml(p)}</li>`).join("")}</ul>` : ""}
             </div>`
           )
           .join("");
@@ -1407,7 +1423,7 @@ ${JSON.stringify(contextItems)}`;
               ${sec.research_type ? `<span class="tag">${escapeHtml(sec.research_type)}</span>` : ""}
             </div>
             ${sec.core_thesis ? `<div class="thesis"><strong>핵심 결론:</strong> ${escapeHtml(sec.core_thesis)}</div>` : ""}
-            ${sec.telegram_consensus ? `<div class="block"><h3>텔레그램 시장 논의 &amp; 하우스 시각</h3><p>${escapeHtml(sec.telegram_consensus)}</p></div>` : ""}
+            ${sec.telegram_consensus ? `<div class="block"><h3>시장 논의 &amp; 주요 하우스 시각</h3><p>${escapeMarketHtml(sec.telegram_consensus)}</p></div>` : ""}
             ${
               sec.ic_verdict && sec.ic_verdict.alignment_status
                 ? `<div class="block">
@@ -1506,6 +1522,38 @@ ${JSON.stringify(contextItems)}`;
     win.document.close();
   }
 
+  async function publishBbReportToFitd(report, btnEl) {
+    if (!report || !report.id) return;
+    const origText = btnEl ? btnEl.textContent : "";
+    if (btnEl) {
+      btnEl.disabled = true;
+      btnEl.textContent = "⏳ 업로드 중...";
+    }
+    try {
+      const res = await fetch(`${BB_BRIDGE}/reports/${encodeURIComponent(report.id)}/publish-fitd`, {
+        method: "POST",
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || `HTTP ${res.status}`);
+      }
+      report.fitd_note_published = data;
+      if (btnEl) {
+        btnEl.textContent = `✅ FITD Note #${data.no} 게시됨`;
+        btnEl.disabled = false;
+      }
+      alert(
+        `FITD Desk NOTE 탭에 보안 정제본(블룸버그 원시 시계열 제외)이 업로드되었습니다!\n(No.${data.no} · GitHub Pages 반영까지 약 30~60초 소요)\n\n${data.url}`
+      );
+    } catch (err) {
+      if (btnEl) {
+        btnEl.textContent = origText;
+        btnEl.disabled = false;
+      }
+      alert(`FITD Note 업로드 실패: ${err.message}`);
+    }
+  }
+
   async function deleteBbReport(report) {
     if (!report || !report.id) return;
     const title = maskBrand(report.report_title || report.id);
@@ -1533,7 +1581,7 @@ ${JSON.stringify(contextItems)}`;
 
     const execHtml = (report.executive_summary || []).length
       ? `<ul style="padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:13.8px;">
-          ${report.executive_summary.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}
+          ${report.executive_summary.map((x) => `<li>${escapeMarketHtml(x)}</li>`).join("")}
         </ul>`
       : "";
 
@@ -1545,11 +1593,11 @@ ${JSON.stringify(contextItems)}`;
           .map(
             (b) => `
             <div class="bb-sub-block">
-              <h4>${escapeHtml(b.heading)}</h4>
-              <p>${escapeHtml(b.body)}</p>
+              <h4>${escapeMarketHtml(b.heading)}</h4>
+              <p>${escapeMarketHtml(b.body)}</p>
               ${
                 (b.key_points || []).length
-                  ? `<ul>${b.key_points.map((k) => `<li>${escapeHtml(k)}</li>`).join("")}</ul>`
+                  ? `<ul>${b.key_points.map((k) => `<li>${escapeMarketHtml(k)}</li>`).join("")}</ul>`
                   : ""
               }
             </div>`
@@ -1651,11 +1699,11 @@ ${JSON.stringify(contextItems)}`;
               <span class="badge badge-tier0">${escapeHtml(sec.research_type || "심층 리서치")}</span>
             </div>
             <div class="bb-thesis-box">
-              <strong>핵심 결론:</strong> ${escapeHtml(sec.core_thesis || "")}
+              <strong>핵심 결론:</strong> ${escapeMarketHtml(sec.core_thesis || "")}
             </div>
             ${
               sec.telegram_consensus
-                ? `<div class="bb-sub-block"><h4>💬 텔레그램 시장 논의 &amp; 하우스 시각</h4><p style="margin-bottom:0;">${escapeHtml(sec.telegram_consensus)}</p></div>`
+                ? `<div class="bb-sub-block"><h4>💬 시장 논의 &amp; 주요 하우스 시각</h4><p style="margin-bottom:0;">${escapeMarketHtml(sec.telegram_consensus)}</p></div>`
                 : ""
             }
             ${(() => {
@@ -1722,7 +1770,7 @@ ${JSON.stringify(contextItems)}`;
             })()}
             ${
               sec.rnr_lens_analysis
-                ? `<div class="bb-sub-block" style="border-left:3px solid #a855f7;padding-left:12px;"><h4>🧠 HS 매크로 관점 렌즈 &amp; 핵심 반문</h4><p style="margin-bottom:0;">${escapeHtml(sec.rnr_lens_analysis)}</p></div>`
+                ? `<div class="bb-sub-block" style="border-left:3px solid #a855f7;padding-left:12px;"><h4>🧠 HS 매크로 관점 렌즈 &amp; 핵심 반문</h4><p style="margin-bottom:0;">${escapeMarketHtml(sec.rnr_lens_analysis)}</p></div>`
                 : ""
             }
             ${
@@ -1794,6 +1842,11 @@ ${JSON.stringify(contextItems)}`;
             </div>
           </div>
           <div class="bb-export-actions">
+            <button id="bbPublishFitdBtn" type="button" class="btn btn-primary btn-sm" title="블룸버그 원시 시계열·차트·스냅샷·티커를 제외한 텍스트 보고서를 FITD Desk NOTE 탭에 게시">${
+              report.fitd_note_published?.no
+                ? `✅ FITD Note #${escapeHtml(report.fitd_note_published.no)} 갱신`
+                : "📤 FITD Note 업로드"
+            }</button>
             <button id="bbExportMdBtn" type="button" class="btn btn-secondary btn-sm" title="블룸버그 원시 시계열·차트·스냅샷을 제외한 텍스트 연구 보고서만 마크다운(.md)으로 저장">📝 마크다운 저장</button>
             <button id="bbExportPdfBtn" type="button" class="btn btn-secondary btn-sm" title="블룸버그 원시 시계열·차트·스냅샷을 제외한 텍스트 연구 보고서만 PDF로 인쇄·저장">🖨️ PDF 저장</button>
             <button id="bbDeleteReportBtn" type="button" class="btn btn-ghost danger-text btn-sm" title="현재 보고서를 로컬 PC에서 삭제">🗑️ 삭제</button>
@@ -1820,6 +1873,8 @@ ${JSON.stringify(contextItems)}`;
       }
     `;
 
+    const pubBtn = container.querySelector("#bbPublishFitdBtn");
+    if (pubBtn) pubBtn.addEventListener("click", () => publishBbReportToFitd(report, pubBtn));
     const mdBtn = container.querySelector("#bbExportMdBtn");
     if (mdBtn) mdBtn.addEventListener("click", () => downloadBbReportMarkdown(report));
     const pdfBtn = container.querySelector("#bbExportPdfBtn");
@@ -1841,6 +1896,7 @@ ${JSON.stringify(contextItems)}`;
     const model = $("bbModelSelect").value || "gemini-4-neon-high";
     const useRnrLens = Boolean($("bbUseRnrLens") && !$("bbUseRnrLens").disabled && $("bbUseRnrLens").checked);
     const useIcDebate = Boolean($("bbUseIcDebate") && !$("bbUseIcDebate").disabled && $("bbUseIcDebate").checked);
+    const autoPublishFitd = Boolean($("bbAutoPublishFitd") && $("bbAutoPublishFitd").checked);
     closeModal("bbModal");
     switchDeskView("bb");
 
@@ -1858,6 +1914,7 @@ ${JSON.stringify(contextItems)}`;
           model,
           use_rnr_lens: useRnrLens,
           use_ic_debate: useIcDebate,
+          auto_publish_fitd: autoPublishFitd,
         }),
       });
       const json = await res.json();
