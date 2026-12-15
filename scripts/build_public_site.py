@@ -442,7 +442,7 @@ def build_public_html(raw_html: str) -> str:
     # 배포용에서는 설정·업데이트·Q&A 탭을 깔끔하게 숨기는 읽기 전용 스타일 주입
     readonly_css = (
         "<style>"
-        "#settingsBtn, #updateBtn, #bbResearchBtn, [data-view='bb'], #viewBbResearch, #bbModal, [data-view='qa'], #viewQa, #updateModal, #settingsModal { display: none !important; }"
+        "#settingsBtn, #updateBtn, #bbResearchBtn, [data-view='bb'], #viewBbResearch, #bbModal, #bbReviseModal, [data-view='qa'], #viewQa, #updateModal, #settingsModal { display: none !important; }"
         "</style>\n</head>"
     )
     html = html.replace("</head>", readonly_css, 1)
