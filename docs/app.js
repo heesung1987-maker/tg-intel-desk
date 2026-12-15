@@ -1072,6 +1072,7 @@ ${JSON.stringify(contextItems)}`;
       const sel = $("bbReportSelect");
 
       if (!state.bbReports.length) {
+        state.bbActiveReport = null;
         sel.classList.add("hidden");
         if (!state.bbPollTimer) {
           $("bbReportContainer").innerHTML = `
@@ -1084,7 +1085,8 @@ ${JSON.stringify(contextItems)}`;
       }
 
       sel.classList.remove("hidden");
-      const targetId = selectId || state.bbActiveReport?.id || state.bbReports[0].id;
+      const validPrev = state.bbReports.some((r) => r.id === state.bbActiveReport?.id) ? state.bbActiveReport.id : null;
+      const targetId = selectId || validPrev || state.bbReports[0].id;
       sel.innerHTML = state.bbReports
         .map(
           (r) =>
@@ -1428,6 +1430,27 @@ ${JSON.stringify(contextItems)}`;
     win.document.close();
   }
 
+  async function deleteBbReport(report) {
+    if (!report || !report.id) return;
+    const title = maskBrand(report.report_title || report.id);
+    if (!confirm(`이 BB 심층 리서치 보고서를 로컬 PC에서 삭제할까요?\n\n"${title}"`)) {
+      return;
+    }
+    try {
+      const res = await fetch(`${BB_BRIDGE}/reports/${encodeURIComponent(report.id)}`, {
+        method: "DELETE",
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error || `HTTP ${res.status}`);
+      }
+      state.bbActiveReport = null;
+      await loadBbReports();
+    } catch (err) {
+      alert(`보고서 삭제 실패: ${err.message}`);
+    }
+  }
+
   function renderBbReport(report) {
     const container = $("bbReportContainer");
     if (!report) return;
@@ -1631,6 +1654,7 @@ ${JSON.stringify(contextItems)}`;
           <div class="bb-export-actions">
             <button id="bbExportMdBtn" type="button" class="btn btn-secondary btn-sm" title="블룸버그 원시 시계열·차트·스냅샷을 제외한 텍스트 연구 보고서만 마크다운(.md)으로 저장">📝 마크다운 저장</button>
             <button id="bbExportPdfBtn" type="button" class="btn btn-secondary btn-sm" title="블룸버그 원시 시계열·차트·스냅샷을 제외한 텍스트 연구 보고서만 PDF로 인쇄·저장">🖨️ PDF 저장</button>
+            <button id="bbDeleteReportBtn" type="button" class="btn btn-ghost danger-text btn-sm" title="현재 보고서를 로컬 PC에서 삭제">🗑️ 삭제</button>
           </div>
         </div>
         <div>
@@ -1658,6 +1682,8 @@ ${JSON.stringify(contextItems)}`;
     if (mdBtn) mdBtn.addEventListener("click", () => downloadBbReportMarkdown(report));
     const pdfBtn = container.querySelector("#bbExportPdfBtn");
     if (pdfBtn) pdfBtn.addEventListener("click", () => exportBbReportPdf(report));
+    const delBtn = container.querySelector("#bbDeleteReportBtn");
+    if (delBtn) delBtn.addEventListener("click", () => deleteBbReport(report));
   }
 
   async function startBbResearch() {
