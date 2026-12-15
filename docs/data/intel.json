@@ -1,24 +1,25 @@
 {
   "is_sample": false,
-  "updated_at": "2026-12-15T12:47:24.019746+09:00",
-  "last_checked_at": "2026-12-15T12:47:24.019746+09:00",
+  "updated_at": "2026-12-15T13:47:43.390736+09:00",
+  "last_checked_at": "2026-12-15T13:47:43.390736+09:00",
   "sync_mode": "incremental",
   "stats": {
     "total_categories": 7,
     "total_subcategories": 24,
-    "total_items": 404,
-    "new_items": 20,
-    "high_items": 184,
-    "tier1_items": 116,
-    "delta_items": 152,
+    "total_items": 411,
+    "new_items": 13,
+    "high_items": 188,
+    "tier1_items": 117,
+    "delta_items": 158,
     "scanned_rooms": 294,
     "active_rooms": 145
   },
   "daily_brief": [
-    "미국 11월 Core PCE가 0.244%를 기록한 가운데 잔존 계절성을 감안할 때 실제 물가 압력은 표면 수치보다 상당한 수준으로 평가됩니다.",
-    "국내 채권시장에서 디플레이션 우려 및 통화 긴축 장기화로 국고채 10년물과 3년물 스프레드가 음전되었으며, IRS 2년-10년 금리 스왑 커브도 역전되었습니다.",
-    "일본 재무성(MOF)이 2년물 국채 발행 축소를 논의 중인 가운데, 4분기 일본 단칸지수는 컨센서스를 상회했으나 추가 인상 페이스를 앞당길 재료는 부재합니다.",
-    "중국의 11월 소매판매와 산업생산 등 실물 경제지표가 일제히 예상치를 하회하며 내수 부진과 디플레이션 압력이 심화되었습니다."
+    "이번 주 12월 3주차에는 일본 단칸 지수, 미국 PPI, 그리고 Riksbank·BoE·ECB·BOJ 등 글로벌 핵심 통화정책 회의가 집중되어 있습니다.",
+    "4분기 일본 단칸 업황 지수는 컨센서스를 상회했으나 기업 기대인플레는 소폭 하락하여 조기 추가 인상 압력은 제한적일 것으로 평가됩니다.",
+    "일본 재무성(MOF)이 2년물 국채 발행 축소를 논의 중인 가운데, 일본 30년물 국채 금리는 안전자산 선호 속 3bp 하락한 3.78%를 기록했습니다.",
+    "연준 무살렘 총재가 인플레이션 안정을 위해 내년 봄까지 추가 금리 인상이 필요하다고 발언하며 통화정책 경계감이 유지되고 있습니다.",
+    "아시아 신흥국에서는 인도네시아 루피아가 달러당 18,440루피아로 사상 최저치를 기록하는 등 미 고금리 기조 속 신흥국 통화 약세가 심화되었습니다."
   ],
   "tree": [
     {
@@ -26,25 +27,72 @@
       "label": "R&R (12월 3주차)",
       "children": [
         {
+          "id": "macro-monetary",
+          "label": "매크로·통화정책",
+          "items": [
+            {
+              "id": "it-20261214-12d9a6efed",
+              "title": "2026년 12월 3주차 주요 경제 지표 및 통화정책 일정",
+              "summary": "12월 3주차에는 일본 단칸(Tankan) 지수를 시작으로 미국 PPI, 영국 및 캐나다 CPI, 그리고 Riksbank·BoE·ECB·BOJ의 통화정책 회의 등 글로벌 핵심 매크로 이벤트가 집중되어 있습니다.",
+              "bullets": [
+                "12월 15일 미국 PPI, 캐나다 CPI 및 중국 실물지표 발표 예정",
+                "12월 16일 미국 소매판매 및 영국 인플레이션 지표, 릭스뱅크 통화정책 회의",
+                "12월 17일 BoE 및 ECB 통화정책 회의, 18일 BOJ 통화정책 회의 개최"
+              ],
+              "importance": "high",
+              "tier": "tier0",
+              "stance": "neutral",
+              "assets": [
+                "central-banks",
+                "inflation-labor"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "주간캘린더",
+                "통화정책",
+                "BOJ",
+                "ECB",
+                "BoE",
+                "Fed · BOK · BOJ",
+                "CPI · PCE · 고용"
+              ],
+              "date": "2026-12-14",
+              "added_at": "2026-12-15T13:48:27.093552+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005607832684",
+                  "room_name": "리앤리 12월 3주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "26년 12월 3주차 캘린더 Bold 실시간으로 봐야함 1214 월 ... 1218 금 ✨12:00 BOJ Monetary Policy",
+                  "link": null
+                }
+              ]
+            }
+          ]
+        },
+        {
           "id": "report-chart",
           "label": "리포트·차트",
           "items": [
             {
-              "id": "it-20261214-c97249a5d7",
-              "title": "4분기 일본 단칸(Tankan) 조사 결과 및 시사점 분석",
-              "summary": "4분기 일본 단칸지수는 컨센서스를 상회했으나 기업 기대인플레는 소폭 하락하여 12월 인상 이후 27년 추가 인상 페이스를 앞당길 만한 강력한 재료는 부재한 것으로 나타났습니다.",
+              "id": "it-20261214-a046b7284e",
+              "title": "4분기 일본 단칸(Tankan) 결과 분석 및 BOJ 시사점",
+              "summary": "4분기 일본 단칸 업황 지수는 컨센서스를 상회했으나 기업 기대인플레는 소폭 하락하여 12월 인상 가능성은 유효하되 27년 조기 인상 압력은 제한적입니다.",
               "bullets": [
-                "대기업 제조업 DI 27, 비제조업 DI 36으로 업황은 컨센서스 상회",
-                "기대인플레 1Y·3Y 모두 2.5%로 소폭 하락하며 비둘기적(Dovish) 시그널 시사",
-                "중소기업 제조업 Q1-27 판매가격 전망이 상승하여 가격 전가 압력은 일부 잔존"
+                "대기업 제조업 DI 27, 비제조업 DI 36으로 업황은 양호하나 Q1-27 전망은 보수적(-4~-7)",
+                "기대인플레 1Y·3Y 모두 2.5%로 유지 및 판매가격 전망 소폭 하락으로 도비시한 측면 공존",
+                "중소기업 제조업 Q1-27 판매가격 전망은 +5 상승하여 호키시한 가격 전가 압력도 일부 내포"
               ],
               "importance": "high",
               "tier": "tier0",
               "stance": "dovish_rates_down",
               "assets": [
-                "jgb-bund",
-                "usdjpy",
                 "central-banks",
+                "usdjpy",
                 "inflation-labor"
               ],
               "is_delta": false,
@@ -54,13 +102,13 @@
                 "일본단칸",
                 "BOJ",
                 "인플레이션",
-                "기준금리",
-                "JGB · Bund",
+                "기업경기실사지수",
+                "Fed · BOK · BOJ",
                 "USD/JPY (엔화)",
-                "Fed · BOK · BOJ"
+                "CPI · PCE · 고용"
               ],
               "date": "2026-12-14",
-              "added_at": "2026-12-15T12:48:22.990713+09:00",
+              "added_at": "2026-12-15T13:48:27.093552+09:00",
               "is_new": true,
               "sources": [
                 {
@@ -76,87 +124,37 @@
           ]
         },
         {
-          "id": "macro-monetary",
-          "label": "매크로·통화정책",
-          "items": [
-            {
-              "id": "it-20261214-7af9e5cd0a",
-              "title": "2026년 12월 3주차 주요 경제 캘린더 및 이벤트",
-              "summary": "12월 3주차에는 일본 단칸지수, 미국 PPI 및 소매판매, 영국 및 유로존 물가 지표가 발표되며 BoE, ECB, BOJ의 통화정책 회의가 집중된 슈퍼위크입니다.",
-              "bullets": [
-                "12월 15일 미국 PPI, 16일 미국 소매판매 및 마킷 PMI 발표",
-                "12월 17일 BoE 및 ECB 통화정책 회의 개최",
-                "12월 18일 BOJ 통화정책 회의 결과 발표 예정"
-              ],
-              "importance": "high",
-              "tier": "tier0",
-              "stance": "neutral",
-              "assets": [
-                "central-banks",
-                "inflation-labor"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "has_media": false,
-              "tags": [
-                "경제캘린더",
-                "통화정책",
-                "BOJ",
-                "ECB",
-                "BoE",
-                "Fed · BOK · BOJ",
-                "CPI · PCE · 고용"
-              ],
-              "date": "2026-12-14",
-              "added_at": "2026-12-15T12:48:22.990713+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005607832684",
-                  "room_name": "리앤리 12월 3주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "26년 12월 3주차 캘린더 Bold 실시간으로 봐야함 😜 중요 🔥 매우 중요 ✨ 중앙은행",
-                  "link": null
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "bonds-rates",
+          "id": "rates-bonds",
           "label": "금리·채권",
           "items": [
             {
-              "id": "it-20261214-0ad432f674",
+              "id": "it-20261214-3572fd318b",
               "title": "일본 재무성(MOF), 2년물 국채 발행 축소 논의",
-              "summary": "로이터 통신에 따르면 일본 재무성(MOF)이 2년물 국채 발행 축소를 논의 중인 것으로 보도되었습니다.",
+              "summary": "로이터 통신에 따르면 일본 재무성(MOF)이 2년물 국채 발행 축소 방안을 논의 중인 것으로 보도되었습니다.",
               "bullets": [
-                "일본 재무성(MOF)의 2년물 국채(2-Year Bond) 발행 축소 검토",
-                "단기 국채 수급 및 JGB 시장에 미치는 영향 주시 필요"
+                "JAPAN MOF TO DISCUSS TRIMMING 2-YEAR BOND ISSUANCE (Reuters)",
+                "단기 국채 수급 및 JGB 시장 구조 변화에 미치는 영향 주시 필요"
               ],
               "importance": "medium",
               "tier": "tier0",
-              "stance": "steepener",
+              "stance": "neutral",
               "assets": [
                 "jgb-bund",
-                "ust-curve",
                 "liquidity-credit"
               ],
               "is_delta": false,
               "delta_note": "",
               "has_media": false,
               "tags": [
-                "일본국채",
-                "MOF",
-                "국채발행",
                 "JGB",
+                "국채발행",
+                "일본재무성",
+                "채권수급",
                 "JGB · Bund",
-                "커브·텀프리미엄",
                 "유동성·크레딧·스왑"
               ],
               "date": "2026-12-14",
-              "added_at": "2026-12-15T12:48:22.990713+09:00",
+              "added_at": "2026-12-15T13:48:27.093552+09:00",
               "is_new": true,
               "sources": [
                 {
@@ -219,7 +217,7 @@
               ],
               "date": "2026-12-15",
               "added_at": "2026-12-15T08:31:44.991735+09:00",
-              "is_new": false,
+              "is_new": true,
               "sources": [
                 {
                   "room_id": "-1001547478059",
@@ -268,6 +266,22 @@
                   "tier": "tier3",
                   "excerpt": "무살렘 세인트루이스 연은 총재 \"봄까지 몇 차례 추가 인상 필요\", 달러인덱스 +0.4%",
                   "link": "https://t.me/hogniel/73204"
+                },
+                {
+                  "room_id": "-1002471352838",
+                  "room_name": "미국 주식 인사이더 🇺🇸 (US Stocks Insider)",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "연준 무살렘은 인플레이션을 목표치인 2%로 되돌리기 위해 추가 금리 인상이 필요하다고 밝혀.",
+                  "link": "https://t.me/insidertracking/71748"
+                },
+                {
+                  "room_id": "-1001278234374",
+                  "room_name": "시황맨의 주식이야기",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "무살렘이 내년 봄까지 계속 금리가 인상된 것이라는 취지 발언. 금리 상승시 일부 업체들 자금 조달 더욱 어려워질 가능성",
+                  "link": "https://t.me/shmstory/9329"
                 }
               ]
             },
@@ -1653,7 +1667,7 @@
               ],
               "date": "2026-12-15",
               "added_at": "2026-12-15T12:48:23.020278+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002595233360",
@@ -2763,7 +2777,7 @@
               ],
               "date": "2026-12-15",
               "added_at": "2026-12-15T12:48:23.020278+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001250493882",
@@ -4303,7 +4317,7 @@
               ],
               "date": "2026-12-15",
               "added_at": "2026-12-15T12:48:23.020278+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002595233360",
@@ -4950,7 +4964,7 @@
               ],
               "date": "2026-12-15",
               "added_at": "2026-12-15T12:48:23.020278+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001821932169",
@@ -4998,7 +5012,7 @@
               ],
               "date": "2026-12-15",
               "added_at": "2026-12-15T12:48:23.020278+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001044908414",
@@ -5281,14 +5295,17 @@
               "bullets": [
                 "일본 20년물 국채 금리 3.425% (-2bp)",
                 "대만 익일 콜금리 0.805% 보합 유지",
-                "BOJ 추가 긴축 경계감 속 장기금리 고점 부근에서 소폭 조정"
+                "BOJ 추가 긴축 경계감 속 장기금리 고점 부근에서 소폭 조정",
+                "일본 30년물 국채 금리 3.78%로 3bp 하락",
+                "글로벌 채권시장 안전자산 선호 및 장기물 금리 변동성 지속"
               ],
-              "importance": "low",
+              "importance": "medium",
               "tier": "tier3",
               "stance": "hawkish_rates_up",
               "assets": [
                 "jgb-bund",
-                "central-banks"
+                "central-banks",
+                "ust-10y"
               ],
               "is_delta": false,
               "delta_note": "",
@@ -5298,11 +5315,14 @@
                 "일본금리",
                 "대만콜금리",
                 "JGB · Bund",
-                "Fed · BOK · BOJ"
+                "Fed · BOK · BOJ",
+                "일본국채",
+                "30년물금리",
+                "채권시장"
               ],
               "date": "2026-12-15",
               "added_at": "2026-12-15T10:06:46.668176+09:00",
-              "is_new": false,
+              "is_new": true,
               "sources": [
                 {
                   "room_id": "-1003576755279",
@@ -6780,6 +6800,57 @@
           "label": "원/달러(USD/KRW)·외환수급",
           "items": [
             {
+              "id": "it-20261215-9b9f194090",
+              "title": "인도네시아 루피아 사상 최저치 및 신흥국 통화 약세",
+              "summary": "인도네시아 루피아가 달러당 18,440루피아로 사상 최저치를 기록하였으며, 싱가포르달러 또한 2025년 11월 이후 최저치인 1.3006달러로 하락하는 등 아시아 신흥국 통화의 약세가 심화되고 있습니다. 이는 미 고금리 기조와 달러 강세 압력에 따른 결과입니다.",
+              "bullets": [
+                "인도네시아 루피아, 달러당 18,440루피아로 역사적 저점 기록",
+                "싱가포르달러, 미 달러당 1.3006으로 2025년 11월 이후 최저치 경신",
+                "원/달러 환율도 달러 대비 1% 하락 압력을 받는 등 역내 전반적 통화 약세"
+              ],
+              "importance": "high",
+              "tier": "tier3",
+              "stance": "usd_bull",
+              "assets": [
+                "usdkrw",
+                "dxy",
+                "eur-cnh"
+              ],
+              "is_delta": true,
+              "delta_note": "신흥국 통화 환율이 사상 최저치 경신 등 하방 압력이 가속화됨",
+              "has_media": false,
+              "tags": [
+                "인도네시아루피아",
+                "싱가포르달러",
+                "신흥국통화",
+                "달러강세",
+                "USD/KRW",
+                "DXY (달러)",
+                "EUR · CNH"
+              ],
+              "date": "2026-12-15",
+              "added_at": "2026-12-15T13:48:27.111394+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1003576755279",
+                  "room_name": "김치터미널",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "인도네시아 루피아가 달러당 18,440루피아까지 떨어지며 역사적 저점으로 약세 기록함. 싱가포르 달러, 미 달러당 1.3006로 약세 기록하며 2025년 11월 이후 최저치로 하락함",
+                  "link": null
+                },
+                {
+                  "room_id": "-1002595233360",
+                  "room_name": "실시간 역외 첩보망 PRO",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "Indonesia’s currency weakens to a historic low of 18,440 per dollar. Singapore dollar weakens to 1.3006 per US dollar, the lowest level since November 2025.",
+                  "link": "https://t.me/hyperspect/418858"
+                }
+              ]
+            },
+            {
               "id": "it-20261214-03e62fc974",
               "title": "원화 강세와 환차손… 미국 채권 투자자 직격탄",
               "summary": "하반기 연 5%대 금리를 노리고 미국 장기채를 매수한 국내 개인투자자들이 급격한 원화 강세(달러-원 환율 1,320원대 하락)로 인해 4치 치 이자를 웃도는 환차손을 기록했습니다. 반도체 수출 호조에 따른 경상수지 흑자와 수출업체 달러 매도가 원화 가치를 끌어올린 주원인입니다.",
@@ -7267,7 +7338,7 @@
               ],
               "date": "2026-12-15",
               "added_at": "2026-12-15T12:48:23.020278+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001425475418",
@@ -7367,6 +7438,63 @@
               ]
             },
             {
+              "id": "it-20261215-b7e5cccde1",
+              "title": "중국 11월 실물지표 부진 지속 및 소비세 개편 추진",
+              "summary": "중국의 11월 소매판매 및 산업생산 등 실물지표가 예상치를 밑돌며 둔화세를 보인 가운데, 지방정부 재정 확충을 위해 자동차·요트·보석류 등을 대상으로 한 소비세 규정 전면 개편에 착수했습니다.",
+              "bullets": [
+                "자동차 부문 약세가 전반적인 실물 경제 모멘텀을 제약하며 4분기 성장 둔화 우려 확대",
+                "지방정부 재정 제약 해소를 위해 승용차, 요트, 귀금속 등 품목의 소비세 과세 단계 및 세율 정비",
+                "내년 상반기 중앙정부 주도의 재정 투자 집행력 강화로 정책 모멘텀 회복 기대"
+              ],
+              "importance": "high",
+              "tier": "tier2",
+              "stance": "neutral",
+              "assets": [
+                "eur-cnh",
+                "liquidity-credit"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "중국경제",
+                "소비세개편",
+                "실물지표",
+                "지방재정",
+                "EUR · CNH",
+                "유동성·크레딧·스왑"
+              ],
+              "date": "2026-12-15",
+              "added_at": "2026-12-15T13:48:27.111394+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001616157655",
+                  "room_name": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "China's domestic data came in weaker than expected, with retail sales recovering less robustly and industrial production and fixed asset investment slowing.",
+                  "link": "https://think.ing.com/articles/china-november-data/"
+                },
+                {
+                  "room_id": "-1001616157655",
+                  "room_name": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "China is overhauling consumption tax rules for goods including passenger vehicles, yachts and jewellery to address local governments’ fiscal constraints.",
+                  "link": "https://www.scmp.com/economy/china-economy/article/3378099/hey-big-spenders-china-overhauls-consumption-tax-rules-boost-local-finances"
+                },
+                {
+                  "room_id": "-1001387804752",
+                  "room_name": "[삼성 전종규] 차이나는 투자전략",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "지방정부 교체와 반부패 단속으로 관료들의 소극적 태도가 지속되었으나, 내년 상반기 중앙정부 그립 강화와 정부 투자 확대 기대.",
+                  "link": null
+                }
+              ]
+            },
+            {
               "id": "it-20261215-130de0c702",
               "title": "중국 11월 소매판매·부동산 투자 등 핵심 지표 전방위 부진",
               "summary": "중국의 11월 경제 지표가 전반적으로 예상치를 하회한 가운데, 신규 주택 가격 하락과 부동산 투자 22% 급감 등 침체 압력이 실물 경제를 강하게 압박하고 있습니다.",
@@ -7393,7 +7521,7 @@
               ],
               "date": "2026-12-15",
               "added_at": "2026-12-15T12:48:23.020278+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001616157655",
@@ -7442,7 +7570,7 @@
               ],
               "date": "2026-12-15",
               "added_at": "2026-12-15T12:48:23.020278+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002595233360",
@@ -9229,7 +9357,7 @@
               ],
               "date": "2026-12-15",
               "added_at": "2026-12-15T12:48:23.020278+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001821932169",
@@ -9279,6 +9407,58 @@
                   "tier": "tier2",
                   "excerpt": "중국 11월 신규 위안화 대출은 2200억 위안... 인민은행이 이날 발표한 금융통계 인용, 시장 예상치 1450억 위안을 750억 위안이나 상회",
                   "link": "https://t.me/G2strategy/35191"
+                }
+              ]
+            },
+            {
+              "id": "it-20261215-6586beb0bc",
+              "title": "미국 은퇴 세대 주식 비중 급등에 따른 자산효과 및 리스크",
+              "summary": "미국의 50~70대 이상 은퇴 세대의 주식 비중이 46~69%에 달하는 것으로 나타났습니다. 은퇴 세대까지 높은 주식 비중을 유지함에 따라 추가 위험자산 매수 여력이 제한적인 반면, 증시 하락 시 소비 위축으로 이어질 위험이 커졌다는 분석입니다.",
+              "bullets": [
+                "55~59세 주식 비중 69%, 60~64세 61%, 70세 이상 46% 기록",
+                "증시 하락이 은퇴자산 감소 및 소비 위축으로 직결될 리스크 확대",
+                "경제의 주식시장 의존도 상승으로 정책 당국의 증시 민감도 증대"
+              ],
+              "importance": "medium",
+              "tier": "tier3",
+              "stance": "neutral",
+              "assets": [],
+              "is_delta": true,
+              "delta_note": "은퇴 세대의 고주식 비중 유지에 따른 소비 충격 가능성 대두",
+              "has_media": false,
+              "tags": [
+                "은퇴연금",
+                "자산배분",
+                "자산효과",
+                "미국소비"
+              ],
+              "date": "2026-12-15",
+              "added_at": "2026-12-15T13:48:27.111394+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1002471352838",
+                  "room_name": "미국 주식 인사이더 🇺🇸 (US Stocks Insider)",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "미국의 60~64세 은퇴연금 투자자 주식 비중은 61%, 55~59세는 약 69%에 달함. 70세 이상에서도 주식 비중이 46% 수준까지 높아졌음.",
+                  "link": "https://t.me/insidertracking/71744"
+                },
+                {
+                  "room_id": "-1001918977910",
+                  "room_name": "시미의 생각 아카이브",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "미국 경제가 주식시장에 의존하는 정도가 높아질수록 정책 당국은 증시 하락에 민감해질 수밖에 없지만, 높은 물가는 정책 대응을 제약하는 요인임.",
+                  "link": "https://t.me/seemeachive/2145"
+                },
+                {
+                  "room_id": "-1001539173377",
+                  "room_name": "Yeezy Invest",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "반면 증시 하락이 은퇴자산 감소와 소비 위축으로 이어질 위험은 과거보다 커졌을 가능성이 있음.",
+                  "link": "https://t.me/bestyeezus/34195"
                 }
               ]
             },
@@ -10815,6 +10995,73 @@
               ]
             },
             {
+              "id": "it-20261215-5449b74dde",
+              "title": "미·인도 및 미·베트남 무역협상 타결 가시화",
+              "summary": "G20 정상회의를 계기로 미국과 인도·베트남 간 무역협상이 실질적으로 타결되었습니다. 인도는 향후 5년간 5,000억 달러 이상 규모의 미국산 제품(에너지, GPU, 데이터센터 장비 등)을 구매할 계획입니다.",
+              "bullets": [
+                "미·인도 무역협상 타결: 인도는 향후 5년간 5,000억 달러 이상 미국산 제품 구매 예정 (법적 구속력은 추후 발효)",
+                "미·베트남 정상 공동성명 서명: 관세 철폐 및 미국 기업의 시장 접근성 확대",
+                "모디 인도 총리와 트럼프 대통령 회담 후 무역협정 체결 공식 발표",
+                "미국은 자국 노동자 보호를 위해 관세를 유지하면서 대중국 견제 및 공급망 재편 가속"
+              ],
+              "importance": "medium",
+              "tier": "tier3",
+              "stance": "usd_bull",
+              "assets": [
+                "dxy"
+              ],
+              "is_delta": true,
+              "delta_note": "G20 계기 미국과 인도·베트남 간 대규모 무역협정 공식화",
+              "has_media": false,
+              "tags": [
+                "미인도무역협정",
+                "미베트남무역",
+                "G20정상회의",
+                "관세철폐",
+                "트럼프",
+                "모디",
+                "관세",
+                "DXY (달러)"
+              ],
+              "date": "2026-12-15",
+              "added_at": "2026-12-15T13:48:27.111394+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1002471352838",
+                  "room_name": "미국 주식 인사이더 🇺🇸 (US Stocks Insider)",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "미국과 인도는 G20 정상회의를 계기로 무역협상 타결을 발표. 인도는 향후 5년간 에너지, 항공기, GPU 등 5,000억 달러 이상의 미국산 제품 구매 계획",
+                  "link": "https://t.me/insidertracking/71748"
+                },
+                {
+                  "room_id": "-1002231159139",
+                  "room_name": "[미래에셋 선진국 전략] 김성근",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "트럼프 대통령은 G20 정상회의를 계기로 인도·베트남과 무역협상이 사실상 타결됐음을 확인하는 공동성명에 서명.",
+                  "link": "https://t.me/mirae_dm/1301"
+                },
+                {
+                  "room_id": "-1002595233360",
+                  "room_name": "실시간 역외 첩보망 PRO",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "INDIA'S PM MODI SAYS HE HAD A VERY PRODUCTIVE MEETING WITH TRUMP IN MIAMI AND WELCOMED THE CONCLUSION OF NEGOTIATIONS ON THE US-INDIA TRADE AGREEMENT.",
+                  "link": "https://t.me/hyperspect/418701"
+                },
+                {
+                  "room_id": "-1003576755279",
+                  "room_name": "김치터미널",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "그리어 미국 무역대표부(USTR) 대표, 인도가 에너지, 항공기, 기술 및 석탄을 포함하여 5년간 5,000억 달러 규모의 미국 제품을 구매하기로 약속",
+                  "link": "https://t.me/KimchiTerminal/98662"
+                }
+              ]
+            },
+            {
               "id": "it-20261215-46faf636ba",
               "title": "미·인도 1단계 잠정 무역협정 실질 타결 및 세부 내용 공개",
               "summary": "미국과 인도가 G20 정상회의 계기로 1단계 잠정 양자 무역협정(BTA) 실질 타결에 서명했습니다. 인도는 향후 5년간 5,000억 달러 규모의 대미 구매 의향을 표명하고 대미 수출품의 관세 우대를 확보했습니다.",
@@ -10843,7 +11090,7 @@
               ],
               "date": "2026-12-15",
               "added_at": "2026-12-15T12:48:23.020278+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1003846900067",
@@ -10925,52 +11172,6 @@
                   "tier": "tier3",
                   "excerpt": "2026년 11월 월간 수출입 현황 확정치: 수출 1,217억 달러, 무역수지 487억 달러 흑자",
                   "link": "https://t.me/getfeed/159251"
-                }
-              ]
-            },
-            {
-              "id": "it-20261215-4ff4594ab4",
-              "title": "미·인도 무역협정 타결 및 인도의 5년간 5,000억 달러 구매 약속",
-              "summary": "마이애미 G20 정상회의를 계기로 미·인도 무역협정이 타결되었으며, 인도는 에너지·항공기·기술·석탄 등 5년간 5,000억 달러 규모의 미국산 제품을 구매하기로 약속했습니다.",
-              "bullets": [
-                "모디 인도 총리와 트럼프 대통령 회담 후 무역협정 체결 공식 발표",
-                "미국은 자국 노동자 보호를 위해 관세를 유지하면서 대중국 견제 및 공급망 재편 가속"
-              ],
-              "importance": "medium",
-              "tier": "tier3",
-              "stance": "usd_bull",
-              "assets": [
-                "dxy"
-              ],
-              "is_delta": true,
-              "delta_note": "미·인도 무역협정 최종 타결 및 5천억 달러 구매 약속",
-              "has_media": false,
-              "tags": [
-                "미인도무역협정",
-                "트럼프",
-                "모디",
-                "관세",
-                "DXY (달러)"
-              ],
-              "date": "2026-12-15",
-              "added_at": "2026-12-15T08:31:44.991735+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1002595233360",
-                  "room_name": "실시간 역외 첩보망 PRO",
-                  "room_type": "channel",
-                  "tier": "tier3",
-                  "excerpt": "INDIA'S PM MODI SAYS HE HAD A VERY PRODUCTIVE MEETING WITH TRUMP IN MIAMI AND WELCOMED THE CONCLUSION OF NEGOTIATIONS ON THE US-INDIA TRADE AGREEMENT.",
-                  "link": "https://t.me/hyperspect/418701"
-                },
-                {
-                  "room_id": "-1003576755279",
-                  "room_name": "김치터미널",
-                  "room_type": "channel",
-                  "tier": "tier3",
-                  "excerpt": "그리어 미국 무역대표부(USTR) 대표, 인도가 에너지, 항공기, 기술 및 석탄을 포함하여 5년간 5,000억 달러 규모의 미국 제품을 구매하기로 약속",
-                  "link": "https://t.me/KimchiTerminal/98662"
                 }
               ]
             },
@@ -12421,7 +12622,7 @@
               ],
               "date": "2026-12-15",
               "added_at": "2026-12-15T12:48:23.020278+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001616157655",
@@ -12678,7 +12879,7 @@
               ],
               "date": "2026-12-15",
               "added_at": "2026-12-15T12:48:23.020278+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002595233360",
@@ -13927,6 +14128,579 @@
           ]
         },
         {
+          "id": "cross-crypto",
+          "label": "크립토·디지털자산",
+          "items": [
+            {
+              "id": "it-20261215-75a4c24185",
+              "title": "미 OCC 결제용 스테이블코인 인가 절차 개시와 관련주 수혜",
+              "summary": "미국 통화감독청(OCC)이 결제용 스테이블코인 발행 인가 절차를 본격화하면서 관련 생태계 확장이 기대되고 있습니다. 쿠콘 등 국내 관련 기업은 AI 데이터 인프라와 글로벌 결제·스테이블코인 실증을 연계하며 주목받고 있습니다.",
+              "bullets": [
+                "미 OCC, 결제용 스테이블코인 인가 신청 개시 및 기존 발행사 예외 심사 진행",
+                "쿠콘, AI 에이전트용 데이터 인프라(MCP API) 확대 및 글로벌 QR·ATM 크로스보더 결제망 구축",
+                "USDC·USDT 충전 및 원화 스테이블코인 제도화 시 기존 결제 인프라 활용 기대"
+              ],
+              "importance": "medium",
+              "tier": "tier2",
+              "stance": "neutral",
+              "assets": [],
+              "is_delta": true,
+              "delta_note": "미 OCC의 공식적인 스테이블코인 발행 인가 절차 개시가 관련주 투자 심리를 자극",
+              "has_media": false,
+              "tags": [
+                "스테이블코인",
+                "OCC",
+                "쿠콘",
+                "디지털자산"
+              ],
+              "date": "2026-12-15",
+              "added_at": "2026-12-15T10:06:46.668176+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001490878652",
+                  "room_name": "지엘리서치 독립리서치 [총, 균, 쇠]",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "미국 통화감독청이 스테이블코인 발행 인가 절차 본격화 소식에 국내 스테이블코인 관련주 강세. 쿠콘 등 수혜 기대.",
+                  "link": "https://www.jemin.com/news/articleView.html?idxno=851925"
+                }
+              ]
+            },
+            {
+              "id": "it-20261215-7e2b78f4e1",
+              "title": "비트코인 4만5천 달러 하회 급락 및 논스 결함 노출",
+              "summary": "비트코인이 4만5천 달러 아래로 급락하며 위험자산 회피 심리를 반영했습니다. 한편, 블록체인 전반의 논스 생성 결함으로 41만 개 이상의 개인키가 복구되었으며 약 660만 달러 상당의 자산이 노출된 취약점이 보고되었습니다.",
+              "bullets": [
+                "비트코인 4만5천 달러 하단으로 급락하며 레버리지 청산 및 유동성 경색 우려",
+                "논스 생성 및 재사용 결함으로 41만여 개 개인키 복구, 노출 자산 중 98%가 비트코인 탭루트 키"
+              ],
+              "importance": "medium",
+              "tier": "tier3",
+              "stance": "neutral",
+              "assets": [
+                "liquidity-credit"
+              ],
+              "is_delta": true,
+              "delta_note": "비트코인 4.5만불 이탈 및 암호화폐 보안 취약점 이슈 동시 부각",
+              "has_media": false,
+              "tags": [
+                "비트코인",
+                "크립토급락",
+                "보안취약점",
+                "개인키노출",
+                "유동성·크레딧·스왑"
+              ],
+              "date": "2026-12-15",
+              "added_at": "2026-12-15T13:48:27.111394+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1002595233360",
+                  "room_name": "실시간 역외 첩보망 PRO",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "JUST INBITCOIN CRASHES BACK UNDER $45,000",
+                  "link": "https://t.me/hyperspect/418859"
+                },
+                {
+                  "room_id": "-1003576755279",
+                  "room_name": "김치터미널",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "서명 논스(Nonce) 결함으로 660만 달러 상당의 암호화 자산 노출... 연구진, 41만 개 이상의 개인키 복구",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261215-26b43aab3a",
+              "title": "미 증시 AI 투자 불안에 1%대 하락, 금·비트코인 급락",
+              "summary": "AI 인프라 자금조달 우려와 인플레이션 지표 대기 속에서 미국 증시(S&P 500 -1.2%, 나스닥 -1.4%)가 일제히 하락했습니다. 안전자산인 금과 비트코인도 큰 폭으로 조정을 받았습니다.",
+              "bullets": [
+                "미 증시 마감: S&P 500 (-1.16%), 나스닥 (-1.18%), 다우 (-1.01%), VIX (+4.13%)",
+                "원자재 및 암호화폐: WTI 유가 77.56달러(+0.47%), 금 -1.49% 급락, 비트코인 -3.23% 하락",
+                "시장 특징: 오라클이 호실적(매출 220.9억 달러) 발표로 시간외 상승했으나 전반적 AI 밸류에이션 부담 지속"
+              ],
+              "importance": "high",
+              "tier": "tier3",
+              "stance": "neutral",
+              "assets": [
+                "central-banks",
+                "liquidity-credit",
+                "inflation-labor"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "미증시",
+                "나스닥",
+                "비트코인",
+                "금",
+                "오라클실적",
+                "Fed · BOK · BOJ",
+                "유동성·크레딧·스왑",
+                "CPI · PCE · 고용"
+              ],
+              "date": "2026-12-15",
+              "added_at": "2026-12-15T07:25:27.789982+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1002471352838",
+                  "room_name": "미국 주식 인사이더 🇺🇸",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "2026년 12월 15일 미장 마감: S&P 500 -1.16%, 다우 -1.01%, 나스닥 -1.18%, 10년물 국채 4.85%, 금 -1.49%, 비트코인 -3.23%",
+                  "link": "https://t.me/insidertracking/71700"
+                },
+                {
+                  "room_id": "-1003576755279",
+                  "room_name": "김치터미널",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "오라클 2분기 매출 220.9억 달러, 조정 EPS 2.04달러로 예상치 상회; 클라우드 인프라 매출 100.4억 달러 기록",
+                  "link": "https://t.me/KimchiTerminal/98628"
+                }
+              ]
+            },
+            {
+              "id": "it-20261212-528fedc97e",
+              "title": "비트코인 $50,000 상단 돌파 실패 후 매도세 우위",
+              "summary": "비트코인 매수세가 이번 주 50,000달러 위에서 안착을 시도했으나 실패하면서 매도 세력이 다시 시장 통제권을 장악했습니다.",
+              "bullets": [
+                "비트코인 $50,000선 상향 돌파 좌절 및 하방 압력 지속",
+                "혹독한 약세장 속에서도 주요 기술적 패턴의 유효성 검토 중"
+              ],
+              "importance": "medium",
+              "tier": "tier2",
+              "stance": "neutral",
+              "assets": [],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "비트코인",
+                "가상자산",
+                "약세장",
+                "크로스에셋"
+              ],
+              "date": "2026-12-12",
+              "added_at": "2026-12-12T06:13:42.068664+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001616157655",
+                  "room_name": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "비트코인 매수자들은 이번 주 $50,000 위에서 기회를 잡았지만 실패했다. 매도자들이 다시 통제권을 되찾았다.",
+                  "link": "https://t.me/newgrab/328828"
+                }
+              ]
+            },
+            {
+              "id": "it-20261211-0b34d57f3a",
+              "title": "매크로 긴축 및 위험회피 심리에 비트코인 등 가상자산 동반 약세",
+              "summary": "연준의 매파적 금리 인상 기조와 증시 전반의 위험회피 심리 확산 속에서 비트코인을 비롯한 주요 가상자산 가격이 조정을 받았다. 또한 AI 기술 발전에 따른 기존 암호체계 취약성 우려도 부담으로 작용하고 있다.",
+              "bullets": [
+                "비트코인(USD) 가격은 매크로 악재와 위험자산 투자심리 위축으로 4만 7천 달러선 부근으로 하락",
+                "업비트 등 주요 거래소 내 대규모 자산 이동 소식과 함께 시장 변동성 확대",
+                "AI 기반 사이버 공격 및 암호체계 무력화 가능성이 크립토 시장의 구조적 리스크로 대두"
+              ],
+              "importance": "medium",
+              "tags": [
+                "비트코인",
+                "크립토",
+                "가상자산",
+                "업비트",
+                "변동성"
+              ],
+              "date": "2026-12-11",
+              "added_at": "2026-12-11T09:18:20.581960+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1002471352838",
+                  "room_name": "미국 주식 인사이더 🇺🇸 (US Stocks Insider)",
+                  "room_type": "channel",
+                  "excerpt": "📉 비트코인 USD - 47,443.00 -5.37%",
+                  "link": "https://t.me/insidertracking/71443",
+                  "tier": "tier3"
+                },
+                {
+                  "room_id": "-1001301601966",
+                  "room_name": "호그니엘",
+                  "room_type": "channel",
+                  "excerpt": "✅ 업비트서 1조원대 비트코인 이동…사전 공지 없어 투자자 불안",
+                  "link": "https://t.me/hogniel/73017",
+                  "tier": "tier3"
+                }
+              ],
+              "tier": "tier3",
+              "assets": [
+                "central-banks"
+              ],
+              "stance": "neutral",
+              "is_delta": false,
+              "delta_note": ""
+            },
+            {
+              "id": "it-20261211-b26fc4ae9f",
+              "title": "비트코인, 양자컴퓨터 보안 우려 완화 및 숏커버링으로 급등 후 매크로 악재로 재차 후퇴",
+              "summary": "구글 퀀텀 AI 연구진이 양자컴퓨터로 인한 암호체계 무력화 가능성이 당장은 낮다고 발표하면서 비트코인이 반등했습니다. 그러나 미 증시 급락과 달러 강세 여파로 상승분을 반납하며 변동성을 보였습니다.",
+              "bullets": [
+                "구글 퀀텀 AI 연구 결과, 단기적 암호체계 무력화 위험은 제한적이라는 인식 확산",
+                "비트코인 현물 ETF 순유입 및 숏 포지션 청산이 단기 상승세 견인",
+                "미 증시 폭락 및 달러 인덱스 강세의 영향으로 47,000~50,000달러 선 등락 반복"
+              ],
+              "importance": "medium",
+              "tags": [
+                "비트코인",
+                "양자컴퓨터",
+                "가상자산",
+                "ETF"
+              ],
+              "date": "2026-12-11",
+              "added_at": "2026-12-11T09:18:20.581960+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001157157231",
+                  "room_name": "사제콩이_서상영",
+                  "room_type": "channel",
+                  "excerpt": "비트코인은 구글 퀀텀 AI 연구 결과가 알려지며 암호체계의 즉각적인 무력화에 대한 불안이 완화되자 급등",
+                  "link": "https://t.me/ehdwl/11383",
+                  "tier": "tier3"
+                },
+                {
+                  "room_id": "-1001298416162",
+                  "room_name": "미국 제약-바이오 주식/약장수",
+                  "room_type": "channel",
+                  "excerpt": "달러 강세에 금 하락, 비트코인도 6.3% 급락하며 $47,000선으로 후퇴",
+                  "link": "https://t.me/yakjangsu/25879",
+                  "tier": "tier3"
+                }
+              ],
+              "tier": "tier3",
+              "assets": [
+                "dxy"
+              ],
+              "stance": "neutral",
+              "is_delta": false,
+              "delta_note": ""
+            },
+            {
+              "id": "it-20261211-15fa8b45f8",
+              "title": "가상자산 및 금융권, 양자내성암호(PQC) 보안 전환 가속화",
+              "summary": "양자 컴퓨팅 위협에 대응하여 바이비트 등 글로벌 거래소와 국내 금융보안원 및 IT 기업들이 양자내성암호(PQC) 도입 및 전환 로드맵 마련에 착수했습니다.",
+              "bullets": [
+                "바이비트, 2027년 3분기 말까지 플랫폼 측면의 양자내성암호(PQC) 전환 목표 설정",
+                "금융보안원, 금융권 대상 '선수집 후해독' 방어 위한 PQC 전환 논의 착수",
+                "아톤 등 보안 관련 기업들의 PQC 솔루션 공개 및 협약 확대"
+              ],
+              "importance": "medium",
+              "tags": [
+                "양자내성암호",
+                "PQC",
+                "바이비트",
+                "금융보안"
+              ],
+              "date": "2026-12-11",
+              "added_at": "2026-12-11T09:18:20.581960+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1003576755279",
+                  "room_name": "김치터미널",
+                  "room_type": "channel",
+                  "excerpt": "Bybit가 콜드 월렛 보호와 양자 내성 암호(PQC)로의 단계적 전환을 우선순위로 하는 초기 양자 내성 보안 실행 계획을 공개함.",
+                  "link": "https://t.me/KimchiTerminal/97336",
+                  "tier": "tier3"
+                },
+                {
+                  "room_id": "-1001248528687",
+                  "room_name": "돌다리🚦",
+                  "room_type": "channel",
+                  "excerpt": "금융보안원이 이억원 금융위원장 지시로 양자내성암호(PQC) 도입 준비에 들어갔습니다.",
+                  "link": "https://t.me/stbridgee/46257",
+                  "tier": "tier3"
+                }
+              ],
+              "tier": "tier3",
+              "assets": [],
+              "stance": "neutral",
+              "is_delta": false,
+              "delta_note": ""
+            },
+            {
+              "id": "it-20261211-4f5ab27097",
+              "title": "비트코인 9주 연속 하락 및 양자컴퓨팅 보안 우려 속 극단적 공포 진입",
+              "summary": "비트코인이 사상 최초로 9주 연속 하락하며 4만 7천 달러 부근에서 공방을 벌이고 있습니다. 미 연준의 긴축 재개 우려와 더불어 양자컴퓨팅·AI가 암호체계에 가하는 구조적 위협 인식이 겹치며 크립토 시장의 공포감이 극단으로 치닫고 있습니다.",
+              "bullets": [
+                "비트코인 고점 대비 -63% 하락, 사상 첫 9주 연속 주간 하락 기록",
+                "글래스노드 집계 이틀간 실현 손실 90억 달러로 역대 최대 규모",
+                "양자컴퓨팅 및 포스트퀀텀 암호 전환 가속화 권고가 근본적 안전 자산 신뢰에 영향",
+                "양자컴퓨팅과 AI가 비트코인 보안의 근간인 암호체계에 미칠 잠재적 위협이 대두되며 크립토 공포탐욕지수가 극단적 공포 수준으로 추락",
+                "미국 테크 대기업과 NSA의 포스트퀀텀 암호 전환 권고 등이 겹치며 시장은 최악의 시나리오를 선반영 중"
+              ],
+              "importance": "medium",
+              "tier": "tier3",
+              "stance": "neutral",
+              "assets": [
+                "liquidity-credit",
+                "central-banks"
+              ],
+              "is_delta": true,
+              "delta_note": "기존 가격 조정에 더해 양자컴퓨팅 보안 위협이라는 신규 내러티브가 가해지며 장기 하락 추세 심화",
+              "has_media": false,
+              "tags": [
+                "비트코인",
+                "가상자산",
+                "양자컴퓨팅",
+                "크립토공포",
+                "유동성·크레딧·스왑",
+                "Fed · BOK · BOJ",
+                "크롬토공포",
+                "포스트퀀텀"
+              ],
+              "date": "2026-12-11",
+              "added_at": "2026-12-11T16:18:32.869611+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001192351807",
+                  "room_name": "시장 이야기 by 제이슨",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "비트코인 사상 첫 9주 연속 하락, 양자컴퓨팅 및 AI의 암호체계 위협 리스크 대두",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261211-64fe4afbd7",
+              "title": "비트코인, 증시 급락 및 달러 강세 속 레버리지 청산으로 하락",
+              "summary": "미 증시의 급락과 달러화 강세, 누적된 레버리지 청산 물량 출회로 비트코인을 비롯한 가상자산 시장이 약세 압력을 받음.",
+              "bullets": [
+                "미 증시 폭락 및 달러 강세 전환에 따른 위험회피 심리 확산",
+                "블록 발표에 따르면 4분기 비트코인 선물 강제청산 규모가 역대 두 번째 수준을 기록하는 등 레버리지 부담 작용",
+                "양자 보안 우려 및 추가 긴축 부담이 복합적으로 작용하며 위험자산 전반 동반 부진"
+              ],
+              "importance": "medium",
+              "tier": "tier3",
+              "stance": "usd_bull",
+              "assets": [
+                "dxy",
+                "liquidity-credit"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "비트코인",
+                "가상자산",
+                "레버리지청산",
+                "위험회피",
+                "DXY (달러)",
+                "유동성·크레딧·스왑"
+              ],
+              "date": "2026-12-11",
+              "added_at": "2026-12-11T16:18:32.869611+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001306897184",
+                  "room_name": "키움증권 해외선물 톡톡",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "비트코인은 미 증시가 크게 하락하자 위험회피 매물이 출회되며 하락. 달러 강세 확대도 하락 요인.",
+                  "link": "https://t.me/kwtok/432589"
+                }
+              ]
+            },
+            {
+              "id": "it-20261209-92134d2fbd",
+              "title": "비트코인 급락과 대조되며 금(Gold)의 안전자산 지위 재확인",
+              "summary": "암호화폐 시장의 급락세와 대조적으로 금 가격이 강세를 보이며 전통적인 가치 저장 수단으로서의 지위가 부각되고 있습니다. 인플레이션 안정화 전망과 계절적 요인으로 저가 매수 타이밍이라는 분석입니다.",
+              "bullets": [
+                "비트코인 암호화 관련 급락과 달리 금 가격은 급등세 시현",
+                "미국 금리 인상 전망에도 불구하고 고용 부진 및 유가 하락 등 우호적 매크로 환경",
+                "중기적 금리 인상 사이클 중반 이후 저점 통과 및 1월 계절성을 고려한 저가 매수 기회"
+              ],
+              "importance": "medium",
+              "tags": [
+                "금",
+                "안전자산",
+                "원자재",
+                "비트코인대조"
+              ],
+              "date": "2026-12-09",
+              "added_at": "2026-12-11T09:18:20.581960+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001524602240",
+                  "room_name": "LS증권 리서치센터 매크로",
+                  "room_type": "channel",
+                  "excerpt": "비트코인 암호화 급락과 대조적으로 금 가격 급등하며 전통적인 가치 저장 수단 지위 확인",
+                  "link": "https://t.me/lssec_macro/2793",
+                  "tier": "tier1"
+                }
+              ],
+              "tier": "tier1",
+              "assets": [
+                "central-banks",
+                "inflation-labor"
+              ],
+              "stance": "neutral",
+              "is_delta": false,
+              "delta_note": ""
+            },
+            {
+              "id": "it-20261209-933bd90ff1",
+              "title": "비트코인 하락세 지속 및 미국 401(k) 퇴직연금 디지털자산 편입 허용",
+              "summary": "비트코인이 고점 대비 큰 폭으로 조정받으며 주요 청산 및 펀더멘털 바닥 테스트 구간에 진입한 가운데, 미국 노동부가 401(k) 퇴직연금의 디지털자산 및 사모펀드 등 대체자산 편입을 용이하게 하는 최종 규칙을 확정했습니다.",
+              "bullets": [
+                "미국 노동부, 401(k) 퇴직연금 내 디지털자산·사모펀드 편입을 위한 Safe Harbor 도입 최종 규칙 발표",
+                "미국 퇴직연금 규모(10.8조 달러) 중 일부만 유입되어도 상당한 장기 수급 유입 기대",
+                "비트코인은 최근 조정으로 네이티브 보유자 평균 원가선 위협 및 숏/롱 청산 물량 대기 등 변동성 확대",
+                "미국 401(k) 시장 규모는 10.8조 달러로, 1%만 배분되어도 1,080억 달러 유입 가능",
+                "다만 개별 코인 직접투자 허용이나 즉각적인 상품 편입 확정은 아니며 운용 주체 재량 보완",
+                "일정 요건을 충족한 연금 운용 주체의 법적 부담을 완화하는 안전지대(Safe Harbor) 도입",
+                "개별 코인 직접투자가 아닌 대체자산 투자 능동형 투자기구 포함"
+              ],
+              "importance": "medium",
+              "tags": [
+                "비트코인",
+                "401k",
+                "퇴직연금",
+                "크립토",
+                "디지털자산",
+                "미국노동부",
+                "유동성·크레딧·스왑",
+                "규제완화"
+              ],
+              "date": "2026-12-09",
+              "added_at": "2026-12-11T09:18:20.581960+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001782102113",
+                  "room_name": "졸업준비위원회🎓",
+                  "room_type": "channel",
+                  "excerpt": "글래스노드에 따르면 비트코인 네이티브 보유자들의 평균 보유 원가는 다시 손실 구간에 들어섬.",
+                  "link": "https://t.me/officialunivercityofcrypto/26254",
+                  "tier": "tier3"
+                },
+                {
+                  "room_id": "-1001111987116",
+                  "room_name": "유진투자증권 코스닥벤처팀",
+                  "room_type": "channel",
+                  "excerpt": "미국 노동부, 401(k) 퇴직연금의 디지털자산 및 사모펀드 등 대체자산 편입을 용이하게 하는 최종 규칙 발표.",
+                  "link": "https://t.me/SmallCap/9276",
+                  "tier": "tier3"
+                },
+                {
+                  "room_id": "-1001665873157",
+                  "room_name": "유진 AI Economist",
+                  "room_type": "channel",
+                  "excerpt": "미국 노동부, 401(k) 퇴직연금의 디지털자산 및 사모펀드 등 대체자산 편입 최종 규칙 발표",
+                  "link": null,
+                  "tier": "tier3"
+                }
+              ],
+              "tier": "tier3",
+              "assets": [
+                "liquidity-credit"
+              ],
+              "stance": "neutral",
+              "is_delta": true,
+              "delta_note": "행정명령과 초안에 이어 401(k) 내 디지털자산 투자 편입 규칙이 최종 확정되어 제도적 기반 강화"
+            },
+            {
+              "id": "it-20261209-ad91670933",
+              "title": "비트코인, 유동성 위축 속 AI·양자컴퓨팅 암호학적 위협 논란 직면",
+              "summary": "비트코인이 전고점 이후 장기 조정과 유동성 위축을 겪는 가운데, AI와 양자컴퓨팅 발전에 따른 암호체계 해독 위협이 부각되며 시장의 공포 심리가 극대화되었습니다.",
+              "bullets": [
+                "최근 비트코인 급락은 거시 유동성 위축과 수급 악화가 본질적 원인",
+                "AI와 양자컴퓨팅 기술 발전에 따른 암호학적 위험이 디지털자산 펀더멘탈 우려 자극",
+                "현물 ETF로의 자금 유입 재개 등 하단 지지력 테스트 지속"
+              ],
+              "importance": "medium",
+              "tags": [
+                "비트코인",
+                "양자컴퓨팅",
+                "크립토",
+                "유동성"
+              ],
+              "date": "2026-12-09",
+              "added_at": "2026-12-11T09:18:20.581960+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001614920998",
+                  "room_name": "trigger",
+                  "room_type": "channel",
+                  "excerpt": "최근 급락의 본질은 여전히 유동성 위축과 수급 악화에 있다고 판단합니다. AI발 암호학적 위험이 부각되며 시장의 공포가 극대화되었습니다.",
+                  "link": "https://t.me/TOTCatalyst/17060",
+                  "tier": "tier3"
+                }
+              ],
+              "tier": "tier3",
+              "assets": [],
+              "stance": "neutral",
+              "is_delta": false,
+              "delta_note": ""
+            },
+            {
+              "id": "it-20261206-77b7d3b9ea",
+              "title": "AI 암호 해독 우려 및 PQC 전환 가속화와 보안주 부각",
+              "summary": "오픈AI와 앤트로픽이 AI 모델의 암호화 취약점 발견으로 양자내성암호(PQC) 전환 일정을 2027년 상반기로 대폭 앞당긴다고 공동 발표했습니다. 이로 인해 비트코인 등 가상자산이 급락하고 사이버보안 테마가 급부상했습니다.",
+              "bullets": [
+                "오픈AI·앤트로픽, PQC 전환 시기를 수년에서 2027년 상반기로 단축",
+                "기존 암호체계 위협 우려로 비트코인 및 위험자산 투자심리 일시적 위축",
+                "사이버보안 관련 소프트웨어 및 네트워크 인프라 교체 수요 급증 전망"
+              ],
+              "importance": "high",
+              "tier": "tier2",
+              "stance": "neutral",
+              "assets": [],
+              "is_delta": true,
+              "delta_note": "AI를 통한 암호화 위협 우려로 빅테크들이 PQC 전환 계획을 수개월 단위로 대폭 앞당김",
+              "has_media": false,
+              "tags": [
+                "PQC",
+                "양자내성암호",
+                "사이버보안",
+                "비트코인"
+              ],
+              "date": "2026-12-06",
+              "added_at": "2026-12-11T16:18:32.869611+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1001282130134",
+                  "room_name": "허재환 유진증권 전략",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "오픈AI와 앤트로픽은 양자내성암호(PQC)로 2027년 상반기까지 전환할 계획이라고 밝혔음. 전환 일정 수년에서 수개월로 단축",
+                  "link": "https://t.me/huhjae/4761"
+                },
+                {
+                  "room_id": "-1001514595150",
+                  "room_name": "엄브렐라리서치 Jay의 주식투자교실",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "NSA가 PQC 전환 가속 촉구. 사이버보안 수요와 심리에 긍정적이나 미지원 방화벽 교체 불가피",
+                  "link": "https://t.me/Jstockclass/15624"
+                }
+              ]
+            }
+          ]
+        },
+        {
           "id": "cross-equity",
           "label": "주식·변동성·리스크심리",
           "items": [
@@ -13957,7 +14731,7 @@
               ],
               "date": "2026-12-15",
               "added_at": "2026-12-15T12:48:23.020278+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001124055511",
@@ -14460,533 +15234,6 @@
               ]
             }
           ]
-        },
-        {
-          "id": "cross-crypto",
-          "label": "크립토·디지털자산",
-          "items": [
-            {
-              "id": "it-20261215-75a4c24185",
-              "title": "미 OCC 결제용 스테이블코인 인가 절차 개시와 관련주 수혜",
-              "summary": "미국 통화감독청(OCC)이 결제용 스테이블코인 발행 인가 절차를 본격화하면서 관련 생태계 확장이 기대되고 있습니다. 쿠콘 등 국내 관련 기업은 AI 데이터 인프라와 글로벌 결제·스테이블코인 실증을 연계하며 주목받고 있습니다.",
-              "bullets": [
-                "미 OCC, 결제용 스테이블코인 인가 신청 개시 및 기존 발행사 예외 심사 진행",
-                "쿠콘, AI 에이전트용 데이터 인프라(MCP API) 확대 및 글로벌 QR·ATM 크로스보더 결제망 구축",
-                "USDC·USDT 충전 및 원화 스테이블코인 제도화 시 기존 결제 인프라 활용 기대"
-              ],
-              "importance": "medium",
-              "tier": "tier2",
-              "stance": "neutral",
-              "assets": [],
-              "is_delta": true,
-              "delta_note": "미 OCC의 공식적인 스테이블코인 발행 인가 절차 개시가 관련주 투자 심리를 자극",
-              "has_media": false,
-              "tags": [
-                "스테이블코인",
-                "OCC",
-                "쿠콘",
-                "디지털자산"
-              ],
-              "date": "2026-12-15",
-              "added_at": "2026-12-15T10:06:46.668176+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1001490878652",
-                  "room_name": "지엘리서치 독립리서치 [총, 균, 쇠]",
-                  "room_type": "channel",
-                  "tier": "tier2",
-                  "excerpt": "미국 통화감독청이 스테이블코인 발행 인가 절차 본격화 소식에 국내 스테이블코인 관련주 강세. 쿠콘 등 수혜 기대.",
-                  "link": "https://www.jemin.com/news/articleView.html?idxno=851925"
-                }
-              ]
-            },
-            {
-              "id": "it-20261215-26b43aab3a",
-              "title": "미 증시 AI 투자 불안에 1%대 하락, 금·비트코인 급락",
-              "summary": "AI 인프라 자금조달 우려와 인플레이션 지표 대기 속에서 미국 증시(S&P 500 -1.2%, 나스닥 -1.4%)가 일제히 하락했습니다. 안전자산인 금과 비트코인도 큰 폭으로 조정을 받았습니다.",
-              "bullets": [
-                "미 증시 마감: S&P 500 (-1.16%), 나스닥 (-1.18%), 다우 (-1.01%), VIX (+4.13%)",
-                "원자재 및 암호화폐: WTI 유가 77.56달러(+0.47%), 금 -1.49% 급락, 비트코인 -3.23% 하락",
-                "시장 특징: 오라클이 호실적(매출 220.9억 달러) 발표로 시간외 상승했으나 전반적 AI 밸류에이션 부담 지속"
-              ],
-              "importance": "high",
-              "tier": "tier3",
-              "stance": "neutral",
-              "assets": [
-                "central-banks",
-                "liquidity-credit",
-                "inflation-labor"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "has_media": false,
-              "tags": [
-                "미증시",
-                "나스닥",
-                "비트코인",
-                "금",
-                "오라클실적",
-                "Fed · BOK · BOJ",
-                "유동성·크레딧·스왑",
-                "CPI · PCE · 고용"
-              ],
-              "date": "2026-12-15",
-              "added_at": "2026-12-15T07:25:27.789982+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1002471352838",
-                  "room_name": "미국 주식 인사이더 🇺🇸",
-                  "room_type": "channel",
-                  "tier": "tier3",
-                  "excerpt": "2026년 12월 15일 미장 마감: S&P 500 -1.16%, 다우 -1.01%, 나스닥 -1.18%, 10년물 국채 4.85%, 금 -1.49%, 비트코인 -3.23%",
-                  "link": "https://t.me/insidertracking/71700"
-                },
-                {
-                  "room_id": "-1003576755279",
-                  "room_name": "김치터미널",
-                  "room_type": "channel",
-                  "tier": "tier3",
-                  "excerpt": "오라클 2분기 매출 220.9억 달러, 조정 EPS 2.04달러로 예상치 상회; 클라우드 인프라 매출 100.4억 달러 기록",
-                  "link": "https://t.me/KimchiTerminal/98628"
-                }
-              ]
-            },
-            {
-              "id": "it-20261212-528fedc97e",
-              "title": "비트코인 $50,000 상단 돌파 실패 후 매도세 우위",
-              "summary": "비트코인 매수세가 이번 주 50,000달러 위에서 안착을 시도했으나 실패하면서 매도 세력이 다시 시장 통제권을 장악했습니다.",
-              "bullets": [
-                "비트코인 $50,000선 상향 돌파 좌절 및 하방 압력 지속",
-                "혹독한 약세장 속에서도 주요 기술적 패턴의 유효성 검토 중"
-              ],
-              "importance": "medium",
-              "tier": "tier2",
-              "stance": "neutral",
-              "assets": [],
-              "is_delta": false,
-              "delta_note": "",
-              "has_media": false,
-              "tags": [
-                "비트코인",
-                "가상자산",
-                "약세장",
-                "크로스에셋"
-              ],
-              "date": "2026-12-12",
-              "added_at": "2026-12-12T06:13:42.068664+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1001616157655",
-                  "room_name": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)",
-                  "room_type": "channel",
-                  "tier": "tier2",
-                  "excerpt": "비트코인 매수자들은 이번 주 $50,000 위에서 기회를 잡았지만 실패했다. 매도자들이 다시 통제권을 되찾았다.",
-                  "link": "https://t.me/newgrab/328828"
-                }
-              ]
-            },
-            {
-              "id": "it-20261211-0b34d57f3a",
-              "title": "매크로 긴축 및 위험회피 심리에 비트코인 등 가상자산 동반 약세",
-              "summary": "연준의 매파적 금리 인상 기조와 증시 전반의 위험회피 심리 확산 속에서 비트코인을 비롯한 주요 가상자산 가격이 조정을 받았다. 또한 AI 기술 발전에 따른 기존 암호체계 취약성 우려도 부담으로 작용하고 있다.",
-              "bullets": [
-                "비트코인(USD) 가격은 매크로 악재와 위험자산 투자심리 위축으로 4만 7천 달러선 부근으로 하락",
-                "업비트 등 주요 거래소 내 대규모 자산 이동 소식과 함께 시장 변동성 확대",
-                "AI 기반 사이버 공격 및 암호체계 무력화 가능성이 크립토 시장의 구조적 리스크로 대두"
-              ],
-              "importance": "medium",
-              "tags": [
-                "비트코인",
-                "크립토",
-                "가상자산",
-                "업비트",
-                "변동성"
-              ],
-              "date": "2026-12-11",
-              "added_at": "2026-12-11T09:18:20.581960+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1002471352838",
-                  "room_name": "미국 주식 인사이더 🇺🇸 (US Stocks Insider)",
-                  "room_type": "channel",
-                  "excerpt": "📉 비트코인 USD - 47,443.00 -5.37%",
-                  "link": "https://t.me/insidertracking/71443",
-                  "tier": "tier3"
-                },
-                {
-                  "room_id": "-1001301601966",
-                  "room_name": "호그니엘",
-                  "room_type": "channel",
-                  "excerpt": "✅ 업비트서 1조원대 비트코인 이동…사전 공지 없어 투자자 불안",
-                  "link": "https://t.me/hogniel/73017",
-                  "tier": "tier3"
-                }
-              ],
-              "tier": "tier3",
-              "assets": [
-                "central-banks"
-              ],
-              "stance": "neutral",
-              "is_delta": false,
-              "delta_note": ""
-            },
-            {
-              "id": "it-20261211-b26fc4ae9f",
-              "title": "비트코인, 양자컴퓨터 보안 우려 완화 및 숏커버링으로 급등 후 매크로 악재로 재차 후퇴",
-              "summary": "구글 퀀텀 AI 연구진이 양자컴퓨터로 인한 암호체계 무력화 가능성이 당장은 낮다고 발표하면서 비트코인이 반등했습니다. 그러나 미 증시 급락과 달러 강세 여파로 상승분을 반납하며 변동성을 보였습니다.",
-              "bullets": [
-                "구글 퀀텀 AI 연구 결과, 단기적 암호체계 무력화 위험은 제한적이라는 인식 확산",
-                "비트코인 현물 ETF 순유입 및 숏 포지션 청산이 단기 상승세 견인",
-                "미 증시 폭락 및 달러 인덱스 강세의 영향으로 47,000~50,000달러 선 등락 반복"
-              ],
-              "importance": "medium",
-              "tags": [
-                "비트코인",
-                "양자컴퓨터",
-                "가상자산",
-                "ETF"
-              ],
-              "date": "2026-12-11",
-              "added_at": "2026-12-11T09:18:20.581960+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1001157157231",
-                  "room_name": "사제콩이_서상영",
-                  "room_type": "channel",
-                  "excerpt": "비트코인은 구글 퀀텀 AI 연구 결과가 알려지며 암호체계의 즉각적인 무력화에 대한 불안이 완화되자 급등",
-                  "link": "https://t.me/ehdwl/11383",
-                  "tier": "tier3"
-                },
-                {
-                  "room_id": "-1001298416162",
-                  "room_name": "미국 제약-바이오 주식/약장수",
-                  "room_type": "channel",
-                  "excerpt": "달러 강세에 금 하락, 비트코인도 6.3% 급락하며 $47,000선으로 후퇴",
-                  "link": "https://t.me/yakjangsu/25879",
-                  "tier": "tier3"
-                }
-              ],
-              "tier": "tier3",
-              "assets": [
-                "dxy"
-              ],
-              "stance": "neutral",
-              "is_delta": false,
-              "delta_note": ""
-            },
-            {
-              "id": "it-20261211-15fa8b45f8",
-              "title": "가상자산 및 금융권, 양자내성암호(PQC) 보안 전환 가속화",
-              "summary": "양자 컴퓨팅 위협에 대응하여 바이비트 등 글로벌 거래소와 국내 금융보안원 및 IT 기업들이 양자내성암호(PQC) 도입 및 전환 로드맵 마련에 착수했습니다.",
-              "bullets": [
-                "바이비트, 2027년 3분기 말까지 플랫폼 측면의 양자내성암호(PQC) 전환 목표 설정",
-                "금융보안원, 금융권 대상 '선수집 후해독' 방어 위한 PQC 전환 논의 착수",
-                "아톤 등 보안 관련 기업들의 PQC 솔루션 공개 및 협약 확대"
-              ],
-              "importance": "medium",
-              "tags": [
-                "양자내성암호",
-                "PQC",
-                "바이비트",
-                "금융보안"
-              ],
-              "date": "2026-12-11",
-              "added_at": "2026-12-11T09:18:20.581960+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1003576755279",
-                  "room_name": "김치터미널",
-                  "room_type": "channel",
-                  "excerpt": "Bybit가 콜드 월렛 보호와 양자 내성 암호(PQC)로의 단계적 전환을 우선순위로 하는 초기 양자 내성 보안 실행 계획을 공개함.",
-                  "link": "https://t.me/KimchiTerminal/97336",
-                  "tier": "tier3"
-                },
-                {
-                  "room_id": "-1001248528687",
-                  "room_name": "돌다리🚦",
-                  "room_type": "channel",
-                  "excerpt": "금융보안원이 이억원 금융위원장 지시로 양자내성암호(PQC) 도입 준비에 들어갔습니다.",
-                  "link": "https://t.me/stbridgee/46257",
-                  "tier": "tier3"
-                }
-              ],
-              "tier": "tier3",
-              "assets": [],
-              "stance": "neutral",
-              "is_delta": false,
-              "delta_note": ""
-            },
-            {
-              "id": "it-20261211-4f5ab27097",
-              "title": "비트코인 9주 연속 하락 및 양자컴퓨팅 보안 우려 속 극단적 공포 진입",
-              "summary": "비트코인이 사상 최초로 9주 연속 하락하며 4만 7천 달러 부근에서 공방을 벌이고 있습니다. 미 연준의 긴축 재개 우려와 더불어 양자컴퓨팅·AI가 암호체계에 가하는 구조적 위협 인식이 겹치며 크립토 시장의 공포감이 극단으로 치닫고 있습니다.",
-              "bullets": [
-                "비트코인 고점 대비 -63% 하락, 사상 첫 9주 연속 주간 하락 기록",
-                "글래스노드 집계 이틀간 실현 손실 90억 달러로 역대 최대 규모",
-                "양자컴퓨팅 및 포스트퀀텀 암호 전환 가속화 권고가 근본적 안전 자산 신뢰에 영향",
-                "양자컴퓨팅과 AI가 비트코인 보안의 근간인 암호체계에 미칠 잠재적 위협이 대두되며 크립토 공포탐욕지수가 극단적 공포 수준으로 추락",
-                "미국 테크 대기업과 NSA의 포스트퀀텀 암호 전환 권고 등이 겹치며 시장은 최악의 시나리오를 선반영 중"
-              ],
-              "importance": "medium",
-              "tier": "tier3",
-              "stance": "neutral",
-              "assets": [
-                "liquidity-credit",
-                "central-banks"
-              ],
-              "is_delta": true,
-              "delta_note": "기존 가격 조정에 더해 양자컴퓨팅 보안 위협이라는 신규 내러티브가 가해지며 장기 하락 추세 심화",
-              "has_media": false,
-              "tags": [
-                "비트코인",
-                "가상자산",
-                "양자컴퓨팅",
-                "크립토공포",
-                "유동성·크레딧·스왑",
-                "Fed · BOK · BOJ",
-                "크롬토공포",
-                "포스트퀀텀"
-              ],
-              "date": "2026-12-11",
-              "added_at": "2026-12-11T16:18:32.869611+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1001192351807",
-                  "room_name": "시장 이야기 by 제이슨",
-                  "room_type": "channel",
-                  "tier": "tier3",
-                  "excerpt": "비트코인 사상 첫 9주 연속 하락, 양자컴퓨팅 및 AI의 암호체계 위협 리스크 대두",
-                  "link": null
-                }
-              ]
-            },
-            {
-              "id": "it-20261211-64fe4afbd7",
-              "title": "비트코인, 증시 급락 및 달러 강세 속 레버리지 청산으로 하락",
-              "summary": "미 증시의 급락과 달러화 강세, 누적된 레버리지 청산 물량 출회로 비트코인을 비롯한 가상자산 시장이 약세 압력을 받음.",
-              "bullets": [
-                "미 증시 폭락 및 달러 강세 전환에 따른 위험회피 심리 확산",
-                "블록 발표에 따르면 4분기 비트코인 선물 강제청산 규모가 역대 두 번째 수준을 기록하는 등 레버리지 부담 작용",
-                "양자 보안 우려 및 추가 긴축 부담이 복합적으로 작용하며 위험자산 전반 동반 부진"
-              ],
-              "importance": "medium",
-              "tier": "tier3",
-              "stance": "usd_bull",
-              "assets": [
-                "dxy",
-                "liquidity-credit"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "has_media": false,
-              "tags": [
-                "비트코인",
-                "가상자산",
-                "레버리지청산",
-                "위험회피",
-                "DXY (달러)",
-                "유동성·크레딧·스왑"
-              ],
-              "date": "2026-12-11",
-              "added_at": "2026-12-11T16:18:32.869611+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1001306897184",
-                  "room_name": "키움증권 해외선물 톡톡",
-                  "room_type": "channel",
-                  "tier": "tier3",
-                  "excerpt": "비트코인은 미 증시가 크게 하락하자 위험회피 매물이 출회되며 하락. 달러 강세 확대도 하락 요인.",
-                  "link": "https://t.me/kwtok/432589"
-                }
-              ]
-            },
-            {
-              "id": "it-20261209-92134d2fbd",
-              "title": "비트코인 급락과 대조되며 금(Gold)의 안전자산 지위 재확인",
-              "summary": "암호화폐 시장의 급락세와 대조적으로 금 가격이 강세를 보이며 전통적인 가치 저장 수단으로서의 지위가 부각되고 있습니다. 인플레이션 안정화 전망과 계절적 요인으로 저가 매수 타이밍이라는 분석입니다.",
-              "bullets": [
-                "비트코인 암호화 관련 급락과 달리 금 가격은 급등세 시현",
-                "미국 금리 인상 전망에도 불구하고 고용 부진 및 유가 하락 등 우호적 매크로 환경",
-                "중기적 금리 인상 사이클 중반 이후 저점 통과 및 1월 계절성을 고려한 저가 매수 기회"
-              ],
-              "importance": "medium",
-              "tags": [
-                "금",
-                "안전자산",
-                "원자재",
-                "비트코인대조"
-              ],
-              "date": "2026-12-09",
-              "added_at": "2026-12-11T09:18:20.581960+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1001524602240",
-                  "room_name": "LS증권 리서치센터 매크로",
-                  "room_type": "channel",
-                  "excerpt": "비트코인 암호화 급락과 대조적으로 금 가격 급등하며 전통적인 가치 저장 수단 지위 확인",
-                  "link": "https://t.me/lssec_macro/2793",
-                  "tier": "tier1"
-                }
-              ],
-              "tier": "tier1",
-              "assets": [
-                "central-banks",
-                "inflation-labor"
-              ],
-              "stance": "neutral",
-              "is_delta": false,
-              "delta_note": ""
-            },
-            {
-              "id": "it-20261209-933bd90ff1",
-              "title": "비트코인 하락세 지속 및 미국 401(k) 퇴직연금 디지털자산 편입 허용",
-              "summary": "비트코인이 고점 대비 큰 폭으로 조정받으며 주요 청산 및 펀더멘털 바닥 테스트 구간에 진입한 가운데, 미국 노동부가 401(k) 퇴직연금의 디지털자산 및 사모펀드 등 대체자산 편입을 용이하게 하는 최종 규칙을 확정했습니다.",
-              "bullets": [
-                "미국 노동부, 401(k) 퇴직연금 내 디지털자산·사모펀드 편입을 위한 Safe Harbor 도입 최종 규칙 발표",
-                "미국 퇴직연금 규모(10.8조 달러) 중 일부만 유입되어도 상당한 장기 수급 유입 기대",
-                "비트코인은 최근 조정으로 네이티브 보유자 평균 원가선 위협 및 숏/롱 청산 물량 대기 등 변동성 확대",
-                "미국 401(k) 시장 규모는 10.8조 달러로, 1%만 배분되어도 1,080억 달러 유입 가능",
-                "다만 개별 코인 직접투자 허용이나 즉각적인 상품 편입 확정은 아니며 운용 주체 재량 보완",
-                "일정 요건을 충족한 연금 운용 주체의 법적 부담을 완화하는 안전지대(Safe Harbor) 도입",
-                "개별 코인 직접투자가 아닌 대체자산 투자 능동형 투자기구 포함"
-              ],
-              "importance": "medium",
-              "tags": [
-                "비트코인",
-                "401k",
-                "퇴직연금",
-                "크립토",
-                "디지털자산",
-                "미국노동부",
-                "유동성·크레딧·스왑",
-                "규제완화"
-              ],
-              "date": "2026-12-09",
-              "added_at": "2026-12-11T09:18:20.581960+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1001782102113",
-                  "room_name": "졸업준비위원회🎓",
-                  "room_type": "channel",
-                  "excerpt": "글래스노드에 따르면 비트코인 네이티브 보유자들의 평균 보유 원가는 다시 손실 구간에 들어섬.",
-                  "link": "https://t.me/officialunivercityofcrypto/26254",
-                  "tier": "tier3"
-                },
-                {
-                  "room_id": "-1001111987116",
-                  "room_name": "유진투자증권 코스닥벤처팀",
-                  "room_type": "channel",
-                  "excerpt": "미국 노동부, 401(k) 퇴직연금의 디지털자산 및 사모펀드 등 대체자산 편입을 용이하게 하는 최종 규칙 발표.",
-                  "link": "https://t.me/SmallCap/9276",
-                  "tier": "tier3"
-                },
-                {
-                  "room_id": "-1001665873157",
-                  "room_name": "유진 AI Economist",
-                  "room_type": "channel",
-                  "excerpt": "미국 노동부, 401(k) 퇴직연금의 디지털자산 및 사모펀드 등 대체자산 편입 최종 규칙 발표",
-                  "link": null,
-                  "tier": "tier3"
-                }
-              ],
-              "tier": "tier3",
-              "assets": [
-                "liquidity-credit"
-              ],
-              "stance": "neutral",
-              "is_delta": true,
-              "delta_note": "행정명령과 초안에 이어 401(k) 내 디지털자산 투자 편입 규칙이 최종 확정되어 제도적 기반 강화"
-            },
-            {
-              "id": "it-20261209-ad91670933",
-              "title": "비트코인, 유동성 위축 속 AI·양자컴퓨팅 암호학적 위협 논란 직면",
-              "summary": "비트코인이 전고점 이후 장기 조정과 유동성 위축을 겪는 가운데, AI와 양자컴퓨팅 발전에 따른 암호체계 해독 위협이 부각되며 시장의 공포 심리가 극대화되었습니다.",
-              "bullets": [
-                "최근 비트코인 급락은 거시 유동성 위축과 수급 악화가 본질적 원인",
-                "AI와 양자컴퓨팅 기술 발전에 따른 암호학적 위험이 디지털자산 펀더멘탈 우려 자극",
-                "현물 ETF로의 자금 유입 재개 등 하단 지지력 테스트 지속"
-              ],
-              "importance": "medium",
-              "tags": [
-                "비트코인",
-                "양자컴퓨팅",
-                "크립토",
-                "유동성"
-              ],
-              "date": "2026-12-09",
-              "added_at": "2026-12-11T09:18:20.581960+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1001614920998",
-                  "room_name": "trigger",
-                  "room_type": "channel",
-                  "excerpt": "최근 급락의 본질은 여전히 유동성 위축과 수급 악화에 있다고 판단합니다. AI발 암호학적 위험이 부각되며 시장의 공포가 극대화되었습니다.",
-                  "link": "https://t.me/TOTCatalyst/17060",
-                  "tier": "tier3"
-                }
-              ],
-              "tier": "tier3",
-              "assets": [],
-              "stance": "neutral",
-              "is_delta": false,
-              "delta_note": ""
-            },
-            {
-              "id": "it-20261206-77b7d3b9ea",
-              "title": "AI 암호 해독 우려 및 PQC 전환 가속화와 보안주 부각",
-              "summary": "오픈AI와 앤트로픽이 AI 모델의 암호화 취약점 발견으로 양자내성암호(PQC) 전환 일정을 2027년 상반기로 대폭 앞당긴다고 공동 발표했습니다. 이로 인해 비트코인 등 가상자산이 급락하고 사이버보안 테마가 급부상했습니다.",
-              "bullets": [
-                "오픈AI·앤트로픽, PQC 전환 시기를 수년에서 2027년 상반기로 단축",
-                "기존 암호체계 위협 우려로 비트코인 및 위험자산 투자심리 일시적 위축",
-                "사이버보안 관련 소프트웨어 및 네트워크 인프라 교체 수요 급증 전망"
-              ],
-              "importance": "high",
-              "tier": "tier2",
-              "stance": "neutral",
-              "assets": [],
-              "is_delta": true,
-              "delta_note": "AI를 통한 암호화 위협 우려로 빅테크들이 PQC 전환 계획을 수개월 단위로 대폭 앞당김",
-              "has_media": false,
-              "tags": [
-                "PQC",
-                "양자내성암호",
-                "사이버보안",
-                "비트코인"
-              ],
-              "date": "2026-12-06",
-              "added_at": "2026-12-11T16:18:32.869611+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1001282130134",
-                  "room_name": "허재환 유진증권 전략",
-                  "room_type": "channel",
-                  "tier": "tier2",
-                  "excerpt": "오픈AI와 앤트로픽은 양자내성암호(PQC)로 2027년 상반기까지 전환할 계획이라고 밝혔음. 전환 일정 수년에서 수개월로 단축",
-                  "link": "https://t.me/huhjae/4761"
-                },
-                {
-                  "room_id": "-1001514595150",
-                  "room_name": "엄브렐라리서치 Jay의 주식투자교실",
-                  "room_type": "channel",
-                  "tier": "tier2",
-                  "excerpt": "NSA가 PQC 전환 가속 촉구. 사이버보안 수요와 심리에 긍정적이나 미지원 방화벽 교체 불가피",
-                  "link": "https://t.me/Jstockclass/15624"
-                }
-              ]
-            }
-          ]
         }
       ]
     },
@@ -15027,7 +15274,7 @@
               ],
               "date": "2026-12-15",
               "added_at": "2026-12-15T12:48:23.020278+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001883361144",
@@ -15237,7 +15484,7 @@
               ],
               "date": "2026-12-15",
               "added_at": "2026-12-15T12:48:23.020278+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001250493882",
@@ -15270,6 +15517,55 @@
                   "tier": "tier2",
                   "excerpt": "코스피 5,021.74(-109.50p, -2.13%). 장 초반 외국인 매도 빠르게 확대..코스피 5천선 위협",
                   "link": "https://t.me/globalmktinsight/8112"
+                }
+              ]
+            },
+            {
+              "id": "it-20261215-5aef190c54",
+              "title": "호남권 반도체 국가산단 438만평 확정 및 메모리 수급 전망",
+              "summary": "정부가 호남권 반도체 첨단 국가산업단지 규모를 기존 계획 대비 대폭 확대해 국무회의를 통과시킨 가운데, 글로벌 메모리 시장은 2027년 서버용 DDR5 고점 안착과 모바일 낸드 가격 변곡점 진입이 예상됩니다.",
+              "bullets": [
+                "호남권 반도체 국가산단 438만평 확정(기존 대비 +75.2%), 생산 및 소부장·에너지 클러스터 구축 가속화",
+                "CFM 리포트: 2027년 서버 DDR5 RDIMM 가격은 고점 안착 후 4분기 소폭 하락 전망, 수급 균형 국면 진입",
+                "모바일 낸드(NAND)는 2027년 2분기 가격 변곡점 형성 예상"
+              ],
+              "importance": "high",
+              "tier": "tier2",
+              "stance": "neutral",
+              "assets": [
+                "ktb",
+                "liquidity-credit"
+              ],
+              "is_delta": true,
+              "delta_note": "호남권 반도체 국가산단 면적 대폭 확정(438만평) 및 2027년 하반기 메모리 수급 균형 전환 시나리오 구체화",
+              "has_media": false,
+              "tags": [
+                "반도체산단",
+                "메모리",
+                "DDR5",
+                "NAND",
+                "KTB (국고채)",
+                "유동성·크레딧·스왑"
+              ],
+              "date": "2026-12-15",
+              "added_at": "2026-12-15T13:48:27.111394+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001490878652",
+                  "room_name": "지엘리서치 독립리서치 [총, 균, 쇠]",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "호남권 반도체 첨단 국가산업단지 조성안 12월 15일 국무회의 통과, 기존 250만평에서 438만평으로 대폭 확대.",
+                  "link": "https://v.daum.net/v/20261215123736798"
+                },
+                {
+                  "room_id": "-1001250493882",
+                  "room_name": "한투증권 미국/중국전략 정정영",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "2027년 서버 DDR5 RDIMM 가격은 고위 지탱 후 4분기 소폭 하락, 모바일 낸드는 2분기 가격 변곡점 예상.",
+                  "link": "https://wallstreetcn.com/livenews/3215317?ivk=1#from=android"
                 }
               ]
             },
@@ -18282,7 +18578,7 @@
               ],
               "date": "2026-12-15",
               "added_at": "2026-12-15T12:48:23.020278+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002777059376",
@@ -18371,6 +18667,45 @@
               ]
             },
             {
+              "id": "it-20261215-1ef3642cc0",
+              "title": "Cloudflare, 익명 미국 AI기업과 86억불 규모 CPU 인프라 계약",
+              "summary": "클라우드플레어(Cloudflare)가 익명의 미국 AI 기업과 7년간 86억 달러(약 12조 원) 이상의 대규모 CPU 컴퓨팅 인프라 공급 계약을 체결하며 실적 전망을 상향 조정했습니다.",
+              "bullets": [
+                "7년간 총 79억 달러 규모의 CPU 컴퓨팅 인프라 계약 및 7.5억 달러의 클라우드 서비스 자금풀 포함",
+                "연평균 계약 가치 12억 달러 상회로 2026회계연도 매출 가이던스의 41% 수준 차지",
+                "계약 발표 직후 시간외 거래에서 주가 4티어 안팎(+3.8~4%대) 상승 기록"
+              ],
+              "importance": "medium",
+              "tier": "tier2",
+              "stance": "neutral",
+              "assets": [
+                "liquidity-credit"
+              ],
+              "is_delta": true,
+              "delta_note": "대규모 인프라 계약 체결에 따른 연간 실적 전망치 상향 및 시간외 주가 강세",
+              "has_media": false,
+              "tags": [
+                "Cloudflare",
+                "AI인프라",
+                "CPU",
+                "실적전망",
+                "유동성·크레딧·스왑"
+              ],
+              "date": "2026-12-15",
+              "added_at": "2026-12-15T13:48:27.111394+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001250493882",
+                  "room_name": "한투증권 미국/중국전략 정정영",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "Cloudflare与美国AI公司签署7年86亿美元协议，包含79亿美元CPU算力基础设施合同及7.5亿美元云服务资金池。",
+                  "link": "https://wallstreetcn.com/articles/3788115#from=android"
+                }
+              ]
+            },
+            {
               "id": "it-20261215-380e7db60a",
               "title": "삼성SDS, 앤스로픽 '클로드' 공식 리셀러 참여 및 AX 사업 확대",
               "summary": "삼성SDS가 앤스로픽 CPN 공식 리셀러로 참여하여 AWS 아마존 베드록을 통한 클로드 직접 판매 및 구축·컨설팅 통합 서비스를 개시하며 국내 엔터프라이즈 AI 시장 공략을 가속화합니다.",
@@ -18435,7 +18770,7 @@
               ],
               "date": "2026-12-15",
               "added_at": "2026-12-15T12:48:23.020278+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001378197756",
@@ -19187,6 +19522,57 @@
           "id": "eq-general",
           "label": "개별기업·기타",
           "items": [
+            {
+              "id": "it-20261215-ac7371b3b2",
+              "title": "국내 금융·은행주 급락과 ETF 분배락 요인",
+              "summary": "국내 금융 및 은행주 ETF가 일제히 급락세를 보였으나, 이는 한국 증시의 실제 펀더멘털 붕괴라기보다는 미국 상장 한국 ETF(EWY)의 대규모 특별분배락에 따른 기술적 착시 및 금융 섹터 전반의 수급 위축이 복합 작용한 결과입니다.",
+              "bullets": [
+                "TIGER 200 금융 ETF(-7.66%), KODEX 은행(-8.52%), 하나금융지주(-10.44%) 등 금융·은행주 일제히 급락",
+                "EWY 미국 ETF의 단기 자본차익 분배금(약 10.1달러) 및 총 12.46달러 규모의 특별분배락 반영으로 시간외 거래서 -13.69% 급락 표시",
+                "국내 증시 거래량이 2022년 약세장 저점 시기보다도 적은 수준으로 감소하며 극단적인 유동성 위축과 관망세 심화"
+              ],
+              "importance": "high",
+              "tier": "tier05",
+              "stance": "neutral",
+              "assets": [
+                "ktb",
+                "usdkrw",
+                "liquidity-credit"
+              ],
+              "is_delta": true,
+              "delta_note": "금융주 급락이 단순 펀더멘털 붕괴가 아닌 EWY 대규모 특별분배락과 거래량 극감에 기인한 기술적 현상임을 명확히 함",
+              "has_media": false,
+              "tags": [
+                "금융주폭락",
+                "EWY분배락",
+                "은행주",
+                "유동성부진",
+                "KTB (국고채)",
+                "USD/KRW",
+                "유동성·크레딧·스왑"
+              ],
+              "date": "2026-12-15",
+              "added_at": "2026-12-15T13:48:27.111394+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001393291031",
+                  "room_name": "Polaristimes",
+                  "room_type": "channel",
+                  "tier": "tier05",
+                  "excerpt": "금융주 -7%, 은행주 -8%, 보험주 -5% 가까이 붕괴. 어느 한 국가에 국한되지 않는다고 경고했습니다.",
+                  "link": "https://t.me/The_MariTimes/65611"
+                },
+                {
+                  "room_id": "-1001821932169",
+                  "room_name": "회색인간의 매크로 + 투자",
+                  "room_type": "channel",
+                  "tier": "tier05",
+                  "excerpt": "오늘 대규모 분배락이 발생했습니다. 한국 증시가 13% 폭락했다는 의미는 아닙니다. EWY 특별분배금 및 옵션 행사가 하향 조정 확인.",
+                  "link": "https://t.me/mistergray_11/25774"
+                }
+              ]
+            },
             {
               "id": "it-20261215-a0a8f6f15e",
               "title": "MBK파트너스, 롯데카드 재매각 예비입찰 무산…조달부담 작용",
@@ -20125,7 +20511,7 @@
       "name": "회색인간의 매크로 + 투자",
       "type": "channel",
       "tier": "tier05",
-      "item_count": 20,
+      "item_count": 21,
       "new_count": 2
     },
     {
@@ -20133,8 +20519,8 @@
       "name": "Polaristimes",
       "type": "channel",
       "tier": "tier05",
-      "item_count": 10,
-      "new_count": 0
+      "item_count": 11,
+      "new_count": 1
     },
     {
       "id": "-1001768167577",
@@ -20150,7 +20536,7 @@
       "type": "channel",
       "tier": "tier05",
       "item_count": 5,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001768680053",
@@ -20198,7 +20584,7 @@
       "type": "channel",
       "tier": "tier1",
       "item_count": 26,
-      "new_count": 0
+      "new_count": 1
     },
     {
       "id": "-1001124055511",
@@ -20206,7 +20592,7 @@
       "type": "channel",
       "tier": "tier1",
       "item_count": 23,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001547478059",
@@ -20214,7 +20600,7 @@
       "type": "channel",
       "tier": "tier1",
       "item_count": 17,
-      "new_count": 0
+      "new_count": 1
     },
     {
       "id": "-1002084941123",
@@ -20262,7 +20648,7 @@
       "type": "channel",
       "tier": "tier1",
       "item_count": 4,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001768492017",
@@ -20301,16 +20687,16 @@
       "name": "한투증권 미국/중국전략 정정영",
       "type": "channel",
       "tier": "tier2",
-      "item_count": 32,
-      "new_count": 4
+      "item_count": 34,
+      "new_count": 2
     },
     {
       "id": "-1001616157655",
       "name": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)",
       "type": "channel",
       "tier": "tier2",
-      "item_count": 29,
-      "new_count": 5
+      "item_count": 31,
+      "new_count": 2
     },
     {
       "id": "-1001926884456",
@@ -20318,14 +20704,14 @@
       "type": "channel",
       "tier": "tier2",
       "item_count": 17,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001490878652",
       "name": "지엘리서치 독립리서치 [총, 균, 쇠]",
       "type": "channel",
       "tier": "tier2",
-      "item_count": 14,
+      "item_count": 15,
       "new_count": 1
     },
     {
@@ -20334,7 +20720,7 @@
       "type": "channel",
       "tier": "tier2",
       "item_count": 14,
-      "new_count": 2
+      "new_count": 0
     },
     {
       "id": "-1001282130134",
@@ -20342,7 +20728,7 @@
       "type": "channel",
       "tier": "tier2",
       "item_count": 12,
-      "new_count": 0
+      "new_count": 1
     },
     {
       "id": "-1001044908414",
@@ -20350,7 +20736,7 @@
       "type": "channel",
       "tier": "tier2",
       "item_count": 11,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001315580185",
@@ -20358,7 +20744,7 @@
       "type": "channel",
       "tier": "tier2",
       "item_count": 9,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001514595150",
@@ -20377,6 +20763,14 @@
       "new_count": 0
     },
     {
+      "id": "-1001387804752",
+      "name": "[삼성 전종규] 차이나는 투자전략",
+      "type": "channel",
+      "tier": "tier2",
+      "item_count": 5,
+      "new_count": 1
+    },
+    {
       "id": "-1001297167351",
       "name": "독립리서치 밸류파인더",
       "type": "channel",
@@ -20390,14 +20784,6 @@
       "type": "channel",
       "tier": "tier2",
       "item_count": 5,
-      "new_count": 0
-    },
-    {
-      "id": "-1001387804752",
-      "name": "[삼성 전종규] 차이나는 투자전략",
-      "type": "channel",
-      "tier": "tier2",
-      "item_count": 4,
       "new_count": 0
     },
     {
@@ -20517,15 +20903,15 @@
       "name": "실시간 역외 첩보망 PRO",
       "type": "channel",
       "tier": "tier3",
-      "item_count": 42,
-      "new_count": 7
+      "item_count": 44,
+      "new_count": 4
     },
     {
       "id": "-1003576755279",
       "name": "김치터미널",
       "type": "channel",
       "tier": "tier3",
-      "item_count": 28,
+      "item_count": 30,
       "new_count": 4
     },
     {
@@ -20534,15 +20920,15 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 18,
-      "new_count": 0
+      "new_count": 1
     },
     {
       "id": "-1002471352838",
       "name": "미국 주식 인사이더 🇺🇸 (US Stocks Insider)",
       "type": "channel",
       "tier": "tier3",
-      "item_count": 15,
-      "new_count": 1
+      "item_count": 18,
+      "new_count": 3
     },
     {
       "id": "-1001306052516",
@@ -20550,7 +20936,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 14,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1003846900067",
@@ -20558,7 +20944,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 13,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001378197756",
@@ -20566,7 +20952,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 12,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001128204136",
@@ -20575,6 +20961,14 @@
       "tier": "tier3",
       "item_count": 11,
       "new_count": 0
+    },
+    {
+      "id": "-1001539173377",
+      "name": "Yeezy Invest",
+      "type": "channel",
+      "tier": "tier3",
+      "item_count": 10,
+      "new_count": 1
     },
     {
       "id": "-1002601615988",
@@ -20587,14 +20981,6 @@
     {
       "id": "-1001976111514",
       "name": "Walter Bloomberg",
-      "type": "channel",
-      "tier": "tier3",
-      "item_count": 9,
-      "new_count": 0
-    },
-    {
-      "id": "-1001539173377",
-      "name": "Yeezy Invest",
       "type": "channel",
       "tier": "tier3",
       "item_count": 9,
@@ -20662,7 +21048,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 7,
-      "new_count": 0
+      "new_count": 1
     },
     {
       "id": "-1001724275859",
@@ -20670,7 +21056,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 6,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1002082919471",
@@ -20710,7 +21096,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 6,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001545256759",
@@ -20761,6 +21147,14 @@
       "new_count": 0
     },
     {
+      "id": "-1002231159139",
+      "name": "[미래에셋 선진국 전략] 김성근",
+      "type": "channel",
+      "tier": "tier3",
+      "item_count": 5,
+      "new_count": 1
+    },
+    {
       "id": "-1001184549031",
       "name": "[하나증권 ETF] 박승진",
       "type": "channel",
@@ -20774,7 +21168,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 5,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001219549285",
@@ -20793,6 +21187,14 @@
       "new_count": 0
     },
     {
+      "id": "-1001278234374",
+      "name": "시황맨의 주식이야기",
+      "type": "channel",
+      "tier": "tier3",
+      "item_count": 5,
+      "new_count": 1
+    },
+    {
       "id": "-1001557746295",
       "name": "지식 책꽂이 (이대호 기자)",
       "type": "channel",
@@ -20806,7 +21208,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 5,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001304649917",
@@ -20849,14 +21251,6 @@
       "new_count": 0
     },
     {
-      "id": "-1002231159139",
-      "name": "[미래에셋 선진국 전략] 김성근",
-      "type": "channel",
-      "tier": "tier3",
-      "item_count": 4,
-      "new_count": 0
-    },
-    {
       "id": "-1001343578678",
       "name": "[정치 모니터링]",
       "type": "channel",
@@ -20881,12 +21275,12 @@
       "new_count": 0
     },
     {
-      "id": "-1001278234374",
-      "name": "시황맨의 주식이야기",
+      "id": "-1001918977910",
+      "name": "시미의 생각 아카이브",
       "type": "channel",
       "tier": "tier3",
       "item_count": 4,
-      "new_count": 0
+      "new_count": 1
     },
     {
       "id": "-1001487275363",
@@ -20958,7 +21352,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 3,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001974102584",
@@ -20966,19 +21360,11 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 3,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1002556510058",
       "name": "생각 정리하는 방",
-      "type": "channel",
-      "tier": "tier3",
-      "item_count": 3,
-      "new_count": 0
-    },
-    {
-      "id": "-1001918977910",
-      "name": "시미의 생각 아카이브",
       "type": "channel",
       "tier": "tier3",
       "item_count": 3,
@@ -21206,7 +21592,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 1,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1002392237719",
@@ -21278,7 +21664,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 1,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001086116949",
@@ -22010,7 +22396,7 @@
     },
     {
       "id": "-1002387669214",
-      "name": "마틴 운용연구소💚😂😘😔😄😉😃😅😭😳",
+      "name": "마틴 운용연구소💚",
       "type": "group",
       "tier": "tier3",
       "item_count": 0,
