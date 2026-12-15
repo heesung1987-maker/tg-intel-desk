@@ -971,6 +971,21 @@ ${JSON.stringify(contextItems)}`;
       }
       offlineBox.classList.add("hidden");
       startBtn.disabled = !agyOk;
+      const rnrEl = $("bbRnrBrainStatus");
+      const rnrChk = $("bbUseRnrLens");
+      if (rnrEl && h.rnr_brain) {
+        const rb = h.rnr_brain;
+        if (rb.ready) {
+          rnrEl.textContent = `🟢 학습 완료 (v${rb.playbook_version} · ${rb.weeks_covered}주 · ${rb.episodes_count}개 에피소드 · ${rb.date_span})`;
+          if (rnrChk) rnrChk.disabled = false;
+        } else {
+          rnrEl.textContent = `⏳ 미학습 (블룸버그 5년 DB ${rb.bb_5y_ready ? "준비됨" : "대기"} · PC에서 run_rnr_brain_sync.bat 실행 시 자동 활성화)`;
+          if (rnrChk) {
+            rnrChk.checked = false;
+            rnrChk.disabled = true;
+          }
+        }
+      }
       return h;
     } catch {
       state.bbHealth = null;
@@ -1171,6 +1186,23 @@ ${JSON.stringify(contextItems)}`;
         lines.push(sec.telegram_consensus);
         lines.push("");
       }
+      if (sec.rnr_lens_analysis) {
+        lines.push("### 🧠 R&R 매크로 관점 렌즈 분석");
+        lines.push("");
+        lines.push(sec.rnr_lens_analysis);
+        lines.push("");
+      }
+      if ((sec.historical_rnr_parallels || []).length) {
+        lines.push("### 🕰️ 과거 R&R 유사 국면 & 블룸버그 사후 복기 대조");
+        lines.push("");
+        sec.historical_rnr_parallels.forEach((p) => {
+          lines.push(`- **[${p.week_date || "-"}] ${p.past_topic || ""}**`);
+          if (p.past_rnr_logic) lines.push(`  - **당시 R&R 논리:** ${p.past_rnr_logic}`);
+          if (p.actual_bb_outcome) lines.push(`  - **사후 실제 결과:** ${p.actual_bb_outcome}`);
+          if (p.lesson_for_now) lines.push(`  - **현재 적용 시사점:** ${p.lesson_for_now}`);
+        });
+        lines.push("");
+      }
       (sec.deep_analysis || []).forEach((d) => {
         lines.push(`### ${d.heading || "심층 분석"}`);
         lines.push("");
@@ -1316,6 +1348,17 @@ ${JSON.stringify(contextItems)}`;
             </div>
             ${sec.core_thesis ? `<div class="thesis"><strong>핵심 결론:</strong> ${escapeHtml(sec.core_thesis)}</div>` : ""}
             ${sec.telegram_consensus ? `<div class="block"><h3>텔레그램 시장 논의 &amp; 하우스 시각</h3><p>${escapeHtml(sec.telegram_consensus)}</p></div>` : ""}
+            ${sec.rnr_lens_analysis ? `<div class="block"><h3>R&amp;R 매크로 관점 렌즈 분석</h3><p>${escapeHtml(sec.rnr_lens_analysis)}</p></div>` : ""}
+            ${
+              (sec.historical_rnr_parallels || []).length
+                ? `<div class="block"><h3>과거 R&amp;R 유사 국면 &amp; 사후 복기 대조</h3><ul>${sec.historical_rnr_parallels
+                    .map(
+                      (p) =>
+                        `<li><strong>[${escapeHtml(p.week_date || "-")}] ${escapeHtml(p.past_topic || "")}</strong> — 논리: ${escapeHtml(p.past_rnr_logic || "")} / 사후 결과: ${escapeHtml(p.actual_bb_outcome || "")} / 시사점: ${escapeHtml(p.lesson_for_now || "")}</li>`
+                    )
+                    .join("")}</ul></div>`
+                : ""
+            }
             ${deep}
             ${tl}
             ${scen}
@@ -1507,6 +1550,34 @@ ${JSON.stringify(contextItems)}`;
                 ? `<div class="bb-sub-block"><h4>💬 텔레그램 시장 논의 &amp; 하우스 시각</h4><p style="margin-bottom:0;">${escapeHtml(sec.telegram_consensus)}</p></div>`
                 : ""
             }
+            ${
+              sec.rnr_lens_analysis
+                ? `<div class="bb-sub-block" style="border-left:3px solid #a855f7;padding-left:12px;"><h4>🧠 R&amp;R 매크로 관점 렌즈 &amp; 핵심 반문</h4><p style="margin-bottom:0;">${escapeHtml(sec.rnr_lens_analysis)}</p></div>`
+                : ""
+            }
+            ${
+              (sec.historical_rnr_parallels || []).length
+                ? `<div>
+                    <h4 style="font-size:13.5px;margin-bottom:8px;">🕰️ 과거 R&amp;R 유사 국면 &amp; 사후 복기 대조</h4>
+                    <div class="bb-scenarios-grid">
+                      ${sec.historical_rnr_parallels
+                        .map(
+                          (p) => `
+                          <div class="bb-scenario-card">
+                            <div style="display:flex;justify-content:space-between;gap:6px;margin-bottom:4px;">
+                              <strong>${escapeHtml(p.past_topic || "")}</strong>
+                              <span class="signal-sub">${escapeHtml(p.week_date || "")}</span>
+                            </div>
+                            <div style="color:var(--text-muted);margin-bottom:3px;"><strong>당시 R&amp;R 논리:</strong> ${escapeHtml(p.past_rnr_logic || "")}</div>
+                            <div style="color:var(--text-muted);margin-bottom:3px;"><strong>사후 결과:</strong> ${escapeHtml(p.actual_bb_outcome || "")}</div>
+                            <div><strong>현재 시사점:</strong> ${escapeHtml(p.lesson_for_now || "")}</div>
+                          </div>`
+                        )
+                        .join("")}
+                    </div>
+                  </div>`
+                : ""
+            }
             ${deepBlocks}
             ${timelineHtml}
             ${evidenceHtml}
@@ -1584,6 +1655,7 @@ ${JSON.stringify(contextItems)}`;
     }
 
     const model = $("bbModelSelect").value || "gemini-4-neon-high";
+    const useRnrLens = Boolean($("bbUseRnrLens") && !$("bbUseRnrLens").disabled && $("bbUseRnrLens").checked);
     closeModal("bbModal");
     switchDeskView("bb");
 
@@ -1596,7 +1668,7 @@ ${JSON.stringify(contextItems)}`;
       const res = await fetch(`${BB_BRIDGE}/research/start`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ topics: selected.slice(0, 4), model }),
+        body: JSON.stringify({ topics: selected.slice(0, 4), model, use_rnr_lens: useRnrLens }),
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
