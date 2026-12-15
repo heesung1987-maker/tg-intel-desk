@@ -1612,13 +1612,20 @@ ${JSON.stringify(contextItems)}`;
       )
       .join("");
 
+    const hasHsLens = (report.sections || []).some(
+      (s) => (s.rnr_lens_analysis && s.rnr_lens_analysis.trim()) || (s.historical_rnr_parallels || []).length > 0
+    );
+    const hsBadgeHtml = hasHsLens
+      ? `<span class="badge badge-tier0" style="margin-left:6px;">🧠 HS Macro Brain v${escapeHtml(report.rnr_brain_meta?.version || 1)} (${escapeHtml(report.rnr_brain_meta?.weeks_covered || 119)}주) 적용</span>`
+      : "";
+
     container.innerHTML = `
       <article class="bb-section-card">
         <div class="bb-report-header-row">
           <div>
             <h2 style="font-size:19px;margin-bottom:4px;">${escapeHtml(report.report_title)}</h2>
             <div class="signal-sub">
-              생성 ${escapeHtml(report.created_at)} · 모델 <strong>${escapeHtml(report.model)}</strong> · Bloomberg 기준 ${escapeHtml(report.bb_as_of || "-")} · 로컬 전용 저장
+              생성 ${escapeHtml(report.created_at)} · 모델 <strong>${escapeHtml(report.model)}</strong> · Bloomberg 기준 ${escapeHtml(report.bb_as_of || "-")} · 로컬 전용 저장 ${hsBadgeHtml}
             </div>
           </div>
           <div class="bb-export-actions">
