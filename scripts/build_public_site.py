@@ -444,8 +444,9 @@ def build_public_html(raw_html: str) -> str:
         "</style>\n</head>"
     )
     html = html.replace("</head>", readonly_css, 1)
-    # Q&A 프리셋 문구 등 잔여 참조 제거
+    # Q&A 프리셋 문구 및 BB 모달(비공개 로컬 전용) 제거
     html = re.sub(r'<button class="qa-chip"[\s\S]*?</button>', "", html)
+    html = re.sub(r'<!-- BB 심층 리서치 실행 모달 -->[\s\S]*?<!-- 설정 모달 -->', '<!-- 설정 모달 -->', html)
     return html
 
 
@@ -466,6 +467,8 @@ def build_public_js(raw_js: str) -> str:
     js = js.replace("<h3>5. 하우스별 뷰 매트릭스</h3>", "<h3>4. 하우스별 뷰 매트릭스</h3>")
     js = js.replace("<h3>6. Thesis Delta (전주 대비 변화)</h3>", "<h3>5. Thesis Delta (전주 대비 변화)</h3>")
     js = js.replace("<h3>7. Next Week Watch</h3>", "<h3>6. Next Week Watch</h3>")
+    js = js.replace("R&amp;R", "핵심")
+    js = js.replace("R&R", "핵심")
     return js
 
 
