@@ -434,8 +434,10 @@ def build_public_html(raw_html: str) -> str:
     html = html.replace("<h1>TG Intel Desk</h1>", "<h1>FICC Intel Desk</h1>")
     html = html.replace("Tier 0/0.5/1 핵심", "Tier 0.5/1 핵심")
     html = html.replace("Tier 0/1 핵심", "Tier 0.5/1 핵심")
+    html = html.replace("⭐ T0(HS) + T0.5 + T1 핵심", "⭐ T0.5 오피니언 + T1 핵심")
     html = html.replace("⭐ T0(R&amp;R) + T0.5 + T1 핵심", "⭐ T0.5 오피니언 + T1 핵심")
     html = html.replace("⭐ T0(R&amp;R) + T1 핵심", "⭐ T0.5 + T1 핵심")
+    html = html.replace(" + 최신 HS 방 전체", "")
     html = html.replace(" + 최신 R&amp;R 방 전체", "")
     # 배포용에서는 설정·업데이트·Q&A 탭을 깔끔하게 숨기는 읽기 전용 스타일 주입
     readonly_css = (
@@ -452,8 +454,11 @@ def build_public_html(raw_html: str) -> str:
 
 def build_public_js(raw_js: str) -> str:
     js = raw_js
+    js = js.replace('tier0: { label: "T0 HS", cls: "badge-tier0" },', "")
     js = js.replace('tier0: { label: "T0 R&R", cls: "badge-tier0" },', "")
+    js = js.replace('tier0: "⭐ Tier 0 · HS 최신 주차",', "")
     js = js.replace('tier0: "⭐ Tier 0 · R&R 최신 주차",', "")
+    js = js.replace("Tier 0(HS), Tier 0.5(핵심 오피니언), Tier 1", "Tier 0.5(핵심 오피니언)와 Tier 1")
     js = js.replace("Tier 0(R&R), Tier 0.5(핵심 오피니언), Tier 1", "Tier 0.5(핵심 오피니언)와 Tier 1")
     js = js.replace("Tier 0(R&R)과 Tier 1", "Tier 1")
     js = js.replace("Tier 0/0.5/1:", "Tier 0.5/1:")
@@ -461,12 +466,18 @@ def build_public_js(raw_js: str) -> str:
     js = js.replace("Tier 0/0.5/1 하우스·오피니언", "Tier 0.5/1 하우스·오피니언")
     js = js.replace("Tier 0/1 하우스", "Tier 0.5/1 하우스")
     js = js.replace(
+        '<div class="weekly-block"><h3>4. HS 주간 핵심</h3>${renderList(r.rnr_highlights)}</div>',
+        "",
+    )
+    js = js.replace(
         '<div class="weekly-block"><h3>4. R&amp;R 주간 핵심</h3>${renderList(r.rnr_highlights)}</div>',
         "",
     )
     js = js.replace("<h3>5. 하우스별 뷰 매트릭스</h3>", "<h3>4. 하우스별 뷰 매트릭스</h3>")
     js = js.replace("<h3>6. Thesis Delta (전주 대비 변화)</h3>", "<h3>5. Thesis Delta (전주 대비 변화)</h3>")
     js = js.replace("<h3>7. Next Week Watch</h3>", "<h3>6. Next Week Watch</h3>")
+    js = js.replace("const BRAND_MASK_RE = /(?:Risk\\s*&\\s*Return|R\\s*&\\s*R|R&amp;R|리앤리)/gi;", "const BRAND_MASK_RE = /(?!)x/;")
+    js = js.replace("\n- 본문에서 '리앤리'나 'Risk & Return' 대신 항상 'HS'로 표기하세요.", "")
     js = js.replace("R&amp;R", "핵심")
     js = js.replace("R&R", "핵심")
     return js
