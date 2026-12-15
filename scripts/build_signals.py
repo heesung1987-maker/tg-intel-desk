@@ -3,9 +3,9 @@ FICC(매크로·금리·FX) 리서치 시그널 엔진 & 시계열 아카이브 
 - 교차 언급 레이더 (Consensus Radar)
 - FICC 뷰 충돌 매트릭스 (View Divergence)
 - Thesis Delta (최근 논리 변화)
-- Tier 0/1 하우스별 뷰 매트릭스 (House Views)
+- Tier 1 하우스별 뷰 매트릭스 (House Views)
 - 향후 2주 촉매(Catalyst) 캘린더
-- 월별 누적 아카이브 (state/archive/YYYY-MM.jsonl) 및 코퍼스 번들 (docs/archive/macro_corpus_YYYY-MM.md)
+- 월별 누적 아카이브 (state/archive/YYYY-MM.jsonl) 및 Q&A 코퍼스 번들 (docs/archive/macro_corpus_YYYY-MM.md)
 """
 
 from __future__ import annotations
@@ -71,7 +71,7 @@ def load_recent_archive_context(archive_dir: Path, max_lines: int = 25) -> str:
                 rec = json.loads(line)
             except json.JSONDecodeError:
                 continue
-            if rec.get("tier") in {"tier0", "tier1", "tier2"}:
+            if rec.get("tier") in {"tier0", "tier05", "tier1", "tier2"}:
                 records.append(rec)
 
     records.sort(key=lambda r: (r.get("date", ""), r.get("added_at", "")), reverse=True)
@@ -87,6 +87,10 @@ def update_archive_and_corpus(
     archive_dir: Path,
     corpus_dir: Path,
 ) -> int:
+    """
+    현재 트리의 모든 항목을 월별 JSONL 아카이브(state/archive/YYYY-MM.jsonl)에
+    중복 없이 누적 저장하고, 이번 달 Q&A/NotebookLM용 마크다운 번들을 갱신합니다.
+    """
     archive_dir.mkdir(parents=True, exist_ok=True)
     corpus_dir.mkdir(parents=True, exist_ok=True)
 
@@ -147,6 +151,7 @@ def update_archive_and_corpus(
             encoding="utf-8",
         )
 
+        # NotebookLM / 로컬 RAG 질의용 월별 마크다운 코퍼스 생성 (Tier 0/1/2 우선)
         md_lines = [
             f"# Macro · Rates · FX 리서치 아카이브 ({month_key})",
             f"- 생성 시각: {datetime.now(KST).strftime('%Y-%m-%d %H:%M KST')}",
@@ -199,7 +204,7 @@ def extract_catalyst_calendar(recent_items: list[dict[str, Any]]) -> list[dict[s
     ficc_items = [
         it
         for it in recent_items
-        if it.get("tier") in {"tier0", "tier1", "tier2"}
+        if it.get("tier") in {"tier0", "tier05", "tier1", "tier2"}
         or it.get("l1_id") in {"central-bank", "rates", "fx", "macro", "rnr"}
     ][:45]
 
@@ -276,7 +281,7 @@ def build_signals(
     now_kst = datetime.now(KST)
     cutoff_7d = now_kst - timedelta(days=7)
     cutoff_14d = now_kst - timedelta(days=14)
-    weights = config.get("tiers", {}).get("weights", {"tier0": 3, "tier1": 3, "tier2": 2, "tier3": 1})
+    weights = config.get("tiers", {}).get("weights", {"tier0": 4, "tier05": 4, "tier1": 3, "tier2": 2, "tier3": 1})
 
     all_items = flatten_tree_items(intel)
     items_7d: list[dict[str, Any]] = []
@@ -289,6 +294,7 @@ def build_signals(
         elif dt >= cutoff_14d:
             items_prev_7d.append(it)
 
+    # 1. 교차 언급 레이더 (Consensus Radar) + 2. FICC 뷰 충돌 매트릭스 (View Divergence)
     consensus_radar: list[dict[str, Any]] = []
     view_divergence: list[dict[str, Any]] = []
 
@@ -310,7 +316,7 @@ def build_signals(
                 rname = s.get("room_name", "")
                 if rid and rname:
                     unique_rooms[rid] = rname
-                if s.get("tier") in {"tier0", "tier1"} or t in {"tier0", "tier1"}:
+                if s.get("tier") in {"tier0", "tier05", "tier1"} or t in {"tier0", "tier05", "tier1"}:
                     if rname:
                         tier1_rooms.add(rname)
             st = it.get("stance", "neutral")
@@ -343,6 +349,7 @@ def build_signals(
             }
         )
 
+        # 뷰 충돌 탐지
         for side_a_key, side_b_key, side_a_lbl, side_b_lbl in STANCE_PAIRS:
             list_a = stance_buckets.get(side_a_key, [])
             list_b = stance_buckets.get(side_b_key, [])
@@ -387,9 +394,11 @@ def build_signals(
 
     consensus_radar.sort(key=lambda x: (-x["weighted_score"], -x["unique_rooms"], x["label"]))
 
-    tier_rank = {"tier0": 0, "tier1": 1, "tier2": 2, "tier3": 3}
+    # 3. Thesis Delta (전주/기존 뷰 대비 변화 항목)
+    tier_rank = {"tier0": 0, "tier05": 1, "tier1": 2, "tier2": 3, "tier3": 4}
     delta_items = [it for it in items_7d if it.get("is_delta")]
-    delta_items.sort(key=lambda x: (x.get("date", ""), -tier_rank.get(x.get("tier", "tier3"), 3)), reverse=True)
+    delta_items.sort(key=lambda x: (tier_rank.get(x.get("tier", "tier3"), 4), x.get("date", "")), reverse=False)
+    delta_items.sort(key=lambda x: (x.get("date", ""), -tier_rank.get(x.get("tier", "tier3"), 4)), reverse=True)
     thesis_deltas = [
         {
             "id": it["id"],
@@ -405,13 +414,14 @@ def build_signals(
         for it in delta_items[:12]
     ]
 
+    # 4. Tier 0/0.5/1 하우스·오피니언 최근 뷰 매트릭스
     house_map: dict[str, dict[str, Any]] = {}
     for it in items_7d:
-        if it.get("tier") not in {"tier0", "tier1"}:
+        if it.get("tier") not in {"tier0", "tier05", "tier1"}:
             continue
         for s in it.get("sources") or []:
             src_tier = s.get("tier") or it.get("tier", "tier1")
-            if src_tier not in {"tier0", "tier1"}:
+            if src_tier not in {"tier0", "tier05", "tier1"}:
                 continue
             rname = s.get("room_name", "").strip()
             if not rname:
@@ -466,8 +476,9 @@ def build_signals(
                 "highlights": h["highlights"],
             }
         )
-    house_views.sort(key=lambda h: (tier_rank.get(h["tier"], 3), -h["item_count"], h["room_name"]))
+    house_views.sort(key=lambda h: (tier_rank.get(h["tier"], 4), -h["item_count"], h["room_name"]))
 
+    # 5. 향후 2주 촉매 캘린더
     catalyst_calendar = extract_catalyst_calendar(items_7d)
 
     payload = {
