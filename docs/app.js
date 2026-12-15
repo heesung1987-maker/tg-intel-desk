@@ -624,7 +624,7 @@
         const diff = r.item_count_7d - (r.prev_count_7d || 0);
         const diffStr = diff > 0 ? `+${diff}` : `${diff}`;
         const houses = (r.tier1_rooms || []).length
-          ? `Tier 0/0.5/1: ${r.tier1_rooms.slice(0, 3).join(", ")}`
+          ? `${state.isOwnerLocal === false ? "Tier 0.5/1" : "Tier 0/0.5/1"}: ${r.tier1_rooms.slice(0, 3).join(", ")}`
           : "Tier 2~3 중심 언급";
         return `
           <div class="radar-card" data-jump-asset="${escapeHtml(r.asset_id)}">
@@ -768,7 +768,7 @@
 
       <section class="signal-section">
         <div class="signal-section-header">
-          <h3>🏦 Tier 0/0.5/1 하우스·오피니언 뷰 매트릭스</h3>
+          <h3>🏦 ${state.isOwnerLocal === false ? "Tier 0.5/1" : "Tier 0/0.5/1"} 하우스·오피니언 뷰 매트릭스</h3>
           <span class="signal-sub">핵심 오피니언 및 채권·FX·매크로 채널 7일 종합</span>
         </div>
         ${houseHtml}
@@ -838,11 +838,15 @@
         <div class="weekly-block"><h3>1. Executive Summary</h3>${renderList(r.executive_summary)}</div>
         <div class="weekly-block"><h3>2. 금리 · 채권 딥다이브 (Rates)</h3>${renderList(r.rates_deep_dive)}</div>
         <div class="weekly-block"><h3>3. 외환 딥다이브 (FX)</h3>${renderList(r.fx_deep_dive)}</div>
-        <div class="weekly-block"><h3>4. HS 주간 핵심</h3>${renderList(r.rnr_highlights)}</div>
+        ${
+          state.isOwnerLocal !== false && (r.rnr_highlights || []).length
+            ? `<div class="weekly-block"><h3>4. HS 주간 핵심</h3>${renderList(r.rnr_highlights)}</div>`
+            : ""
+        }
         ${
           matrixRows
             ? `<div class="weekly-block">
-                <h3>5. 하우스별 뷰 매트릭스</h3>
+                <h3>${state.isOwnerLocal !== false && (r.rnr_highlights || []).length ? "5" : "4"}. 하우스별 뷰 매트릭스</h3>
                 <div class="data-table-wrap">
                   <table class="data-table">
                     <thead><tr><th>하우스</th><th>금리 뷰</th><th>FX 뷰</th><th>핵심 콜</th></tr></thead>
@@ -852,8 +856,8 @@
               </div>`
             : ""
         }
-        <div class="weekly-block"><h3>6. Thesis Delta (전주 대비 변화)</h3>${renderList(r.thesis_delta)}</div>
-        <div class="weekly-block"><h3>7. Next Week Watch</h3>${renderList(r.next_week_watch)}</div>
+        <div class="weekly-block"><h3>${state.isOwnerLocal !== false && (r.rnr_highlights || []).length ? "6" : "5"}. Thesis Delta (전주 대비 변화)</h3>${renderList(r.thesis_delta)}</div>
+        <div class="weekly-block"><h3>${state.isOwnerLocal !== false && (r.rnr_highlights || []).length ? "7" : "6"}. Next Week Watch</h3>${renderList(r.next_week_watch)}</div>
       </article>
     `;
   }
@@ -1003,12 +1007,24 @@ ${JSON.stringify(contextItems)}`;
       state.localGhSyncReady = Boolean(h.gh_sync_ready);
       updateQaKeyBanner();
 
-      // 팀원 사내망 접속 시 관리자 전용 버튼(설정·업데이트·FITD 자동게시) 안전하게 숨김
+      // 팀원 사내망 접속 시 관리자 전용 버튼(설정·업데이트·FITD 자동게시) 및 HS(R&R) 채널 UI 완전 숨김
       if (!state.isOwnerLocal) {
         if ($("settingsBtn")) $("settingsBtn").classList.add("hidden");
         if ($("updateBtn")) $("updateBtn").classList.add("hidden");
         const autoPubWrap = $("bbAutoPublishFitd")?.closest(".settings-section");
         if (autoPubWrap) autoPubWrap.classList.add("hidden");
+        const hsLensWrap = $("bbUseRnrLens")?.closest(".settings-section");
+        if (hsLensWrap) hsLensWrap.classList.add("hidden");
+        if ($("bbUseRnrLens")) $("bbUseRnrLens").checked = false;
+        const t1Opt = document.querySelector("#tierFilter option[value='t1']");
+        if (t1Opt) t1Opt.textContent = "⭐ T0.5 오피니언 + T1 핵심";
+        const highStatLbl = $("statHighItems")?.previousElementSibling;
+        if (highStatLbl) highStatLbl.textContent = "Tier 0.5/1 핵심";
+        document.querySelectorAll(".qa-chip").forEach((chip) => {
+          if (/HS|R&R|리앤리/i.test(chip.textContent || chip.dataset.qa || "")) {
+            chip.classList.add("hidden");
+          }
+        });
       }
 
       const bbOk = Boolean(h.bb_connected);
