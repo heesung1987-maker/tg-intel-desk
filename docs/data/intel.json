@@ -1,24 +1,24 @@
 {
   "is_sample": false,
-  "updated_at": "2026-12-15T09:39:31.961968+09:00",
-  "last_checked_at": "2026-12-15T09:39:31.961968+09:00",
+  "updated_at": "2026-12-15T10:05:24.186417+09:00",
+  "last_checked_at": "2026-12-15T10:05:24.186417+09:00",
   "sync_mode": "incremental",
   "stats": {
     "total_categories": 7,
     "total_subcategories": 24,
-    "total_items": 381,
+    "total_items": 390,
     "new_items": 11,
-    "high_items": 172,
-    "tier1_items": 109,
-    "delta_items": 136,
+    "high_items": 174,
+    "tier1_items": 111,
+    "delta_items": 142,
     "scanned_rooms": 292,
     "active_rooms": 143
   },
   "daily_brief": [
-    "이번 주 Riksbank, BoE, ECB, BOJ의 통화정책 회의가 집중된 가운데, BOJ는 기준금리를 25bp 인상해 1.5%로 올릴 것으로 전망됩니다.",
-    "일본 단칸 조사에서 기업 기대인플레가 유지되며 급격한 물가 가속 신호는 부재하고, 일본 재무성은 2년물 국채 발행 축소를 검토 중입니다.",
-    "골드만삭스는 금융환경 긴축과 AI 투자 우려를 반영해 2027년 미국 경제성장률 전망치를 2.0%로 30bp 하향 조정했습니다.",
-    "연준 주요 인사들이 인플레이션 압력에 대응한 추가적인 긴축 필요성을 강조한 가운데, 달러화 강세와 맞물려 금속 가격은 하락세를 보였습니다."
+    "4분기 일본 단칸지수는 컨센서스를 상회했으나 기업 기대인플레는 소폭 하락하여 향후 BOJ의 금리 인상 페이스에 대한 신중론이 유지되고 있습니다.",
+    "일본 재무성(MOF)이 2년 국채 발행 물량 축소를 논의 중인 것으로 보도되며 채권 시장 수급에 영향을 미치고 있습니다.",
+    "일본 20년물 국채 금리는 2bp 하락한 3.425%를 기록하며 글로벌 채권 금리 하방 압력을 반영했습니다.",
+    "미국 OCC가 결제용 스테이블코인 인가 절차를 본격화하면서 글로벌 외환 및 결제 생태계 확장이 기대되고 있습니다."
   ],
   "tree": [
     {
@@ -26,17 +26,68 @@
       "label": "R&R (12월 3주차)",
       "children": [
         {
+          "id": "macro-monetary",
+          "label": "매크로·통화정책",
+          "items": [
+            {
+              "id": "it-20261214-12d9a6efed",
+              "title": "2026년 12월 3주차 주요 경제 지표 및 통화정책 일정",
+              "summary": "12월 3주차에는 일본 단칸지수를 시작으로 캐나다·미국 PPI, 영국 및 미국 물가 지표, 그리고 BoE·ECB·BOJ의 통화정책 회의가 집중되어 있습니다. 실시간으로 확인해야 할 핵심 이벤트들이 포진해 있습니다.",
+              "bullets": [
+                "월요일: 일본 Q4 단칸지수, 캐나다 CPI 발표",
+                "화요일: 중국 실물지표, 미국 PPI 발표",
+                "수요일: 영국 인플레이션, 미국 소매판매, 릭스뱅크 및 주요국 플래시 PMI",
+                "목요일: 뉴질랜드 Q3 GDP, 호주 고용, BoE 및 ECB 통화정책 회의",
+                "금요일: 일본 전국 CPI 및 BOJ 통화정책회의 결과 발표"
+              ],
+              "importance": "high",
+              "tier": "tier0",
+              "stance": "neutral",
+              "assets": [
+                "central-banks",
+                "inflation-labor"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "경제 캘린더",
+                "BOJ",
+                "ECB",
+                "BoE",
+                "CPI",
+                "Fed · BOK · BOJ",
+                "CPI · PCE · 고용"
+              ],
+              "date": "2026-12-14",
+              "added_at": "2026-12-15T10:06:46.654456+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1005607832684",
+                  "room_name": "리앤리 12월 3주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "26년 12월 3주차 캘린더 Bold 실시간으로 봐야함 😜 중요 🔥 매우 중요 ✨ 중앙은행",
+                  "link": null
+                }
+              ]
+            }
+          ]
+        },
+        {
           "id": "report-chart",
           "label": "리포트·차트",
           "items": [
             {
-              "id": "it-20261214-db7fd5714d",
-              "title": "4분기 일본 단칸(Tankan) 조사 결과 및 BOJ 시사점 분석",
-              "summary": "4분기 일본 단칸 제조업·비제조업 업황 DI가 컨센서스를 상회했으나, 기업 기대인플레는 소폭 하락하거나 유지되었습니다. 12월 금리 인상은 유력하나 27년 조기 추가 인상을 정당화할 급격한 물가 가속 신호는 부재합니다.",
+              "id": "it-20261214-cb20cb0afc",
+              "title": "26년 Q4 일본 단칸(Tankan) 지수 분석 및 BOJ 시사점",
+              "summary": "4분기 일본 단칸지수는 컨센서스를 상회했으나 기업 기대인플레는 소폭 하락했습니다. 12월 금리 인상은 거의 확정이나 27년 인상 페이스를 급가속할 재료는 부족하며, 향후 1월 전망보고서와 춘투 결과가 관건입니다.",
               "bullets": [
-                "대기업 제조업 DI 27(컨센 26), 비제조업 DI 36으로 양호했으나 Q1-27 전망은 보수적으로 후퇴",
-                "기대인플레 1Y·3Y 모두 2.5%로 유지 및 판매가격 전망 소폭 하락으로 물가 압력은 중립적",
-                "차입금리 부담 증가 및 인력 부족 심화 확인, 차기 시그널은 1월 전망보고서와 춘투 초기 집계에 주목"
+                "대기업 제조업 DI 27, 비제조업 DI 36으로 전반적인 업황은 컨센서스 상회",
+                "기대인플레(1Y, 3Y) 2.5%로 유지 및 판매가격 전망 소폭 하락 등 인플레이션 압력은 안정적",
+                "차입금리 부담은 늘었으나 대출태도 DI는 13으로 완화적 금융 컨디션 유지",
+                "중소기업 제조업 Q1-27 판매가격 전망이 상승(40→45)한 것은 매파적 요소"
               ],
               "importance": "high",
               "tier": "tier0",
@@ -51,15 +102,16 @@
               "delta_note": "",
               "has_media": false,
               "tags": [
-                "일본단칸",
+                "일본 단칸",
                 "BOJ",
                 "기대인플레이션",
+                "통화정책",
                 "JGB · Bund",
                 "USD/JPY (엔화)",
                 "Fed · BOK · BOJ"
               ],
               "date": "2026-12-14",
-              "added_at": "2026-12-15T09:40:14.138379+09:00",
+              "added_at": "2026-12-15T10:06:46.654456+09:00",
               "is_new": true,
               "sources": [
                 {
@@ -75,82 +127,34 @@
           ]
         },
         {
-          "id": "macro-monetary",
-          "label": "매크로·통화정책",
-          "items": [
-            {
-              "id": "it-20261214-12d9a6efed",
-              "title": "2026년 12월 3주차 주요 경제 지표 및 통화정책 일정",
-              "summary": "12월 3주차에는 미국 PPI 및 소매판매, 일본 탄칸, 영국 및 유로존 물가 지표와 함께 Riksbank, BoE, ECB, BOJ의 통화정책 회의가 집중되어 있습니다.",
-              "bullets": [
-                "12월 15일 미국 PPI, 12월 16일 미국 소매판매 및 영국 물가 지표 발표 예정",
-                "12월 17일 BoE 및 ECB 통화정책회의, 12월 18일 BOJ 통화정책회의 및 일본 전국 CPI 발표 집중"
-              ],
-              "importance": "high",
-              "tier": "tier0",
-              "stance": "neutral",
-              "assets": [
-                "central-banks",
-                "inflation-labor"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "has_media": false,
-              "tags": [
-                "주간캘린더",
-                "통화정책",
-                "물가지표",
-                "Fed · BOK · BOJ",
-                "CPI · PCE · 고용"
-              ],
-              "date": "2026-12-14",
-              "added_at": "2026-12-15T09:40:14.138379+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005607832684",
-                  "room_name": "리앤리 12월 3주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "26년 12월 3주차 캘린더 Bold 실시간으로 봐야함 😜 중요 🔥 매우 중요 ✨ 중앙은행",
-                  "link": null
-                }
-              ]
-            }
-          ]
-        },
-        {
           "id": "rates-bonds",
           "label": "금리·채권",
           "items": [
             {
-              "id": "it-20261214-5c8d457a0f",
-              "title": "일본 재무성(MOF), 2년물 국채 발행 축소 검토 뉴스",
-              "summary": "로이터 통신에 따르면 일본 재무성(MOF)이 2년물 국채(JGB) 발행 축소를 논의할 예정입니다.",
+              "id": "it-20261214-baa4a33e7e",
+              "title": "일본 재무성(MOF), 2년 국채 발행 축소 논의",
+              "summary": "로이터 통신에 따르면 일본 재무성(MOF)이 2년 국채(2-year bond) 발행 물량 축소를 논의 중인 것으로 보도되었습니다.",
               "bullets": [
-                "JGB 2년물 발행 축소 가능성에 따른 단기채 수급 및 금리 변화 주시 필요"
+                "재무성(MOF)의 2년 국채 발행 축소 검토",
+                "단기 국채 수급 및 JGB 시장에 미치는 영향 주시 필요"
               ],
               "importance": "medium",
               "tier": "tier0",
               "stance": "dovish_rates_down",
               "assets": [
-                "jgb-bund",
-                "ktb",
-                "liquidity-credit"
+                "jgb-bund"
               ],
               "is_delta": false,
               "delta_note": "",
               "has_media": false,
               "tags": [
                 "JGB",
-                "일본재무성",
-                "국채발행",
-                "JGB · Bund",
-                "KTB (국고채)",
-                "유동성·크레딧·스왑"
+                "일본 국채",
+                "MOF",
+                "JGB · Bund"
               ],
               "date": "2026-12-14",
-              "added_at": "2026-12-15T09:40:14.138379+09:00",
+              "added_at": "2026-12-15T10:06:46.654456+09:00",
               "is_new": true,
               "sources": [
                 {
@@ -298,7 +302,7 @@
               ],
               "date": "2026-12-15",
               "added_at": "2026-12-15T09:40:14.153980+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1003576755279",
@@ -2697,7 +2701,7 @@
               ],
               "date": "2026-12-15",
               "added_at": "2026-12-15T09:40:14.153980+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1003576755279",
@@ -5022,6 +5026,54 @@
           "id": "rates-ust",
           "label": "미국채(UST)·글로벌 금리",
           "items": [
+            {
+              "id": "it-20261215-9d0c181eee",
+              "title": "일본 20년물 국채 금리 2bp 하락한 3.425% 기록",
+              "summary": "일본 20년물 국채 금리가 2bp 하락한 3.425%를 기록했으며, 대만 익일 콜금리는 0.805%로 보합세를 보임.",
+              "bullets": [
+                "일본 20년물 국채 금리 3.425% (-2bp)",
+                "대만 익일 콜금리 0.805% 보합 유지",
+                "BOJ 추가 긴축 경계감 속 장기금리 고점 부근에서 소폭 조정"
+              ],
+              "importance": "low",
+              "tier": "tier3",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "jgb-bund",
+                "central-banks"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "JGB",
+                "일본금리",
+                "대만콜금리",
+                "JGB · Bund",
+                "Fed · BOK · BOJ"
+              ],
+              "date": "2026-12-15",
+              "added_at": "2026-12-15T10:06:46.668176+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1003576755279",
+                  "room_name": "김치터미널",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "일본 20년물 국채 금리, 2bp 하락한 3.425% 기록",
+                  "link": "https://t.me/KimchiTerminal/98712"
+                },
+                {
+                  "room_id": "-1002595233360",
+                  "room_name": "실시간 역외 첩보망 PRO",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "20-year Japanese bond yield eases 2 basis points to 3.425%.",
+                  "link": "https://t.me/hyperspect/418747"
+                }
+              ]
+            },
             {
               "id": "it-20261214-dcbff6f6fc",
               "title": "일본 2년물 JGB 금리 하락 및 재정·감세 정책 논란",
@@ -8826,7 +8878,7 @@
               ],
               "date": "2026-12-15",
               "added_at": "2026-12-15T09:40:14.153980+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001306052516",
@@ -10315,7 +10367,7 @@
               ],
               "date": "2026-12-15",
               "added_at": "2026-12-15T09:40:14.153980+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001461811362",
@@ -10395,7 +10447,7 @@
               ],
               "date": "2026-12-15",
               "added_at": "2026-12-15T09:40:14.153980+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1003576755279",
@@ -11135,6 +11187,47 @@
                   "tier": "tier2",
                   "excerpt": "카타르에너지, 생산 시설 손상 및 중동 분쟁으로 인해 2027년 페트로넷 LNG 공급량 3분의 1 축소",
                   "link": "https://t.me/mmstere/13740"
+                }
+              ]
+            },
+            {
+              "id": "it-20261215-1d29659682",
+              "title": "시진핑, 영국·프랑스 및 EU와 다자주의·AI·녹색에너지 협력 강조",
+              "summary": "시진핑 중국 국가주석이 영국 및 프랑스와의 금융·AI·청정에너지 협력을 촉구하고 EU와의 관계를 '중대한 갈림길'로 규정하며 다극 세계 구축을 위한 대서양 동맹 균열 시도를 본격화함.",
+              "bullets": [
+                "영국 및 프랑스에 금융, 바이오, 신에너지, AI, 양자 기술 협력 확대 촉구",
+                "EU와의 관계를 '중대한 갈림길'로 규정하고 균형 잡힌 다극 세계 구축 강조",
+                "미·중 기술 경쟁 속 서방권 내 대화 채널 다변화 및 규범 경쟁 주도권 확보 포석"
+              ],
+              "importance": "medium",
+              "tier": "tier3",
+              "stance": "neutral",
+              "assets": [
+                "eur-cnh",
+                "dxy"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "시진핑",
+                "중영관계",
+                "중EU관계",
+                "AI거버넌스",
+                "EUR · CNH",
+                "DXY (달러)"
+              ],
+              "date": "2026-12-15",
+              "added_at": "2026-12-15T10:06:46.668176+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1002595233360",
+                  "room_name": "실시간 역외 첩보망 PRO",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "시진핑, 영국에 금융·바이오·신에너지·AI 협력 심화 촉구 및 EU와 관계 '중대한 갈림길' 규정",
+                  "link": "https://t.me/hyperspect/418745"
                 }
               ]
             },
@@ -11959,7 +12052,7 @@
               ],
               "date": "2026-12-15",
               "added_at": "2026-12-15T09:40:14.153980+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001616157655",
@@ -12002,7 +12095,7 @@
               ],
               "date": "2026-12-15",
               "added_at": "2026-12-15T09:40:14.153980+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1003576755279",
@@ -12063,6 +12156,45 @@
                   "tier": "tier3",
                   "excerpt": "UKMTO CONFIRMS A TANKER WAS HIT BY AN UNIDENTIFIED PROJECTILE IN THE STRAIT OF HORMUZ; ALL CREW ARE SAFE",
                   "link": "https://t.me/hyperspect/418724"
+                }
+              ]
+            },
+            {
+              "id": "it-20261215-afc07d0338",
+              "title": "TrendForce 1Q27 IT 부품 수급: DRAM 리드타임 단축 및 MLCC 양극화",
+              "summary": "TrendForce 및 메리츠증권에 따르면 주요 IT 부품 중 DRAM 리드타임이 1주 단축(16주→15주)되었으며, 1Q27 MLCC 판가는 야게오가 중고용량 중심으로 30% 이상 인상한 반면 무라타는 동결함.",
+              "bullets": [
+                "DRAM 리드타임 15주로 단축, 서버·PC·스마트폰 재고 조정으로 일시적 수요 둔화",
+                "야게오 중·고용량 MLCC 판가 평균 30% 이상 인상, 무라타는 기존 판가 유지",
+                "CPU·ABF는 2027년까지 공급 부족 지속, GPU는 엔비디아 루빈부터 임대 방식 전환 계획"
+              ],
+              "importance": "medium",
+              "tier": "tier3",
+              "stance": "neutral",
+              "assets": [
+                "liquidity-credit"
+              ],
+              "is_delta": true,
+              "delta_note": "DRAM 리드타임 단축 및 야게오의 MLCC 판가 대폭 인상 확인",
+              "has_media": false,
+              "tags": [
+                "TrendForce",
+                "DRAM",
+                "MLCC",
+                "부품수급",
+                "유동성·크레딧·스왑"
+              ],
+              "date": "2026-12-15",
+              "added_at": "2026-12-15T10:06:46.668176+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001242341370",
+                  "room_name": "주식소리통 NEO by Bilanx Research",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "DRAM: 16주 → 15주 단축 / Yageo: 중·고용량 MLCC 판가 평균 30% 이상 인상",
+                  "link": "https://t.me/davidstocknew/54900"
                 }
               ]
             },
@@ -13268,6 +13400,42 @@
           "label": "크립토·디지털자산",
           "items": [
             {
+              "id": "it-20261215-75a4c24185",
+              "title": "미 OCC 결제용 스테이블코인 인가 절차 개시와 관련주 수혜",
+              "summary": "미국 통화감독청(OCC)이 결제용 스테이블코인 발행 인가 절차를 본격화하면서 관련 생태계 확장이 기대되고 있습니다. 쿠콘 등 국내 관련 기업은 AI 데이터 인프라와 글로벌 결제·스테이블코인 실증을 연계하며 주목받고 있습니다.",
+              "bullets": [
+                "미 OCC, 결제용 스테이블코인 인가 신청 개시 및 기존 발행사 예외 심사 진행",
+                "쿠콘, AI 에이전트용 데이터 인프라(MCP API) 확대 및 글로벌 QR·ATM 크로스보더 결제망 구축",
+                "USDC·USDT 충전 및 원화 스테이블코인 제도화 시 기존 결제 인프라 활용 기대"
+              ],
+              "importance": "medium",
+              "tier": "tier2",
+              "stance": "neutral",
+              "assets": [],
+              "is_delta": true,
+              "delta_note": "미 OCC의 공식적인 스테이블코인 발행 인가 절차 개시가 관련주 투자 심리를 자극",
+              "has_media": false,
+              "tags": [
+                "스테이블코인",
+                "OCC",
+                "쿠콘",
+                "디지털자산"
+              ],
+              "date": "2026-12-15",
+              "added_at": "2026-12-15T10:06:46.668176+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001490878652",
+                  "room_name": "지엘리서치 독립리서치 [총, 균, 쇠]",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "미국 통화감독청이 스테이블코인 발행 인가 절차 본격화 소식에 국내 스테이블코인 관련주 강세. 쿠콘 등 수혜 기대.",
+                  "link": "https://www.jemin.com/news/articleView.html?idxno=851925"
+                }
+              ]
+            },
+            {
               "id": "it-20261215-26b43aab3a",
               "title": "미 증시 AI 투자 불안에 1%대 하락, 금·비트코인 급락",
               "summary": "AI 인프라 자금조달 우려와 인플레이션 지표 대기 속에서 미국 증시(S&P 500 -1.2%, 나스닥 -1.4%)가 일제히 하락했습니다. 안전자산인 금과 비트코인도 큰 폭으로 조정을 받았습니다.",
@@ -13759,6 +13927,45 @@
           "label": "주식·변동성·리스크심리",
           "items": [
             {
+              "id": "it-20261215-4e06ad8ffb",
+              "title": "소프트뱅크, OpenAI 투자 여파로 부채 디폴트 보험 비용 급등 및 위기설 대두",
+              "summary": "소프트뱅크가 OpenAI에 대한 대규모 투자(646억 달러) 이후 실적 부진과 대출 조건 강화로 2009년 이후 최고 수준의 부채 디폴트 보험 비용을 기록하며 레만 브라더스 전철 우려가 제기됨.",
+              "bullets": [
+                "OpenAI 투자 실패 우려 속 부채 디폴트 보험 비용 2009년 이후 최고치 기록",
+                "소프트뱅크 주가 고점 대비 60% 이상 하락, 총부채 1년 만에 68% 급증",
+                "OpenAI 매출 목표 미달로 대출기관들의 대출 조건 강화 압박 직면"
+              ],
+              "importance": "high",
+              "tier": "tier3",
+              "stance": "neutral",
+              "assets": [
+                "liquidity-credit"
+              ],
+              "is_delta": true,
+              "delta_note": "소프트뱅크 부채 리스크가 2009년 이후 최고 수준의 CDS 프리미엄으로 가시화",
+              "has_media": false,
+              "tags": [
+                "소프트뱅크",
+                "OpenAI",
+                "신용위험",
+                "부채디폴트",
+                "유동성·크레딧·스왑"
+              ],
+              "date": "2026-12-15",
+              "added_at": "2026-12-15T10:06:46.668176+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001378197756",
+                  "room_name": "선진짱 주식공부방",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "SoftBank가 OpenAI 투자로 재무 리스크 직면. 부채 디폴트 보험 비용 2009년 이후 최고 수준 상승.",
+                  "link": "https://t.me/seine_140160"
+                }
+              ]
+            },
+            {
               "id": "it-20261214-2a551adcf0",
               "title": "신규 상장 코스피 액티브 및 커버드콜 ETF",
               "summary": "코스피 대형주 및 성장·가치주를 혼합 편입한 코스피 액티브 ETF와 코스피200 커버드콜 액티브, 2029년 만기매칭 회사채 ETF가 신규 상장됨.",
@@ -14222,6 +14429,46 @@
           "label": "반도체·AI 인프라",
           "items": [
             {
+              "id": "it-20261215-5b8491c371",
+              "title": "알리익스프레스 DDR4 메모리 할인 판매, 디램익스체인지 현물가 대비 큰 폭 하회",
+              "summary": "알리익스프레스에서 DDR4 16GB 5개가 디램익스체인지 현물가 대비 약 29% 할인된 가격에 판매 중인 것으로 나타났습니다. 이는 메모리 반도체 재고 누적 및 현물 시장 가격 압력을 시사합니다.",
+              "bullets": [
+                "알리익스프레스 판매가: DDR4 16GB 5개 약 76만 원",
+                "디램익스체인지 기준가: 개당 $162 (환율 적용 시 5개 약 107만 원)",
+                "현물가 대비 약 -29% 할인 판매로 시장 내 재고 소진 압력 방증"
+              ],
+              "importance": "medium",
+              "tier": "tier05",
+              "stance": "neutral",
+              "assets": [
+                "central-banks"
+              ],
+              "is_delta": true,
+              "delta_note": "알리익스프레스 등 이커머스 채널을 통한 메모리 반도체 현물 재고의 대폭 할인 정황 확인",
+              "has_media": false,
+              "tags": [
+                "반도체",
+                "DDR4",
+                "디램익스체인지",
+                "재고",
+                "알리익스프레스",
+                "Fed · BOK · BOJ"
+              ],
+              "date": "2026-12-15",
+              "added_at": "2026-12-15T10:06:46.668176+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001821932169",
+                  "room_name": "회색인간의 매크로 + 투자",
+                  "room_type": "channel",
+                  "tier": "tier05",
+                  "excerpt": "쌓여있는 재고.. 알리익스프레스에서 DDR4 16GB 5개 약 76만원에 판매 중인네요. 현재 디램익스체인지 가격은 $162/개, 현재 환율 기준, 5개 약 107만원, 알리에서 -29% 할인 판매 중",
+                  "link": "https://t.me/mistergray_11/25770"
+                }
+              ]
+            },
+            {
               "id": "it-20261215-a9cf055987",
               "title": "글로벌 IB, AI 및 반도체 장비 성장 전망치 일제히 하향",
               "summary": "BofA, Citi, UBS 등 주요 글로벌 IB들이 반도체 매출 성장률, 웨이퍼 장비 전망, AI 가속기 시장 규모 및 하이퍼스케일러 Capex 전망치를 하향 조정하며 AI 투자 속도 조절 국면에 진입했습니다.",
@@ -14300,6 +14547,59 @@
               ]
             },
             {
+              "id": "it-20261215-05a76a34ea",
+              "title": "엔스케일 Monarch 건설 중단과 AI 인프라 조달 양극화",
+              "summary": "엔스케일의 Monarch 프로젝트 건설 중단은 초대형 그린필드 AI 인프라 프로젝트에서 스폰서 지분과 장기 프로젝트 금융 부재에 따른 조달 한계를 보여준 사례입니다. 다만 네오클라우드 전체의 자금경색보다는 기업 및 프로젝트별 조달 여건의 차별화가 심화되는 계기로 작용할 전망입니다.",
+              "bullets": [
+                "엔스케일, Anthropic과 최대 446억달러 GPU 공급계약 체결했으나 8GW·690억달러 규모의 Monarch 프로젝트 금융 확보 실패",
+                "고객계약은 미래 현금흐름의 근거일 뿐 건설·전력·GPU 도입비를 먼저 조달하는 금융약정이 아님을 증명",
+                "BAAJA 법 통과 후 전력망 증설 비용 및 잔여비용 부담 증가로 우량 기업과 중소 개발사 간 조달비용·접근성 격차 확대 예상",
+                "Monarch 캠퍼스 Building 1 등 초기 투자만 310억~325억달러 규모이나 장기 프로젝트 금융 미확보",
+                "Anthropic 계약은 미래 현금흐름 근거일 뿐 선제적 건설·장비 조달 약정이 아님",
+                "엔스케일의 타 프로젝트(Ward County 등)는 정상 진행 중으로 전면적 자금경색은 아님"
+              ],
+              "importance": "high",
+              "tier": "tier1",
+              "stance": "neutral",
+              "assets": [
+                "liquidity-credit",
+                "ust-curve"
+              ],
+              "is_delta": true,
+              "delta_note": "엔스케일 Monarch 프로젝트 중단을 통해 AI 인프라 조달의 구조적 한계와 기업별 양극화 심화 진단",
+              "has_media": false,
+              "tags": [
+                "엔스케일",
+                "AI인프라",
+                "프로젝트금융",
+                "자금조달",
+                "Anthropic",
+                "유동성·크레딧·스왑",
+                "커브·텀프리미엄"
+              ],
+              "date": "2026-12-15",
+              "added_at": "2026-12-15T10:06:46.668176+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001350548354",
+                  "room_name": "하나 매크로/자산배분",
+                  "room_type": "channel",
+                  "tier": "tier1",
+                  "excerpt": "엔스케일 Monarch 공사는 왜 중단됐나? Anthropic과 최대 446억달러 규모의 GPU 연산용량 공급계약을 맺었지만, 이를 이행할 프로젝트 금융은 확보하지 못했음.",
+                  "link": "https://t.me/HANA_Macro/2175"
+                },
+                {
+                  "room_id": "-1001716499799",
+                  "room_name": "타점 읽어주는 여자(타자)",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "엔스케일 Monarch 공사 중단은 예상된 결과이나 자금경색 신호는 아님. Anthropic 계약은 금융약정이 아님.",
+                  "link": "https://t.me/tazastock/83310"
+                }
+              ]
+            },
+            {
               "id": "it-20261215-d839069975",
               "title": "오라클 실적 예상 상회 및 AI 인프라 자금조달·수주 잔고 점검",
               "summary": "오라클이 예상치를 웃도는 클라우드 인프라 매출과 분기 실적을 발표했으나, 수주잔고(RPO) 감소와 연방 규정에 따른 계약 제외, 자금조달 및 잉여현금흐름(FCF) 부담으로 주가는 시간외 상승폭을 대부분 반납했습니다.",
@@ -14346,6 +14646,45 @@
               ]
             },
             {
+              "id": "it-20261215-d777e584ce",
+              "title": "SK하이닉스 자사주 매입 마무리와 증안펀드 실효성 논란",
+              "summary": "SK하이닉스의 20조원 규모 자사주 매입이 마무리 국면에 접어든 가운데, 증안펀드는 1조원대 납입에 그쳐 단기 변동성 방어에 한계가 있다는 지적이 제기되고 있습니다. 삼성전자는 추가 매입이 제한적인 상황에서 수급 공백 우려가 커지고 있습니다.",
+              "bullets": [
+                "SK하이닉스 자사주 매입 15일 마무리 수순… 증안펀드 실탄 부족 우려",
+                "증안펀드 약정액 10조7,600억원 중 1조760억원 납입 완료 상태이나 변동성 대응에 역부족",
+                "삼성전자는 금산법 지분율 한도(10% 임박) 및 주주환원 재원 확정 시기(내년 1월)로 인해 추가 매입 제약"
+              ],
+              "importance": "medium",
+              "tier": "tier2",
+              "stance": "neutral",
+              "assets": [
+                "liquidity-credit"
+              ],
+              "is_delta": true,
+              "delta_note": "증안펀드의 실제 집행 규모가 1조원대에 불과해 시장 변동성 방어력이 취약하다는 점을 부각",
+              "has_media": false,
+              "tags": [
+                "SK하이닉스",
+                "증안펀드",
+                "자사주매입",
+                "국내증시",
+                "유동성·크레딧·스왑"
+              ],
+              "date": "2026-12-15",
+              "added_at": "2026-12-15T10:06:46.668176+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001315580185",
+                  "room_name": "신영증권 박소연",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "SK하이닉스의 자사주 매입이 15일 마무리될 전망이다. 증안펀드는 납입된 1조원 규모로는 1~2일 정도의 변동성도 받아내기 힘든 수준.",
+                  "link": "https://news.einfomax.co.kr/news/articleView.html?idxno=4449545"
+                }
+              ]
+            },
+            {
               "id": "it-20261215-3f94432625",
               "title": "아시아 테크 투어: 2027년 WFE 30% 이상 성장 및 AI 서버 견조",
               "summary": "GS 아시아 테크 투어 결과 2027년 반도체 장비(WFE) 시장은 DRAM과 HBM 주도로 최소 30% 이상 성장이 예상되며, 풀랙 출하량도 50~85% 증가할 전망입니다. 엔비디아 루빈 램프업과 함께 ASIC 서버의 가파른 성장세가 관측됩니다.",
@@ -14372,7 +14711,7 @@
               ],
               "date": "2026-12-15",
               "added_at": "2026-12-15T09:40:14.153980+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001514595150",
@@ -18198,6 +18537,42 @@
               ]
             },
             {
+              "id": "it-20261215-664d99a8a3",
+              "title": "SGA솔루션즈, 금융권 제로트러스트 및 보안체계 고도화 수혜",
+              "summary": "SGA솔루션즈가 연말 공공·금융기관 예산 집행 집중 및 M&A를 통한 통합보안 역량 확보로 실적 개선이 기대됩니다. 금융권 망분리 완화와 AI 에이전트 도입에 따른 제로트러스트 및 PQC(양자내성암호) 수요가 핵심 모멘텀입니다.",
+              "bullets": [
+                "3분기 누적 연결 매출액 1,074억원, 보안 및 솔루션 부문 매출액 52% YoY 급증",
+                "크레온유니티 등 M&A를 통한 금융권 전산 인프라 및 자체 보안 솔루션 연계 공급 확대",
+                "금융위 AX 추진방안에 따른 제로트러스트 보안 모델 및 PQC(양자내성암호) 연동 추진"
+              ],
+              "importance": "low",
+              "tier": "tier2",
+              "stance": "neutral",
+              "assets": [],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "SGA솔루션즈",
+                "보안섹터",
+                "제로트러스트",
+                "금융권망분리"
+              ],
+              "date": "2026-12-15",
+              "added_at": "2026-12-15T10:06:46.668176+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001490878652",
+                  "room_name": "지엘리서치 독립리서치 [총, 균, 쇠]",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "금융권 망분리 완화 및 공공기관 N2SF 전환에 따라 AI 에이전트 계정권한 관리 등 제로트러스트 보안 수요 확대.",
+                  "link": "https://www.cstimes.com/news/articleView.html?idxno=731944"
+                }
+              ]
+            },
+            {
               "id": "it-20261215-15fc7fd473",
               "title": "유진투자증권 허재환: AI 신용위험 완화 흐름과 자금조달 변화 점검",
               "summary": "오라클 등의 단기 회사채 금리가 하락하며 12월 들어 금융시장의 AI 관련 신용위험은 주춤해지고 있습니다. 다만 채권 조달이 여의치 않아 기업들이 주식 관련 조달로 전환하는 점이 주식시장에 무거운 요인으로 작용하고 있습니다.",
@@ -18943,15 +19318,15 @@
       "type": "channel",
       "tier": "tier0",
       "item_count": 3,
-      "new_count": 3
+      "new_count": 2
     },
     {
       "id": "-1001821932169",
       "name": "회색인간의 매크로 + 투자",
       "type": "channel",
       "tier": "tier05",
-      "item_count": 17,
-      "new_count": 0
+      "item_count": 18,
+      "new_count": 1
     },
     {
       "id": "-1001393291031",
@@ -19023,7 +19398,7 @@
       "type": "channel",
       "tier": "tier1",
       "item_count": 26,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001124055511",
@@ -19050,16 +19425,16 @@
       "new_count": 0
     },
     {
-      "id": "-1001347629401",
-      "name": "[신한 리서치본부] 매크로",
-      "type": "channel",
-      "tier": "tier1",
-      "item_count": 7,
-      "new_count": 0
-    },
-    {
       "id": "-1001350548354",
       "name": "[하나 매크로/자산배분] 이재만/박승진/이영주/전규연",
+      "type": "channel",
+      "tier": "tier1",
+      "item_count": 8,
+      "new_count": 1
+    },
+    {
+      "id": "-1001347629401",
+      "name": "[신한 리서치본부] 매크로",
       "type": "channel",
       "tier": "tier1",
       "item_count": 7,
@@ -19135,7 +19510,7 @@
       "type": "channel",
       "tier": "tier2",
       "item_count": 25,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001926884456",
@@ -19144,6 +19519,14 @@
       "tier": "tier2",
       "item_count": 16,
       "new_count": 0
+    },
+    {
+      "id": "-1001490878652",
+      "name": "지엘리서치 독립리서치 [총, 균, 쇠]",
+      "type": "channel",
+      "tier": "tier2",
+      "item_count": 13,
+      "new_count": 2
     },
     {
       "id": "-1001282130134",
@@ -19162,14 +19545,6 @@
       "new_count": 0
     },
     {
-      "id": "-1001490878652",
-      "name": "지엘리서치 독립리서치 [총, 균, 쇠]",
-      "type": "channel",
-      "tier": "tier2",
-      "item_count": 11,
-      "new_count": 0
-    },
-    {
       "id": "-1001044908414",
       "name": "🗽엄브렐라(Umbrella Research) 리서치+ 네프콘 옆집부자형 since 2020",
       "type": "channel",
@@ -19182,8 +19557,8 @@
       "name": "신영증권 박소연",
       "type": "channel",
       "tier": "tier2",
-      "item_count": 7,
-      "new_count": 0
+      "item_count": 8,
+      "new_count": 1
     },
     {
       "id": "-1001514595150",
@@ -19191,7 +19566,7 @@
       "type": "channel",
       "tier": "tier2",
       "item_count": 6,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001563539882",
@@ -19342,16 +19717,16 @@
       "name": "실시간 역외 첩보망 PRO",
       "type": "channel",
       "tier": "tier3",
-      "item_count": 35,
-      "new_count": 3
+      "item_count": 37,
+      "new_count": 2
     },
     {
       "id": "-1003576755279",
       "name": "김치터미널",
       "type": "channel",
       "tier": "tier3",
-      "item_count": 24,
-      "new_count": 4
+      "item_count": 25,
+      "new_count": 1
     },
     {
       "id": "-1001298416162",
@@ -19375,7 +19750,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 13,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1003846900067",
@@ -19394,16 +19769,16 @@
       "new_count": 0
     },
     {
-      "id": "-1002601615988",
-      "name": "부의 나침반",
-      "type": "channel",
-      "tier": "tier3",
-      "item_count": 10,
-      "new_count": 0
-    },
-    {
       "id": "-1001378197756",
       "name": "선진짱 주식공부방",
+      "type": "channel",
+      "tier": "tier3",
+      "item_count": 11,
+      "new_count": 1
+    },
+    {
+      "id": "-1002601615988",
+      "name": "부의 나침반",
       "type": "channel",
       "tier": "tier3",
       "item_count": 10,
@@ -19511,7 +19886,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 6,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001308463830",
@@ -19527,7 +19902,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 6,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001208429502",
@@ -19536,6 +19911,22 @@
       "tier": "tier3",
       "item_count": 6,
       "new_count": 0
+    },
+    {
+      "id": "-1001242341370",
+      "name": "주식소리통 NEO by Bilanx Research",
+      "type": "channel",
+      "tier": "tier3",
+      "item_count": 6,
+      "new_count": 1
+    },
+    {
+      "id": "-1001716499799",
+      "name": "타점 읽어주는 여자(타자)",
+      "type": "channel",
+      "tier": "tier3",
+      "item_count": 6,
+      "new_count": 1
     },
     {
       "id": "-1001724275859",
@@ -19594,14 +19985,6 @@
       "new_count": 0
     },
     {
-      "id": "-1001242341370",
-      "name": "주식소리통 NEO by Bilanx Research",
-      "type": "channel",
-      "tier": "tier3",
-      "item_count": 5,
-      "new_count": 0
-    },
-    {
       "id": "-1001557746295",
       "name": "지식 책꽂이 (이대호 기자)",
       "type": "channel",
@@ -19620,14 +20003,6 @@
     {
       "id": "-1001306897184",
       "name": "키움증권 해외선물 톡톡",
-      "type": "channel",
-      "tier": "tier3",
-      "item_count": 5,
-      "new_count": 0
-    },
-    {
-      "id": "-1001716499799",
-      "name": "타점 읽어주는 여자(타자)",
       "type": "channel",
       "tier": "tier3",
       "item_count": 5,
@@ -20845,14 +21220,6 @@
       "id": "-1003306057026",
       "name": "명성을 품은 풍요",
       "type": "group",
-      "tier": "tier3",
-      "item_count": 0,
-      "new_count": 0
-    },
-    {
-      "id": "-1001389529013",
-      "name": "무팍’s Robo-gate. ver.2",
-      "type": "channel",
       "tier": "tier3",
       "item_count": 0,
       "new_count": 0
