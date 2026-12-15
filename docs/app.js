@@ -952,6 +952,7 @@ ${JSON.stringify(contextItems)}`;
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const h = await res.json();
       state.bbHealth = h;
+      state.localGhSyncReady = Boolean(h.gh_sync_ready);
       const bbOk = Boolean(h.bb_connected);
       const agyOk = Boolean(h.agy_ready);
 
@@ -973,6 +974,7 @@ ${JSON.stringify(contextItems)}`;
       return h;
     } catch {
       state.bbHealth = null;
+      state.localGhSyncReady = false;
       badge.textContent = "🔴 로컬 BB 브리지 미실행";
       badge.className = "bb-status-pill offline";
       modalText.textContent = "🔴 로컬 브리지(127.0.0.1:8765) 연결 안 됨";
@@ -1669,25 +1671,49 @@ ${JSON.stringify(contextItems)}`;
 
   async function triggerGitHubUpdate(mode, days) {
     const cfg = getGitHubConfig();
-    if (!cfg.pat) {
+    if (!cfg.pat && !state.localGhSyncReady) {
+      await checkBbBridgeHealth();
+    }
+    const useLocalBridge = !cfg.pat && Boolean(state.localGhSyncReady);
+    if (!cfg.pat && !useLocalBridge) {
       openModal("settingsModal");
       return;
     }
 
     closeModal("updateModal");
-    showProgress("GitHub Actions 워크플로 실행을 요청하는 중...", null, true);
-
-    const headers = {
-      Accept: "application/vnd.github+json",
-      Authorization: `Bearer ${cfg.pat}`,
-      "X-GitHub-Api-Version": "2022-11-28",
-      "Content-Type": "application/json",
-    };
+    showProgress(
+      useLocalBridge
+        ? "로컬 브리지(PC 환경변수)로 GitHub Actions 실행을 요청하는 중..."
+        : "GitHub Actions 워크플로 실행을 요청하는 중...",
+      null,
+      true
+    );
 
     const dispatchTime = Date.now() - 5000;
-    const dispatchUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/actions/workflows/${WORKFLOW_FILE}/dispatches`;
 
     try {
+      if (useLocalBridge) {
+        const res = await fetch(`${BB_BRIDGE}/gh/dispatch`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mode, days: String(days) }),
+        });
+        if (!res.ok) {
+          const errJson = await res.json().catch(() => ({}));
+          throw new Error(errJson.error || `HTTP ${res.status}`);
+        }
+        showProgress("업데이트 요청 완료! 클라우드 실행 상태를 확인하는 중...", null, true);
+        pollWorkflowRun(cfg, null, dispatchTime, true);
+        return;
+      }
+
+      const headers = {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${cfg.pat}`,
+        "X-GitHub-Api-Version": "2022-11-28",
+        "Content-Type": "application/json",
+      };
+      const dispatchUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/actions/workflows/${WORKFLOW_FILE}/dispatches`;
       const res = await fetch(dispatchUrl, {
         method: "POST",
         headers,
@@ -1703,13 +1729,13 @@ ${JSON.stringify(contextItems)}`;
       }
 
       showProgress("업데이트 요청 완료! 클라우드 실행 상태를 확인하는 중...", null, true);
-      pollWorkflowRun(cfg, headers, dispatchTime);
+      pollWorkflowRun(cfg, headers, dispatchTime, false);
     } catch (err) {
       showProgress(`업데이트 요청 실패: ${err.message}`, null, false);
     }
   }
 
-  function pollWorkflowRun(cfg, headers, dispatchTime) {
+  function pollWorkflowRun(cfg, headers, dispatchTime, useLocalBridge = false) {
     if (state.pollTimer) clearInterval(state.pollTimer);
     let attempts = 0;
 
@@ -1722,8 +1748,10 @@ ${JSON.stringify(contextItems)}`;
       }
 
       try {
-        const runsUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/actions/workflows/${WORKFLOW_FILE}/runs?per_page=3`;
-        const res = await fetch(runsUrl, { headers, cache: "no-store" });
+        const runsUrl = useLocalBridge
+          ? `${BB_BRIDGE}/gh/runs`
+          : `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/actions/workflows/${WORKFLOW_FILE}/runs?per_page=3`;
+        const res = await fetch(runsUrl, useLocalBridge ? { cache: "no-store" } : { headers, cache: "no-store" });
         if (!res.ok) return;
         const json = await res.json();
         const latest = (json.workflow_runs || []).find(
@@ -1739,11 +1767,18 @@ ${JSON.stringify(contextItems)}`;
         } else if (latest.status === "completed") {
           clearInterval(state.pollTimer);
           if (latest.conclusion === "success") {
-            showProgress("분석 완료! GitHub Pages 배포 반영 대기 중 (약 25초)...", latest.html_url, true);
+            const waitMs = useLocalBridge ? 3000 : 25000;
+            showProgress(
+              useLocalBridge
+                ? "분석 완료! 최신 데이터를 불러오는 중..."
+                : "분석 완료! GitHub Pages 배포 반영 대기 중 (약 25초)...",
+              latest.html_url,
+              true
+            );
             setTimeout(async () => {
               await loadData(true);
               showProgress("✅ 최신 FICC 인사이트와 시그널이 대시보드에 반영되었습니다!", latest.html_url, false);
-            }, 25000);
+            }, waitMs);
           } else {
             showProgress(`❌ 실행이 '${latest.conclusion}' 상태로 종료되었습니다. 로그를 확인해 주세요.`, latest.html_url, false);
           }
@@ -1758,9 +1793,18 @@ ${JSON.stringify(contextItems)}`;
   function openModal(id) {
     const cfg = getGitHubConfig();
     if (id === "updateModal") {
-      $("patWarningBox").classList.toggle("hidden", Boolean(cfg.pat));
-      $("confirmUpdateBtn").disabled = !cfg.pat;
+      const canSync = Boolean(cfg.pat || state.localGhSyncReady);
+      $("patWarningBox").classList.toggle("hidden", canSync);
+      $("confirmUpdateBtn").disabled = !canSync;
       $("directActionsLink").href = `https://github.com/${cfg.owner}/${cfg.repo}/actions/workflows/${WORKFLOW_FILE}`;
+      if (!canSync) {
+        checkBbBridgeHealth().then((h) => {
+          if (h && h.gh_sync_ready) {
+            $("patWarningBox").classList.add("hidden");
+            $("confirmUpdateBtn").disabled = false;
+          }
+        });
+      }
     } else if (id === "settingsModal") {
       $("cfgOwner").value = cfg.owner;
       $("cfgRepo").value = cfg.repo;
