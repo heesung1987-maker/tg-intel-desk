@@ -126,6 +126,7 @@
         <button class="desk-tab" data-view="weekly">📑 주간 딥다이브</button>
         <button class="desk-tab" data-view="bb">🔬 BB 리서치</button>
         <button class="desk-tab" data-view="qa">💬 리서치 Q&amp;A</button>
+        <button class="desk-tab" data-view="cook">🍳 전략 쿠킹</button>
       </nav>
 
       <!-- VIEW 1: 인사이트 피드 -->
@@ -262,6 +263,207 @@
 
           <div id="qaResult" class="qa-result hidden"></div>
         </section>
+      </div>
+
+      <!-- VIEW 5: 전략 쿠킹 데스크 (포지션 고민 전용) -->
+      <div id="viewCook" class="desk-view hidden">
+        <div class="cook-topbar">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <h2 class="section-heading">🍳 전략 쿠킹 데스크</h2>
+              <span id="cookRegimeBadge" class="bb-status-pill">스캔 대기 중...</span>
+            </div>
+            <p class="cook-subtitle">
+              포지션을 잡기 전 — 어긋난 곳 먼저 찾기 · 가격에 반영된 가정 확인 · 이벤트 손익비 표 · 어떤 상품으로 들어갈지 비교
+            </p>
+          </div>
+          <div class="cook-topbar-actions">
+            <button id="cookAiPricingBtn" class="btn btn-ghost btn-sm" title="AI로 핵심 자산 가격 가정을 한 줄씩 새로 번역">
+              ✨ AI 가격가정 번역
+            </button>
+            <button id="cookRefreshBtn" class="btn btn-bb btn-sm">
+              🔄 실시간 스캔
+            </button>
+          </div>
+        </div>
+
+        <!-- 전략 쿠킹 3대 서브탭 -->
+        <div class="cook-subtabs" role="tablist">
+          <button class="cook-subtab active" data-cook-tab="radar">⚡ 1. 어긋난 곳 &amp; 가격 반영 가정</button>
+          <button class="cook-subtab" data-cook-tab="event">🎯 2. 이벤트 결과별 손익비 표</button>
+          <button class="cook-subtab" data-cook-tab="expr">🧪 3. 어떤 상품으로 들어갈까?</button>
+        </div>
+
+        <!-- SUB-VIEW 1: 어긋난 곳 & 가격 반영 가정 -->
+        <div id="cookPaneRadar" class="cook-pane">
+          <div id="cookScanStatus" class="cook-status-banner hidden"></div>
+
+          <div class="cook-dual-grid">
+            <section class="cook-card">
+              <div class="cook-card-head">
+                <div>
+                  <h3>🔇 말은 조용한데 가격만 먼저 움직인 곳</h3>
+                  <p class="cook-card-desc">텔레그램 언급은 적은데 블룸버그 가격·Z-score가 크게 튄 선제 리서치 후보</p>
+                </div>
+              </div>
+              <div id="cookSilentList" class="cook-highlight-list">
+                <div class="signal-sub">스캔을 불러오는 중...</div>
+              </div>
+            </section>
+
+            <section class="cook-card">
+              <div class="cook-card-head">
+                <div>
+                  <h3>⚔️ 남들 말 vs 실제 시장(가격·퀀트) 충돌</h3>
+                  <p class="cook-card-desc">텔레그램 여론과 실제 가격 추세·FITD 4-Engine·적정가가 반대로 가는 전장</p>
+                </div>
+              </div>
+              <div id="cookClashList" class="cook-highlight-list">
+                <div class="signal-sub">스캔을 불러오는 중...</div>
+              </div>
+            </section>
+          </div>
+
+          <section class="cook-card" style="margin-top:16px;">
+            <div class="cook-card-head">
+              <div>
+                <h3>📊 핵심 자산 3자 비교 &amp; 「지금 가격에 반영된 가정」</h3>
+                <p id="cookMatrixMeta" class="cook-card-desc">블룸버그 실가격 · 텔레그램 최근 7일 여론 · FITD 순수 퀀트 시그널을 한눈에 대조</p>
+              </div>
+              <div id="cookGroupFilters" class="cook-filter-pills">
+                <button class="cook-pill active" data-cook-group="ALL">전체</button>
+                <button class="cook-pill" data-cook-group="Rates">금리</button>
+                <button class="cook-pill" data-cook-group="Curve">커브·TP</button>
+                <button class="cook-pill" data-cook-group="FX">환율</button>
+                <button class="cook-pill" data-cook-group="Cross">원자재·변동성</button>
+              </div>
+            </div>
+            <div class="cook-table-wrap">
+              <table class="cook-table">
+                <thead>
+                  <tr>
+                    <th>자산</th>
+                    <th class="num">현재가</th>
+                    <th class="num">5일 / 20일</th>
+                    <th class="num">1년 위치</th>
+                    <th>텔레그램 여론 (7D)</th>
+                    <th>FITD 퀀트</th>
+                    <th>💡 지금 가격에 반영된 가정</th>
+                    <th>상태</th>
+                  </tr>
+                </thead>
+                <tbody id="cookMatrixBody">
+                  <tr><td colspan="8" class="signal-sub" style="text-align:center;padding:24px;">블룸버그·FITD·텔레그램 실시간 데이터를 통합 스캔하는 중...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="cook-card" style="margin-top:16px;">
+            <div class="cook-card-head">
+              <div>
+                <h3>📐 주요 커브 · 국가간 스프레드 스냅샷</h3>
+                <p class="cook-card-desc">아웃라이트 대신 커브나 국가간 스프레드로 접근할 때 참고할 60일 달러(DXY)·미채(UST10Y) 연동도</p>
+              </div>
+            </div>
+            <div id="cookDerivedGrid" class="cook-derived-grid"></div>
+          </section>
+        </div>
+
+        <!-- SUB-VIEW 2: 이벤트 결과별 손익비 표 -->
+        <div id="cookPaneEvent" class="cook-pane hidden">
+          <section class="cook-card">
+            <div class="cook-card-head">
+              <div>
+                <h3>🎯 이벤트 결과별 손익비 표 (1장짜리 시나리오 보드)</h3>
+                <p class="cook-card-desc">긴 프리뷰 대신, 매파 / 부합 / 비둘기 경우의 수별 예상 반응폭과 어느 쪽 손익비가 유리한지 한 장으로 정리합니다.</p>
+              </div>
+              <select id="cookEventHistory" class="select-input hidden" aria-label="저장된 이벤트 손익비 표"></select>
+            </div>
+
+            <div id="cookEventChips" class="qa-chips" style="margin-top:10px;"></div>
+
+            <div class="cook-input-row">
+              <input
+                id="cookEventInput"
+                type="text"
+                class="qa-input"
+                placeholder="이벤트를 선택하거나 직접 입력 (예: 12월 BOE 통화정책회의, 미국 CPI 발표, 미국채 10Y 입찰)"
+              />
+              <select id="cookEventModel" class="select-input" aria-label="AI 모델">
+                <option value="gemini-3.8-flash-high">Gemini 3.8 Flash (빠름 · 20초)</option>
+                <option value="gemini-4-neon-high">Gemini 4 Neon High (심층 · 45초)</option>
+              </select>
+              <button id="cookEventRunBtn" class="btn btn-bb">🎯 손익비 표 만들기</button>
+            </div>
+
+            <div id="cookEventProgress" class="bb-progress-card hidden" style="margin-top:14px;">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                <span class="spinner"></span>
+                <strong id="cookEventProgressStep">준비 중...</strong>
+              </div>
+              <pre id="cookEventProgressLogs" class="bb-logs"></pre>
+            </div>
+
+            <div id="cookEventResult" class="cook-result-box" style="margin-top:16px;">
+              <div class="cook-empty-hint">
+                위 이벤트 칩을 클릭하거나 다가오는 일정을 입력해 <strong>[🎯 손익비 표 만들기]</strong>를 누르면,<br/>
+                현재 블룸버그 가격 선반영 상태 + 3가지 시나리오별 예상 변동폭 + 손익비 결론이 한 장으로 생성됩니다.
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- SUB-VIEW 3: 같은 뷰, 어떤 상품으로 들어갈까? -->
+        <div id="cookPaneExpr" class="cook-pane hidden">
+          <section class="cook-card">
+            <div class="cook-card-head">
+              <div>
+                <h3>🧪 같은 생각, 어떤 상품(모양)으로 들어갈까?</h3>
+                <p class="cook-card-desc">방향 아이디어는 섰는데 아웃라이트·커브·스프레드·크로스 FX 중 무엇이 덜 흔들리고 유리한지 실측 상관계수와 FITD로 비교합니다.</p>
+              </div>
+              <select id="cookExprHistory" class="select-input hidden" aria-label="저장된 상품 후보 비교표"></select>
+            </div>
+
+            <div id="cookExprChips" class="qa-chips" style="margin-top:10px;">
+              <button class="qa-chip" data-expr-preset="영국 고용·임금 둔화로 BOE가 시장 기대보다 비둘기적으로 갈 것 (길트 강세 / 파운드 약세)">🇬🇧 영국 경기 둔화 · BOE 비둘기</button>
+              <button class="qa-chip" data-expr-preset="ECB 12월 인상 이후 2027년 추가 긴축은 제한적일 것, 다만 독일 국채 공급과 QT로 장기물 부담">🇪🇺 ECB 인상 후 2027 긴축 제한 · 공급 부담</button>
+              <button class="qa-chip" data-expr-preset="미국 장기금리와 텀프리미엄 상승이 과열 구간에 진입, 단기 되돌림(금리 하락) 가능성">🇺🇸 미국 장기금리·텀프리미엄 과열 되돌림</button>
+              <button class="qa-chip" data-expr-preset="미국 2s10s 커브 스티프닝 지속 (단기 대비 장기물 약세 또는 단기물 선제 하락)">📐 미국 2s10s 커브 스티프닝</button>
+              <button class="qa-chip" data-expr-preset="원/달러 환율이 금리차·달러 대비 과도하게 올라 수급 쏠림 완화(원화 강세) 기대">🇰🇷 원/달러 수급 쏠림 완화 (원화 강세)</button>
+              <button class="qa-chip" data-expr-preset="일본 BOJ 정상화 신중론과 미일금리차 대비 엔화 괴리 — 엔화 방향성 고민">🇯🇵 일본 BOJ · 엔화 전략 비교</button>
+            </div>
+
+            <div class="cook-input-row">
+              <input
+                id="cookExprInput"
+                type="text"
+                class="qa-input"
+                placeholder="고민 중인 매크로/금리/FX 뷰를 한 줄로 입력 (예: 영국 고용 둔화로 파운드 약세·길트 강세 예상)"
+              />
+              <select id="cookExprModel" class="select-input" aria-label="AI 모델">
+                <option value="gemini-3.8-flash-high">Gemini 3.8 Flash (빠름 · 20초)</option>
+                <option value="gemini-4-neon-high">Gemini 4 Neon High (심층 · 45초)</option>
+              </select>
+              <button id="cookExprRunBtn" class="btn btn-bb">🧪 포지션 후보 비교</button>
+            </div>
+
+            <div id="cookExprProgress" class="bb-progress-card hidden" style="margin-top:14px;">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                <span class="spinner"></span>
+                <strong id="cookExprProgressStep">준비 중...</strong>
+              </div>
+              <pre id="cookExprProgressLogs" class="bb-logs"></pre>
+            </div>
+
+            <div id="cookExprResult" class="cook-result-box" style="margin-top:16px;">
+              <div class="cook-empty-hint">
+                고민 중인 방향 아이디어를 입력하고 <strong>[🧪 포지션 후보 비교]</strong>를 누르면,<br/>
+                블룸버그 60일 실측 <strong>달러(DXY)·미국채(UST10Y) 휘둘림 정도</strong> + 캐리 + FITD 퀀트 일치도를 기준으로 후보 4~5개를 나란히 비교해 줍니다.
+              </div>
+            </div>
+          </section>
+        </div>
       </div>
     </main>
   </div>
@@ -416,7 +618,7 @@
             <input id="bbAutoPublishFitd" type="checkbox" checked />
             <div>
               <div style="font-size:13px;font-weight:600;">📤 보고서 완성 시 FITD Desk NOTE 탭에 자동 게시</div>
-              <div class="signal-sub">블룸버그 원시 시계열·차트·스냅샷·티커 제외 · 텍스트 분석본만 자동 업로드</div>
+              <div class="signal-sub">팀 공유 형식(블룸버그 원시 데이터 · HS 관점 제외) 텍스트 분석본만 자동 업로드</div>
             </div>
           </label>
         </div>
