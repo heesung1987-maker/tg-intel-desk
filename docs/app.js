@@ -56,6 +56,11 @@
     bbHealth: null,
     bbReports: [],
     bbActiveReport: null,
+    cookTab: "radar",
+    cookGroup: "ALL",
+    cookScan: null,
+    cookEventPoll: null,
+    cookExprPoll: null,
   };
 
   const $ = (id) => document.getElementById(id);
@@ -298,11 +303,13 @@
     $("viewWeekly").classList.toggle("hidden", view !== "weekly");
     $("viewBbResearch").classList.toggle("hidden", view !== "bb");
     $("viewQa").classList.toggle("hidden", view !== "qa");
+    if ($("viewCook")) $("viewCook").classList.toggle("hidden", view !== "cook");
 
     if (view === "signals") renderSignalsDesk();
     if (view === "weekly") renderWeeklyDesk();
     if (view === "bb") initBbDeskView();
     if (view === "qa") updateQaKeyBanner();
+    if (view === "cook") initCookDeskView();
   }
 
   function renderAll() {
@@ -1596,7 +1603,7 @@ ${JSON.stringify(contextItems)}`;
         btnEl.disabled = false;
       }
       alert(
-        `FITD Desk NOTE 탭에 보안 정제본(블룸버그 원시 시계열 제외)이 업로드되었습니다!\n(No.${data.no} · GitHub Pages 반영까지 약 30~60초 소요)\n\n${data.url}`
+        `FITD Desk NOTE 탭에 팀 공유 안전 정제본(블룸버그 원시 시계열 · HS 관점 제외)이 업로드되었습니다!\n(No.${data.no} · GitHub Pages 반영까지 약 30~60초 소요)\n\n${data.url}`
       );
     } catch (err) {
       if (btnEl) {
@@ -1934,7 +1941,7 @@ ${JSON.stringify(contextItems)}`;
             <button id="bbReviseReportBtn" type="button" class="btn btn-bb btn-sm" title="이 보고서에 본인 의견을 개진하거나 추가 PDF/텍스트 자료를 첨부해 개정">✏️ 의견 · 자료 보강</button>
             ${
               isOwner
-                ? `<button id="bbPublishFitdBtn" type="button" class="btn btn-primary btn-sm" title="블룸버그 원시 시계열·차트·스냅샷·티커를 제외한 텍스트 보고서를 FITD Desk NOTE 탭에 게시">${
+                ? `<button id="bbPublishFitdBtn" type="button" class="btn btn-primary btn-sm" title="팀 공유 형식(블룸버그 원시 데이터 및 HS 관점 제외)으로 FITD Desk NOTE 탭에 게시">${
                     report.fitd_note_published?.no
                       ? `✅ FITD Note #${escapeHtml(report.fitd_note_published.no)} 갱신`
                       : "📤 FITD Note 업로드"
@@ -2690,6 +2697,620 @@ ${JSON.stringify(contextItems)}`;
         // clipboard fallback ignored
       }
     });
+
+    // === 전략 쿠킹 데스크 이벤트 ===
+    document.querySelectorAll(".cook-subtab").forEach((btn) => {
+      btn.addEventListener("click", () => switchCookSubTab(btn.dataset.cookTab));
+    });
+    if ($("cookRefreshBtn")) {
+      $("cookRefreshBtn").addEventListener("click", () => loadCookScan(true));
+    }
+    if ($("cookAiPricingBtn")) {
+      $("cookAiPricingBtn").addEventListener("click", runCookAiPricing);
+    }
+    if ($("cookGroupFilters")) {
+      $("cookGroupFilters").addEventListener("click", (e) => {
+        const pill = e.target.closest("[data-cook-group]");
+        if (!pill) return;
+        state.cookGroup = pill.dataset.cookGroup;
+        $("cookGroupFilters").querySelectorAll(".cook-pill").forEach((b) => b.classList.toggle("active", b === pill));
+        renderCookMatrix();
+      });
+    }
+    if ($("cookEventRunBtn")) {
+      $("cookEventRunBtn").addEventListener("click", startCookEventMatrix);
+    }
+    if ($("cookEventInput")) {
+      $("cookEventInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") startCookEventMatrix();
+      });
+    }
+    if ($("cookEventHistory")) {
+      $("cookEventHistory").addEventListener("change", (e) => {
+        if (e.target.value) loadCookHistoryDetail(e.target.value, "event");
+      });
+    }
+    if ($("cookExprChips")) {
+      $("cookExprChips").addEventListener("click", (e) => {
+        const chip = e.target.closest("[data-expr-preset]");
+        if (!chip) return;
+        $("cookExprInput").value = chip.dataset.exprPreset;
+        $("cookExprInput").focus();
+      });
+    }
+    if ($("cookExprRunBtn")) {
+      $("cookExprRunBtn").addEventListener("click", startCookExpression);
+    }
+    if ($("cookExprInput")) {
+      $("cookExprInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") startCookExpression();
+      });
+    }
+    if ($("cookExprHistory")) {
+      $("cookExprHistory").addEventListener("change", (e) => {
+        if (e.target.value) loadCookHistoryDetail(e.target.value, "expr");
+      });
+    }
+    if ($("viewCook")) {
+      $("viewCook").addEventListener("click", (e) => {
+        const bbBtn = e.target.closest("[data-cook-to-bb]");
+        if (bbBtn) {
+          openBbModalWithTopic(bbBtn.dataset.cookToBb);
+          return;
+        }
+        const exBtn = e.target.closest("[data-cook-to-expr]");
+        if (exBtn) {
+          $("cookExprInput").value = exBtn.dataset.cookToExpr;
+          switchCookSubTab("expr");
+          $("cookExprInput").focus();
+          return;
+        }
+        const evChip = e.target.closest("[data-cook-event-chip]");
+        if (evChip) {
+          $("cookEventInput").value = evChip.dataset.cookEventChip;
+          $("cookEventInput").focus();
+        }
+      });
+    }
+  }
+
+  // =========================================================================
+  // 전략 쿠킹 데스크 (Strategy Cooking Desk)
+  // =========================================================================
+  function openBbModalWithTopic(topic) {
+    openBbModal();
+    if ($("bbCustomTopic") && topic) {
+      $("bbCustomTopic").value = topic;
+    }
+  }
+
+  function switchCookSubTab(tab) {
+    state.cookTab = tab;
+    document.querySelectorAll(".cook-subtab").forEach((b) => {
+      b.classList.toggle("active", b.dataset.cookTab === tab);
+    });
+    if ($("cookPaneRadar")) $("cookPaneRadar").classList.toggle("hidden", tab !== "radar");
+    if ($("cookPaneEvent")) $("cookPaneEvent").classList.toggle("hidden", tab !== "event");
+    if ($("cookPaneExpr")) $("cookPaneExpr").classList.toggle("hidden", tab !== "expr");
+  }
+
+  async function initCookDeskView() {
+    loadCookHistories();
+    if (!state.cookScan) {
+      await loadCookScan(false);
+    }
+  }
+
+  function fmtCookVal(val, unit) {
+    if (val === null || val === undefined || Number.isNaN(Number(val))) return "-";
+    const n = Number(val);
+    if (unit === "raw_bp") return `${n >= 0 ? "+" : ""}${n.toFixed(1)}bp`;
+    if (unit === "bp") return `${n.toFixed(3)}%`;
+    if (unit === "pt") return n.toFixed(2);
+    return n >= 100 ? n.toLocaleString("en-US", { maximumFractionDigits: 2 }) : n.toFixed(4);
+  }
+
+  function fmtCookChg(val, unit) {
+    if (val === null || val === undefined || Number.isNaN(Number(val))) return "-";
+    const n = Number(val);
+    const cls = n > 0 ? "cook-chg-up" : n < 0 ? "cook-chg-dn" : "";
+    const suf = unit === "bp" || unit === "raw_bp" ? "bp" : unit === "pt" ? "pt" : "%";
+    const dec = unit === "bp" || unit === "raw_bp" ? 1 : 2;
+    return `<span class="${cls}">${n >= 0 ? "+" : ""}${n.toFixed(dec)}${suf}</span>`;
+  }
+
+  async function loadCookScan(force = false) {
+    const statusEl = $("cookScanStatus");
+    const badgeEl = $("cookRegimeBadge");
+    const refreshBtn = $("cookRefreshBtn");
+    if (refreshBtn) {
+      refreshBtn.disabled = true;
+      refreshBtn.textContent = "⏳ 스캔 중...";
+    }
+    if (statusEl) {
+      statusEl.classList.add("hidden");
+    }
+    try {
+      const url = force ? `${BB_BRIDGE}/cook/scan?force=1` : `${BB_BRIDGE}/cook/scan`;
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error || `HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      state.cookScan = data;
+      renderCookScan(data);
+    } catch (err) {
+      if (badgeEl) {
+        badgeEl.textContent = "🔴 로컬 BB 브리지 연결 필요";
+        badgeEl.className = "bb-status-pill offline";
+      }
+      if (statusEl) {
+        statusEl.textContent = `⚠️ 실시간 스캔 실패: ${err.message} (로컬 127.0.0.1:8765 서버 및 블룸버그 터미널 로그인 상태를 확인해 주세요)`;
+        statusEl.classList.remove("hidden");
+      }
+    } finally {
+      if (refreshBtn) {
+        refreshBtn.disabled = false;
+        refreshBtn.textContent = "🔄 실시간 스캔";
+      }
+    }
+  }
+
+  function renderCookScan(data) {
+    const reg = data.fitd_regime || {};
+    const badgeEl = $("cookRegimeBadge");
+    if (badgeEl) {
+      const code = reg.regime_code || "NORMAL";
+      const stress = reg.fx_stress_score != null ? ` · FX Stress ${reg.fx_stress_score}` : "";
+      const sofr = data.sofr_1y_implied_bp != null ? ` · SOFR 1Y ${data.sofr_1y_implied_bp >= 0 ? "+" : ""}${data.sofr_1y_implied_bp}bp` : "";
+      badgeEl.textContent = `🟢 ${code}${stress}${sofr} (BB ${data.bb_as_of || "-"})`;
+      badgeEl.className = "bb-status-pill online";
+    }
+
+    if ($("cookMatrixMeta")) {
+      const aiTag = data.ai_pricing_updated_at ? ` · ✨ AI 가격번역 ${data.ai_pricing_updated_at}` : " · 기본 정량 번역 (우측 상단 [AI 가격가정 번역]으로 업그레이드 가능)";
+      $("cookMatrixMeta").textContent = `블룸버그 ${data.bb_as_of || "-"} · 스캔 ${data.generated_at || ""}${aiTag}`;
+    }
+
+    // 1) Silent Movers
+    const silentEl = $("cookSilentList");
+    const silents = data.silent_movers || [];
+    if (silentEl) {
+      if (!silents.length) {
+        silentEl.innerHTML = `<div class="signal-sub" style="padding:8px 0;">현재 눈에 띄는 '조용한 급변' 자산이 없습니다.</div>`;
+      } else {
+        silentEl.innerHTML = silents
+          .map(
+            (s) => `
+          <div class="cook-hit-item is-silent">
+            <div class="cook-hit-top">
+              <span class="cook-hit-title">${escapeHtml(s.label)} <span class="cook-badge cook-badge-silent">언급 ${s.mentions_7d}건</span></span>
+              <span class="cook-hit-metrics">${fmtCookVal(s.latest, s.unit)} · 5일 ${fmtCookChg(s.chg_5d, s.unit)} · Z=${s.z_20d >= 0 ? "+" : ""}${s.z_20d}</span>
+            </div>
+            <div class="cook-hit-reason">${escapeHtml(s.reason)}</div>
+            <div class="cook-hit-actions">
+              <button class="cook-mini-btn" data-cook-to-expr="${escapeHtml(s.cook_prompt)}">🧪 어떤 상품으로 들어갈지 비교</button>
+              <button class="cook-mini-btn" data-cook-to-bb="${escapeHtml(s.cook_prompt)}">🔬 BB 심층 리서치</button>
+            </div>
+          </div>`
+          )
+          .join("");
+      }
+    }
+
+    // 2) Clashes
+    const clashEl = $("cookClashList");
+    const clashes = data.clashes || [];
+    if (clashEl) {
+      if (!clashes.length) {
+        clashEl.innerHTML = `<div class="signal-sub" style="padding:8px 0;">현재 여론과 시장 가격·퀀트 간 뚜렷한 정면 충돌이 감지되지 않았습니다.</div>`;
+      } else {
+        clashEl.innerHTML = clashes
+          .map(
+            (c) => `
+          <div class="cook-hit-item is-clash">
+            <div class="cook-hit-top">
+              <span class="cook-hit-title">${escapeHtml(c.label)} <span class="cook-badge cook-badge-clash">${escapeHtml(c.badge)}</span></span>
+              <span class="cook-hit-metrics">${fmtCookVal(c.latest, c.unit)} · 20일 ${fmtCookChg(c.chg_20d, c.unit)} · Z=${c.z_20d >= 0 ? "+" : ""}${c.z_20d}</span>
+            </div>
+            <div class="cook-hit-reason">${escapeHtml(c.reason)}</div>
+            <div class="cook-hit-actions">
+              <button class="cook-mini-btn" data-cook-to-expr="${escapeHtml(c.cook_prompt)}">🧪 상품 후보 비교</button>
+              <button class="cook-mini-btn" data-cook-to-bb="${escapeHtml(c.cook_prompt)}">🔬 BB 심층 리서치</button>
+            </div>
+          </div>`
+          )
+          .join("");
+      }
+    }
+
+    // 3) Matrix table
+    renderCookMatrix();
+
+    // 4) Derived curves
+    const drvEl = $("cookDerivedGrid");
+    if (drvEl) {
+      const drvs = data.derived_curves || [];
+      drvEl.innerHTML = drvs
+        .map(
+          (d) => `
+        <div class="cook-derived-tile">
+          <div class="lbl">${escapeHtml(d.label)}</div>
+          <div class="val">${fmtCookVal(d.latest, d.unit)}</div>
+          <div class="sub">
+            5일 ${fmtCookChg(d.chg_5d, d.unit)} · 20일 ${fmtCookChg(d.chg_20d, d.unit)} · 1년 ${d.pct_1y?.toFixed(0) ?? "-"}%<br/>
+            달러(DXY) 상관 <strong>${d.corr_dxy_60d ?? "-"}</strong> · 미10Y 상관 <strong>${d.corr_ust10_60d ?? "-"}</strong>
+          </div>
+        </div>`
+        )
+        .join("");
+    }
+
+    // 5) Event chips
+    const evChipsEl = $("cookEventChips");
+    if (evChipsEl && !evChipsEl.dataset.populated) {
+      const evs = data.suggested_events || [];
+      evChipsEl.innerHTML = evs
+        .map(
+          (ev) =>
+            `<button class="qa-chip" data-cook-event-chip="${escapeHtml(ev.title)}">${escapeHtml(ev.tag ? `[${ev.tag}] ` : "")}${escapeHtml(ev.title)}</button>`
+        )
+        .join("");
+      evChipsEl.dataset.populated = "1";
+    }
+  }
+
+  function renderCookMatrix() {
+    const tbody = $("cookMatrixBody");
+    if (!tbody || !state.cookScan) return;
+    const grp = state.cookGroup || "ALL";
+    const rows = (state.cookScan.matrix_rows || []).filter((r) => {
+      if (grp === "ALL") return true;
+      if (grp === "Cross") return r.group === "Cross" || r.group === "Vol";
+      return r.group === grp;
+    });
+
+    if (!rows.length) {
+      tbody.innerHTML = `<tr><td colspan="8" class="signal-sub" style="text-align:center;padding:18px;">해당 분류의 자산이 없습니다.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = rows
+      .map((r) => {
+        const pct = Number(r.pct_1y ?? 50);
+        const fillCls = pct >= 80 ? "high" : pct <= 20 ? "low" : "";
+        let bCls = "cook-badge-neutral";
+        if (r.status_badge === "충돌" || r.status_badge === "괴리") bCls = "cook-badge-clash";
+        else if (r.status_badge === "조용한 급변") bCls = "cook-badge-silent";
+        else if (r.status_badge === "일치") bCls = "cook-badge-align";
+
+        return `
+          <tr>
+            <td><strong>${escapeHtml(r.label)}</strong><div style="font-size:11px;color:var(--text-dim);">${escapeHtml(r.group)}</div></td>
+            <td class="num"><strong>${fmtCookVal(r.latest, r.unit)}</strong></td>
+            <td class="num">${fmtCookChg(r.chg_5d, r.unit)}<div style="font-size:11px;">${fmtCookChg(r.chg_20d, r.unit)}</div></td>
+            <td class="num"><span class="cook-pct-bar"><span class="cook-pct-fill ${fillCls}" style="width:${Math.max(4, Math.min(100, pct))}%"></span></span>${pct.toFixed(0)}%</td>
+            <td><div>${escapeHtml(r.tg_stance_label)}</div><div style="font-size:11px;color:var(--text-dim);">7일 언급 ${r.tg_mentions_7d}건</div></td>
+            <td style="font-size:12px;">${escapeHtml(r.fitd_label || "—")}</td>
+            <td class="cook-priced-in">${escapeHtml(r.priced_in_note || "")}</td>
+            <td><span class="cook-badge ${bCls}">${escapeHtml(r.status_badge)}</span></td>
+          </tr>`;
+      })
+      .join("");
+  }
+
+  async function runCookAiPricing() {
+    const btn = $("cookAiPricingBtn");
+    if (!btn) return;
+    btn.disabled = true;
+    const orig = btn.textContent;
+    btn.textContent = "⏳ AI 번역 중 (15초)...";
+    try {
+      const res = await fetch(`${BB_BRIDGE}/cook/ai-pricing`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ model: "gemini-3.8-flash-high" }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+      await loadCookScan(true);
+    } catch (err) {
+      alert(`AI 가격 가정 번역 실패: ${err.message}`);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = orig;
+    }
+  }
+
+  async function loadCookHistories() {
+    try {
+      const [evRes, exRes] = await Promise.all([
+        fetch(`${BB_BRIDGE}/cook/history?kind=event`, { cache: "no-store" }),
+        fetch(`${BB_BRIDGE}/cook/history?kind=expr`, { cache: "no-store" }),
+      ]);
+      if (evRes.ok) {
+        const j = await evRes.json();
+        const items = j.items || [];
+        const sel = $("cookEventHistory");
+        if (sel && items.length) {
+          sel.innerHTML =
+            `<option value="">📂 저장된 이벤트 표 (${items.length})</option>` +
+            items.map((x) => `<option value="${escapeHtml(x.id)}">${escapeHtml(x.created_at)} · ${escapeHtml(x.title)}</option>`).join("");
+          sel.classList.remove("hidden");
+        }
+      }
+      if (exRes.ok) {
+        const j = await exRes.json();
+        const items = j.items || [];
+        const sel = $("cookExprHistory");
+        if (sel && items.length) {
+          sel.innerHTML =
+            `<option value="">📂 저장된 상품 비교표 (${items.length})</option>` +
+            items.map((x) => `<option value="${escapeHtml(x.id)}">${escapeHtml(x.created_at)} · ${escapeHtml(x.title)}</option>`).join("");
+          sel.classList.remove("hidden");
+        }
+      }
+    } catch {
+      // offline ignored
+    }
+  }
+
+  async function loadCookHistoryDetail(cid, kind) {
+    try {
+      const res = await fetch(`${BB_BRIDGE}/cook/history/${encodeURIComponent(cid)}`, { cache: "no-store" });
+      if (!res.ok) return;
+      const item = await res.json();
+      if (kind === "event") renderCookEventResult(item);
+      else renderCookExprResult(item);
+    } catch {
+      // ignore
+    }
+  }
+
+  async function startCookEventMatrix() {
+    const ev = ($("cookEventInput")?.value || "").trim();
+    if (!ev) {
+      alert("분석할 이벤트를 선택하거나 입력해 주세요.");
+      return;
+    }
+    const model = $("cookEventModel")?.value || "gemini-3.8-flash-high";
+    const btn = $("cookEventRunBtn");
+    const prog = $("cookEventProgress");
+    if (btn) btn.disabled = true;
+    if (prog) prog.classList.remove("hidden");
+    if ($("cookEventProgressStep")) $("cookEventProgressStep").textContent = "이벤트 손익비 표 생성 요청 중...";
+    if ($("cookEventProgressLogs")) $("cookEventProgressLogs").textContent = "";
+
+    try {
+      const res = await fetch(`${BB_BRIDGE}/cook/event-matrix`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ event: ev, model }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+      pollCookJob(json.job_id, "event");
+    } catch (err) {
+      if (btn) btn.disabled = false;
+      if (prog) prog.classList.add("hidden");
+      alert(`요청 실패: ${err.message}`);
+    }
+  }
+
+  async function startCookExpression() {
+    const view = ($("cookExprInput")?.value || "").trim();
+    if (!view) {
+      alert("고민 중인 매크로/금리/FX 뷰를 입력해 주세요.");
+      return;
+    }
+    const model = $("cookExprModel")?.value || "gemini-3.8-flash-high";
+    const btn = $("cookExprRunBtn");
+    const prog = $("cookExprProgress");
+    if (btn) btn.disabled = true;
+    if (prog) prog.classList.remove("hidden");
+    if ($("cookExprProgressStep")) $("cookExprProgressStep").textContent = "포지션 후보 60일 상관계수·FITD 비교 중...";
+    if ($("cookExprProgressLogs")) $("cookExprProgressLogs").textContent = "";
+
+    try {
+      const res = await fetch(`${BB_BRIDGE}/cook/expression`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ view, model }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+      pollCookJob(json.job_id, "expr");
+    } catch (err) {
+      if (btn) btn.disabled = false;
+      if (prog) prog.classList.add("hidden");
+      alert(`요청 실패: ${err.message}`);
+    }
+  }
+
+  function pollCookJob(jobId, kind) {
+    const timerKey = kind === "event" ? "cookEventPoll" : "cookExprPoll";
+    if (state[timerKey]) clearInterval(state[timerKey]);
+
+    const stepEl = $(kind === "event" ? "cookEventProgressStep" : "cookExprProgressStep");
+    const logsEl = $(kind === "event" ? "cookEventProgressLogs" : "cookExprProgressLogs");
+    const progEl = $(kind === "event" ? "cookEventProgress" : "cookExprProgress");
+    const btnEl = $(kind === "event" ? "cookEventRunBtn" : "cookExprRunBtn");
+
+    state[timerKey] = setInterval(async () => {
+      try {
+        const res = await fetch(`${BB_BRIDGE}/cook/status/${encodeURIComponent(jobId)}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const job = await res.json();
+        if (stepEl) stepEl.textContent = job.step || "처리 중...";
+        if (logsEl) logsEl.textContent = (job.logs || []).join("\n");
+        if (job.status === "done") {
+          clearInterval(state[timerKey]);
+          state[timerKey] = null;
+          if (progEl) progEl.classList.add("hidden");
+          if (btnEl) btnEl.disabled = false;
+          if (kind === "event") renderCookEventResult(job.result);
+          else renderCookExprResult(job.result);
+          loadCookHistories();
+        } else if (job.status === "error") {
+          clearInterval(state[timerKey]);
+          state[timerKey] = null;
+          if (btnEl) btnEl.disabled = false;
+          if (stepEl) stepEl.textContent = `❌ 오류: ${job.error || "생성 실패"}`;
+        }
+      } catch {
+        // transient poll error ignored
+      }
+    }, 1800);
+  }
+
+  function renderCookEventResult(d) {
+    const box = $("cookEventResult");
+    if (!box || !d) return;
+    const assets = d.assets || [];
+    const scenarios = d.scenarios || [];
+    const verd = d.asymmetry_verdict || {};
+    const checks = d.rnr_checks || [];
+    const nextView = d.suggested_view_for_expression || d.event_title || "";
+
+    box.innerHTML = `
+      <div class="cook-summary-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+          <h4 style="font-size:16px;">🎯 ${escapeHtml(d.event_title || "")}</h4>
+          <span class="signal-sub">${escapeHtml(d.event_date_hint || "")} · BB ${escapeHtml(d.bb_as_of || "-")} · ${escapeHtml(d.model || "")}</span>
+        </div>
+        <div style="font-size:13.2px;margin-bottom:6px;"><strong>💡 지금 가격에 이미 반영된 가정:</strong> ${escapeHtml(d.priced_in_summary || "")}</div>
+        ${d.consensus_line ? `<div style="font-size:12.6px;color:var(--text-muted);"><strong>📌 컨센서스 vs 체감:</strong> ${escapeHtml(d.consensus_line)}</div>` : ""}
+      </div>
+
+      <div class="cook-table-wrap">
+        <table class="cook-table">
+          <thead>
+            <tr>
+              <th>경우의 수 (확률)</th>
+              <th>발생 조건 (숫자·문구)</th>
+              ${assets.map((a) => `<th class="num">${escapeHtml(a)}</th>`).join("")}
+              <th>핵심 반응</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${scenarios
+              .map(
+                (sc) => `
+              <tr class="cook-scen-row-${escapeHtml(sc.key || "base")}">
+                <td style="white-space:nowrap;"><strong>${escapeHtml(sc.label)}</strong><div style="font-size:11.5px;color:var(--text-muted);">확률 ${sc.prob_pct ?? "-"}%</div></td>
+                <td style="min-width:190px;font-size:12.3px;">${escapeHtml(sc.trigger || "")}</td>
+                ${assets.map((_, idx) => `<td class="num"><strong>${escapeHtml((sc.moves || [])[idx] || "-")}</strong></td>`).join("")}
+                <td style="min-width:170px;font-size:12.2px;color:var(--text-muted);">${escapeHtml(sc.note || "")}</td>
+              </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cook-verdict-box">
+        <h4>⚖️ 손익비 결론: ${escapeHtml(verd.favored_side || "")}</h4>
+        <p style="font-size:13.2px;line-height:1.6;">${escapeHtml(verd.why || "")}</p>
+        <div style="margin-top:8px;font-size:12.5px;display:flex;flex-direction:column;gap:4px;">
+          ${verd.best_watch_point ? `<div><strong>👀 발표 직후 1순위 체크:</strong> ${escapeHtml(verd.best_watch_point)}</div>` : ""}
+          ${verd.fitd_alignment ? `<div><strong>📊 FITD 퀀트 정렬:</strong> ${escapeHtml(verd.fitd_alignment)}</div>` : ""}
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-bb btn-sm" data-cook-to-expr="${escapeHtml(nextView)}">🧪 이 결론으로 어떤 상품 들어갈지 비교하기 →</button>
+          <button class="btn btn-ghost btn-sm" data-cook-to-bb="${escapeHtml(d.event_title || "")} 심층 프리뷰 및 전략 분석">🔬 BB 심층 보고서로 확장</button>
+        </div>
+      </div>
+
+      ${
+        checks.length
+          ? `<div class="cook-warn-box">
+              <h4>🧠 사전에 의심해볼 함정 (체크리스트)</h4>
+              <ul>${checks.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}</ul>
+            </div>`
+          : ""
+      }
+    `;
+  }
+
+  function renderCookExprResult(d) {
+    const box = $("cookExprResult");
+    if (!box || !d) return;
+    const top = d.top_pick || {};
+    const cands = d.candidates || [];
+    const warns = d.blindspot_warnings || [];
+
+    box.innerHTML = `
+      <div class="cook-verdict-box" style="margin-top:0;margin-bottom:14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+          <h4>🏆 1순위 추천 모양: ${escapeHtml(top.instrument || "")} (${escapeHtml(top.direction || "")})</h4>
+          <span class="signal-sub">BB ${escapeHtml(d.bb_as_of || "-")} · ${escapeHtml(d.model || "")}</span>
+        </div>
+        <p style="font-size:13.3px;line-height:1.6;">${escapeHtml(top.one_liner || "")}</p>
+        ${d.regime_context ? `<div style="margin-top:8px;font-size:12.4px;color:var(--text-muted);"><strong>⚡ 현재 시장 레짐 맥락:</strong> ${escapeHtml(d.regime_context)}</div>` : ""}
+        ${
+          d.bb_research_topic
+            ? `<div style="margin-top:10px;"><button class="btn btn-bb btn-sm" data-cook-to-bb="${escapeHtml(d.bb_research_topic)}">🔬 1순위 아이디어로 BB 심층 리서치 돌리기</button></div>`
+            : ""
+        }
+      </div>
+
+      <div class="cook-table-wrap">
+        <table class="cook-table">
+          <thead>
+            <tr>
+              <th>등급</th>
+              <th>상품 · 모양</th>
+              <th>캐리 유불리</th>
+              <th>달러·미채 휘둘림 (60D 실측)</th>
+              <th>FITD 퀀트</th>
+              <th>장점 / 취약점</th>
+              <th>뷰가 틀렸다는 신호</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${cands
+              .map((c) => {
+                const g = String(c.grade || "B").toUpperCase().slice(0, 1);
+                const noise = String(c.macro_noise_exposure || "");
+                const nCls = noise.includes("낮") ? "cook-badge-align" : noise.includes("높") ? "cook-badge-clash" : "cook-badge-silent";
+                return `
+                  <tr>
+                    <td><span class="cook-grade cook-grade-${escapeHtml(g)}">${escapeHtml(g)}</span></td>
+                    <td style="min-width:155px;">
+                      <strong>${escapeHtml(c.instrument || "")}</strong>
+                      <div style="font-size:11.5px;color:var(--primary);">${escapeHtml(c.direction || "")}</div>
+                      <div style="font-size:11px;color:var(--text-dim);">${escapeHtml(c.category || "")}</div>
+                    </td>
+                    <td style="min-width:120px;font-size:12.3px;">${escapeHtml(c.carry_eval || "")}</td>
+                    <td style="min-width:140px;">
+                      <span class="cook-badge ${nCls}">외생 노출: ${escapeHtml(noise || "-")}</span>
+                      <div style="font-size:11.5px;color:var(--text-muted);margin-top:4px;font-variant-numeric:tabular-nums;">
+                        DXY ${c.corr_dxy_60d ?? "-"} · UST10Y ${c.corr_ust10_60d ?? "-"}
+                      </div>
+                    </td>
+                    <td style="min-width:125px;font-size:12.2px;">${escapeHtml(c.fitd_match || "")}</td>
+                    <td style="min-width:210px;font-size:12.2px;line-height:1.5;">
+                      <div><strong style="color:var(--green);">+</strong> ${escapeHtml(c.pros || "")}</div>
+                      <div style="margin-top:3px;"><strong style="color:var(--rose);">-</strong> ${escapeHtml(c.cons || "")}</div>
+                    </td>
+                    <td style="min-width:160px;font-size:12px;color:var(--text-muted);">${escapeHtml(c.invalidation_hint || "")}</td>
+                  </tr>`;
+              })
+              .join("")}
+          </tbody>
+        </table>
+      </div>
+
+      ${
+        warns.length
+          ? `<div class="cook-warn-box">
+              <h4>⚠️ 과거 복기 기준 주의할 함정</h4>
+              <ul>${warns.map((w) => `<li>${escapeHtml(w)}</li>`).join("")}</ul>
+            </div>`
+          : ""
+      }
+    `;
   }
 
   initTheme();
