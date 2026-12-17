@@ -62,6 +62,7 @@
     qaPlaybook: null,
     qaPollTimer: null,
     qaMemoryOpen: false,
+    qaRefFiles: [],
     cookTab: "morning",
     cookGroup: "ALL",
     cookMoverCat: "all_top",
@@ -1160,9 +1161,11 @@
       $("qaActiveTitle").textContent = th ? `🧭 ${maskMarket(th.title || "전략 빌드업 대화")}` : "💬 Gemini 4 Neon 전략 빌드업 Q&A";
     }
     if ($("qaActiveHypothesis")) {
+      const attNames = (th?.attached_docs || []).map((d) => d.name).filter(Boolean);
+      const attSuffix = attNames.length ? ` · 📎 기억된 첨부 ${attNames.length}건(${attNames.slice(-3).join(", ")})` : "";
       $("qaActiveHypothesis").textContent = th?.active_hypothesis
-        ? `현재 핵심 가설: ${maskMarket(th.active_hypothesis)}`
-        : "시장 인사이트 · BB 심층 리서치 · 모닝 1P · FITD 퀀트 · 블룸버그 · 과거 전략 기억을 통합해 전략을 함께 빌드업합니다.";
+        ? `현재 핵심 가설: ${maskMarket(th.active_hypothesis)}${attSuffix}`
+        : `시장 인사이트 · BB 심층 리서치 · 모닝 1P · FITD 퀀트 · 블룸버그 · 과거 전략 기억을 통합해 전략을 함께 빌드업합니다.${attSuffix}`;
     }
 
     if (!msgs.length) {
@@ -1195,10 +1198,16 @@
     container.innerHTML = msgs
       .map((m) => {
         if (m.role === "user") {
+          const attHtml = (m.attached_refs || []).length
+            ? `<div class="qa-pillars" style="margin-top:6px;">${m.attached_refs
+                .map((n) => `<span class="qa-pillar-badge">📎 ${escapeHtml(n)}</span>`)
+                .join("")}</div>`
+            : "";
           return `
             <div class="qa-msg qa-msg-user">
               <div class="qa-msg-meta"><strong>👤 나</strong><span>${escapeHtml((m.ts || "").slice(5, 16))}</span></div>
               <div style="white-space:pre-wrap;">${escapeMarketHtml(m.content || "")}</div>
+              ${attHtml}
             </div>`;
         }
         const pillars = (m.pillars_used || [])
@@ -1277,9 +1286,42 @@
     }
   }
 
+  function renderQaRefChips() {
+    const listEl = $("qaRefFilesList");
+    if (!listEl) return;
+    if (!state.qaRefFiles.length) {
+      listEl.innerHTML = "";
+      return;
+    }
+    listEl.innerHTML = state.qaRefFiles
+      .map((f, idx) => {
+        const kb = f.size >= 1024 * 1024 ? `${(f.size / (1024 * 1024)).toFixed(1)}MB` : `${Math.max(1, Math.round(f.size / 1024))}KB`;
+        return `<span class="bb-ref-chip">📎 ${escapeHtml(f.name)} <small>(${kb})</small> <button type="button" data-remove-qa-ref="${idx}" aria-label="제거">✕</button></span>`;
+      })
+      .join("");
+  }
+
+  function addQaRefFiles(fileList) {
+    Array.from(fileList || []).forEach((f) => {
+      if (state.qaRefFiles.length >= 5) return;
+      if (f.size > 16 * 1024 * 1024) {
+        alert(`파일 크기가 16MB를 초과하여 제외됩니다: ${f.name}`);
+        return;
+      }
+      if (!state.qaRefFiles.some((x) => x.name === f.name && x.size === f.size)) {
+        state.qaRefFiles.push(f);
+      }
+    });
+    renderQaRefChips();
+  }
+
   async function runResearchQa(questionText) {
-    const q = (questionText || $("qaInput").value || "").trim();
-    if (!q) return;
+    const rawInput = (questionText || $("qaInput").value || "").trim();
+    const pendingFiles = state.qaRefFiles.slice(0, 5);
+    if (!rawInput && !pendingFiles.length) return;
+    const q =
+      rawInput ||
+      "첨부한 자료의 핵심 논거·수치를 대시보드 데이터(블룸버그·FITD 퀀트·시장 뷰)와 교차 검증해 전략적 시사점을 분석해줘.";
     $("qaInput").value = "";
 
     const cfg = getGitHubConfig();
@@ -1314,16 +1356,42 @@
       const progStep = $("qaProgressStep");
       const progLogs = $("qaProgressLogs");
 
+      let encodedFiles = [];
+      const attachedNames = [];
+      try {
+        for (const f of pendingFiles) {
+          const b64 = await readFileAsBase64(f);
+          encodedFiles.push({ name: f.name, content_b64: b64 });
+          attachedNames.push(f.name);
+        }
+      } catch (fErr) {
+        alert(fErr.message);
+        return;
+      }
+
+      state.qaRefFiles = [];
+      renderQaRefChips();
+      if ($("qaRefFiles")) $("qaRefFiles").value = "";
+
       // 낙관적 사용자 메시지 표시
       if (!state.qaActiveThread) {
         state.qaActiveThread = { id: "", title: q.slice(0, 28), messages: [] };
       }
-      state.qaActiveThread.messages.push({ role: "user", content: q, ts: new Date().toISOString().slice(0, 16).replace("T", " ") });
+      state.qaActiveThread.messages.push({
+        role: "user",
+        content: q,
+        ts: new Date().toISOString().slice(0, 16).replace("T", " "),
+        attached_refs: attachedNames,
+      });
       renderQaMessages();
 
       if (submitBtn) submitBtn.disabled = true;
       if (progBar) progBar.classList.remove("hidden");
-      if (progStep) progStep.textContent = `1/3 ${model} 전략 빌드업 컨텍스트 로딩 중...`;
+      if (progStep) {
+        progStep.textContent = attachedNames.length
+          ? `📎 첨부 자료 ${attachedNames.length}건 분석 및 ${model} 컨텍스트 로딩 중...`
+          : `1/3 ${model} 전략 빌드업 컨텍스트 로딩 중...`;
+      }
       if (progLogs) progLogs.textContent = "";
 
       try {
@@ -1334,6 +1402,7 @@
             thread_id: state.qaActiveThread.id || "",
             question: q,
             context_items: contextItems,
+            ref_files: encodedFiles,
             model,
             use_web: useWeb,
             auto_learn: autoLearn,
@@ -2989,6 +3058,36 @@ ${JSON.stringify(contextItems)}`;
       $("qaMemoryList").addEventListener("click", (e) => {
         const delBtn = e.target.closest("[data-qa-del-mid]");
         if (delBtn) deleteQaMemory(delBtn.dataset.qaDelMid);
+      });
+    }
+    if ($("qaRefFiles")) {
+      $("qaRefFiles").addEventListener("change", (e) => {
+        addQaRefFiles(e.target.files);
+        e.target.value = "";
+      });
+    }
+    if ($("qaRefFilesList")) {
+      $("qaRefFilesList").addEventListener("click", (e) => {
+        const rm = e.target.closest("[data-remove-qa-ref]");
+        if (!rm) return;
+        const idx = Number(rm.dataset.removeQaRef);
+        if (!Number.isNaN(idx)) {
+          state.qaRefFiles.splice(idx, 1);
+          renderQaRefChips();
+        }
+      });
+    }
+    if ($("qaComposerWrap")) {
+      const wrap = $("qaComposerWrap");
+      wrap.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        wrap.classList.add("drag-over");
+      });
+      wrap.addEventListener("dragleave", () => wrap.classList.remove("drag-over"));
+      wrap.addEventListener("drop", (e) => {
+        e.preventDefault();
+        wrap.classList.remove("drag-over");
+        if (e.dataTransfer?.files?.length) addQaRefFiles(e.dataTransfer.files);
       });
     }
 
