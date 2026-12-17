@@ -1757,13 +1757,39 @@ body {
   background: rgba(139, 92, 246, 0.06);
 }
 
-.qa-composer {
-  padding: 12px 14px;
+.qa-composer-wrap {
   border-top: 1px solid var(--border);
+  background: var(--bg-card);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.qa-composer-wrap.drag-over {
+  background: rgba(99, 102, 241, 0.08);
+  border-top-color: #6366f1;
+}
+
+.qa-ref-chips {
+  padding: 8px 14px 0;
+}
+
+.qa-ref-chips:empty {
+  display: none;
+}
+
+.qa-composer {
+  padding: 10px 14px 12px;
   display: flex;
   gap: 8px;
   align-items: stretch;
-  background: var(--bg-card);
+}
+
+.qa-attach-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 0 11px;
 }
 
 .qa-textarea {
