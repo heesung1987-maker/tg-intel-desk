@@ -56,6 +56,12 @@
     bbHealth: null,
     bbReports: [],
     bbActiveReport: null,
+    qaThreads: [],
+    qaActiveThread: null,
+    qaMemories: [],
+    qaPlaybook: null,
+    qaPollTimer: null,
+    qaMemoryOpen: false,
     cookTab: "morning",
     cookGroup: "ALL",
     cookMoverCat: "all_top",
@@ -322,7 +328,7 @@
     if (view === "signals") renderSignalsDesk();
     if (view === "weekly") renderWeeklyDesk();
     if (view === "bb") initBbDeskView();
-    if (view === "qa") updateQaKeyBanner();
+    if (view === "qa") initQaDeskView();
     if (view === "cook") initCookDeskView();
   }
 
@@ -926,10 +932,355 @@
     return scored.slice(0, 40).map((x) => x.it);
   }
 
+  function renderQaMarkdown(rawText) {
+    const safe = escapeMarketHtml(rawText || "");
+    const lines = safe.split(/\r?\n/);
+    const out = [];
+    let inList = false;
+    const inlineFmt = (s) =>
+      s
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>");
+    lines.forEach((line) => {
+      const t = line.trim();
+      if (!t) {
+        if (inList) {
+          out.push("</ul>");
+          inList = false;
+        }
+        return;
+      }
+      if (/^#{2,4}\s+/.test(t)) {
+        if (inList) {
+          out.push("</ul>");
+          inList = false;
+        }
+        const h = t.replace(/^#{2,4}\s+/, "");
+        out.push(`<h4>${inlineFmt(h)}</h4>`);
+      } else if (/^[-*•]\s+/.test(t)) {
+        if (!inList) {
+          out.push("<ul>");
+          inList = true;
+        }
+        out.push(`<li>${inlineFmt(t.replace(/^[-*•]\s+/, ""))}</li>`);
+      } else {
+        if (inList) {
+          out.push("</ul>");
+          inList = false;
+        }
+        out.push(`<p>${inlineFmt(t)}</p>`);
+      }
+    });
+    if (inList) out.push("</ul>");
+    return out.join("");
+  }
+
+  async function initQaDeskView() {
+    updateQaKeyBanner();
+    if (!state.qaBridgeReady && IS_BRIDGE_HOST) {
+      await checkBbBridgeHealth();
+    }
+    const isOwner = state.isOwnerLocal !== false;
+    if ($("qaMemorySection")) $("qaMemorySection").classList.toggle("hidden", !isOwner);
+    if ($("qaAutoLearnWrap")) $("qaAutoLearnWrap").classList.toggle("hidden", !isOwner);
+    if ($("qaDistillBtn")) $("qaDistillBtn").classList.toggle("hidden", !isOwner);
+    if (state.qaBridgeReady) {
+      await loadQaThreads();
+      if (isOwner) await loadQaMemories();
+    }
+  }
+
+  async function loadQaThreads(selectThreadId = null) {
+    if (!state.qaBridgeReady) return;
+    try {
+      const res = await fetch(`${BB_BRIDGE}/qa/threads`, { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      state.qaThreads = data.threads || [];
+      const qb = data.qa_brain || {};
+      if ($("qaBrainStats")) {
+        $("qaBrainStats").textContent =
+          state.isOwnerLocal !== false
+            ? `대화 ${state.qaThreads.length}건 · 전략기억 ${qb.memories_count || 0}건`
+            : `팀 공유 대화 ${state.qaThreads.length}건`;
+      }
+      renderQaThreadList();
+      if (selectThreadId) {
+        await openQaThread(selectThreadId);
+      } else if (!state.qaActiveThread && state.qaThreads.length) {
+        await openQaThread(state.qaThreads[0].id);
+      }
+    } catch {
+      // ignore
+    }
+  }
+
+  function renderQaThreadList() {
+    const el = $("qaThreadList");
+    if (!el) return;
+    if (!state.qaThreads.length) {
+      el.innerHTML = `<div class="signal-sub" style="padding:12px;">아직 저장된 전략 대화가 없습니다.<br/>오른쪽에서 첫 가설을 입력해 보세요.</div>`;
+      return;
+    }
+    const activeId = state.qaActiveThread?.id || "";
+    const isOwner = state.isOwnerLocal !== false;
+    el.innerHTML = state.qaThreads
+      .map(
+        (t) => `
+      <div class="qa-thread-item ${t.id === activeId ? "active" : ""}" data-qa-tid="${escapeHtml(t.id)}">
+        <div class="qa-thread-row">
+          <span class="qa-thread-title" title="${escapeMarketHtml(t.title)}">${escapeMarketHtml(t.title)}</span>
+          ${
+            isOwner
+              ? `<button type="button" class="qa-thread-del" data-qa-del-tid="${escapeHtml(t.id)}" title="대화 삭제">✕</button>`
+              : ""
+          }
+        </div>
+        <div class="qa-thread-meta">
+          <span>${escapeHtml((t.updated_at || "").slice(5, 16))}</span>
+          <span>${t.turn_count || 0}턴${t.memory_count ? ` · 🧠${t.memory_count}` : ""}</span>
+        </div>
+      </div>`
+      )
+      .join("");
+  }
+
+  async function openQaThread(threadId) {
+    if (!threadId || !state.qaBridgeReady) return;
+    try {
+      const res = await fetch(`${BB_BRIDGE}/qa/threads/${encodeURIComponent(threadId)}`, { cache: "no-store" });
+      if (!res.ok) return;
+      state.qaActiveThread = await res.json();
+      renderQaThreadList();
+      renderQaMessages();
+    } catch {
+      // ignore
+    }
+  }
+
+  function createNewQaThread() {
+    state.qaActiveThread = null;
+    if ($("qaActiveTitle")) $("qaActiveTitle").textContent = "💬 새 전략 빌드업 대화 (Gemini 4 Neon)";
+    if ($("qaActiveHypothesis")) {
+      $("qaActiveHypothesis").textContent =
+        "시장 인사이트 · BB 심층 리서치 · 모닝 1P · FITD 퀀트 · 블룸버그 · 과거 전략 기억을 통합해 전략을 함께 빌드업합니다.";
+    }
+    renderQaThreadList();
+    renderQaMessages();
+    if ($("qaInput")) $("qaInput").focus();
+  }
+
+  async function deleteQaThread(threadId) {
+    if (!threadId || !confirm("이 전략 대화를 삭제할까요? (이미 저장된 자가학습 전략 메모리는 유지됩니다)")) return;
+    try {
+      const res = await fetch(`${BB_BRIDGE}/qa/threads/${encodeURIComponent(threadId)}`, { method: "DELETE" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (state.qaActiveThread?.id === threadId) state.qaActiveThread = null;
+      await loadQaThreads();
+      renderQaMessages();
+    } catch (err) {
+      alert(`삭제 실패: ${err.message}`);
+    }
+  }
+
+  async function loadQaMemories() {
+    if (!state.qaBridgeReady || state.isOwnerLocal === false) return;
+    try {
+      const res = await fetch(`${BB_BRIDGE}/qa/memory`, { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      state.qaMemories = data.memories || [];
+      state.qaPlaybook = data.playbook || null;
+      if ($("qaMemoryCount")) $("qaMemoryCount").textContent = String(state.qaMemories.length);
+      renderQaMemories();
+    } catch {
+      // ignore
+    }
+  }
+
+  function renderQaMemories() {
+    const box = $("qaMemoryList");
+    if (!box) return;
+    box.classList.toggle("hidden", !state.qaMemoryOpen);
+    if (!state.qaMemoryOpen) return;
+    if (!state.qaMemories.length) {
+      box.innerHTML = `<div class="signal-sub" style="padding:6px;">아직 축적된 전략 메모리가 없습니다. 대화를 나눈 뒤 [🧠 결론 확정·학습]을 눌러보세요.</div>`;
+      return;
+    }
+    const pbHtml = state.qaPlaybook?.active_convictions?.length
+      ? `<div class="qa-memory-card" style="border-color:rgba(124,58,237,0.4);background:rgba(124,58,237,0.06);">
+           <strong>📘 진화형 전략 플레이북 (v${escapeHtml(String(state.qaPlaybook.version || 1))})</strong>
+           <ul style="margin:4px 0 0 16px;padding:0;">
+             ${state.qaPlaybook.active_convictions
+               .slice(0, 3)
+               .map((c) => `<li>${escapeMarketHtml(c)}</li>`)
+               .join("")}
+           </ul>
+         </div>`
+      : "";
+    box.innerHTML =
+      pbHtml +
+      state.qaMemories
+        .slice(0, 15)
+        .map(
+          (m) => `
+        <div class="qa-memory-card">
+          <div style="display:flex;justify-content:space-between;gap:4px;align-items:center;">
+            <strong>[${escapeHtml(m.stance || "-")}] ${escapeMarketHtml(m.topic || "")}</strong>
+            <button type="button" class="qa-thread-del" data-qa-del-mid="${escapeHtml(m.id)}" title="메모리 삭제">✕</button>
+          </div>
+          <div style="margin-top:3px;">${escapeMarketHtml(m.conclusion || "")}</div>
+          ${m.trade_expression ? `<div class="signal-sub" style="margin-top:2px;">🎯 ${escapeMarketHtml(m.trade_expression)}</div>` : ""}
+          ${m.kill_switch ? `<div class="signal-sub" style="margin-top:2px;">🛑 Kill Switch: ${escapeMarketHtml(m.kill_switch)}</div>` : ""}
+          <div class="signal-sub" style="margin-top:2px;">${escapeHtml((m.updated_at || "").slice(0, 10))}${m.auto_distilled ? " · 자동추출" : " · 확정학습"}</div>
+        </div>`
+        )
+        .join("");
+  }
+
+  async function deleteQaMemory(memoryId) {
+    if (!memoryId || !confirm("이 자가학습 전략 메모리를 삭제할까요?")) return;
+    try {
+      const res = await fetch(`${BB_BRIDGE}/qa/memory/${encodeURIComponent(memoryId)}`, { method: "DELETE" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      await loadQaMemories();
+      await loadQaThreads(state.qaActiveThread?.id || null);
+    } catch (err) {
+      alert(`메모리 삭제 실패: ${err.message}`);
+    }
+  }
+
+  function renderQaMessages() {
+    const container = $("qaMessages");
+    if (!container) return;
+    const th = state.qaActiveThread;
+    const msgs = th?.messages || [];
+
+    if ($("qaActiveTitle")) {
+      $("qaActiveTitle").textContent = th ? `🧭 ${maskMarket(th.title || "전략 빌드업 대화")}` : "💬 Gemini 4 Neon 전략 빌드업 Q&A";
+    }
+    if ($("qaActiveHypothesis")) {
+      $("qaActiveHypothesis").textContent = th?.active_hypothesis
+        ? `현재 핵심 가설: ${maskMarket(th.active_hypothesis)}`
+        : "시장 인사이트 · BB 심층 리서치 · 모닝 1P · FITD 퀀트 · 블룸버그 · 과거 전략 기억을 통합해 전략을 함께 빌드업합니다.";
+    }
+
+    if (!msgs.length) {
+      const isOwner = state.isOwnerLocal !== false;
+      container.innerHTML = `
+        <div id="qaEmptyIntro" class="qa-empty-intro">
+          <p style="font-size:13.5px;font-weight:600;margin-bottom:6px;">
+            💡 단순 검색이 아니라, 가설 제기 → 데이터 교차 검증 → 반론 테스트 → 포지션 구체화까지 이어서 대화하세요.
+          </p>
+          <p class="signal-sub" style="margin-bottom:10px;">
+            이전 턴의 논리와 과거 저장된 전략 결론을 계속 기억하며, 축적된 전략 메모리는 다음 BB 심층 리서치의 하나의 축으로 자동 연동됩니다.
+          </p>
+          <div class="qa-chips">
+            <button class="qa-chip" data-qa="현재 대시보드(BB 리서치·모닝1P·FITD 퀀트·시장 뷰)를 종합해서 지금 가장 손익비가 좋은 채권 커브와 FX 전략 가설 2가지를 제시하고, 각각의 반론과 무효화 조건까지 같이 설계해줘">🎯 현재 최고 손익비 채권·FX 전략 빌드업</button>
+            <button class="qa-chip" data-qa="최근 Tier 0.5~1 하우스들의 UST 10Y·KTB 금리 뷰 차이와 FITD 모멘텀 시그널이 충돌하는 지점을 짚고, 단기(1~2주) vs 분기 전략을 구분해 제안해줘">🏦 UST·KTB 하우스 뷰 vs 퀀트 충돌 해부</button>
+            <button class="qa-chip" data-qa="이번 주 USD/KRW와 USD/JPY 핵심 논점·수급·개입 리스크를 종합해 진입 타이밍과 헤지 전략을 빌드업해줘">💱 USD/KRW · 엔화 전략 빌드업</button>
+            ${
+              isOwner
+                ? `<button class="qa-chip" data-qa="이번 주차 HS 방 핵심 논점과 HS Macro Playbook 관점에서 지금 시장이 놓치고 있는 역발상 리스크 3가지를 정리해줘">📌 HS 관점 역발상 리스크 3가지</button>`
+                : ""
+            }
+          </div>
+        </div>`;
+      container.querySelectorAll(".qa-chip").forEach((btn) => {
+        btn.addEventListener("click", () => runResearchQa(btn.dataset.qa));
+      });
+      return;
+    }
+
+    container.innerHTML = msgs
+      .map((m) => {
+        if (m.role === "user") {
+          return `
+            <div class="qa-msg qa-msg-user">
+              <div class="qa-msg-meta"><strong>👤 나</strong><span>${escapeHtml((m.ts || "").slice(5, 16))}</span></div>
+              <div style="white-space:pre-wrap;">${escapeMarketHtml(m.content || "")}</div>
+            </div>`;
+        }
+        const pillars = (m.pillars_used || [])
+          .map((p) => `<span class="qa-pillar-badge">${escapeMarketHtml(p)}</span>`)
+          .join("");
+        const memBadge = m.memory_id
+          ? `<span class="qa-pillar-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);">🧠 전략 메모리 자동 적재됨</span>`
+          : "";
+        return `
+          <div class="qa-msg qa-msg-assistant">
+            <div class="qa-msg-meta">
+              <strong>🤖 ${escapeHtml(m.model || "Gemini 4 Neon")} · Strategy Co-Pilot</strong>
+              <span>${escapeHtml((m.ts || "").slice(5, 16))}</span>
+            </div>
+            <div class="qa-md-body">${renderQaMarkdown(m.content || "")}</div>
+            ${pillars || memBadge ? `<div class="qa-pillars">${pillars}${memBadge}</div>` : ""}
+          </div>`;
+      })
+      .join("");
+    container.scrollTop = container.scrollHeight;
+  }
+
+  async function distillActiveQaThread() {
+    if (!state.qaActiveThread?.id) {
+      alert("먼저 전략 대화를 1턴 이상 진행해 주세요.");
+      return;
+    }
+    const btn = $("qaDistillBtn");
+    const note = prompt("이 전략 결론에 함께 기록할 본인 코멘트/메모가 있다면 입력해 주세요 (비워두면 대화 내용만으로 자동 증류):", "");
+    if (note === null) return;
+    const origTxt = btn ? btn.textContent : "";
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "⏳ 전략 증류 중...";
+    }
+    try {
+      const model = $("qaModelSelect")?.value || "gemini-4-neon-high";
+      const res = await fetch(`${BB_BRIDGE}/qa/threads/${encodeURIComponent(state.qaActiveThread.id)}/distill`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_note: note, model }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      state.qaMemoryOpen = true;
+      if ($("qaToggleMemoryBtn")) $("qaToggleMemoryBtn").textContent = "접기";
+      await loadQaMemories();
+      await loadQaThreads(state.qaActiveThread.id);
+      alert(`🧠 자가학습 전략 메모리에 확정 저장되었습니다!\n\n주제: ${data.memory?.topic || ""}\n결론: ${data.memory?.conclusion || ""}\n\n앞으로 Q&A와 BB 심층 리서치의 핵심 축으로 자동 반영됩니다.`);
+    } catch (err) {
+      alert(`전략 결론 저장 실패: ${err.message}`);
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = origTxt;
+      }
+    }
+  }
+
+  async function promoteQaThreadToBb() {
+    if (!state.qaActiveThread?.id) {
+      alert("BB 심층 리서치로 승격할 전략 대화를 먼저 선택하거나 시작해 주세요.");
+      return;
+    }
+    try {
+      const res = await fetch(`${BB_BRIDGE}/qa/threads/${encodeURIComponent(state.qaActiveThread.id)}/promote-bb`, {
+        cache: "no-store",
+      });
+      const brief = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(brief.error || `HTTP ${res.status}`);
+      await openBbModal();
+      if ($("bbCustomTopic")) $("bbCustomTopic").value = brief.topic || "";
+      if ($("bbRefText")) $("bbRefText").value = brief.ref_text || "";
+    } catch (err) {
+      alert(`BB 리서치 승격 실패: ${err.message}`);
+    }
+  }
+
   async function runResearchQa(questionText) {
     const q = (questionText || $("qaInput").value || "").trim();
     if (!q) return;
-    $("qaInput").value = q;
+    $("qaInput").value = "";
 
     const cfg = getGitHubConfig();
     if (!state.qaBridgeReady && IS_BRIDGE_HOST) {
@@ -941,10 +1292,6 @@
       openModal("settingsModal");
       return;
     }
-
-    const resBox = $("qaResult");
-    resBox.classList.remove("hidden");
-    resBox.textContent = "누적 시장 인사이트와 HS Macro Brain을 검색해 분석 중입니다...";
 
     const contextItems = rankItemsForQuestion(q).map((it) => ({
       date: it.date,
@@ -959,27 +1306,103 @@
     }));
 
     if (useBridgeQa) {
+      const model = $("qaModelSelect")?.value || "gemini-4-neon-high";
+      const useWeb = Boolean($("qaUseWeb") ? $("qaUseWeb").checked : true);
+      const autoLearn = Boolean($("qaAutoLearn") ? $("qaAutoLearn").checked : true);
+      const submitBtn = $("qaSubmitBtn");
+      const progBar = $("qaProgressBar");
+      const progStep = $("qaProgressStep");
+      const progLogs = $("qaProgressLogs");
+
+      // 낙관적 사용자 메시지 표시
+      if (!state.qaActiveThread) {
+        state.qaActiveThread = { id: "", title: q.slice(0, 28), messages: [] };
+      }
+      state.qaActiveThread.messages.push({ role: "user", content: q, ts: new Date().toISOString().slice(0, 16).replace("T", " ") });
+      renderQaMessages();
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (progBar) progBar.classList.remove("hidden");
+      if (progStep) progStep.textContent = `1/3 ${model} 전략 빌드업 컨텍스트 로딩 중...`;
+      if (progLogs) progLogs.textContent = "";
+
       try {
         const resp = await fetch(`${BB_BRIDGE}/qa/ask`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question: q, context_items: contextItems }),
+          body: JSON.stringify({
+            thread_id: state.qaActiveThread.id || "",
+            question: q,
+            context_items: contextItems,
+            model,
+            use_web: useWeb,
+            auto_learn: autoLearn,
+            async: true,
+          }),
         });
         const data = await resp.json().catch(() => ({}));
         if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
-        resBox.textContent = maskMarket(data.answer || "응답을 생성하지 못했습니다.");
+
+        // 비동기 폴링 (404 안전 종료 포함)
+        if (data.job_id) {
+          if (state.qaPollTimer) clearInterval(state.qaPollTimer);
+          state.qaPollTimer = setInterval(async () => {
+            try {
+              const stRes = await fetch(`${BB_BRIDGE}/qa/status/${encodeURIComponent(data.job_id)}`, { cache: "no-store" });
+              if (stRes.status === 404) {
+                clearInterval(state.qaPollTimer);
+                state.qaPollTimer = null;
+                if (submitBtn) submitBtn.disabled = false;
+                if (progStep) progStep.textContent = "⚠️ 브리지 서버가 재시작되어 이전 작업이 중단되었습니다. 다시 전송해 주세요.";
+                return;
+              }
+              if (!stRes.ok) return;
+              const job = await stRes.json();
+              if (progStep) progStep.textContent = job.step || "추론 중...";
+              if (progLogs) progLogs.textContent = (job.logs || []).join("\n");
+              if (job.status === "done") {
+                clearInterval(state.qaPollTimer);
+                state.qaPollTimer = null;
+                if (submitBtn) submitBtn.disabled = false;
+                if (progBar) progBar.classList.add("hidden");
+                if (job.result?.thread) {
+                  state.qaActiveThread = job.result.thread;
+                  renderQaMessages();
+                }
+                await loadQaThreads(job.result?.thread_id || data.thread_id);
+                if (state.isOwnerLocal !== false) await loadQaMemories();
+              } else if (job.status === "error") {
+                clearInterval(state.qaPollTimer);
+                state.qaPollTimer = null;
+                if (submitBtn) submitBtn.disabled = false;
+                if (progStep) progStep.textContent = `❌ 오류: ${job.error || "응답 생성 실패"}`;
+              }
+            } catch {
+              // retry next tick
+            }
+          }, 1800);
+        } else if (data.answer) {
+          if (submitBtn) submitBtn.disabled = false;
+          if (progBar) progBar.classList.add("hidden");
+          state.qaActiveThread.messages.push({ role: "assistant", content: data.answer, ts: "", model });
+          renderQaMessages();
+        }
       } catch (err) {
-        resBox.textContent = `질의 실패: ${err.message}`;
+        if (submitBtn) submitBtn.disabled = false;
+        if (progStep) progStep.textContent = `❌ 질의 실패: ${err.message}`;
       }
       return;
     }
 
-    const prompt = `당신은 매크로·금리·FX 수석 리서치 애널리스트입니다.
+    // Fallback: GitHub Pages 직접 접속 시 (로컬 브리지 없음)
+    if (!state.qaActiveThread) state.qaActiveThread = { id: "", title: q.slice(0, 28), messages: [] };
+    state.qaActiveThread.messages.push({ role: "user", content: q, ts: "" });
+    renderQaMessages();
+
+    const prompt = `당신은 매크로·금리·FX 수석 전략 애널리스트입니다.
 반드시 아래 [수집된 리서치 자료]에 근거해서 사용자 질문에 구조화하여 한국어로 답변하세요.
 - Tier 0(HS), Tier 0.5(핵심 오피니언), Tier 1 채권·FX·매크로 하우스 의견을 최우선으로 인용하고, 출처 채널명과 날짜를 괄호로 밝혀주세요.
-- 본문에서 '리앤리'나 'Risk & Return' 대신 항상 'HS'로 표기하세요.
-- 의견이 엇갈리는 부분은 하우스별로 대비해 설명하세요.
-- 자료에 없는 내용은 추측하지 말고 자료 부재를 명시하세요.
+- 본문에서 '리앤리'나 'Risk & Return' 대신 항상 'HS'로, '텔레그램' 대신 '시장'으로 표기하세요.
 
 [사용자 질문]
 ${q}
@@ -992,22 +1415,19 @@ ${JSON.stringify(contextItems)}`;
       const resp = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0.25 },
-        }),
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.25 } }),
       });
       if (!resp.ok) {
         const err = await resp.text();
         throw new Error(`HTTP ${resp.status}: ${err.slice(0, 200)}`);
       }
       const data = await resp.json();
-      const answer =
-        data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("\n").trim() ||
-        "응답을 생성하지 못했습니다.";
-      resBox.textContent = maskBrand(answer);
+      const answer = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("\n").trim() || "응답을 생성하지 못했습니다.";
+      state.qaActiveThread.messages.push({ role: "assistant", content: maskMarket(answer), ts: "", model: "gemini-api" });
+      renderQaMessages();
     } catch (err) {
-      resBox.textContent = `질의 실패: ${err.message}\n(설정에서 Gemini API 키와 무료 티어 한도를 확인해 주세요.)`;
+      state.qaActiveThread.messages.push({ role: "assistant", content: `질의 실패: ${err.message}`, ts: "", model: "error" });
+      renderQaMessages();
     }
   }
 
@@ -2538,8 +2958,39 @@ ${JSON.stringify(contextItems)}`;
     });
     $("qaSubmitBtn").addEventListener("click", () => runResearchQa());
     $("qaInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") runResearchQa();
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        runResearchQa();
+      }
     });
+    if ($("qaNewThreadBtn")) $("qaNewThreadBtn").addEventListener("click", createNewQaThread);
+    if ($("qaDistillBtn")) $("qaDistillBtn").addEventListener("click", distillActiveQaThread);
+    if ($("qaPromoteBbBtn")) $("qaPromoteBbBtn").addEventListener("click", promoteQaThreadToBb);
+    if ($("qaToggleMemoryBtn")) {
+      $("qaToggleMemoryBtn").addEventListener("click", () => {
+        state.qaMemoryOpen = !state.qaMemoryOpen;
+        $("qaToggleMemoryBtn").textContent = state.qaMemoryOpen ? "접기" : "보기";
+        renderQaMemories();
+      });
+    }
+    if ($("qaThreadList")) {
+      $("qaThreadList").addEventListener("click", (e) => {
+        const delBtn = e.target.closest("[data-qa-del-tid]");
+        if (delBtn) {
+          e.stopPropagation();
+          deleteQaThread(delBtn.dataset.qaDelTid);
+          return;
+        }
+        const row = e.target.closest("[data-qa-tid]");
+        if (row) openQaThread(row.dataset.qaTid);
+      });
+    }
+    if ($("qaMemoryList")) {
+      $("qaMemoryList").addEventListener("click", (e) => {
+        const delBtn = e.target.closest("[data-qa-del-mid]");
+        if (delBtn) deleteQaMemory(delBtn.dataset.qaDelMid);
+      });
+    }
 
     $("searchInput").addEventListener("input", (e) => {
       state.search = e.target.value;
@@ -2556,7 +3007,8 @@ ${JSON.stringify(contextItems)}`;
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
+      const tag = document.activeElement?.tagName;
+      if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA") {
         e.preventDefault();
         $("searchInput").focus();
       } else if (e.key === "Escape") {
