@@ -330,14 +330,25 @@
               <pre id="qaProgressLogs" class="bb-logs" style="max-height:90px;margin:0;"></pre>
             </div>
 
-            <div class="qa-composer">
-              <textarea
-                id="qaInput"
-                class="qa-input qa-textarea"
-                rows="2"
-                placeholder="전략 가설, 반론, 확인하고 싶은 데이터나 포지션 아이디어를 입력하세요... (Enter 전송 · Shift+Enter 줄바꿈)"
-              ></textarea>
-              <button id="qaSubmitBtn" type="button" class="btn btn-primary" style="min-width:86px;">전송</button>
+            <div id="qaComposerWrap" class="qa-composer-wrap">
+              <div id="qaRefFilesList" class="bb-ref-chips qa-ref-chips"></div>
+              <div class="qa-composer">
+                <label
+                  for="qaRefFiles"
+                  class="btn btn-secondary btn-sm qa-attach-btn"
+                  title="외사 리포트 PDF · TXT · MD · CSV 파일 첨부 (최대 5개, 드래그&드롭 가능)"
+                >
+                  📎 자료 첨부
+                </label>
+                <input id="qaRefFiles" type="file" multiple accept=".pdf,.txt,.md,.csv" style="display:none;" />
+                <textarea
+                  id="qaInput"
+                  class="qa-input qa-textarea"
+                  rows="2"
+                  placeholder="전략 가설, 반론, 또는 첨부한 PDF/텍스트 자료에 대한 질문을 입력하세요... (Enter 전송 · Shift+Enter 줄바꿈 · 파일 드래그 가능)"
+                ></textarea>
+                <button id="qaSubmitBtn" type="button" class="btn btn-primary" style="min-width:86px;">전송</button>
+              </div>
             </div>
           </div>
         </section>
