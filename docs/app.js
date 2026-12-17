@@ -56,9 +56,23 @@
     bbHealth: null,
     bbReports: [],
     bbActiveReport: null,
-    cookTab: "radar",
+    cookTab: "morning",
     cookGroup: "ALL",
+    cookMoverCat: "all_top",
+    cookStrPeriod: "5D",
+    cookDislocWin: "90D",
+    cookDislocTenor: "10Y",
+    cookDislocFilter: "ALERT",
+    cookDislocChartPair: null,
+    cookFxFilter: "HOT",
+    cookFxSort: "z",
+    cookSpFilter: "HOT",
+    cookSpSort: "z",
     cookScan: null,
+    cookMorningList: [],
+    cookMorningActive: null,
+    cookMorningPoll: null,
+    cookDiagPoll: null,
     cookEventPoll: null,
     cookExprPoll: null,
   };
@@ -2187,6 +2201,13 @@ ${JSON.stringify(contextItems)}`;
     state.bbPollTimer = setInterval(async () => {
       try {
         const res = await fetch(`${BB_BRIDGE}/research/status/${encodeURIComponent(jobId)}`, { cache: "no-store" });
+        if (res.status === 404) {
+          clearInterval(state.bbPollTimer);
+          state.bbPollTimer = null;
+          $("bbProgressStep").textContent = "⚠️ 브리지 서버가 재시작되어 이전 작업 추적이 중단되었습니다. 최신 목록을 확인하거나 다시 실행해 주세요.";
+          await loadBbReports();
+          return;
+        }
         if (!res.ok) return;
         const job = await res.json();
         $("bbProgressStep").textContent = maskBrand(job.step || "연구 진행 중...");
@@ -2702,11 +2723,69 @@ ${JSON.stringify(contextItems)}`;
     document.querySelectorAll(".cook-subtab").forEach((btn) => {
       btn.addEventListener("click", () => switchCookSubTab(btn.dataset.cookTab));
     });
+    if ($("cookMorningRunBtn")) {
+      $("cookMorningRunBtn").addEventListener("click", startCookMorning1P);
+    }
+    if ($("cookMorningSelect")) {
+      $("cookMorningSelect").addEventListener("change", (e) => {
+        if (e.target.value) loadCookMorningDetail(e.target.value);
+      });
+    }
     if ($("cookRefreshBtn")) {
       $("cookRefreshBtn").addEventListener("click", () => loadCookScan(true));
     }
     if ($("cookAiPricingBtn")) {
       $("cookAiPricingBtn").addEventListener("click", runCookAiPricing);
+    }
+    if ($("cookMoverTabs")) {
+      $("cookMoverTabs").addEventListener("click", (e) => {
+        const pill = e.target.closest("[data-mover-cat]");
+        if (!pill) return;
+        state.cookMoverCat = pill.dataset.moverCat;
+        $("cookMoverTabs").querySelectorAll(".cook-pill").forEach((b) => b.classList.toggle("active", b === pill));
+        renderCookMovers();
+      });
+    }
+    if ($("cookBatchDiagBtn")) {
+      $("cookBatchDiagBtn").addEventListener("click", () => startCookDiagnosis([]));
+    }
+    if ($("cookStrengthPeriodTabs")) {
+      $("cookStrengthPeriodTabs").addEventListener("click", (e) => {
+        const pill = e.target.closest("[data-str-period]");
+        if (!pill) return;
+        state.cookStrPeriod = pill.dataset.strPeriod;
+        $("cookStrengthPeriodTabs").querySelectorAll(".cook-pill").forEach((b) => b.classList.toggle("active", b === pill));
+        renderCookStrengthMap();
+      });
+    }
+    if ($("cookDislocWindowTabs")) {
+      $("cookDislocWindowTabs").addEventListener("click", (e) => {
+        const pill = e.target.closest("[data-disloc-win]");
+        if (!pill) return;
+        state.cookDislocWin = pill.dataset.dislocWin;
+        $("cookDislocWindowTabs").querySelectorAll(".cook-pill").forEach((b) => b.classList.toggle("active", b === pill));
+        renderCookDislocation();
+        if (state.cookDislocChartPair) openCookDislocChart(state.cookDislocChartPair);
+      });
+    }
+    if ($("cookDislocTenorTabs")) {
+      $("cookDislocTenorTabs").addEventListener("click", (e) => {
+        const pill = e.target.closest("[data-disloc-ten]");
+        if (!pill) return;
+        state.cookDislocTenor = pill.dataset.dislocTen;
+        $("cookDislocTenorTabs").querySelectorAll(".cook-pill").forEach((b) => b.classList.toggle("active", b === pill));
+        renderCookDislocation();
+        if (state.cookDislocChartPair) openCookDislocChart(state.cookDislocChartPair);
+      });
+    }
+    if ($("cookDislocFilters")) {
+      $("cookDislocFilters").addEventListener("click", (e) => {
+        const pill = e.target.closest("[data-disloc-flt]");
+        if (!pill) return;
+        state.cookDislocFilter = pill.dataset.dislocFlt;
+        $("cookDislocFilters").querySelectorAll(".cook-pill").forEach((b) => b.classList.toggle("active", b === pill));
+        renderCookDislocation();
+      });
     }
     if ($("cookGroupFilters")) {
       $("cookGroupFilters").addEventListener("click", (e) => {
@@ -2715,6 +2794,36 @@ ${JSON.stringify(contextItems)}`;
         state.cookGroup = pill.dataset.cookGroup;
         $("cookGroupFilters").querySelectorAll(".cook-pill").forEach((b) => b.classList.toggle("active", b === pill));
         renderCookMatrix();
+      });
+    }
+    if ($("cookFxFilters")) {
+      $("cookFxFilters").addEventListener("click", (e) => {
+        const pill = e.target.closest("[data-cook-fx]");
+        if (!pill) return;
+        state.cookFxFilter = pill.dataset.cookFx;
+        $("cookFxFilters").querySelectorAll(".cook-pill").forEach((b) => b.classList.toggle("active", b === pill));
+        renderCookFx45();
+      });
+    }
+    if ($("cookFxSort")) {
+      $("cookFxSort").addEventListener("change", (e) => {
+        state.cookFxSort = e.target.value;
+        renderCookFx45();
+      });
+    }
+    if ($("cookSpreadFilters")) {
+      $("cookSpreadFilters").addEventListener("click", (e) => {
+        const pill = e.target.closest("[data-cook-sp]");
+        if (!pill) return;
+        state.cookSpFilter = pill.dataset.cookSp;
+        $("cookSpreadFilters").querySelectorAll(".cook-pill").forEach((b) => b.classList.toggle("active", b === pill));
+        renderCookSpreads();
+      });
+    }
+    if ($("cookSpreadSort")) {
+      $("cookSpreadSort").addEventListener("change", (e) => {
+        state.cookSpSort = e.target.value;
+        renderCookSpreads();
       });
     }
     if ($("cookEventRunBtn")) {
@@ -2753,6 +2862,28 @@ ${JSON.stringify(contextItems)}`;
     }
     if ($("viewCook")) {
       $("viewCook").addEventListener("click", (e) => {
+        const chartBtn = e.target.closest("[data-disloc-chart]");
+        if (chartBtn) {
+          openCookDislocChart(chartBtn.dataset.dislocChart);
+          return;
+        }
+        const closeChart = e.target.closest("[data-close-disloc-chart]");
+        if (closeChart) {
+          state.cookDislocChartPair = null;
+          if ($("cookDislocChartBox")) $("cookDislocChartBox").classList.add("hidden");
+          return;
+        }
+        const diagBtn = e.target.closest("[data-cook-diag]");
+        if (diagBtn) {
+          startCookDiagnosis([diagBtn.dataset.cookDiag], diagBtn.dataset.cookDiagLabel || "");
+          return;
+        }
+        const closeSpot = e.target.closest("[data-close-spotlight]");
+        if (closeSpot) {
+          if ($("cookDiagSpotlight")) $("cookDiagSpotlight").classList.add("hidden");
+          if ($("cookMapSpotlight")) $("cookMapSpotlight").classList.add("hidden");
+          return;
+        }
         const bbBtn = e.target.closest("[data-cook-to-bb]");
         if (bbBtn) {
           openBbModalWithTopic(bbBtn.dataset.cookToBb);
@@ -2789,16 +2920,273 @@ ${JSON.stringify(contextItems)}`;
     document.querySelectorAll(".cook-subtab").forEach((b) => {
       b.classList.toggle("active", b.dataset.cookTab === tab);
     });
+    if ($("cookPaneMorning")) $("cookPaneMorning").classList.toggle("hidden", tab !== "morning");
     if ($("cookPaneRadar")) $("cookPaneRadar").classList.toggle("hidden", tab !== "radar");
+    if ($("cookPaneMap")) $("cookPaneMap").classList.toggle("hidden", tab !== "map");
     if ($("cookPaneEvent")) $("cookPaneEvent").classList.toggle("hidden", tab !== "event");
     if ($("cookPaneExpr")) $("cookPaneExpr").classList.toggle("hidden", tab !== "expr");
   }
 
   async function initCookDeskView() {
+    loadCookMorningList();
     loadCookHistories();
     if (!state.cookScan) {
       await loadCookScan(false);
     }
+  }
+
+  async function loadCookMorningList() {
+    try {
+      const res = await fetch(`${BB_BRIDGE}/cook/morning`, { cache: "no-store" });
+      if (!res.ok) return;
+      const j = await res.json();
+      const items = j.items || [];
+      state.cookMorningList = items;
+      const sel = $("cookMorningSelect");
+      if (sel) {
+        if (items.length) {
+          sel.innerHTML = items
+            .map((x) => `<option value="${escapeHtml(x.id)}">📅 ${escapeHtml(x.date)} (${escapeHtml((x.generated_at || "").slice(11, 16))})</option>`)
+            .join("");
+          sel.classList.remove("hidden");
+        } else {
+          sel.classList.add("hidden");
+        }
+      }
+      if (j.latest) {
+        state.cookMorningActive = j.latest;
+        renderCookMorning1P(j.latest);
+      } else if ($("cookMorningBody")) {
+        $("cookMorningBody").innerHTML = `
+          <div class="cook-empty-hint">
+            아직 생성된 모닝 1P 요약이 없습니다.<br/>
+            우측 상단 <strong>[☕ 지금 1P 생성]</strong>을 누르거나 매일 아침 <strong>07:50</strong> 자동 생성을 기다려 주세요.
+          </div>`;
+      }
+    } catch {
+      // ignore offline
+    }
+  }
+
+  async function loadCookMorningDetail(mid) {
+    try {
+      const res = await fetch(`${BB_BRIDGE}/cook/morning/${encodeURIComponent(mid)}`, { cache: "no-store" });
+      if (!res.ok) return;
+      const doc = await res.json();
+      state.cookMorningActive = doc;
+      renderCookMorning1P(doc);
+    } catch {
+      // ignore
+    }
+  }
+
+  async function startCookMorning1P() {
+    const syncTg = Boolean($("cookMorningSyncTg")?.checked);
+    const model = $("cookMorningModel")?.value || "gemini-4-neon-high";
+    const btn = $("cookMorningRunBtn");
+    const prog = $("cookMorningProgress");
+    const stepEl = $("cookMorningProgressStep");
+    const logsEl = $("cookMorningProgressLogs");
+
+    if (btn) btn.disabled = true;
+    if (prog) prog.classList.remove("hidden");
+    if (stepEl) stepEl.textContent = syncTg ? "1/4 텔레그램 최신 동기화 + 1P 생성 시작 중..." : "모닝 1P 생성 시작 중...";
+    if (logsEl) logsEl.textContent = "";
+
+    try {
+      const res = await fetch(`${BB_BRIDGE}/cook/morning/generate`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sync_telegram: syncTg, model }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+
+      if (state.cookMorningPoll) clearInterval(state.cookMorningPoll);
+      state.cookMorningPoll = setInterval(async () => {
+        try {
+          const stRes = await fetch(`${BB_BRIDGE}/cook/status/${encodeURIComponent(json.job_id)}`, { cache: "no-store" });
+          if (stRes.status === 404) {
+            clearInterval(state.cookMorningPoll);
+            state.cookMorningPoll = null;
+            if (btn) btn.disabled = false;
+            if (stepEl) stepEl.textContent = "⚠️ 브리지 서버가 재시작되어 이전 작업이 종료되었습니다. 최신 1P 목록을 다시 불러옵니다.";
+            loadCookMorningList();
+            return;
+          }
+          if (!stRes.ok) return;
+          const job = await stRes.json();
+          if (stepEl) stepEl.textContent = job.step || "생성 중...";
+          if (logsEl) logsEl.textContent = (job.logs || []).join("\n");
+          if (job.status === "done") {
+            clearInterval(state.cookMorningPoll);
+            state.cookMorningPoll = null;
+            if (prog) prog.classList.add("hidden");
+            if (btn) btn.disabled = false;
+            if (job.result) {
+              state.cookMorningActive = job.result;
+              renderCookMorning1P(job.result);
+            }
+            loadCookMorningList();
+            loadCookScan(false);
+          } else if (job.status === "error") {
+            clearInterval(state.cookMorningPoll);
+            state.cookMorningPoll = null;
+            if (btn) btn.disabled = false;
+            if (stepEl) stepEl.textContent = `❌ 오류: ${job.error || "생성 실패"}`;
+          }
+        } catch {
+          // ignore
+        }
+      }, 2200);
+    } catch (err) {
+      if (btn) btn.disabled = false;
+      if (prog) prog.classList.add("hidden");
+      alert(`모닝 1P 생성 요청 실패: ${err.message}`);
+    }
+  }
+
+  function renderCookMorning1P(d) {
+    const body = $("cookMorningBody");
+    if (!body || !d) return;
+    const pulse = d.macro_pulse || {};
+    const tiles = pulse.key_tiles || [];
+    const flow = d.money_flow_summary || {};
+    const drivers = d.top_price_drivers || [];
+    const dislocs = d.rates_fx_highlights || [];
+    const tgLines = d.telegram_vs_market || [];
+    const ideas = d.cooking_ideas || [];
+    const watches = d.upcoming_watch || [];
+    const guards = d.guardrails || [];
+
+    if ($("cookMorningMeta")) {
+      $("cookMorningMeta").textContent = `생성 ${d.generated_at || ""} · 블룸버그 ${d.bb_as_of || "-"} · ${d.telegram_sync_note || ""} · ${d.model || ""}`;
+    }
+
+    body.innerHTML = `
+      <div class="m1p-banner">
+        <div class="m1p-banner-top">
+          <span><strong>📅 ${escapeHtml(d.date || "")} MORNING STRATEGY COOKING SHEET</strong></span>
+          <span>${d.telegram_synced ? "🟢 텔레그램 최신 동기화 반영" : "📄 최신 로컬 데이터 반영"} · BB ${escapeHtml(d.bb_as_of || "-")}</span>
+        </div>
+        <h4>${escapeHtml(d.headline_banner || "")}</h4>
+        ${pulse.regime_summary ? `<div class="m1p-pulse-text">${escapeHtml(pulse.regime_summary)}</div>` : ""}
+        ${
+          tiles.length
+            ? `<div class="m1p-tiles">
+                ${tiles
+                  .map(
+                    (t) => `<div class="m1p-tile"><div class="k">${escapeHtml(t.label || "")}</div><div class="v">${escapeHtml(t.value || "")}</div></div>`
+                  )
+                  .join("")}
+               </div>`
+            : ""
+        }
+      </div>
+
+      <div class="m1p-flow-strip">
+        <div class="m1p-flow-item"><strong>💱 10개 통화 머니플로우</strong>${escapeHtml(flow.fx_line || "-")}</div>
+        <div class="m1p-flow-item"><strong>🏛️ 8개국 10Y 채권 강약</strong>${escapeHtml(flow.rates_line || "-")}</div>
+        <div class="m1p-flow-item"><strong>📐 4개국 커브 국면</strong>${escapeHtml(flow.curve_line || "-")}</div>
+      </div>
+
+      <div class="cook-dual-grid">
+        <div class="m1p-sec">
+          <div class="m1p-sec-title">
+            <span>🚨 핵심 가격 급변 &amp; 원인 판별</span>
+            <button class="cook-mini-btn" onclick="document.querySelector('[data-cook-tab=radar]')?.click()">전체 보기 →</button>
+          </div>
+          <div class="m1p-driver-list">
+            ${drivers
+              .map((dv) => {
+                const dtype = dv.driver_type || "flow_unexplained";
+                const bias = dv.action_bias || "";
+                const bCls = bias.includes("추격") ? "cook-badge-clash" : bias.includes("되돌림") ? "cook-badge-align" : "cook-badge-neutral";
+                return `
+                  <div class="m1p-driver-row">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+                      <span><strong>${escapeHtml(dv.label || "")}</strong> <span class="signal-sub">${escapeHtml(dv.move_str || "")}</span></span>
+                      <span>
+                        <span class="cook-badge cook-driver-${escapeHtml(dtype)}">${escapeHtml(dv.driver_label || "")}</span>
+                        <span class="cook-badge ${bCls}">${escapeHtml(bias)}</span>
+                      </span>
+                    </div>
+                    <div style="color:var(--text-muted);">${escapeHtml(dv.why || "")}</div>
+                  </div>`;
+              })
+              .join("")}
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="m1p-sec">
+            <div class="m1p-sec-title">
+              <span>🔗 금리차 vs 환율 핵심 괴리</span>
+              <button class="cook-mini-btn" onclick="document.querySelector('[data-cook-tab=map]')?.click()">17페어 보기 →</button>
+            </div>
+            <div class="m1p-driver-list">
+              ${dislocs
+                .map(
+                  (dl) => `
+                <div class="m1p-driver-row">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                    <strong>${escapeHtml(dl.pair || "")} ↔ ${escapeHtml(dl.spread_label || "")}</strong>
+                    <span class="signal-sub">Z=${Number(dl.z || 0) >= 0 ? "+" : ""}${dl.z} · R² ${dl.r2}%</span>
+                  </div>
+                  <div style="color:var(--text-muted);margin-top:2px;">${escapeHtml(dl.takeaway || "")}</div>
+                </div>`
+                )
+                .join("")}
+            </div>
+          </div>
+
+          <div class="m1p-sec">
+            <div class="m1p-sec-title"><span>💬 최신 텔레그램 핵심 &amp; 시장 온도차</span></div>
+            <ul class="m1p-list">
+              ${tgLines.map((l) => `<li>${escapeHtml(l)}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="m1p-sec">
+        <div class="m1p-sec-title"><span>🎯 오늘 고민해볼 전략 아이디어 (Pre-Trade Cooking)</span></div>
+        <div class="m1p-ideas-grid">
+          ${ideas
+            .map((id) => {
+              const prompt = `${id.title} (${id.instrument}) — ${id.thesis}`;
+              return `
+                <div class="m1p-idea-card">
+                  <h5>#${id.rank || ""} ${escapeHtml(id.title || "")}</h5>
+                  <span class="m1p-idea-inst">${escapeHtml(id.instrument || "")}</span>
+                  <div>${escapeHtml(id.thesis || "")}</div>
+                  <div style="font-size:11.8px;color:var(--text-muted);"><strong>체크:</strong> ${escapeHtml(id.edge_check || "")}</div>
+                  <div style="font-size:11.8px;color:var(--rose);"><strong>틀렸다는 신호:</strong> ${escapeHtml(id.invalidation || "")}</div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px;">
+                    <button class="cook-mini-btn" data-cook-to-expr="${escapeHtml(prompt)}">🧪 상품 모양 비교</button>
+                    <button class="cook-mini-btn" data-cook-to-bb="${escapeHtml(prompt)}">🔬 BB 심층 리서치</button>
+                  </div>
+                </div>`;
+            })
+            .join("")}
+        </div>
+      </div>
+
+      <div class="cook-dual-grid">
+        <div class="m1p-sec">
+          <div class="m1p-sec-title"><span>📅 오늘~이번 주 꼭 챙길 일정 · 촉매</span></div>
+          <ul class="m1p-list">
+            ${watches.map((w) => `<li>${escapeHtml(w)}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="cook-warn-box" style="margin-top:0;">
+          <h4>⚠️ 오늘 특히 조심할 함정 (가드레일)</h4>
+          <ul>
+            ${guards.map((g) => `<li>${escapeHtml(g)}</li>`).join("")}
+          </ul>
+        </div>
+      </div>
+    `;
   }
 
   function fmtCookVal(val, unit) {
@@ -2873,81 +3261,21 @@ ${JSON.stringify(contextItems)}`;
       $("cookMatrixMeta").textContent = `블룸버그 ${data.bb_as_of || "-"} · 스캔 ${data.generated_at || ""}${aiTag}`;
     }
 
-    // 1) Silent Movers
-    const silentEl = $("cookSilentList");
-    const silents = data.silent_movers || [];
-    if (silentEl) {
-      if (!silents.length) {
-        silentEl.innerHTML = `<div class="signal-sub" style="padding:8px 0;">현재 눈에 띄는 '조용한 급변' 자산이 없습니다.</div>`;
-      } else {
-        silentEl.innerHTML = silents
-          .map(
-            (s) => `
-          <div class="cook-hit-item is-silent">
-            <div class="cook-hit-top">
-              <span class="cook-hit-title">${escapeHtml(s.label)} <span class="cook-badge cook-badge-silent">언급 ${s.mentions_7d}건</span></span>
-              <span class="cook-hit-metrics">${fmtCookVal(s.latest, s.unit)} · 5일 ${fmtCookChg(s.chg_5d, s.unit)} · Z=${s.z_20d >= 0 ? "+" : ""}${s.z_20d}</span>
-            </div>
-            <div class="cook-hit-reason">${escapeHtml(s.reason)}</div>
-            <div class="cook-hit-actions">
-              <button class="cook-mini-btn" data-cook-to-expr="${escapeHtml(s.cook_prompt)}">🧪 어떤 상품으로 들어갈지 비교</button>
-              <button class="cook-mini-btn" data-cook-to-bb="${escapeHtml(s.cook_prompt)}">🔬 BB 심층 리서치</button>
-            </div>
-          </div>`
-          )
-          .join("");
-      }
+    // 1) 순수 가격 급변 모니터 & 원인 판별 보드
+    if ($("cookMoverMeta") && data.driver_cache_updated_at) {
+      $("cookMoverMeta").textContent = `금리 13 · 커브 4 · FX 45페어 · 스프레드 30 전체 가격 급변 모니터링 · 마지막 AI 뉴스·원인 진단: ${data.driver_cache_updated_at}`;
     }
+    renderCookMovers();
 
-    // 2) Clashes
-    const clashEl = $("cookClashList");
-    const clashes = data.clashes || [];
-    if (clashEl) {
-      if (!clashes.length) {
-        clashEl.innerHTML = `<div class="signal-sub" style="padding:8px 0;">현재 여론과 시장 가격·퀀트 간 뚜렷한 정면 충돌이 감지되지 않았습니다.</div>`;
-      } else {
-        clashEl.innerHTML = clashes
-          .map(
-            (c) => `
-          <div class="cook-hit-item is-clash">
-            <div class="cook-hit-top">
-              <span class="cook-hit-title">${escapeHtml(c.label)} <span class="cook-badge cook-badge-clash">${escapeHtml(c.badge)}</span></span>
-              <span class="cook-hit-metrics">${fmtCookVal(c.latest, c.unit)} · 20일 ${fmtCookChg(c.chg_20d, c.unit)} · Z=${c.z_20d >= 0 ? "+" : ""}${c.z_20d}</span>
-            </div>
-            <div class="cook-hit-reason">${escapeHtml(c.reason)}</div>
-            <div class="cook-hit-actions">
-              <button class="cook-mini-btn" data-cook-to-expr="${escapeHtml(c.cook_prompt)}">🧪 상품 후보 비교</button>
-              <button class="cook-mini-btn" data-cook-to-bb="${escapeHtml(c.cook_prompt)}">🔬 BB 심층 리서치</button>
-            </div>
-          </div>`
-          )
-          .join("");
-      }
-    }
-
-    // 3) Matrix table
+    // 2) Aux macro dashboard + Matrix table + FX45 + Country spreads + Strength Map + Rates-FX Dislocation
+    renderCookAux();
     renderCookMatrix();
+    renderCookFx45();
+    renderCookSpreads();
+    renderCookStrengthMap();
+    renderCookDislocation();
 
-    // 4) Derived curves
-    const drvEl = $("cookDerivedGrid");
-    if (drvEl) {
-      const drvs = data.derived_curves || [];
-      drvEl.innerHTML = drvs
-        .map(
-          (d) => `
-        <div class="cook-derived-tile">
-          <div class="lbl">${escapeHtml(d.label)}</div>
-          <div class="val">${fmtCookVal(d.latest, d.unit)}</div>
-          <div class="sub">
-            5일 ${fmtCookChg(d.chg_5d, d.unit)} · 20일 ${fmtCookChg(d.chg_20d, d.unit)} · 1년 ${d.pct_1y?.toFixed(0) ?? "-"}%<br/>
-            달러(DXY) 상관 <strong>${d.corr_dxy_60d ?? "-"}</strong> · 미10Y 상관 <strong>${d.corr_ust10_60d ?? "-"}</strong>
-          </div>
-        </div>`
-        )
-        .join("");
-    }
-
-    // 5) Event chips
+    // 3) Event chips
     const evChipsEl = $("cookEventChips");
     if (evChipsEl && !evChipsEl.dataset.populated) {
       const evs = data.suggested_events || [];
@@ -2958,6 +3286,168 @@ ${JSON.stringify(contextItems)}`;
         )
         .join("");
       evChipsEl.dataset.populated = "1";
+    }
+  }
+
+  function renderDriverDiagHtml(diag) {
+    if (!diag) return "";
+    const dtype = diag.driver_type || "flow_unexplained";
+    const bias = diag.action_bias || "";
+    const biasCls = bias.includes("추격") ? "cook-badge-clash" : bias.includes("되돌림") ? "cook-badge-align" : "cook-badge-neutral";
+    return `
+      <div class="cook-diag-box">
+        <div class="cook-diag-head">
+          <span class="cook-badge cook-driver-${escapeHtml(dtype)}">${escapeHtml(diag.driver_label || dtype)}</span>
+          <span class="cook-badge ${biasCls}">👉 ${escapeHtml(bias)}</span>
+        </div>
+        <div style="font-weight:700;color:var(--text);">${escapeHtml(diag.headline || "")}</div>
+        <div style="color:var(--text-muted);">${escapeHtml(diag.evidence || "")}</div>
+        ${diag.fundamental_verdict ? `<div><strong>판별:</strong> ${escapeHtml(diag.fundamental_verdict)}</div>` : ""}
+        ${diag.action_note ? `<div style="color:var(--primary);"><strong>💡 힌트:</strong> ${escapeHtml(diag.action_note)}</div>` : ""}
+        <div style="font-size:10.5px;color:var(--text-dim);">진단 시점: ${escapeHtml(diag.diagnosed_at || "")} (${escapeHtml(diag.model || "")})</div>
+      </div>`;
+  }
+
+  function renderCookMovers() {
+    const grid = $("cookMoversGrid");
+    if (!grid || !state.cookScan) return;
+    const cat = state.cookMoverCat || "all_top";
+    const pm = state.cookScan.price_movers || {};
+    const list = pm[cat] || [];
+
+    if (!list.length) {
+      grid.innerHTML = `<div class="signal-sub" style="padding:14px;">표시할 가격 급변 항목이 없습니다.</div>`;
+      return;
+    }
+
+    grid.innerHTML = list
+      .map((m) => {
+        const diag = m.driver_diag;
+        const cardTypeCls = diag ? `type-${diag.driver_type || "flow_unexplained"}` : "";
+        const s5 = m.shock_5d_sigma;
+        const shockStr = s5 != null ? `5일 ${s5 >= 0 ? "+" : ""}${Number(s5).toFixed(1)}σ` : "";
+        const z = Number(m.z_20d ?? 0);
+        const pct = Number(m.pct_1y ?? 50);
+        const idioPct = m.idio_share_pct != null ? Number(m.idio_share_pct) : null;
+        const cookPrompt = `${m.label} (5일 ${m.chg_5d ?? "-"}, 20일 Z=${z >= 0 ? "+" : ""}${z.toFixed(2)}, ${m.factor_tag}${diag ? " · " + diag.headline : ""}) — 어떤 포지션 모양이 유리한지 비교`;
+
+        return `
+          <div class="cook-mover-card ${escapeHtml(cardTypeCls)}">
+            <div class="cook-hit-top">
+              <span class="cook-hit-title">
+                ${escapeHtml(m.label)}
+                ${shockStr ? `<span class="cook-badge ${Math.abs(s5) >= 1.8 ? "cook-badge-clash" : "cook-badge-silent"}">${escapeHtml(shockStr)}</span>` : ""}
+              </span>
+              <span class="cook-hit-metrics">
+                <strong>${fmtCookVal(m.latest, m.unit)}</strong> · 1일 ${fmtCookChg(m.chg_1d, m.unit)} · 5일 ${fmtCookChg(m.chg_5d, m.unit)} · Z=${z >= 0 ? "+" : ""}${z.toFixed(2)} · 1년 ${pct.toFixed(0)}%
+              </span>
+            </div>
+
+            <div class="cook-factor-strip">
+              <span><strong>${escapeHtml(m.factor_tag || "⚖️ 요인 분해")}</strong>${m.factor_summary ? ` · ${escapeHtml(m.factor_summary)}` : ""}</span>
+              ${
+                idioPct != null
+                  ? `<span style="font-size:11px;color:var(--text-muted);white-space:nowrap;">고유 ${idioPct.toFixed(0)}%<span class="cook-idio-bar"><span class="cook-idio-fill" style="width:${Math.max(4, Math.min(100, idioPct))}%"></span></span></span>`
+                  : ""
+              }
+            </div>
+
+            ${diag ? renderDriverDiagHtml(diag) : ""}
+
+            <div class="cook-hit-actions">
+              <button class="cook-mini-btn" data-cook-diag="${escapeHtml(m.id)}" data-cook-diag-label="${escapeHtml(m.label)}">
+                ${diag ? "↻ 원인 재진단" : "🔍 왜 움직였지? (뉴스·펀더멘털 판별)"}
+              </button>
+              <button class="cook-mini-btn" data-cook-to-expr="${escapeHtml(cookPrompt)}">🧪 상품 후보 비교</button>
+              <button class="cook-mini-btn" data-cook-to-bb="${escapeHtml(cookPrompt)}">🔬 BB 심층 리서치</button>
+            </div>
+          </div>`;
+      })
+      .join("");
+  }
+
+  async function startCookDiagnosis(targetIds = [], labelHint = "") {
+    const model = $("cookDiagModel")?.value || "gemini-3.8-flash-high";
+    const prog = $("cookDiagProgress");
+    const stepEl = $("cookDiagProgressStep");
+    const logsEl = $("cookDiagProgressLogs");
+    const batchBtn = $("cookBatchDiagBtn");
+
+    if (batchBtn) batchBtn.disabled = true;
+    if (prog) {
+      prog.classList.remove("hidden");
+      prog.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    if (stepEl) {
+      stepEl.textContent = targetIds.length
+        ? `🔍 ${labelHint || targetIds[0]} — 실시간 뉴스 검색 & 펀더멘털·수급 원인 판별 중...`
+        : "🔍 오늘의 가격 급변 Top 8 — 실시간 뉴스 검색 & 원인 일괄 진단 중...";
+    }
+    if (logsEl) logsEl.textContent = "";
+
+    try {
+      const res = await fetch(`${BB_BRIDGE}/cook/diagnose`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ target_ids: targetIds, model }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+
+      if (state.cookDiagPoll) clearInterval(state.cookDiagPoll);
+      state.cookDiagPoll = setInterval(async () => {
+        try {
+          const stRes = await fetch(`${BB_BRIDGE}/cook/status/${encodeURIComponent(json.job_id)}`, { cache: "no-store" });
+          if (stRes.status === 404) {
+            clearInterval(state.cookDiagPoll);
+            state.cookDiagPoll = null;
+            if (batchBtn) batchBtn.disabled = false;
+            if (stepEl) stepEl.textContent = "⚠️ 브리지 서버가 재시작되어 이전 진단 작업이 중단되었습니다. 다시 실행해 주세요.";
+            return;
+          }
+          if (!stRes.ok) return;
+          const job = await stRes.json();
+          if (stepEl) stepEl.textContent = job.step || "진단 중...";
+          if (logsEl) logsEl.textContent = (job.logs || []).join("\n");
+
+          if (job.status === "done") {
+            clearInterval(state.cookDiagPoll);
+            state.cookDiagPoll = null;
+            if (prog) prog.classList.add("hidden");
+            if (batchBtn) batchBtn.disabled = false;
+
+            await loadCookScan(false);
+
+            if (targetIds.length === 1 && job.result?.diagnoses) {
+              const tid = targetIds[0];
+              const dObj = job.result.diagnoses[tid] || Object.values(job.result.diagnoses)[0];
+              const spot = state.cookTab === "map" ? $("cookMapSpotlight") : $("cookDiagSpotlight");
+              if (spot && dObj) {
+                spot.innerHTML = `
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
+                    <strong style="font-size:14.5px;">🔍 개별 원인 진단 결과 — ${escapeHtml(labelHint || tid)}</strong>
+                    <button class="cook-mini-btn" data-close-spotlight="1">닫기 ✕</button>
+                  </div>
+                  ${renderDriverDiagHtml(dObj)}
+                `;
+                spot.classList.remove("hidden");
+                spot.scrollIntoView({ behavior: "smooth", block: "nearest" });
+              }
+            }
+          } else if (job.status === "error") {
+            clearInterval(state.cookDiagPoll);
+            state.cookDiagPoll = null;
+            if (batchBtn) batchBtn.disabled = false;
+            if (stepEl) stepEl.textContent = `❌ 진단 오류: ${job.error || "실패"}`;
+          }
+        } catch {
+          // ignore transient poll error
+        }
+      }, 1800);
+    } catch (err) {
+      if (batchBtn) batchBtn.disabled = false;
+      if (prog) prog.classList.add("hidden");
+      alert(`원인 진단 요청 실패: ${err.message}`);
     }
   }
 
@@ -2980,24 +3470,500 @@ ${JSON.stringify(contextItems)}`;
       .map((r) => {
         const pct = Number(r.pct_1y ?? 50);
         const fillCls = pct >= 80 ? "high" : pct <= 20 ? "low" : "";
-        let bCls = "cook-badge-neutral";
-        if (r.status_badge === "충돌" || r.status_badge === "괴리") bCls = "cook-badge-clash";
-        else if (r.status_badge === "조용한 급변") bCls = "cook-badge-silent";
-        else if (r.status_badge === "일치") bCls = "cook-badge-align";
+        const diag = r.driver_diag;
+        const diagCell = diag
+          ? `<span class="cook-badge cook-driver-${escapeHtml(diag.driver_type || "flow_unexplained")}" title="${escapeHtml(diag.headline || "")}">${escapeHtml(diag.driver_label || "")}</span>
+             <div style="margin-top:4px;"><button class="cook-mini-btn" data-cook-diag="${escapeHtml(r.id)}" data-cook-diag-label="${escapeHtml(r.label)}">↻ 재진단</button></div>`
+          : `<button class="cook-mini-btn" data-cook-diag="${escapeHtml(r.id)}" data-cook-diag-label="${escapeHtml(r.label)}">🔍 원인</button>`;
 
         return `
           <tr>
-            <td><strong>${escapeHtml(r.label)}</strong><div style="font-size:11px;color:var(--text-dim);">${escapeHtml(r.group)}</div></td>
+            <td><strong>${escapeHtml(r.label)}</strong><div style="font-size:11px;color:var(--text-dim);">${escapeHtml(r.sub_tag || r.group)}</div></td>
             <td class="num"><strong>${fmtCookVal(r.latest, r.unit)}</strong></td>
             <td class="num">${fmtCookChg(r.chg_5d, r.unit)}<div style="font-size:11px;">${fmtCookChg(r.chg_20d, r.unit)}</div></td>
             <td class="num"><span class="cook-pct-bar"><span class="cook-pct-fill ${fillCls}" style="width:${Math.max(4, Math.min(100, pct))}%"></span></span>${pct.toFixed(0)}%</td>
-            <td><div>${escapeHtml(r.tg_stance_label)}</div><div style="font-size:11px;color:var(--text-dim);">7일 언급 ${r.tg_mentions_7d}건</div></td>
+            <td style="min-width:145px;">
+              <div style="font-size:12px;font-weight:600;">${escapeHtml(r.factor_tag || "—")}</div>
+              <div style="font-size:11px;color:var(--text-dim);">${r.idio_share_pct != null ? `고유 ${Number(r.idio_share_pct).toFixed(0)}% · R² ${r.r2_global_60d ?? "-"}%` : "기준 팩터"}</div>
+            </td>
             <td style="font-size:12px;">${escapeHtml(r.fitd_label || "—")}</td>
             <td class="cook-priced-in">${escapeHtml(r.priced_in_note || "")}</td>
-            <td><span class="cook-badge ${bCls}">${escapeHtml(r.status_badge)}</span></td>
+            <td style="white-space:nowrap;">${diagCell}</td>
           </tr>`;
       })
       .join("");
+  }
+
+  function renderCookAux() {
+    const el = $("cookAuxGrid");
+    if (!el || !state.cookScan) return;
+    const aux = state.cookScan.aux_indicators || [];
+    const groups = [
+      { key: "rates_decomp", title: "🇺🇸 금리 분해 & 기대인플레" },
+      { key: "policy_liq", title: "🏦 정책경로 & 스왑" },
+      { key: "vol_credit", title: "⚡ 변동성 & 크레딧 OAS" },
+      { key: "cross", title: "🛢️ 원자재 & 크로스" },
+    ];
+    el.innerHTML = groups
+      .map((g) => {
+        const items = aux.filter((x) => x.cat === g.key);
+        return `
+          <div class="cook-aux-group">
+            <h4>${g.title}</h4>
+            ${items
+              .map(
+                (a) => `
+              <div class="cook-aux-row">
+                <span class="cook-aux-lbl">${escapeHtml(a.label)}</span>
+                <span class="cook-aux-val">
+                  ${fmtCookVal(a.latest, a.unit)}
+                  ${a.chg_5d != null ? `<span class="cook-aux-sub">${fmtCookChg(a.chg_5d, a.unit)}</span>` : ""}
+                </span>
+              </div>`
+              )
+              .join("")}
+          </div>`;
+      })
+      .join("");
+  }
+
+  function renderCookFx45() {
+    const tbody = $("cookFxBody");
+    if (!tbody || !state.cookScan) return;
+    const flt = state.cookFxFilter || "HOT";
+    const srt = state.cookFxSort || "z";
+    let list = (state.cookScan.fx_45_pairs || []).slice();
+
+    if (flt === "HOT") {
+      list = list.filter((p) => Math.abs(Number(p.z_20d || 0)) >= 1.3 || Number(p.pct_1y || 50) >= 90 || Number(p.pct_1y || 50) <= 10);
+      if (!list.length) list = (state.cookScan.fx_45_pairs || []).slice(0, 12);
+    } else if (flt !== "ALL") {
+      list = list.filter((p) => p.base === flt || p.quote === flt);
+    }
+
+    list.sort((a, b) => {
+      if (srt === "chg5") return Math.abs(Number(b.chg_5d || 0)) - Math.abs(Number(a.chg_5d || 0));
+      if (srt === "carry") return Math.abs(Number(b.carry_pct ?? -99)) - Math.abs(Number(a.carry_pct ?? -99));
+      if (srt === "low_dxy") return Math.abs(Number(a.corr_dxy_60d ?? 1)) - Math.abs(Number(b.corr_dxy_60d ?? 1));
+      if (srt === "extreme") return Math.abs(Number(b.pct_1y || 50) - 50) - Math.abs(Number(a.pct_1y || 50) - 50);
+      return Math.abs(Number(b.z_20d || 0)) - Math.abs(Number(a.z_20d || 0));
+    });
+
+    if (!list.length) {
+      tbody.innerHTML = `<tr><td colspan="8" class="signal-sub" style="text-align:center;padding:16px;">조건에 맞는 페어가 없습니다.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = list
+      .map((p) => {
+        const pct = Number(p.pct_1y ?? 50);
+        const fillCls = pct >= 85 ? "high" : pct <= 15 ? "low" : "";
+        const z = Number(p.z_20d ?? 0);
+        const zCls = z >= 1.3 ? "cook-chg-up" : z <= -1.3 ? "cook-chg-dn" : "";
+        const carryStr = p.carry_pct != null ? `${p.carry_pct >= 0 ? "+" : ""}${p.carry_pct.toFixed(2)}%` : "—";
+        const prompt = `${p.pair} (20일 Z=${z >= 0 ? "+" : ""}${z.toFixed(2)}, 1년 ${pct.toFixed(0)}%, 캐리 ${carryStr}) — 이 통화쌍 방향성과 대체 포지션 후보 비교`;
+        return `
+          <tr>
+            <td><strong>${escapeHtml(p.pair)}</strong>${p.e3_note ? `<div style="font-size:10.5px;color:var(--primary);">${escapeHtml(p.e3_note)}</div>` : ""}</td>
+            <td class="num"><strong>${fmtCookVal(p.latest, "%")}</strong></td>
+            <td class="num">${fmtCookChg(p.chg_5d, "%")}<div style="font-size:11px;">${fmtCookChg(p.chg_20d, "%")}</div></td>
+            <td class="num"><span class="${zCls}">${z >= 0 ? "+" : ""}${z.toFixed(2)}</span></td>
+            <td class="num"><span class="cook-pct-bar"><span class="cook-pct-fill ${fillCls}" style="width:${Math.max(4, Math.min(100, pct))}%"></span></span>${pct.toFixed(0)}%</td>
+            <td class="num">${carryStr}</td>
+            <td class="num" style="font-size:11.5px;color:var(--text-muted);">DXY <strong>${p.corr_dxy_60d ?? "-"}</strong> · US10 <strong>${p.corr_ust10_60d ?? "-"}</strong></td>
+            <td style="white-space:nowrap;">
+              <button class="cook-mini-btn" title="왜 움직였지? 원인 진단" data-cook-diag="${escapeHtml(p.id)}" data-cook-diag-label="${escapeHtml(p.pair)}">🔍</button>
+              <button class="cook-mini-btn" title="상품 후보 비교" data-cook-to-expr="${escapeHtml(prompt)}">🧪</button>
+              <button class="cook-mini-btn" title="BB 심층 리서치" data-cook-to-bb="${escapeHtml(prompt)}">🔬</button>
+            </td>
+          </tr>`;
+      })
+      .join("");
+  }
+
+  function renderCookSpreads() {
+    const tbody = $("cookSpreadBody");
+    if (!tbody || !state.cookScan) return;
+    const flt = state.cookSpFilter || "HOT";
+    const srt = state.cookSpSort || "z";
+    let list = (state.cookScan.country_spreads || []).slice();
+
+    if (flt === "HOT") {
+      list = list.filter((s) => Math.abs(Number(s.z_20d || 0)) >= 1.0 || Number(s.pct_1y || 50) >= 88 || Number(s.pct_1y || 50) <= 12);
+      if (!list.length) list = (state.cookScan.country_spreads || []).slice(0, 10);
+    } else if (flt !== "ALL") {
+      list = list.filter((s) => s.c1 === flt || s.c2 === flt);
+    }
+
+    list.sort((a, b) => {
+      if (srt === "extreme") return Math.abs(Number(b.pct_1y || 50) - 50) - Math.abs(Number(a.pct_1y || 50) - 50);
+      if (srt === "chg5") return Math.abs(Number(b.chg_5d || 0)) - Math.abs(Number(a.chg_5d || 0));
+      if (srt === "low_dxy") return Math.abs(Number(a.corr_dxy_60d ?? 1)) - Math.abs(Number(b.corr_dxy_60d ?? 1));
+      return Math.abs(Number(b.z_20d || 0)) - Math.abs(Number(a.z_20d || 0));
+    });
+
+    if (!list.length) {
+      tbody.innerHTML = `<tr><td colspan="8" class="signal-sub" style="text-align:center;padding:16px;">조건에 맞는 스프레드가 없습니다.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = list
+      .map((s) => {
+        const pct = Number(s.pct_1y ?? 50);
+        const fillCls = pct >= 85 ? "high" : pct <= 15 ? "low" : "";
+        const z = Number(s.z_20d ?? 0);
+        const zCls = z >= 1.3 ? "cook-chg-up" : z <= -1.3 ? "cook-chg-dn" : "";
+        const prompt = `${s.label} 국가간 금리 스프레드 (현재 ${s.latest >= 0 ? "+" : ""}${Number(s.latest).toFixed(1)}bp, 20일 Z=${z >= 0 ? "+" : ""}${z.toFixed(2)}, 1년 ${pct.toFixed(0)}%) — 상대가치 전략 및 대체 포지션 비교`;
+        return `
+          <tr>
+            <td><strong>${escapeHtml(s.label)}</strong></td>
+            <td><span class="cook-badge cook-badge-neutral">${escapeHtml(s.tenor)}</span></td>
+            <td class="num"><strong>${fmtCookVal(s.latest, "raw_bp")}</strong></td>
+            <td class="num">${fmtCookChg(s.chg_5d, "raw_bp")}<div style="font-size:11px;">${fmtCookChg(s.chg_20d, "raw_bp")}</div></td>
+            <td class="num"><span class="${zCls}">${z >= 0 ? "+" : ""}${z.toFixed(2)}</span></td>
+            <td class="num"><span class="cook-pct-bar"><span class="cook-pct-fill ${fillCls}" style="width:${Math.max(4, Math.min(100, pct))}%"></span></span>${pct.toFixed(0)}%</td>
+            <td class="num" style="font-size:11.5px;color:var(--text-muted);">DXY <strong>${s.corr_dxy_60d ?? "-"}</strong> · US10 <strong>${s.corr_ust10_60d ?? "-"}</strong></td>
+            <td style="white-space:nowrap;">
+              <button class="cook-mini-btn" title="왜 움직였지? 원인 진단" data-cook-diag="${escapeHtml(s.id)}" data-cook-diag-label="${escapeHtml(s.label)}">🔍</button>
+              <button class="cook-mini-btn" title="상품 후보 비교" data-cook-to-expr="${escapeHtml(prompt)}">🧪</button>
+              <button class="cook-mini-btn" title="BB 심층 리서치" data-cook-to-bb="${escapeHtml(prompt)}">🔬</button>
+            </td>
+          </tr>`;
+      })
+      .join("");
+  }
+
+  function renderCookStrengthMap() {
+    if (!state.cookScan || !state.cookScan.strength_map) return;
+    const sm = state.cookScan.strength_map;
+    const period = state.cookStrPeriod || "5D";
+
+    // 1) 10개 통화 강약 가로 막대
+    const fxEl = $("cookFxStrengthBars");
+    const fxList = (sm.fx_strength && sm.fx_strength[period]) || [];
+    if (fxEl) {
+      const maxAbs = Math.max(0.5, ...fxList.map((x) => Math.abs(Number(x.score_pct || 0))));
+      fxEl.innerHTML = fxList
+        .map((x) => {
+          const v = Number(x.score_pct || 0);
+          const wPct = Math.min(48, (Math.abs(v) / maxAbs) * 48);
+          const pos = v >= 0;
+          const valCls = pos ? "style='color:var(--green)'" : "style='color:var(--rose)'";
+          return `
+            <div class="cook-bar-row">
+              <div class="cook-bar-label">
+                <span class="cook-bar-rank">${x.rank}</span>
+                <span>${escapeHtml(x.ccy)}</span>
+                <span style="font-size:10.5px;color:var(--text-dim);font-weight:500;">${escapeHtml(x.name)}</span>
+              </div>
+              <div class="cook-bar-track">
+                <span class="cook-bar-mid"></span>
+                <span class="cook-bar-fill ${pos ? "pos" : "neg"}" style="width:${wPct.toFixed(1)}%;"></span>
+              </div>
+              <div class="cook-bar-val" ${valCls}>${v >= 0 ? "+" : ""}${v.toFixed(2)}%</div>
+            </div>`;
+        })
+        .join("");
+    }
+
+    // 최강 vs 최약 추천 페어 스트립
+    const comboEl = $("cookTopBottomStrip");
+    const combos = sm.top_bottom_combos || [];
+    if (comboEl) {
+      comboEl.innerHTML = combos.length
+        ? `<div style="font-size:11.8px;font-weight:700;color:var(--text-muted);">🏆 최근 5일 최강 vs 최약 조합 (클릭해 바로 비교)</div>
+           <div class="cook-combo-chips">
+             ${combos
+               .map(
+                 (c) =>
+                   `<button class="cook-mini-btn" data-cook-to-expr="${escapeHtml(c.direction_hint)} (5일 강약 격차 ${c.gap_5d_pct}%p) — 최적 상품 모양 비교">
+                     <strong>${escapeHtml(c.pair)}</strong> (${escapeHtml(c.strong)}↑ vs ${escapeHtml(c.weak)}↓ · ${c.gap_5d_pct}%p)
+                   </button>`
+               )
+               .join("")}
+           </div>`
+        : "";
+    }
+
+    // 2) 8개국 10Y 금리 강약 (금리 하락 = 채권 강세, 오른쪽 파란 막대 / 금리 상승 = 채권 약세, 왼쪽 빨간 막대)
+    const rtEl = $("cookRatesStrengthBars");
+    const rtList = (sm.rates_strength && sm.rates_strength[period]) || [];
+    if (rtEl) {
+      const maxBp = Math.max(5.0, ...rtList.map((x) => Math.abs(Number(x.chg_bp || 0))));
+      rtEl.innerHTML = rtList
+        .map((x) => {
+          const bp = Number(x.chg_bp || 0);
+          const isRally = bp <= 0;
+          const wPct = Math.min(48, (Math.abs(bp) / maxBp) * 48);
+          const valCls = isRally ? "style='color:var(--primary)'" : "style='color:var(--rose)'";
+          return `
+            <div class="cook-bar-row">
+              <div class="cook-bar-label">
+                <span>${escapeHtml(x.country)}</span>
+                <span style="font-size:10.5px;color:var(--text-dim);font-weight:500;">${Number(x.latest).toFixed(2)}%</span>
+              </div>
+              <div class="cook-bar-track">
+                <span class="cook-bar-mid"></span>
+                <span class="cook-bar-fill ${isRally ? "rally" : "neg"}" style="width:${wPct.toFixed(1)}%;"></span>
+              </div>
+              <div class="cook-bar-val" ${valCls}>${bp >= 0 ? "+" : ""}${bp.toFixed(1)}bp</div>
+            </div>`;
+        })
+        .join("");
+    }
+
+    // 3) 4개국 커브 국면 지도 (1D 선택 시 5D 커브 표시)
+    const cvPeriod = period === "20D" ? "20D" : "5D";
+    if ($("cookCurvePeriodHint")) $("cookCurvePeriodHint").textContent = `(${cvPeriod} 기준)`;
+    const cvEl = $("cookCurveMapGrid");
+    const cvList = (sm.curve_regimes && sm.curve_regimes[cvPeriod]) || [];
+    if (cvEl) {
+      cvEl.innerHTML = cvList
+        .map(
+          (c) => `
+          <div class="cook-curve-tile ${escapeHtml(c.regime_code)}">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${escapeHtml(c.label)}</strong>
+              <span style="font-variant-numeric:tabular-nums;font-weight:700;">${c.curr_slope_bp >= 0 ? "+" : ""}${c.curr_slope_bp.toFixed(1)}bp</span>
+            </div>
+            <div style="font-size:11.5px;color:var(--primary);font-weight:600;margin:3px 0;">${escapeHtml(c.regime_kr)}</div>
+            <div style="font-size:11px;color:var(--text-muted);font-variant-numeric:tabular-nums;">
+              단기 ${c.d_short_bp >= 0 ? "+" : ""}${c.d_short_bp}bp · 장기 ${c.d_long_bp >= 0 ? "+" : ""}${c.d_long_bp}bp · 기울기 <strong>${c.d_slope_bp >= 0 ? "+" : ""}${c.d_slope_bp}bp</strong>
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+  }
+
+  function renderCookDislocation() {
+    const tbody = $("cookDislocBody");
+    if (!tbody || !state.cookScan) return;
+    const win = state.cookDislocWin || "90D";
+    const ten = state.cookDislocTenor || "10Y";
+    const flt = state.cookDislocFilter || "ALERT";
+    const key = `${win}_${ten}`;
+    const mat = state.cookScan.rates_fx_matrix || {};
+    const baseList = mat[key] || state.cookScan.rates_fx_dislocation || [];
+    let list = baseList.slice();
+
+    if (flt === "TRUE_ONLY") {
+      list = list.filter((d) => d.verdict_code === "true_disloc" || d.verdict_code === "multi_disloc");
+    } else if (flt === "ALERT") {
+      list = list.filter((d) => d.verdict_code !== "aligned");
+      if (!list.length) list = baseList.slice(0, 8);
+    } else if (flt === "HIGH_R2") {
+      list = list.filter((d) => Number(d.adj_r2_multi ?? d.r2_90d ?? 0) >= 60);
+    }
+
+    if (!list.length) {
+      tbody.innerHTML = `<tr><td colspan="6" class="signal-sub" style="text-align:center;padding:18px;">조건에 맞는 페어가 없습니다. (필터를 [전체 16]으로 바꿔 보세요)</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = list
+      .map((d) => {
+        const zr = Number(d.resid_z ?? 0);
+        const zm = Number(d.resid_z_multi ?? zr);
+        const wPct = Math.min(48, (Math.abs(zm) / 3.0) * 48);
+        const zStyle =
+          zm >= 0
+            ? `left:50%;width:${wPct.toFixed(1)}%;background:var(--rose);`
+            : `right:50%;width:${wPct.toFixed(1)}%;background:var(--green);`;
+        const zrCls = zr >= 1.3 ? "cook-chg-up" : zr <= -1.3 ? "cook-chg-dn" : "";
+        const zmCls = zm >= 1.3 ? "cook-chg-up" : zm <= -1.3 ? "cook-chg-dn" : "";
+
+        let bCls = "cook-badge-neutral";
+        if (d.verdict_code === "true_disloc") bCls = "cook-badge-clash";
+        else if (d.verdict_code === "multi_disloc") bCls = "cook-badge-align";
+        else if (d.verdict_code === "risk_justified" || d.verdict_code === "rates_disloc" || d.verdict_code === "diverged_20d") bCls = "cook-badge-silent";
+
+        const adjR2 = Number(d.adj_r2_multi ?? 0);
+        const r2R = Number(d.r2_90d ?? 0);
+        const exprPrompt = `${d.pair} (${win} · ${d.spread_label}) — 순수 금리차 Z=${zr >= 0 ? "+" : ""}${zr.toFixed(2)}, 다요인(VIX·HY·WTI·구리) Z=${zm >= 0 ? "+" : ""}${zm.toFixed(2)} (${d.verdict_label}) · 어떤 포지션이 유리한지 비교`;
+
+        return `
+          <tr>
+            <td style="white-space:nowrap;">
+              <strong style="cursor:pointer;color:var(--primary);" data-disloc-chart="${escapeHtml(d.id)}" title="적정환율 추이 차트 열기">${escapeHtml(d.pair)} 📈</strong>
+              <div style="font-size:11.2px;color:var(--text-muted);">${escapeHtml(d.spread_label)} (${d.spread_latest_bp >= 0 ? "+" : ""}${d.spread_latest_bp}bp)</div>
+              <div style="font-size:10.5px;color:var(--text-dim);">20일 금리 ${fmtCookChg(d.spread_20d_chg_bp, "raw_bp")} · FX ${fmtCookChg(d.fx_20d_chg_pct, "%")}</div>
+            </td>
+            <td class="num">
+              <strong>${fmtCookVal(d.actual_fx, "%")}</strong>
+              <div style="font-size:10.5px;color:var(--text-dim);">10bp당 ${d.beta_10bp_pct >= 0 ? "+" : ""}${d.beta_10bp_pct}%</div>
+            </td>
+            <td class="num">
+              <div>적정 <strong>${fmtCookVal(d.fair_fx, "%")}</strong> <span style="font-size:11px;color:var(--text-muted);">(${d.mispricing_pct >= 0 ? "+" : ""}${d.mispricing_pct}%)</span></div>
+              <div style="font-size:11.5px;margin-top:2px;">
+                Z <span class="${zrCls}"><strong>${zr >= 0 ? "+" : ""}${zr.toFixed(2)}</strong></span>
+                <span style="color:var(--text-dim);margin-left:4px;">R² ${r2R.toFixed(0)}%</span>
+              </div>
+            </td>
+            <td class="num">
+              <div>적정 <strong>${fmtCookVal(d.fair_multi_fx, "%")}</strong> <span style="font-size:11px;color:var(--text-muted);">(${d.mispricing_multi_pct >= 0 ? "+" : ""}${d.mispricing_multi_pct}%)</span></div>
+              <div class="cook-z-meter" style="margin-top:3px;justify-content:flex-end;">
+                <span class="cook-z-track"><span class="cook-z-mid"></span><span class="cook-z-dot" style="${zStyle}"></span></span>
+                <span class="${zmCls}"><strong>${zm >= 0 ? "+" : ""}${zm.toFixed(2)}</strong></span>
+                <span style="font-size:11px;color:var(--text-dim);">Adj ${adjR2.toFixed(0)}%</span>
+              </div>
+            </td>
+            <td style="min-width:225px;max-width:340px;font-size:12px;line-height:1.45;">
+              <span class="cook-badge ${bCls}" style="margin-bottom:4px;">${escapeHtml(d.verdict_label || d.status)}</span>
+              ${d.diverged_20d && d.verdict_code !== "diverged_20d" ? `<span class="cook-badge cook-badge-silent" style="margin-left:4px;">20일 역행</span>` : ""}
+              <div>${escapeHtml(d.hint)}</div>
+            </td>
+            <td style="white-space:nowrap;">
+              <button class="cook-mini-btn" title="적정환율 추이 차트 보기" data-disloc-chart="${escapeHtml(d.id)}">📈</button>
+              <button class="cook-mini-btn" title="왜 어긋났지? 원인 진단" data-cook-diag="${escapeHtml(d.diag_id)}" data-cook-diag-label="${escapeHtml(d.pair)}">🔍</button>
+              <button class="cook-mini-btn" title="상품 후보 비교" data-cook-to-expr="${escapeHtml(exprPrompt)}">🧪</button>
+              <button class="cook-mini-btn" title="BB 심층 리서치" data-cook-to-bb="${escapeHtml(exprPrompt)}">🔬</button>
+            </td>
+          </tr>`;
+      })
+      .join("");
+  }
+
+  function buildLineSvg(dates, seriesList, yFmt, refLines = []) {
+    const W = 520;
+    const H = 175;
+    const padL = 52;
+    const padR = 14;
+    const padT = 12;
+    const padB = 24;
+    const n = dates.length;
+    if (n < 2) return `<div class="signal-sub">데이터 부족</div>`;
+
+    let vals = [];
+    seriesList.forEach((s) => (s.values || []).forEach((v) => { if (v != null && !Number.isNaN(Number(v))) vals.push(Number(v)); }));
+    refLines.forEach((rl) => vals.push(Number(rl.val)));
+    let minV = Math.min(...vals);
+    let maxV = Math.max(...vals);
+    if (maxV - minV < 1e-6) { minV -= 1; maxV += 1; }
+    const padY = (maxV - minV) * 0.08;
+    minV -= padY;
+    maxV += padY;
+
+    const xOf = (i) => padL + (i / (n - 1)) * (W - padL - padR);
+    const yOf = (v) => padT + ((maxV - v) / (maxV - minV)) * (H - padT - padB);
+
+    const yTicks = [maxV, (maxV + minV) / 2, minV].map((v) => {
+      const y = yOf(v);
+      return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/>
+              <text x="${padL - 6}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="var(--text-dim)" font-size="10">${yFmt(v)}</text>`;
+    }).join("");
+
+    const refs = refLines.map((rl) => {
+      const y = yOf(rl.val);
+      return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${rl.color}" stroke-width="1" stroke-dasharray="4,3" opacity="0.8"/>`;
+    }).join("");
+
+    const paths = seriesList.map((s) => {
+      const pts = s.values.map((v, i) => `${xOf(i).toFixed(1)},${yOf(Number(v)).toFixed(1)}`).join(" ");
+      const lastY = yOf(Number(s.values[n - 1]));
+      return `<polyline fill="none" stroke="${s.color}" stroke-width="${s.width || 1.8}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} points="${pts}"/>
+              ${s.dot ? `<circle cx="${xOf(n - 1).toFixed(1)}" cy="${lastY.toFixed(1)}" r="3.5" fill="${s.color}"/>` : ""}`;
+    }).join("");
+
+    const midIdx = Math.floor((n - 1) / 2);
+    const xLabels = [0, midIdx, n - 1].map((idx) => {
+      const x = xOf(idx);
+      const anchor = idx === 0 ? "start" : idx === n - 1 ? "end" : "middle";
+      return `<text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="${anchor}" fill="var(--text-dim)" font-size="10">${escapeHtml(dates[idx].slice(2))}</text>`;
+    }).join("");
+
+    return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">${yTicks}${refs}${paths}${xLabels}</svg>`;
+  }
+
+  async function openCookDislocChart(pairId) {
+    const box = $("cookDislocChartBox");
+    if (!box) return;
+    state.cookDislocChartPair = pairId;
+    const win = state.cookDislocWin || "90D";
+    const ten = state.cookDislocTenor || "10Y";
+    box.classList.remove("hidden");
+    box.innerHTML = `<div class="signal-sub" style="padding:12px;">📈 ${escapeHtml(pairId.toUpperCase())} (${win} · ${ten}) 적정환율 시계열을 불러오는 중...</div>`;
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+    try {
+      const res = await fetch(`${BB_BRIDGE}/cook/dislocation-chart?pair=${encodeURIComponent(pairId)}&window=${encodeURIComponent(win)}&tenor=${encodeURIComponent(ten)}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const d = await res.json();
+      const sr = d.series || {};
+      const dates = sr.dates || [];
+
+      const fxFmt = (v) => (v >= 100 ? v.toFixed(1) : v.toFixed(4));
+      const zFmt = (v) => `${v >= 0 ? "+" : ""}${v.toFixed(1)}σ`;
+
+      const pxSvg = buildLineSvg(
+        dates,
+        [
+          { values: sr.fair_rates || [], color: "#f59e0b", width: 1.5, dash: "3,3" },
+          { values: sr.fair_multi || [], color: "#38bdf8", width: 1.8, dash: "5,3" },
+          { values: sr.actual || [], color: "var(--text)", width: 2.2, dot: true },
+        ],
+        fxFmt
+      );
+
+      const zSvg = buildLineSvg(
+        dates,
+        [
+          { values: sr.z_rates || [], color: "#f59e0b", width: 1.3, dash: "3,3" },
+          { values: sr.z_multi || [], color: "#38bdf8", width: 2.0, dot: true },
+        ],
+        zFmt,
+        [
+          { val: 1.5, color: "#f43f5e" },
+          { val: 0, color: "var(--text-dim)" },
+          { val: -1.5, color: "#10b981" },
+        ]
+      );
+
+      const c20 = d.contrib_20d || {};
+      const contribHtml =
+        c20.actual_pct != null
+          ? `
+        <div class="cook-contrib-strip">
+          <span style="font-weight:700;color:var(--text-muted);align-self:center;">📐 최근 20일 변동 분해:</span>
+          <span class="cook-contrib-pill">실제 FX <strong>${c20.actual_pct >= 0 ? "+" : ""}${c20.actual_pct}%</strong></span>
+          <span class="cook-contrib-pill">금리차(${escapeHtml(d.spread_label)}) <strong>${c20.rates_pct >= 0 ? "+" : ""}${c20.rates_pct}%</strong></span>
+          <span class="cook-contrib-pill">리스크(VIX·HY) <strong>${c20.risk_pct >= 0 ? "+" : ""}${c20.risk_pct}%</strong></span>
+          <span class="cook-contrib-pill">원자재(유가·구리) <strong>${c20.cmdty_pct >= 0 ? "+" : ""}${c20.cmdty_pct}%</strong></span>
+          <span class="cook-contrib-pill" style="border-color:var(--primary);">순수 잔차 <strong>${c20.resid_pct >= 0 ? "+" : ""}${c20.resid_pct}%</strong></span>
+          <span class="cook-contrib-pill">금리차 10bp 민감도 <strong>${d.beta_10bp_pct >= 0 ? "+" : ""}${d.beta_10bp_pct}%</strong></span>
+        </div>`
+          : "";
+
+      box.innerHTML = `
+        <div class="cook-chart-head">
+          <div>
+            <strong style="font-size:14.8px;">📈 ${escapeHtml(d.pair)} 적정환율 추이 (${escapeHtml(d.window)} · ${escapeHtml(d.spread_label)})</strong>
+            <span class="cook-badge cook-badge-neutral" style="margin-left:6px;">${escapeHtml(d.verdict_label)}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div class="cook-chart-legend">
+              <span><i class="cook-legend-dot" style="background:var(--text);"></i>실제 환율 (${fmtCookVal(d.actual_fx, "%")})</span>
+              <span><i class="cook-legend-dot" style="background:#38bdf8;"></i>다요인 적정 (${fmtCookVal(d.fair_multi_fx, "%")} · Adj R² ${d.adj_r2_multi}%)</span>
+              <span><i class="cook-legend-dot" style="background:#f59e0b;"></i>순수 금리차 적정 (${fmtCookVal(d.fair_fx, "%")} · R² ${d.r2_90d}%)</span>
+            </div>
+            <button class="cook-mini-btn" data-close-disloc-chart="1">닫기 ✕</button>
+          </div>
+        </div>
+        <div class="cook-chart-grid">
+          <div class="cook-svg-box">
+            <div class="cook-svg-title">실제 환율 vs 다요인 · 금리차 적정 환율 (${dates.length}영업일)</div>
+            ${pxSvg}
+          </div>
+          <div class="cook-svg-box">
+            <div class="cook-svg-title">잔차 괴리 Z-score 추이 (파란 실선: 다요인 · 주황 점선: 금리차 · ±1.5σ 밴드)</div>
+            ${zSvg}
+          </div>
+        </div>
+        ${contribHtml}
+      `;
+    } catch (err) {
+      box.innerHTML = `<div class="signal-sub" style="color:var(--rose);">차트 로드 실패: ${escapeHtml(err.message)}</div>`;
+    }
   }
 
   async function runCookAiPricing() {
@@ -3140,6 +4106,13 @@ ${JSON.stringify(contextItems)}`;
     state[timerKey] = setInterval(async () => {
       try {
         const res = await fetch(`${BB_BRIDGE}/cook/status/${encodeURIComponent(jobId)}`, { cache: "no-store" });
+        if (res.status === 404) {
+          clearInterval(state[timerKey]);
+          state[timerKey] = null;
+          if (btnEl) btnEl.disabled = false;
+          if (stepEl) stepEl.textContent = "⚠️ 브리지 서버가 재시작되어 이전 작업이 중단되었습니다. 다시 실행해 주세요.";
+          return;
+        }
         if (!res.ok) return;
         const job = await res.json();
         if (stepEl) stepEl.textContent = job.step || "처리 중...";
