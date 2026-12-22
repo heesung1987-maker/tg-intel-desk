@@ -1,24 +1,24 @@
 {
   "is_sample": false,
-  "updated_at": "2026-12-22T08:45:51.236811+09:00",
-  "last_checked_at": "2026-12-22T08:45:51.236811+09:00",
+  "updated_at": "2026-12-22T11:53:11.363427+09:00",
+  "last_checked_at": "2026-12-22T11:53:11.363427+09:00",
   "sync_mode": "incremental",
   "stats": {
     "total_categories": 7,
-    "total_subcategories": 25,
-    "total_items": 948,
-    "new_items": 59,
-    "high_items": 458,
-    "tier1_items": 382,
-    "delta_items": 517,
+    "total_subcategories": 24,
+    "total_items": 961,
+    "new_items": 32,
+    "high_items": 459,
+    "tier1_items": 383,
+    "delta_items": 531,
     "scanned_rooms": 292,
     "active_rooms": 153
   },
   "daily_brief": [
-    "[거시경제 전망] UBS, 2027년 AI 투자의 7가지 역설 제시",
-    "[반도체·AI 인프라] 12월 1~20일 반도체 수출 사상 최대치(ATH) 경신",
-    "[빅테크·AI 서비스·보안] 오픈아이·앤트로픽, 프론티어 모델 유료화 및 칩 설계 진입",
-    "[크레딧·스왑] FT: 은행·대주단, AI 반도체 담보 대출 조건 대폭 강화"
+    "R&R 포지션 공시 결과, 빅테크 위주의 장기 Long 포지션 확대 및 SO3 Long과 KTB/LKTB Short 조합의 스티프너 전략이 공개되었습니다.",
+    "전 Fed 이코노미스트 조나단 라이트는 인플레이션 통제를 위해 내년 말까지 추가적인 긴축이 필요하다고 진단했습니다.",
+    "일본은행(BOJ)이 기준금리를 1.25%에서 1.50%로 인상했으나 우에다 총재의 발언이 예상보다 비둘기파적이어 달러/엔 환율이 161엔대로 반등했습니다.",
+    "프랑스 예산안 통과 및 벨기에 연정 붕괴에 따른 관리정부 전환으로 유로존 국채 금리가 혼조세를 보이며 스프레드가 높게 유지되었습니다."
   ],
   "tree": [
     {
@@ -26,38 +26,81 @@
       "label": "R&R (12월 4주차)",
       "children": [
         {
-          "id": "germany-economy-iwh",
+          "id": "macro-calendar",
           "label": "매크로·통화정책",
           "items": [
             {
-              "id": "it-20261221-d289809c76",
-              "title": "IWH 부원장 Oliver Holtemoeller 인터뷰: 독일 경제 정체 전망 및 AI 수혜 지연",
-              "summary": "독일은 글로벌 AI 투자 붐의 혜택을 거의 보지 못하고 있으며, 대규모 재정 부양에도 불구하고 고비용 구조와 제조업 부진으로 향후 2년간 정체 국면이 이어질 것으로 진단했습니다. ECB는 인플레 대응을 위해 금리를 2번 더 인상해야 할 것으로 보았습니다.",
+              "id": "it-20261221-f41d1ed666",
+              "title": "26년 12월 4주차 주요 경제 캘린더 및 일정",
+              "summary": "12월 4주차 주요 경제지표 발표 및 중앙은행 의사록 공개 일정이 안내되었습니다. 주요국 연말 휴장 및 조기 폐장이 예정된 가운데, 미국 PCE 및 Q3 GDP 수정치, 일본 도쿄 CPI 등이 핵심 지표로 꼽힙니다.",
               "bullets": [
-                "독일 경제 올해 1.2%, 27년 0.7% 성장 후 28년 완전 정체 전망 (잠재성장률 연 0.2%)",
-                "제조업 중심 경제 구조와 신기술 도입 지연, 높은 에너지 비용이 성장의 발목을 잡음",
-                "ECB가 인플레를 타겟 2%로 되돌리기 위해 금리를 2차례 더 인상해야 할 것"
+                "12월 23일: 미국 11월 PCE 물가지수, Q3 GDP 확정치, 20년물 국채 입찰",
+                "12월 24일: 다수 유럽국 휴장 및 미국·영국 등 조기 폐장",
+                "12월 25일: 글로벌 주요국 크리스마스 휴장, 일본 12월 도쿄 CPI 발표"
               ],
               "importance": "medium",
               "tier": "tier0",
-              "stance": "hawkish_rates_up",
+              "stance": "neutral",
               "assets": [
                 "central-banks",
-                "jgb-bund"
+                "inflation-labor",
+                "liquidity-credit"
               ],
               "is_delta": false,
               "delta_note": "",
               "has_media": false,
               "tags": [
-                "독일경제",
-                "IWH",
-                "ECB",
-                "AI수혜",
+                "경제지표",
+                "캘린더",
+                "PCE",
+                "GDP",
                 "Fed · BOK · BOJ",
-                "JGB · Bund"
+                "CPI · PCE · 고용",
+                "유동성·크레딧·스왑"
               ],
               "date": "2026-12-21",
-              "added_at": "2026-12-22T08:48:58.415132+09:00",
+              "added_at": "2026-12-22T11:55:45.356714+09:00",
+              "is_new": false,
+              "sources": [
+                {
+                  "room_id": "-1005717234802",
+                  "room_name": "리앤리 12월 4주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "26년 12월 4주차 캘린더 Bold 실시간으로 봐야함 1223 수: US PCE, US GDP 1225 금: JP Tokyo CPI",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261221-bb3f665707",
+              "title": "전 아일랜드 중앙은행 부총재 스테판 게를라흐 인터뷰: ECB 추가 인상 실책 우려",
+              "summary": "스테판 게를라흐 전 부총재는 에너지 가격이 하락했음에도 과거 인플레 과소평가 실수를 피하려는 ECB가 이번에 금리를 인상한 것이 마지막 사이클일 수 있으며 반대 방향의 정책 실책 리스크가 있다고 경고했습니다.",
+              "bullets": [
+                "유로존 헤드라인 인플레 상승에도 에너지를 제외한 코어 인플레(ex-Energy)는 2.3%에서 2.2%로 하락",
+                "에너지 가격 하락세에도 불구하고 과거 실수(21-22년) 반복을 우려해 인상을 강행한 것이 이번 사이클의 마지막일 가능성",
+                "코어 인플레의 뚜렷한 상승세가 없는 한 추가 인상 정당화 어려움"
+              ],
+              "importance": "medium",
+              "tier": "tier0",
+              "stance": "neutral",
+              "assets": [
+                "jgb-bund",
+                "central-banks"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "ECB",
+                "유로존",
+                "금리인상",
+                "통화정책",
+                "JGB · Bund",
+                "Fed · BOK · BOJ"
+              ],
+              "date": "2026-12-21",
+              "added_at": "2026-12-22T11:55:45.356714+09:00",
               "is_new": true,
               "sources": [
                 {
@@ -65,27 +108,26 @@
                   "room_name": "리앤리 12월 4주차 (26년)",
                   "room_type": "channel",
                   "tier": "tier0",
-                  "excerpt": "독일은 글로벌 AI 투자 붐의 혜택을 미미하게 누리는 데 그치고 있으며, 재정 부양에도 불구하고 향후 2년간 다시 정체 국면으로 접어들 전망임.",
+                  "excerpt": "ECB가 12월 미팅에 앞서 보낸 시그널이 에너지 가격이 최근 하락했음에도 이번에 금리를 인상하도록 발목을 잡았을 수 있음. 목요일 인상이 이번 사이클의 마지막일 수 있다고 생각함.",
                   "link": null
                 }
               ]
             },
             {
-              "id": "it-20261221-0ffb6be0d3",
-              "title": "전 Fed 이콘 Jonathan Wright 인터뷰: 인플레 통제를 위한 추가 긴축 필요",
-              "summary": "노동시장 균형 유지 속에서 인플레가 완고하므로 현재의 25~50bp 추가 긴축만으로는 타겟 달성이 어렵고, 내년 말 코어 PCE는 3% 안팎에 머물 것으로 진단했습니다. 다만 1%p의 긴축은 AI 버블을 터뜨리는 역할을 할 수 있다고 분석했습니다.",
+              "id": "it-20261221-c53715ca06",
+              "title": "전 Fed 이콘 조나단 라이트 인터뷰: 인플레 통제를 위한 추가 긴축 필요성",
+              "summary": "조나단 라이트 전 Fed 이코노미스트는 현재 수준의 금리 인상만으로는 인플레이션을 타겟까지 낮추기 부족하며, 내년 말 코어 인플레이션이 3% 안팎에 머물러 추가 긴축이 필요할 수 있다고 진단했습니다.",
               "bullets": [
-                "인플레를 타겟까지 낮추기에는 통화정책이 상당히 더 긴축적이어야 하며 내년 말 코어 PCE는 3% 예상",
-                "Fed가 1월 추가 인상에 나설 가능성이 있으며 연속 긴축도 배제할 수 없음",
-                "1%p 수준의 통화긴축은 인플레를 크게 낮추지 못하더라도 AI 버블을 터뜨리거나 확산 속도를 늦추는 잠재력이 있음"
+                "현재 경로 유지 시 내년 말 코어 PCE는 3% 수준 예상, 추가적인 25~50bp 이상 긴축 필요",
+                "1월 FOMC에서 추가 인상 가능성이 높으며, 이는 인플레이션 대응 신뢰도 제고에 기여",
+                "추가적인 통화 긴축은 AI 버블을 터뜨리거나 AI 확산 속도를 늦춰 금융안정 리스크를 줄이는 부수적 효과 가짐"
               ],
               "importance": "high",
               "tier": "tier0",
               "stance": "hawkish_rates_up",
               "assets": [
-                "central-banks",
                 "ust-10y",
-                "ust-2y",
+                "central-banks",
                 "inflation-labor"
               ],
               "is_delta": false,
@@ -93,97 +135,15 @@
               "has_media": false,
               "tags": [
                 "Fed",
-                "통화긴축",
                 "인플레이션",
+                "통화긴축",
                 "AI버블",
-                "Fed · BOK · BOJ",
                 "UST 10Y",
-                "UST 2Y"
-              ],
-              "date": "2026-12-21",
-              "added_at": "2026-12-22T08:48:58.415132+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005717234802",
-                  "room_name": "리앤리 12월 4주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "Fed가 인플레를 타겟 수준으로 낮추려면 금리를 상당히 더 높게 올려야 할 것.",
-                  "link": null
-                }
-              ]
-            },
-            {
-              "id": "it-20261221-bf40e71c34",
-              "title": "중국 정책자문가 인터뷰: 부동산 정책 전환 및 전망",
-              "summary": "중앙경제공작회의가 부동산을 '리스크 관리'에서 '경제 전환 추진'으로 재분류함에 따라, 수요·공급 양측의 부양책과 주택공적금 및 모기지 금리 추가 인하 여력이 언급되었습니다. 신규 착공 감소와 임대·리모델링 중심의 주택 소비 확대가 예상됩니다.",
-              "bullets": [
-                "부동산 섹터 위상 변화: 리스크 관리에서 경제 전환 추진으로 이동, 수요·공급 복합 부양 예상",
-                "주택공적금 대출금리 및 계약금 비율 추가 인하 여력 존재 (생애 첫 주택 공적금 5년 이하 2.1%, 초과 2.6%)",
-                "2027년에도 토지 취득 및 신규 착공 감소 지속 전망 (부동산 투자 전년 대비 20~25% 감소 가능성)"
-              ],
-              "importance": "high",
-              "tier": "tier0",
-              "stance": "dovish_rates_down",
-              "assets": [
-                "eur-cnh",
-                "liquidity-credit"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "has_media": false,
-              "tags": [
-                "중국부동산",
-                "중앙경제공작회의",
-                "모기지금리",
-                "공적금",
-                "EUR · CNH",
-                "유동성·크레딧·스왑"
-              ],
-              "date": "2026-12-21",
-              "added_at": "2026-12-22T08:48:58.415132+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005717234802",
-                  "room_name": "리앤리 12월 4주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "중앙경제공작회의가 부동산을 기존의 '리스크 관리' 카테고리에서 '경제 전환 추진' 카테고리로 옮김",
-                  "link": null
-                }
-              ]
-            },
-            {
-              "id": "it-20261221-f41d1ed666",
-              "title": "26년 12월 4주차 주요 경제 캘린더 및 일정",
-              "summary": "12월 4주차 주요 경제 일정으로 RBA 의사록, UK 개정 GDP, US 11월 PCE 및 3분기 GDP 확정치가 예정되어 있습니다. 주 후반에는 크리스마스 연휴로 주요국 휴장 및 조기 폐장이 겹치며 일본 도쿄 CPI가 발표됩니다.",
-              "bullets": [
-                "12월 23일: 미국 3분기 GDP(3차), 11월 PCE 및 신규주택판매 등 핵심 지표 집중 발표",
-                "12월 24일: 독일, 이탈리아 등 주요국 휴장 및 미국·영국 등 조기 폐장",
-                "12월 25일: 크리스마스로 글로벌 주요국 금융시장 휴장 및 일본 도쿄 CPI 발표"
-              ],
-              "importance": "high",
-              "tier": "tier0",
-              "stance": "neutral",
-              "assets": [
-                "central-banks",
-                "inflation-labor"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "has_media": false,
-              "tags": [
-                "경제캘린더",
-                "PCE",
-                "GDP",
-                "통화정책",
                 "Fed · BOK · BOJ",
                 "CPI · PCE · 고용"
               ],
               "date": "2026-12-21",
-              "added_at": "2026-12-22T08:48:58.415132+09:00",
+              "added_at": "2026-12-22T11:55:45.356714+09:00",
               "is_new": true,
               "sources": [
                 {
@@ -191,42 +151,42 @@
                   "room_name": "리앤리 12월 4주차 (26년)",
                   "room_type": "channel",
                   "tier": "tier0",
-                  "excerpt": "26년 12월 4주차 캘린더 Bold 실시간으로 봐야함 1223 수: US PCE (Nov), US GDP (Q3, 3rd) 등",
+                  "excerpt": "Fed가 인플레를 타겟 수준으로 낮추려면 금리를 상당히 더 높게 올려야 할 것. 전망의 리스크가 양방향에 모두 있음.",
                   "link": null
                 }
               ]
             },
             {
-              "id": "it-20261221-1a9258d3bc",
-              "title": "전 Fed 캔자스시티 연은 총재 Esther George 인터뷰: 추가 인상 신중론",
-              "summary": "완고한 인플레 대응을 위한 추가 긴축 필요성에는 공감하나, 경제 기반의 약세 조짐과 둔화 신호를 감안해 내년 초 한 차례를 넘는 연속 인상은 신중해야 한다고 조언했습니다. 매파적 dot plot은 할인해서 볼 필요가 있습니다.",
+              "id": "it-20261221-b3fd3e49cb",
+              "title": "전 캔자스시티 연은 총재 에스더 조지 인터뷰: 추가 인상 신중론",
+              "summary": "에스더 조지 전 총재는 인플레이션 대응을 위한 추가 긴축 필요성에는 공감하면서도, 경제 전반에 약세 조짐이 커지고 있는 만큼 내년 초 이후 연속적인 금리 인상에는 신중해야 한다고 밝혔습니다.",
               "bullets": [
-                "이전 인하를 되돌리는 차원에서 한 차례 정도 추가 인상은 필요하나 연속 인상은 현명하지 않음",
-                "헤드라인 지표 이면에서 리세션 확률이 높아지는 등 약세 조짐이 커지고 있어 점진적 접근 필요",
-                "Warsh가 SEP 제출을 거부하는 등 dot plot의 약점이 부각되고 있어 이를 할인해서 해석해야 함"
+                "인하된 금리를 중립 수준으로 되돌리기 위한 1회 정도의 추가 인상은 타당하나, 연속 인상은 현 경제 상황에 비추어 현명하지 않음",
+                "견조한 헤드라인 지표 이면에서 리세션 확률이 높아지는 등 약세 조짐 관측",
+                "매파적 점도표는 장기화된 인플레 문제를 반영하나 Warsh의 점도표 거부 등으로 점도표 신뢰도에 주의 필요"
               ],
-              "importance": "high",
+              "importance": "medium",
               "tier": "tier0",
               "stance": "neutral",
               "assets": [
-                "central-banks",
                 "ust-10y",
-                "ust-2y"
+                "central-banks",
+                "inflation-labor"
               ],
               "is_delta": false,
               "delta_note": "",
               "has_media": false,
               "tags": [
                 "Fed",
-                "EstherGeorge",
+                "에스더조지",
                 "금리인상",
-                "DotPlot",
-                "Fed · BOK · BOJ",
+                "점도표",
                 "UST 10Y",
-                "UST 2Y"
+                "Fed · BOK · BOJ",
+                "CPI · PCE · 고용"
               ],
               "date": "2026-12-21",
-              "added_at": "2026-12-22T08:48:58.415132+09:00",
+              "added_at": "2026-12-22T11:55:45.356714+09:00",
               "is_new": true,
               "sources": [
                 {
@@ -234,27 +194,70 @@
                   "room_name": "리앤리 12월 4주차 (26년)",
                   "room_type": "channel",
                   "tier": "tier0",
-                  "excerpt": "경제의 기반이 불안정해 보이는 만큼 내년 초 한 차례를 넘는 인상은 신중해야 함.",
+                  "excerpt": "Fed 당국자들이 완고한 인플레에 맞서 추가 긴축이 필요하다는 시그널을 보내는 것은 옳지만, 경제의 기반이 불안정해 보이는 만큼 내년 초 한 차례를 넘는 인상은 신중해야 함.",
                   "link": null
                 }
               ]
             },
             {
-              "id": "it-20261221-4d960a2c19",
-              "title": "중국 이콘 및 정책자문가 인터뷰: 통화·재정 정책 공조",
-              "summary": "PBOC의 정책금리 인하는 2027년 하반기 최대 2회(각 5bp)로 제한될 가능성이 높으며, RRR 인하와 재정정책의 상반기 조기 집행이 유력합니다. 경기 모멘텀 약화 시 추가 금리 인하 여지도 열려 있습니다.",
+              "id": "it-20261221-bc5160362c",
+              "title": "전 댈러스 연은 총재 로버트 카플란 인터뷰: 공급 측면 인플레 우려와 신중론",
+              "summary": "로버트 카플란 전 총재는 1월 인상 가능성을 높게 보면서도, 최근 인플레이션이 유가·운임 등 공급 측 충격에 기인할 수 있으므로 지나치게 빠르게 긴축하는 실수를 경계해야 한다고 조언했습니다.",
               "bullets": [
-                "정책금리 인하는 27년 H2에 5bp씩 최대 2회 제한 가능성, RRR 인하는 H1에 집중될 것",
-                "GDP 4.5% 하회, 저물가, 고용 악화 등 발생 시 정책금리 10~20bp 추가 인하 여지",
-                "27년 신규 정부 부채 발행 규모는 올해보다 1tln 늘어난 12.9tln에 달할 전망"
+                "유가, 디젤 운임, 관세, 노동 제한 등 공급 요인이 인플레 확산의 주요 원인",
+                "너무 빠르고 과도한 긴축으로 나중에 경제가 실제보다 약했음을 깨닫는 실수를 경계",
+                "국채시장의 불확실성 프리미엄 상승에 대응해 Fed 대차대조표 변화는 점진적이어야 함"
+              ],
+              "importance": "medium",
+              "tier": "tier0",
+              "stance": "neutral",
+              "assets": [
+                "ust-10y",
+                "central-banks",
+                "liquidity-credit",
+                "inflation-labor"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "Fed",
+                "로버트카플란",
+                "공급측인플레",
+                "통화정책",
+                "UST 10Y",
+                "Fed · BOK · BOJ",
+                "유동성·크레딧·스왑"
+              ],
+              "date": "2026-12-21",
+              "added_at": "2026-12-22T11:55:45.356714+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005717234802",
+                  "room_name": "리앤리 12월 4주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "Fed는 신중하게 움직여야 하며, 1월 인상 가능성이 높아 보이지만 시간을 두고 기업들과 대화하고 데이터를 수집하면서 인플레 중 얼마나 많은 부분이 초과 수요에서 비롯되는지 파악해야 함.",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261221-23f8960549",
+              "title": "중국 경제 전문가 인터뷰: 추가 정책금리 인하 여지와 재정 공조 전망",
+              "summary": "중국 경제 전문가들은 경기 둔화 시 H2에 기준금리 5~20bp 인하 가능성을 제기하며, RRR 인하와 조기 집행되는 재정정책의 공조가 H1에 집중될 것으로 예상했습니다.",
+              "bullets": [
+                "정책금리 인하는 경제 모멘텀, 물가, 대외 환경에 따라 H2로 미뤄질 수 있으나 RRR 인하는 H1에 유력",
+                "GDP 하회, 디플레이터 마이너스, 고용 악화 시 10~20bp 추가 인하 여지",
+                "2027년 신규 정부 부채 발행은 올해보다 1tln 늘어난 12.9tln 규모 예상"
               ],
               "importance": "high",
               "tier": "tier0",
               "stance": "dovish_rates_down",
               "assets": [
-                "central-banks",
                 "eur-cnh",
-                "liquidity-credit"
+                "central-banks"
               ],
               "is_delta": false,
               "delta_note": "",
@@ -262,14 +265,13 @@
               "tags": [
                 "중국통화정책",
                 "PBOC",
-                "RRR인하",
-                "재정적자",
-                "Fed · BOK · BOJ",
+                "금리인하",
+                "재정정책",
                 "EUR · CNH",
-                "유동성·크레딧·스왑"
+                "Fed · BOK · BOJ"
               ],
               "date": "2026-12-21",
-              "added_at": "2026-12-22T08:48:58.415132+09:00",
+              "added_at": "2026-12-22T11:55:45.356714+09:00",
               "is_new": true,
               "sources": [
                 {
@@ -277,70 +279,26 @@
                   "room_name": "리앤리 12월 4주차 (26년)",
                   "room_type": "channel",
                   "tier": "tier0",
-                  "excerpt": "정책금리 인하가 H2-27에 5bp씩 최대 2회로 제한될 가능성이 높음. RRR 인하가 더 유력",
+                  "excerpt": "정책금리 인하가 H2-27에 5bp씩 최대 2회로 제한될 가능성이 높음. RRR 인하가 더 유력하며, 특히 조기집행되는 재정정책에 맞춰 H1에 이루어질 가능성이 큼.",
                   "link": null
                 }
               ]
             },
             {
-              "id": "it-20261221-060960504c",
-              "title": "전 Fed 댈러스 연은 총재 Robert Kaplan 인터뷰: 과도한 긴축 경계 및 공급 측 요인 점검",
-              "summary": "1월 인상 가능성이 높으나 유가, 관세, 이민 등 최근 인플레가 공급 충격에 기인한 것인지 신중히 파악해야 하며, 너무 빠르게 긴축할 경우의 부작용을 경계해야 한다고 밝혔습니다.",
+              "id": "it-20261221-8d200ab981",
+              "title": "전 Fed 이콘 에릭 스완슨 인터뷰: 27년 초 2~3회 추가 인상 전망",
+              "summary": "에릭 스완슨 전 이코노미스트는 2027년 초 Fed가 2~3차례 추가 금리 인상을 단행할 것이며, 미국 경제가 이를 무너지지 않고 충분히 견뎌낼 수 있다고 전망했습니다.",
               "bullets": [
-                "1월 인상 가능성이 높으나 공급 측 요인(유가, 운임, 관세 등)이 완화될지 시간을 두고 파악해야 함",
-                "수요보다 공급의 문제인 상황에서 너무 빠르게 긴축할 경우의 실수를 경계",
-                "국채시장의 불확실성 프리미엄 상승 문제 지적 및 연준 대차대조표의 점진적 변화 예상"
+                "27년 초 2~3회 추가 인상 후 인플레이션 하락 여부 관찰 필요",
+                "경제 내 뚜렷한 약세 시그널이 부재하며, 주식시장 변동성만으로 Fed가 인상을 멈추지 않을 것",
+                "2027년 GDP 3.0%, 실업률 4.5%, 코어 PCE 2.9% 전망"
               ],
-              "importance": "high",
-              "tier": "tier0",
-              "stance": "neutral",
-              "assets": [
-                "central-banks",
-                "ust-10y",
-                "ust-curve"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "has_media": false,
-              "tags": [
-                "Fed",
-                "RobertKaplan",
-                "공급충격",
-                "국채시장",
-                "Fed · BOK · BOJ",
-                "UST 10Y",
-                "커브·텀프리미엄"
-              ],
-              "date": "2026-12-21",
-              "added_at": "2026-12-22T08:48:58.415132+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005717234802",
-                  "room_name": "리앤리 12월 4주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "최근의 인플레가 공급충격에 의해 주도되고 있는 것은 아닌지 우려함.",
-                  "link": null
-                }
-              ]
-            },
-            {
-              "id": "it-20261221-962768a9d6",
-              "title": "전 Fed 이콘 Eric Swanson 인터뷰: 27년 초 2~3회 추가 금리 인상 전망",
-              "summary": "경제가 무너지지 않고 견조한 성장을 지속하고 있으므로 Fed가 27년 초에 2~3차례 추가 금리 인상을 단행할 것이며, 이는 인플레를 타겟으로 낮추기에 충분하다고 전망했습니다.",
-              "bullets": [
-                "27년 초 2~3회 추가 금리 인상 예상 및 경제는 이를 충분히 견뎌낼 수 있음",
-                "실물경제에서 악화 시그널이 나타나지 않는 한 최근의 주식시장 변동성이나 심리 때문에 Fed가 인상을 멈추지 않을 것",
-                "27년 GDP 성장률 3%, 실업률 4.5%, 코어 PCE 2.9% 전망"
-              ],
-              "importance": "high",
+              "importance": "medium",
               "tier": "tier0",
               "stance": "hawkish_rates_up",
               "assets": [
-                "central-banks",
                 "ust-10y",
-                "ust-2y",
+                "central-banks",
                 "inflation-labor"
               ],
               "is_delta": false,
@@ -348,15 +306,15 @@
               "has_media": false,
               "tags": [
                 "Fed",
-                "EricSwanson",
+                "에릭스완슨",
                 "금리인상",
-                "미국경제",
-                "Fed · BOK · BOJ",
+                "경제전망",
                 "UST 10Y",
-                "UST 2Y"
+                "Fed · BOK · BOJ",
+                "CPI · PCE · 고용"
               ],
               "date": "2026-12-21",
-              "added_at": "2026-12-22T08:48:58.415132+09:00",
+              "added_at": "2026-12-22T11:55:45.356714+09:00",
               "is_new": true,
               "sources": [
                 {
@@ -370,55 +328,14 @@
               ]
             },
             {
-              "id": "it-20261221-d4b199d151",
-              "title": "전 ECB 아일랜드 중앙은행 부총재 Stefan Gerlach 인터뷰: 이번 인상이 마지막 사이클일 가능성",
-              "summary": "ECB가 21~22년의 실수를 반복하지 않으려 과도하게 대응하고 있으나, 최근 헤드라인 인플레 상승에도 불구하고 에너지 제외(ex-Energy) 지표는 하락세를 보이고 있어 이번 금리 인상이 마지막일 수 있다고 분석했습니다.",
+              "id": "it-20261221-edf55f4d0e",
+              "title": "중국 사회과학원 내년 경제성장률 4.5~4.6% 전망",
+              "summary": "중국 사회과학원이 내년도 경제성장률을 4.5~4.6% 수준으로 전망했습니다. 관련 언론 보도가 공유되며 중국 경기 둔화 우려와 정책 대응 필요성이 제기되었습니다.",
               "bullets": [
-                "과거 인플레 오판의 트라우마로 인해 ECB가 에너지 가격 하락 반전에도 불구하고 과도한 긴축 우려를 반영",
-                "헤드라인은 올랐으나 ex-Energy 인플레는 하락했으며, 뚜렷한 반등 증거가 없는 한 목요일의 금리인상이 마지막일 수 있음"
+                "중국 사회과학원 2027년 성장률 전망치: 4.5~4.6%",
+                "시그널(Signal) 등 프리미엄 컨버전스 미디어 보도 인용"
               ],
-              "importance": "high",
-              "tier": "tier0",
-              "stance": "dovish_rates_down",
-              "assets": [
-                "central-banks",
-                "jgb-bund",
-                "inflation-labor"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "has_media": false,
-              "tags": [
-                "ECB",
-                "StefanGerlach",
-                "금리인상",
-                "인플레이션",
-                "Fed · BOK · BOJ",
-                "JGB · Bund",
-                "CPI · PCE · 고용"
-              ],
-              "date": "2026-12-21",
-              "added_at": "2026-12-22T08:48:58.415132+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005717234802",
-                  "room_name": "리앤리 12월 4주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "목요일 인상이 이번 사이클의 마지막일 수 있다고 생각함.",
-                  "link": null
-                }
-              ]
-            },
-            {
-              "id": "it-20261221-c62b5be789",
-              "title": "중국사회과학원 내년 경제성장률 4.5~4.6% 전망",
-              "summary": "중국사회과학원이 내년도 경제성장률을 4.5~4.6% 수준으로 전망했습니다. 관련 외신 및 시그널 미디어 링크가 공유되었습니다.",
-              "bullets": [
-                "중국사회과학원 내년 경제성장률 전망치: 4.5~4.6%"
-              ],
-              "importance": "medium",
+              "importance": "low",
               "tier": "tier0",
               "stance": "neutral",
               "assets": [
@@ -434,7 +351,7 @@
                 "EUR · CNH"
               ],
               "date": "2026-12-21",
-              "added_at": "2026-12-22T08:48:58.415132+09:00",
+              "added_at": "2026-12-22T11:55:45.356714+09:00",
               "is_new": true,
               "sources": [
                 {
@@ -450,77 +367,40 @@
           ]
         },
         {
-          "id": "anthropic-opus-56",
-          "label": "섹터·종목",
+          "id": "position-strategy",
+          "label": "리포트·차트",
           "items": [
             {
-              "id": "it-20261222-47cc414119",
-              "title": "앤트로픽 Claude Opus 5.6 및 Sonnet 5.6 출시 리뷰 및 특징",
-              "summary": "앤트로픽이 Claude Opus 5.6 및 Sonnet 5.6을 출시했습니다. 코딩, 분석, 3D 모델 제작 역량이 대폭 강화되었으며, Opus 5.6은 AA Intelligence Index 65점으로 경쟁 모델을 상회합니다. 다만 안전장치 강화와 함께 출력 분량이 이전 대비 반토막으로 줄고 정보 밀도가 높아진 점이 특징입니다.",
+              "id": "it-20261221-990f62a961",
+              "title": "개인 포지션 공시 및 빅테크·SO3/KTB 롱숏 전략 리뷰",
+              "summary": "주식 외 시장 함수는 유지된 가운데 빅테크 위주의 장기 Long 포지션 확대 및 SO3 Long - KTB/LKTB Short 조합의 포지션 전략이 공개되었습니다. 앤트로픽(ANT) 밸류에이션 및 AI 섹터에 대한 심도 있는 분석이 포함되었습니다.",
               "bullets": [
-                "주요 성능: Opus 5.6 (65점)로 GPT-6.3 Astra(61점) 상회, 공간 인식 및 3D 아티팩트(Claude 3D Builds) 기능 추가",
-                "안전장치 강화: 생물학(CB-2 임계점 도달), 사이버보안, 암호학 등 고위험 영역의 요청을 이전 세대 모델로 전환",
-                "사용성 변화: 이전 세대 대비 결과물 분량은 반토막으로 줄고 정보 밀도와 정확도가 크게 증가"
+                "개인 포지션 변화: 복잡도 축소 및 빅테크 장기 Long 확대, SO3 Long - KTB Short 이분화 전략 유지",
+                "ANT 시총 $2.0tln은 상단 또는 15% 이내로 판단하나 의무 보유(Insurance) 성격으로 전량 처분은 미실시, OpenAI 시총은 $1tln 이하로 평가",
+                "주식시장 하락사이클 종료 및 점진적 회복 국면 진입에 따라 가치주 중립, 빅테크 비중 확대를 유리하게 평가"
               ],
               "importance": "high",
               "tier": "tier0",
-              "stance": "neutral",
-              "assets": [],
-              "is_delta": false,
-              "delta_note": "",
-              "has_media": false,
-              "tags": [
-                "앤트로픽",
-                "Claude5.6",
-                "AI모델",
-                "LLM"
-              ],
-              "date": "2026-12-22",
-              "added_at": "2026-12-22T08:48:58.415132+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005717234802",
-                  "room_name": "리앤리 12월 4주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "앤트로픽, Claude Opus 5.6 및 Sonnet 5.6 출시 ■ 주요 성능 개선: 코딩, 분석, 디자인 및 시각적 추론 역량 대폭 개선.",
-                  "link": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
-                }
-              ]
-            },
-            {
-              "id": "it-20261221-330b76abda",
-              "title": "개인 포지션 리뷰 및 빅테크·AI 밸류에이션 분석",
-              "summary": "주식시장 외의 거시 함수 변화는 없으나 연초 폭풍에 대비한 포지션 조정이 진행 중입니다. 빅테크 위주의 장기 Long 및 SO3 Long - KTB/LKTB Short 조합을 유지하며, 앤트로픽(ANT)의 $2tln 시총은 상단 부근이나 장기 인슈어런스 차원에서 전량 처분하지 않는다고 밝혔습니다.",
-              "bullets": [
-                "포지션 전략: 복잡도를 낮추고 빅테크 장기 Long 및 SO3 Long - KTB/LKTB Short 조합 유지",
-                "Anthropic(ANT) 밸류에이션 평가: 시총 $2tln은 상단이거나 그 15% 이내이나, 포트폴리오 내 필수 Insurance/Tax 성격으로 보유 유지",
-                "OpenAI 적정 시총은 $1tln 이하로 평가하며, 전통 가치주 대비 빅테크 비중 확대 선호"
-              ],
-              "importance": "high",
-              "tier": "tier0",
-              "stance": "neutral",
+              "stance": "steepener",
               "assets": [
                 "ust-10y",
-                "ktb",
-                "liquidity-credit"
+                "ust-2y",
+                "ktb"
               ],
-              "is_delta": false,
-              "delta_note": "",
+              "is_delta": true,
+              "delta_note": "빅테크 롱 포지션 확대 및 SO3 Long - KTB Short 조합 구축",
               "has_media": false,
               "tags": [
                 "포지션전략",
                 "빅테크",
-                "Anthropic",
-                "OpenAI",
-                "밸류에이션",
+                "앤트로픽",
+                "금리선물",
                 "UST 10Y",
-                "KTB (국고채)",
-                "유동성·크레딧·스왑"
+                "UST 2Y",
+                "KTB (국고채)"
               ],
               "date": "2026-12-21",
-              "added_at": "2026-12-22T08:48:58.415132+09:00",
+              "added_at": "2026-12-22T11:55:45.356714+09:00",
               "is_new": true,
               "sources": [
                 {
@@ -528,40 +408,45 @@
                   "room_name": "리앤리 12월 4주차 (26년)",
                   "room_type": "channel",
                   "tier": "tier0",
-                  "excerpt": "개인 포지션에서 있던 가장 큰 변화는 복잡도를 낮추고 빅테크 위주의 장기 Long 포지션을 늘린 것과, SO3 Long - KTB/LKTB Short 조합으로 이분화한 것",
+                  "excerpt": "개인 포지션에서 있던 가장 큰 변화는 복잡도를 낮추고 빅테크 위주의 장기 Long 포지션을 늘린 것과, SO3 Long - KTB/LKTB Short 조합으로 이분화했다는 것",
                   "link": null
                 }
               ]
             },
             {
-              "id": "it-20261221-2b148632d5",
-              "title": "개인 포지션 공시: GBP/EUR 환산 및 SO3/SR3 롱 익스포저 조정",
-              "summary": "GBP to EUR 환산 및 SO3U27, SO3Z27 Long 일부 청산, IU27, IM28 Long 및 SR3M27, SR3U27 Long 포지션 편입 내역이 공시되었습니다.",
+              "id": "it-20261221-2ca5716990",
+              "title": "글로벌 자산군(주식·금리·FX) 변동성 및 포지션 모니터링 테이블 분석",
+              "summary": "글로벌 주요 자산의 단기(ST) 및 장기(LT) 변동성과 방향성을 추적한 통계 표와 트레이딩 테이블이 공유되었습니다. 주식 하락, 미 10년물 금리 완만한 상승, 주요 FX의 미 달러 대비 약세 압력이 관측됩니다.",
               "bullets": [
-                "GBP to EUR 환산 적용",
-                "SO3U27, SO3Z27 Long 일부 청산",
-                "IU27, IM28 Long 및 SR3M27, SR3U27 Long 추가"
+                "주식(NDX, SPX) 하락 우위, 미국 10년물 금리 Up 1, 단기금리 선물(SOFR·Euribor) Up 2로 완만한 금리 상승 시그널",
+                "USD 및 EUR은 Stable, GBP·JPY·CHF 등 주요 통화는 일제히 Down 1로 미 달러화 상대적 강세",
+                "국내 채권금리(KR 03Y 3.516%, KR 10Y 3.660%) 하락세 및 선별적 FX 포지션 조율 진행"
               ],
               "importance": "medium",
               "tier": "tier0",
-              "stance": "neutral",
+              "stance": "usd_bull",
               "assets": [
-                "ust-2y",
-                "eur-cnh"
+                "ust-10y",
+                "ktb",
+                "usdkrw",
+                "dxy",
+                "usdjpy",
+                "liquidity-credit"
               ],
-              "is_delta": false,
-              "delta_note": "",
+              "is_delta": true,
+              "delta_note": "주요 통화 일제히 Down 1 전환 및 미 달러 상대적 강세",
               "has_media": false,
               "tags": [
-                "포지션공시",
-                "SO3",
-                "SR3",
-                "금리선물",
-                "UST 2Y",
-                "EUR · CNH"
+                "자산모니터링",
+                "변동성",
+                "환율",
+                "채권금리",
+                "UST 10Y",
+                "KTB (국고채)",
+                "USD/KRW"
               ],
               "date": "2026-12-21",
-              "added_at": "2026-12-22T08:48:58.415132+09:00",
+              "added_at": "2026-12-22T11:55:45.356714+09:00",
               "is_new": true,
               "sources": [
                 {
@@ -569,7 +454,133 @@
                   "room_name": "리앤리 12월 4주차 (26년)",
                   "room_type": "channel",
                   "tier": "tier0",
-                  "excerpt": "[ 개인 포지션 공시 ] GBP to EUR Convert / SO3U27, SO3Z27 Long 일부 청산",
+                  "excerpt": "글로벌 주요 자산(Equity, Rates, STIR, FX)의 직전 콜 대비 단기(ST) 변동성 및 방향성 변화를 시계열별로 추적한 통계 표",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261221-a79b79363e",
+              "title": "개인 포지션 공시: GBP/EUR 교체 및 STIR Long 일부 청산",
+              "summary": "개인 포지션 조정을 통해 GBP를 EUR로 전환하고, SO3U27·SO3Z27 Long 포지션을 일부 청산한 뒤 IU27, IM28, SR3M27·SR3U27 Long 포지션을 구축했습니다.",
+              "bullets": [
+                "GBP to EUR 환전 및 SO3 장기물 Long 일부 청산",
+                "IU27, IM28, SR3M27, SR3U27 Long 포지션 신규 진입",
+                "KTB Short 추가를 통한 글로벌 팩터 익스포저 관리 예정"
+              ],
+              "importance": "medium",
+              "tier": "tier0",
+              "stance": "steepener",
+              "assets": [
+                "ust-2y",
+                "ktb",
+                "eur-cnh"
+              ],
+              "is_delta": true,
+              "delta_note": "GBP to EUR 전환 및 STIR 롱 포지션 재배치",
+              "has_media": false,
+              "tags": [
+                "포지션공시",
+                "STIR",
+                "환전",
+                "채권숏",
+                "UST 2Y",
+                "KTB (국고채)",
+                "EUR · CNH"
+              ],
+              "date": "2026-12-21",
+              "added_at": "2026-12-22T11:55:45.356714+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005717234802",
+                  "room_name": "리앤리 12월 4주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "GBP to EUR Convert SO3U27, SO3Z27 Long 일부 청산 IU27, IM28 Long SR3M27, SR3U27 Long",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261221-63dc01e56b",
+              "title": "중국 부동산 정책자문가 인터뷰: 리스크 관리에서 경제 전환으로 패러다임 전환",
+              "summary": "중앙경제공작회의가 부동산을 '리스크 관리'에서 '경제 전환 추진'으로 재분류함에 따라, 당국이 수요·공급 양방향 부양과 도시 재생, 공적금 대출금리 인하 등을 추진할 것으로 전망됩니다.",
+              "bullets": [
+                "주택공적금 대출금리 인하 및 최소 계약금 비율 15% 통일 여력 존재",
+                "신규 주택 공급 억제 기조로 2027년 부동산 투자는 20~25% 감소 예상, 가격은 고급 위주로 YoY 1~5% 상승 전망",
+                "미완공 프로젝트 리스크 완화되었으나 개발업체 부채 롤오버 주의 필요"
+              ],
+              "importance": "high",
+              "tier": "tier0",
+              "stance": "dovish_rates_down",
+              "assets": [
+                "eur-cnh",
+                "central-banks"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "중국부동산",
+                "중앙경제공작회의",
+                "주택공적금",
+                "EUR · CNH",
+                "Fed · BOK · BOJ"
+              ],
+              "date": "2026-12-21",
+              "added_at": "2026-12-22T11:55:45.356714+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005717234802",
+                  "room_name": "리앤리 12월 4주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "중앙경제공작회의가 부동산을 기존의 '리스크 관리' 카테고리에서 '경제 전환 추진' 카테고리로 옮긴 만큼, 당국이 수요와 공급 양쪽을 모두 겨냥할 것으로 예상함.",
+                  "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261221-434a79cf07",
+              "title": "IWH 부원장 올리버 홀테묄러 인터뷰: 독일 경제 정체 전망과 AI 혜택 부진",
+              "summary": "독일은 글로벌 AI 붐의 혜택을 거의 누리지 못하고 있으며, 대규모 재정 부양에도 불구하고 높은 에너지 비용과 구조적 문제로 인해 향후 수년간 정체 국면이 이어질 것으로 전망되었습니다.",
+              "bullets": [
+                "독일 경제 성장률: 2026년 1.2%, 2027년 0.7%, 2028년 완전 정체 (잠재성장률 0.2% 수준)",
+                "제조업 기반 경제의 특성과 신기술 도입 지연, 높은 에너지 비용이 구조적 발목",
+                "ECB가 인플레이션을 2%로 낮추기 위해 금리를 두 차례 더 인상해야 할 것"
+              ],
+              "importance": "medium",
+              "tier": "tier0",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "jgb-bund",
+                "central-banks",
+                "inflation-labor"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "독일경제",
+                "IWH",
+                "AI붐",
+                "ECB금리",
+                "JGB · Bund",
+                "Fed · BOK · BOJ",
+                "CPI · PCE · 고용"
+              ],
+              "date": "2026-12-21",
+              "added_at": "2026-12-22T11:55:45.356714+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005717234802",
+                  "room_name": "리앤리 12월 4주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "독일은 글로벌 AI 투자 붐의 혜택을 미미하게 누리는 데 그치고 있으며, 재정 부양에도 불구하고 향후 2년간 다시 정체 국면으로 접어들 전망임.",
                   "link": null
                 }
               ]
@@ -577,67 +588,72 @@
           ]
         },
         {
-          "id": "cybersecurity-artex",
+          "id": "cybersecurity-ai",
           "label": "기타 메모",
           "items": [
             {
-              "id": "it-20261221-92143baecb",
-              "title": "AI 해킹 도구 'Artex' 확산 및 금융권 보안 비상",
-              "summary": "기업 방어 점검용 AI 도구였던 'Artex'가 해커들의 강력한 무기로 악용되며 7월 5건에서 11월 457건으로 공격이 급증했습니다. 금융기관, 정부 기관 등 전 세계 수백 곳이 피해를 입으며 방어 체계 강화가 시급해졌습니다.",
+              "id": "it-20261222-71fa3e4353",
+              "title": "앤트로픽 Claude Opus 5.6 및 Sonnet 5.6 출시 리뷰 및 성능 분석",
+              "summary": "앤트로픽이 코딩, 분석, 공간 인식 등이 대폭 강화된 Claude Opus 5.6 및 Sonnet 5.6을 출시했습니다. 기존 5.5 대비 결과물 분량이 반토막으로 줄고 정보 밀도가 크게 증가한 점이 특징입니다.",
               "bullets": [
-                "중국 보안 연구원이 만든 AI 침투 테스트 도구 'Artex'가 해킹 무기로 변질되어 확산",
-                "CrowdStrike 대응 건수 7월 5건에서 11월 457건으로 폭증, 글로벌 주요 금융기관 및 납품업체 타격",
-                "금융권은 불필요한 출장을 줄이고 기술 프로젝트를 중단하며 방어 역량 집중"
+                "Opus 5.6은 AA Index 65점으로 GPT-6.3 Astra(61점) 상회, 생물학·사이버보안 등 고위험 영역 안전장치 강화 및 3D 아티팩트 기능 추가",
+                "Opus 5.6은 이전 모델 대비 결과물 분량이 절반으로 줄어든 반면 문장 내 정보 밀도와 정확도가 대폭 증가",
+                "IPO 종료 등 전략적 요인으로 출시 시기가 결정되었으며, 실무적 대응을 위해 지시(Prompt) 워크플로우 조정 필요"
               ],
               "importance": "high",
               "tier": "tier0",
               "stance": "neutral",
               "assets": [],
+              "is_delta": true,
+              "delta_note": "Claude 5.6 시리즈 출시 및 토큰/밀도 특성 변화 확인",
+              "has_media": false,
+              "tags": [
+                "Anthropic",
+                "Claude5.6",
+                "AI모델",
+                "앤트로픽"
+              ],
+              "date": "2026-12-22",
+              "added_at": "2026-12-22T11:55:45.356714+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1005717234802",
+                  "room_name": "리앤리 12월 4주차 (26년)",
+                  "room_type": "channel",
+                  "tier": "tier0",
+                  "excerpt": "앤트로픽, Claude Opus 5.6 및 Sonnet 5.6 출시 코딩, 분석, 디자인 및 시각적 추론 역량 대폭 개선",
+                  "link": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+                }
+              ]
+            },
+            {
+              "id": "it-20261221-105341303b",
+              "title": "AI 해킹 툴 'Artex' 확산에 따른 금융권 및 글로벌 보안 위협 급증",
+              "summary": "침투 테스트용 AI 툴 'Artex'가 해커들의 무기로 악용되며 7월 5건에서 11월 457건으로 관련 공격이 폭증했습니다. 금융기관과 대기업들이 방어에 집중하며 기술 프로젝트를 일시 중단하는 등 타격을 입고 있습니다.",
+              "bullets": [
+                "중국 보안 연구원 푸화 리가 개발한 AI 펜테스팅 도구 Artex가 해킹 무기로 악용",
+                "CrowdStrike 대응 건수 7월 5건 → 11월 457건으로 급증, JP모건 등 주요 금융사 납품업체 및 Allstate 등 피해 발생",
+                "로컬 구동 AI(Artex + DeepSeek 조합) 활용 증가로 공공 및 대기업의 신속한 방어 대응이 핵심 과제로 대두"
+              ],
+              "importance": "high",
+              "tier": "tier0",
+              "stance": "neutral",
+              "assets": [
+                "liquidity-credit"
+              ],
               "is_delta": false,
               "delta_note": "",
               "has_media": false,
               "tags": [
                 "사이버보안",
-                "Artex",
                 "AI해킹",
-                "금융위험"
-              ],
-              "date": "2026-12-21",
-              "added_at": "2026-12-22T08:48:58.415132+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005717234802",
-                  "room_name": "리앤리 12월 4주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "네트워크 점검용 AI 툴이 해커의 무기로... 'Artex' 공격, 7월 5건에서 11월 457건으로",
-                  "link": null
-                }
-              ]
-            },
-            {
-              "id": "it-20261221-9de547514b",
-              "title": "해커들의 로컬 구동 Artex + DeepSeek 조합 및 방어의 한계",
-              "summary": "해커들이 주로 로컬 구동 환경에서 Artex와 DeepSeek 조합을 사용하고 있으며, 90%를 방어하더라도 뚫린 10%에 대한 신속한 대처가 골든타임을 좌우하는 핵심 과제라고 지적했습니다.",
-              "bullets": [
-                "최신 해커들은 로컬 구동 기반의 'Artex + DeepSeek' 조합을 주로 활용",
-                "보안 방어율이 높더라도 뚫린 소수에 대한 대처가 늦으면 골든타임을 놓치게 되는 점이 취약점"
-              ],
-              "importance": "medium",
-              "tier": "tier0",
-              "stance": "neutral",
-              "assets": [],
-              "is_delta": false,
-              "delta_note": "",
-              "has_media": false,
-              "tags": [
                 "Artex",
                 "DeepSeek",
-                "사이버보안"
+                "유동성·크레딧·스왑"
               ],
               "date": "2026-12-21",
-              "added_at": "2026-12-22T08:48:58.415132+09:00",
+              "added_at": "2026-12-22T11:55:45.356714+09:00",
               "is_new": true,
               "sources": [
                 {
@@ -645,17 +661,18 @@
                   "room_name": "리앤리 12월 4주차 (26년)",
                   "room_type": "channel",
                   "tier": "tier0",
-                  "excerpt": "요즘 이런 해커들은 대부분 로컬 구동으로 Artex + DeepSeek 조합을 씀",
+                  "excerpt": "WSJ 단독 보도에 따르면 중국 보안 연구원 푸화 리(Puhua Li)가 만든 AI 해킹 도구 Artex가 금융기관, 정부 기관, 기술 기업을 뚫는 공격의 대표 사례가 됐다.",
                   "link": null
                 }
               ]
             },
             {
-              "id": "it-20261221-b20631ad06",
-              "title": "영국 총리 리더십 및 다우닝가 갈등 관련 언론 보도",
-              "summary": "FT, Daily Mail, The Telegraph 등 주요 언론에서 영국의 정치 상황 및 다우닝가와 국왕 간의 갈등설 관련 보도가 공유되었습니다.",
+              "id": "it-20261221-dd05530951",
+              "title": "영국 정계 동향 및 총리 리더십 관련 외신 보도",
+              "summary": "영국 총리의 리더십과 국왕과의 마찰설 등 영국 정치권 갈등을 다룬 FT, Daily Mail, The Telegraph 등의 주요 외신 기사 링크가 공유되었습니다.",
               "bullets": [
-                "영국 총리 역량 및 왕실과의 갈등설에 대한 다우닝가의 반응 보도"
+                "영국 총리의 정치적 입지 및 당내 비판 관련 언론 보도",
+                "다우닝가와 국왕 간 갈등설에 대한 정부 반응"
               ],
               "importance": "low",
               "tier": "tier0",
@@ -666,11 +683,11 @@
               "has_media": false,
               "tags": [
                 "영국정치",
-                "FT",
-                "다우닝가"
+                "외신",
+                "FT"
               ],
               "date": "2026-12-21",
-              "added_at": "2026-12-22T08:48:58.415132+09:00",
+              "added_at": "2026-12-22T11:55:45.356714+09:00",
               "is_new": true,
               "sources": [
                 {
@@ -680,51 +697,6 @@
                   "tier": "tier0",
                   "excerpt": "(FT) Being good at being prime minister is not enough",
                   "link": "https://www.ft.com/content/ea62d074-a81f-4818-9b81-02062a988a57"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "global-factor-adjustment",
-          "label": "금리·채권",
-          "items": [
-            {
-              "id": "it-20261221-a4b93c06be",
-              "title": "글로벌 팩터 익스포저 및 KTB 숏 비중 조절 계획",
-              "summary": "롱 익스포저 총량은 소폭 늘렸으며, 다음 날 KTB 숏 증가를 통해 글로벌 팩터를 이전 수준으로 환원할 계획이라고 밝혔습니다.",
-              "bullets": [
-                "롱 익스포저 총량 소폭 증가",
-                "KTB Short 증가를 통해 글로벌 팩터 수준 원상복구 예정"
-              ],
-              "importance": "medium",
-              "tier": "tier0",
-              "stance": "steepener",
-              "assets": [
-                "ktb",
-                "ust-10y"
-              ],
-              "is_delta": false,
-              "delta_note": "",
-              "has_media": false,
-              "tags": [
-                "글로벌팩터",
-                "KTB",
-                "채권숏",
-                "KTB (국고채)",
-                "UST 10Y"
-              ],
-              "date": "2026-12-21",
-              "added_at": "2026-12-22T08:48:58.415132+09:00",
-              "is_new": true,
-              "sources": [
-                {
-                  "room_id": "-1005717234802",
-                  "room_name": "리앤리 12월 4주차 (26년)",
-                  "room_type": "channel",
-                  "tier": "tier0",
-                  "excerpt": "Long 익스포저 총량은 약간만 늘었고 내일 KTB Short 증가로 다시 메워서 글로벌 팩터는 이전 수준으로 내릴 예정",
-                  "link": null
                 }
               ]
             }
@@ -771,7 +743,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001124055511",
@@ -829,7 +801,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002894638397",
@@ -881,7 +853,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001298416162",
@@ -3809,6 +3781,134 @@
           "label": "BOJ·ECB·글로벌 중앙은행",
           "items": [
             {
+              "id": "it-20261222-9ffda8aa9d",
+              "title": "골드만삭스 자산운용: ECB 이르면 내년 3월 금리 인상 가능",
+              "summary": "골드만삭스 자산운용은 유럽중앙은행(ECB)이 이르면 내년 3월에 다시 기준금리를 인상할 수 있다는 전망을 내놓았습니다. 이는 글로벌 주요 중앙은행의 긴축 기조가 여전히 유효할 수 있음을 시사합니다.",
+              "bullets": [
+                "골드만삭스 자산운용, ECB의 조기 재금리 인상 가능성 제기",
+                "시점은 이르면 2027년 3월 예상",
+                "글로벌 인플레이션 압력 및 통화정책 경로에 주목"
+              ],
+              "importance": "medium",
+              "tier": "tier2",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "central-banks",
+                "eur-cnh",
+                "inflation-labor"
+              ],
+              "is_delta": true,
+              "delta_note": "ECB의 금리 인상 재개 시점을 3월로 구체화하며 시장 기대에 긴축 경계감 반영",
+              "has_media": false,
+              "tags": [
+                "ECB",
+                "골드만삭스",
+                "금리인상",
+                "Fed · BOK · BOJ",
+                "EUR · CNH",
+                "CPI · PCE · 고용"
+              ],
+              "date": "2026-12-22",
+              "added_at": "2026-12-22T11:55:45.388048+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001616157655",
+                  "room_name": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "골드만삭스 자산운용, 'ECB, 이르면 3월에 다시 금리 인상 가능'",
+                  "link": "https://investinglive.com/central-banks/ecb-could-raise-rates-again-as-soon-as-march-says-goldman-sachs-asset-management/"
+                }
+              ]
+            },
+            {
+              "id": "it-20261222-effb38f2b5",
+              "title": "RBA 의사록: 2027년 추가 인상 및 인하 모두 열어둬",
+              "summary": "호주중앙은행(RBA) 의사록에 따르면 2027년 금리 인상과 인하 가능성이 모두 열려 있는 것으로 나타났습니다. 이로 인해 조기 완화 기대감이 일부 냉각되었습니다.",
+              "bullets": [
+                "RBA, 2027년 통화정책 방향으로 인상과 인하 양측 가능성 모두 유지",
+                "시장의 조기 완화 기대감 꺾이며 신중한 스탠스 확인",
+                "글로벌 중앙은행들의 데이터 의존적 정책 기조 지속"
+              ],
+              "importance": "medium",
+              "tier": "tier2",
+              "stance": "neutral",
+              "assets": [
+                "central-banks"
+              ],
+              "is_delta": true,
+              "delta_note": "조기 완화 기대를 차단하고 양방향 가능성을 열어둔 RBA 의사록 공개",
+              "has_media": false,
+              "tags": [
+                "RBA",
+                "호주중앙은행",
+                "통화정책",
+                "Fed · BOK · BOJ"
+              ],
+              "date": "2026-12-22",
+              "added_at": "2026-12-22T11:55:45.388048+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001616157655",
+                  "room_name": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "RBA 의사록, 2027년 인상·인하 모두 열어둬… 조기 완화 기대 꺾여",
+                  "link": "https://investinglive.com/central-banks/rba-minutes-keep-hikes-and-cuts-in-play-for-2027-cooling-hopes-of-early-easing/"
+                }
+              ]
+            },
+            {
+              "id": "it-20261222-38d4ff9b0f",
+              "title": "RBA, 인플레이션 압력 속 당분간 제한적 긴축 기조 유지 시사",
+              "summary": "호주중앙은행(RBA)은 의사록을 통해 비용 압력과 고용 둔화 속에서 정책을 당분간 긴축적으로 유지해야 한다고 밝혔다. CPI 전망 오차의 절반은 이란 관련 지정학적 요인에서 비롯되었으며, 향후 금리 결정은 유입되는 경제 데이터에 의존할 방침이다.",
+              "bullets": [
+                "RBA: 인플레이션 전망 오차의 절반은 이란 등 지정학적 요인, 나머지는 공급 능력 문제",
+                "비용 압력과 실업률 상승으로 인해 신중한 접근 및 당분간 제한적 정책 기조 유지"
+              ],
+              "importance": "medium",
+              "tier": "tier3",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "central-banks",
+                "inflation-labor"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "RBA",
+                "금리동결",
+                "긴축기조",
+                "호주인플레이션",
+                "Fed · BOK · BOJ",
+                "CPI · PCE · 고용"
+              ],
+              "date": "2026-12-22",
+              "added_at": "2026-12-22T11:55:45.388048+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1003576755279",
+                  "room_name": "김치터미널",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "RBA, 정책을 당분간 긴축적으로 유지해야 할 수도 있으며, 향후 금리 결정은 유입되는 데이터와 경제 성장에 미치는 영향에 따라 달라질 것",
+                  "link": "https://t.me/KimchiTerminal/101550"
+                },
+                {
+                  "room_id": "-1002595233360",
+                  "room_name": "실시간 역외 첩보망 PRO",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "RBA NOTES THAT HALF OF THE CPI FORECAST MISS STEMMED FROM IRAN, ILE THE REMAINDER WAS MAINLY CAPACITY-RELATED.",
+                  "link": "https://t.me/hyperspect/421268"
+                }
+              ]
+            },
+            {
               "id": "it-20261222-bcd4d02dad",
               "title": "중국, 3년 5개월 만에 전략광물 갈륨 대미 수출 재개",
               "summary": "중국 해관총서에 따르면 중국은 지난 11월 미국에 갈륨 505kg을 수출하여, 2023년 6월 이후 처음으로 대미 수출이 확인되었습니다. 레이더 및 미사일 유도장치 핵심 소재인 갈륨의 수출 재개는 미중 무역 협상 및 휴전 연장 국면과 맞물려 주목받고 있습니다.",
@@ -3836,7 +3936,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001128204136",
@@ -3845,6 +3945,159 @@
                   "tier": "tier3",
                   "excerpt": "중국, 3년 5개월 만에 전략광물 갈륨 대미 수출 재개 (11월 505kg 수출)",
                   "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261218-00a548298b",
+              "title": "BOJ, 기준금리 1.5%로 25bp 인상… 7:2 가결",
+              "summary": "일본은행(BOJ)이 금융정책결정회의에서 무담보 익일물 콜금리 유도 목표를 기존 1.25%에서 1.50%로 25bp 인상(찬성 7, 반대 2)했습니다. 기저 물가가 2%를 상회할 리스크를 차단하기 위한 점진적 정상화 기조를 재확인했습니다.",
+              "bullets": [
+                "금리 결정: 무담보 익일물 콜금리 1.5%(+25bp), 보완예금금리 1.5%, 기준대출금리 1.75%",
+                "소수의견(2명) 동결 주장: 금리 인상 시차 누적 효과 및 중동 등 대내외 불확실성 점검 이유",
+                "물가 및 경기 시각: 기저 CPI가 2%를 명확히 상회하는 구간으로 가속, 완화적 금융환경은 유지 방침",
+                "향후 전망: 3대 리스크(중동·AI·환율)를 모니터링하며 지속적인 정책금리 인상 및 완화 정도 조정 시사",
+                "BOJ 정책금리 1.50%로 인상 (예측 부합, 이전 1.25%), 7:2 찬성 가결",
+                "다카이치가 임명한 위원 2명이 인상에 반대하며 단기적 엔화 변동성 확대",
+                "27년 7월 매파 심의위원 임기 만료 예정으로 하반기 이후 통화정책 매파성 약화 가능성"
+              ],
+              "importance": "high",
+              "tier": "tier05",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "jgb-bund",
+                "usdjpy",
+                "central-banks",
+                "inflation-labor"
+              ],
+              "is_delta": true,
+              "delta_note": "BOJ 기준금리 1.50% 도달 및 매파적 정책 정상화 가속",
+              "has_media": false,
+              "tags": [
+                "BOJ",
+                "일본금리인상",
+                "엔화",
+                "우에다총재",
+                "통화정책",
+                "JGB · Bund",
+                "USD/JPY (엔화)",
+                "Fed · BOK · BOJ"
+              ],
+              "date": "2026-12-21",
+              "added_at": "2026-12-18T13:17:18.843356+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001821932169",
+                  "room_name": "회색인간의 매크로 + 투자",
+                  "room_type": "channel",
+                  "tier": "tier05",
+                  "excerpt": "BOJ 금리 인상, 1.5%로 0.25%p 인상(7:2). 엔/달러는 딱 그만큼 반응",
+                  "link": "https://t.me/mistergray_11/25837"
+                },
+                {
+                  "room_id": "-1001768680053",
+                  "room_name": "Harvey's Macro Story",
+                  "room_type": "channel",
+                  "tier": "tier05",
+                  "excerpt": "BOJ, 무담보 익일물 콜금리 유도목표 1.5%(+25bp), 보완예금금리 1.5%, 기준대출금리 1.75%(7:2 가결)",
+                  "link": "https://t.me/harveyspecterMike/2038"
+                },
+                {
+                  "room_id": "-1001425475418",
+                  "room_name": "삼성리서치 매크로 정성태",
+                  "room_type": "channel",
+                  "tier": "tier1",
+                  "excerpt": "BOJ 금리 인상, 1.5%로 0.25%p 인상(7:2). 엔/달러는 딱 그만큼 반응. 27년 7월에는 매파 두 명의 심의위원 임기 만료 예정.",
+                  "link": "https://t.me/samsung_macro/2291"
+                },
+                {
+                  "room_id": "-1001547478059",
+                  "room_name": "[미래에셋증권 채권/경제] 민지희, 정형기",
+                  "room_type": "channel",
+                  "tier": "tier1",
+                  "excerpt": "BOJ 예상대로 금리인상 결정했으나 엔화 변동성 확대됨 반대 소수의견 때문으로 보임 기자회견 주목",
+                  "link": "https://t.me/miraebond/3679"
+                },
+                {
+                  "room_id": "-1001616157655",
+                  "room_name": "외신 스크랩",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "Bank of Japan signals more rate hikes after 7-2 vote: how soon is the next one?",
+                  "link": "https://investinglive.com/central-banks/bank-of-japan-signals-more-rate-hikes-after-7-2-vote-how-soon-is-the-next-one-alt-headlines/"
+                },
+                {
+                  "room_id": "-1001250493882",
+                  "room_name": "한투증권 미국/중국전략 정정영",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "일본央行将基准利率上调25个基点至1.5%，符合预期。投票比例为7-2。",
+                  "link": "https://m.newspim.com/news/view/20261218000683"
+                },
+                {
+                  "room_id": "-1002471352838",
+                  "room_name": "미국 주식 인사이더 🇺🇸 (US Stocks Insider)",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "일본은행, 기준금리 1.25%에서 1.50%로 25bp 인상... 금융정책 결정 표결 결과 7대 2",
+                  "link": "https://t.me/insidertracking/71996"
+                },
+                {
+                  "room_id": "-1003622372496",
+                  "room_name": "해탈투자클럽",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "일본은행, 기준금리 1.25%에서 1.50%로 25bp 인상, 1995년 이후 최고 수준",
+                  "link": "https://t.me/butdahandsome/12165"
+                },
+                {
+                  "room_id": "-1001696828279",
+                  "room_name": "📰 실시간 속보 단독 뉴스",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "💥[속보] BOJ, 예상대로 금리 1.5%로 인상…올해 세 번째, 31년 만에 최고",
+                  "link": "https://t.me/news_kor/424379"
+                },
+                {
+                  "room_id": "-1003576755279",
+                  "room_name": "김치터미널",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "일본은행(BOJ)이 금리를 25bp 인상하여 1.5%로 끌어올릴 것으로 예상됨. 2027년 연말 예측치는 2%로 상향",
+                  "link": "https://t.me/KimchiTerminal/98691"
+                },
+                {
+                  "room_id": "-1002595233360",
+                  "room_name": "실시간 역외 첩보망 PRO",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "THE BOJ IS EXPECTED TO RAISE RATES BY 25 BASIS POINTS TO 1.5%",
+                  "link": "https://t.me/hyperspect/418733"
+                },
+                {
+                  "room_id": "-1001616157655",
+                  "room_name": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "investingLive 아시아·태평양 시장 뉴스 요약: 일본, 31년 만에 최고 수준으로 금리 인상",
+                  "link": "https://investinglive.com/news/investinglive-asia-pacific-market-news-wrap-japan-raises-rates-to-a-31-year-high/"
+                },
+                {
+                  "room_id": "-1001798170763",
+                  "room_name": "글로벌 인사이트: Standard Capital",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "일본은행, 기준금리 1.25%에서 1.50%로 25bp 인상. 시장 예상치 1.50% 부합, 1995년 이후 최고 수준.",
+                  "link": "https://t.me/STANDARDCAPITAL/10355"
+                },
+                {
+                  "room_id": "-1001350548354",
+                  "room_name": "[하나 매크로/자산배분] 이재만/박승진/이영주/전규연",
+                  "room_type": "channel",
+                  "tier": "tier1",
+                  "excerpt": "BOJ 기준금리 25bp 인상 (1.25%->1.50%). 2027회계연도 신규 국채 발행 약 40조엔 검토.",
+                  "link": "https://t.me/HANA_Macro/2183"
                 }
               ]
             },
@@ -4040,151 +4293,6 @@
                   "tier": "tier05",
                   "excerpt": "총재들, 독일이 제출한 인플레이션 전망치가 지나치게 높다며, 이로 인해 트레이더들의 금리 전망치가 과도하게 높아질 수 있다고 반발",
                   "link": "https://t.me/The_MariTimes/65769"
-                }
-              ]
-            },
-            {
-              "id": "it-20261218-00a548298b",
-              "title": "BOJ, 기준금리 1.5%로 25bp 인상… 7:2 가결",
-              "summary": "일본은행(BOJ)이 금융정책결정회의에서 무담보 익일물 콜금리 유도 목표를 기존 1.25%에서 1.50%로 25bp 인상(찬성 7, 반대 2)했습니다. 기저 물가가 2%를 상회할 리스크를 차단하기 위한 점진적 정상화 기조를 재확인했습니다.",
-              "bullets": [
-                "금리 결정: 무담보 익일물 콜금리 1.5%(+25bp), 보완예금금리 1.5%, 기준대출금리 1.75%",
-                "소수의견(2명) 동결 주장: 금리 인상 시차 누적 효과 및 중동 등 대내외 불확실성 점검 이유",
-                "물가 및 경기 시각: 기저 CPI가 2%를 명확히 상회하는 구간으로 가속, 완화적 금융환경은 유지 방침",
-                "향후 전망: 3대 리스크(중동·AI·환율)를 모니터링하며 지속적인 정책금리 인상 및 완화 정도 조정 시사",
-                "BOJ 정책금리 1.50%로 인상 (예측 부합, 이전 1.25%), 7:2 찬성 가결",
-                "다카이치가 임명한 위원 2명이 인상에 반대하며 단기적 엔화 변동성 확대",
-                "27년 7월 매파 심의위원 임기 만료 예정으로 하반기 이후 통화정책 매파성 약화 가능성"
-              ],
-              "importance": "high",
-              "tier": "tier05",
-              "stance": "hawkish_rates_up",
-              "assets": [
-                "jgb-bund",
-                "usdjpy",
-                "central-banks",
-                "inflation-labor"
-              ],
-              "is_delta": true,
-              "delta_note": "BOJ 기준금리 1.50% 도달 및 매파적 정책 정상화 가속",
-              "has_media": false,
-              "tags": [
-                "BOJ",
-                "일본금리인상",
-                "엔화",
-                "우에다총재",
-                "통화정책",
-                "JGB · Bund",
-                "USD/JPY (엔화)",
-                "Fed · BOK · BOJ"
-              ],
-              "date": "2026-12-18",
-              "added_at": "2026-12-18T13:17:18.843356+09:00",
-              "is_new": false,
-              "sources": [
-                {
-                  "room_id": "-1001821932169",
-                  "room_name": "회색인간의 매크로 + 투자",
-                  "room_type": "channel",
-                  "tier": "tier05",
-                  "excerpt": "BOJ 금리 인상, 1.5%로 0.25%p 인상(7:2). 엔/달러는 딱 그만큼 반응",
-                  "link": "https://t.me/mistergray_11/25837"
-                },
-                {
-                  "room_id": "-1001768680053",
-                  "room_name": "Harvey's Macro Story",
-                  "room_type": "channel",
-                  "tier": "tier05",
-                  "excerpt": "BOJ, 무담보 익일물 콜금리 유도목표 1.5%(+25bp), 보완예금금리 1.5%, 기준대출금리 1.75%(7:2 가결)",
-                  "link": "https://t.me/harveyspecterMike/2038"
-                },
-                {
-                  "room_id": "-1001425475418",
-                  "room_name": "삼성리서치 매크로 정성태",
-                  "room_type": "channel",
-                  "tier": "tier1",
-                  "excerpt": "BOJ 금리 인상, 1.5%로 0.25%p 인상(7:2). 엔/달러는 딱 그만큼 반응. 27년 7월에는 매파 두 명의 심의위원 임기 만료 예정.",
-                  "link": "https://t.me/samsung_macro/2291"
-                },
-                {
-                  "room_id": "-1001547478059",
-                  "room_name": "[미래에셋증권 채권/경제] 민지희, 정형기",
-                  "room_type": "channel",
-                  "tier": "tier1",
-                  "excerpt": "BOJ 예상대로 금리인상 결정했으나 엔화 변동성 확대됨 반대 소수의견 때문으로 보임 기자회견 주목",
-                  "link": "https://t.me/miraebond/3679"
-                },
-                {
-                  "room_id": "-1001616157655",
-                  "room_name": "외신 스크랩",
-                  "room_type": "channel",
-                  "tier": "tier2",
-                  "excerpt": "Bank of Japan signals more rate hikes after 7-2 vote: how soon is the next one?",
-                  "link": "https://investinglive.com/central-banks/bank-of-japan-signals-more-rate-hikes-after-7-2-vote-how-soon-is-the-next-one-alt-headlines/"
-                },
-                {
-                  "room_id": "-1001250493882",
-                  "room_name": "한투증권 미국/중국전략 정정영",
-                  "room_type": "channel",
-                  "tier": "tier2",
-                  "excerpt": "일본央行将基准利率上调25个基点至1.5%，符合预期。投票比例为7-2。",
-                  "link": "https://m.newspim.com/news/view/20261218000683"
-                },
-                {
-                  "room_id": "-1002471352838",
-                  "room_name": "미국 주식 인사이더 🇺🇸 (US Stocks Insider)",
-                  "room_type": "channel",
-                  "tier": "tier3",
-                  "excerpt": "일본은행, 기준금리 1.25%에서 1.50%로 25bp 인상... 금융정책 결정 표결 결과 7대 2",
-                  "link": "https://t.me/insidertracking/71996"
-                },
-                {
-                  "room_id": "-1003622372496",
-                  "room_name": "해탈투자클럽",
-                  "room_type": "channel",
-                  "tier": "tier3",
-                  "excerpt": "일본은행, 기준금리 1.25%에서 1.50%로 25bp 인상, 1995년 이후 최고 수준",
-                  "link": "https://t.me/butdahandsome/12165"
-                },
-                {
-                  "room_id": "-1001696828279",
-                  "room_name": "📰 실시간 속보 단독 뉴스",
-                  "room_type": "channel",
-                  "tier": "tier3",
-                  "excerpt": "💥[속보] BOJ, 예상대로 금리 1.5%로 인상…올해 세 번째, 31년 만에 최고",
-                  "link": "https://t.me/news_kor/424379"
-                },
-                {
-                  "room_id": "-1003576755279",
-                  "room_name": "김치터미널",
-                  "room_type": "channel",
-                  "tier": "tier3",
-                  "excerpt": "일본은행(BOJ)이 금리를 25bp 인상하여 1.5%로 끌어올릴 것으로 예상됨. 2027년 연말 예측치는 2%로 상향",
-                  "link": "https://t.me/KimchiTerminal/98691"
-                },
-                {
-                  "room_id": "-1002595233360",
-                  "room_name": "실시간 역외 첩보망 PRO",
-                  "room_type": "channel",
-                  "tier": "tier3",
-                  "excerpt": "THE BOJ IS EXPECTED TO RAISE RATES BY 25 BASIS POINTS TO 1.5%",
-                  "link": "https://t.me/hyperspect/418733"
-                },
-                {
-                  "room_id": "-1001616157655",
-                  "room_name": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)",
-                  "room_type": "channel",
-                  "tier": "tier2",
-                  "excerpt": "investingLive 아시아·태평양 시장 뉴스 요약: 일본, 31년 만에 최고 수준으로 금리 인상",
-                  "link": "https://investinglive.com/news/investinglive-asia-pacific-market-news-wrap-japan-raises-rates-to-a-31-year-high/"
-                },
-                {
-                  "room_id": "-1001798170763",
-                  "room_name": "글로벌 인사이트: Standard Capital",
-                  "room_type": "channel",
-                  "tier": "tier2",
-                  "excerpt": "일본은행, 기준금리 1.25%에서 1.50%로 25bp 인상. 시장 예상치 1.50% 부합, 1995년 이후 최고 수준.",
-                  "link": "https://t.me/STANDARDCAPITAL/10355"
                 }
               ]
             },
@@ -5455,6 +5563,54 @@
           "label": "한국은행·금통위",
           "items": [
             {
+              "id": "it-20261222-5315a77374",
+              "title": "기재부·여당의 한은 이익금 활용 및 지방이전 압박에 독립성 논란",
+              "summary": "정부와 여당이 한국은행의 과도한 적립 구조 개선을 명분으로 순이익 일부를 서민금융 재원으로 활용하는 방안을 거론했다. 또한 제2차 공공기관 지방이전 대상에 한은 포함 여부를 두고 정부와 한은 간 마찰이 이어지고 있다.",
+              "bullets": [
+                "안도걸 의원: 한은 순이익 활용 검토는 과도하게 쌓인 적립 구조 개선 목적",
+                "재경부와 한은 간 독립성 및 법적·업무 효율성 해석을 둘러싼 마찰 지속"
+              ],
+              "importance": "medium",
+              "tier": "tier3",
+              "stance": "neutral",
+              "assets": [
+                "central-banks",
+                "ktb"
+              ],
+              "is_delta": true,
+              "delta_note": "정부·여당의 한은 이익금 활용 및 지방이전 압박 공식화로 독립성 논란 격화",
+              "has_media": false,
+              "tags": [
+                "한국은행",
+                "한은독립성",
+                "이익금활용",
+                "지방이전",
+                "Fed · BOK · BOJ",
+                "KTB (국고채)"
+              ],
+              "date": "2026-12-22",
+              "added_at": "2026-12-22T11:55:45.388048+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1003622372496",
+                  "room_name": "해탈투자클럽",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "與안도걸, 정부가 한국은행의 순이익 일부를 서민금융 재원으로 활용하는 방안을 검토한 것에 대해 과도하게 쌓인 적립 구조를 개선하는 논의였다고 밝혀",
+                  "link": "https://t.me/butdahandsome/12248"
+                },
+                {
+                  "room_id": "-1001343578678",
+                  "room_name": "[정치 모니터링]",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "한국은행 지방이전 쟁점 종합: 신현송 총재 반대 공식화 속 당정 압박 및 법 개정 쟁점화",
+                  "link": "https://t.me/Politics_Monitoring/4173"
+                }
+              ]
+            },
+            {
               "id": "it-20261221-aef5d7fb7f",
               "title": "한은 세종시 이전 논란에 학계 '중앙은행 독립성 훼손' 우려",
               "summary": "총재 협의 없는 한은 세종시 이전 추진 찌라시와 관련해 해외 학자들이 중앙은행에 대한 사실상의 정치적 압력이라며 우려를 표명함.",
@@ -5481,7 +5637,7 @@
               ],
               "date": "2026-12-21",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002446025299",
@@ -6682,7 +6838,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001124055511",
@@ -7426,6 +7582,46 @@
           "label": "크레딧·스왑",
           "items": [
             {
+              "id": "it-20261222-f630618d27",
+              "title": "블룸버그: 2027년 AI 관련 기업 부채 조달 규모 9,400억 달러 전망",
+              "summary": "테크 기업들이 데이터센터 건설과 칩 확보를 위해 내년에 1조 달러에 육박하는 자금을 조달할 것으로 예상된다. 모건스탠리에 따르면 글로벌 신용시장의 AI 관련 부채 규모는 올해 6,700억 달러에서 내년 9,400억 달러로 40% 증가하며 금리 상승 압력을 가중시킬 전망이다.",
+              "bullets": [
+                "2027년 글로벌 AI 관련 신용시장 부채 조달 규모: 약 9,400억 달러 (전년비 +40%)",
+                "대규모 인프라 차입이 전체 기업의 조달 비용을 높이고 미 국채 수급에도 영향"
+              ],
+              "importance": "high",
+              "tier": "tier3",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "ust-10y",
+                "liquidity-credit"
+              ],
+              "is_delta": true,
+              "delta_note": "AI 인프라 차입 급증(9,400억 달러)이 전체 채권시장 금리 및 조달 비용에 상방 압력",
+              "has_media": false,
+              "tags": [
+                "AI부채",
+                "크레딧",
+                "자금조달",
+                "미국국채금리",
+                "UST 10Y",
+                "유동성·크레딧·스왑"
+              ],
+              "date": "2026-12-22",
+              "added_at": "2026-12-22T11:55:45.388048+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001124650657",
+                  "room_name": "투자의 빅 픽처를 위한 퍼즐 한 조각",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "모건스탠리 조사: 내년 글로벌 신용 시장의 AI 관련 부채 조달 규모는 약 9,400억 달러로 올해 6,700억 달러보다 40% 증가 전망",
+                  "link": "https://t.me/investment_puzzle/327837"
+                }
+              ]
+            },
+            {
               "id": "it-20261221-ed22217d39",
               "title": "FT: 은행·대주단, AI 반도체 담보 대출 조건 대폭 강화",
               "summary": "파이낸셜타임즈(FT)는 은행과 사모 신용 등 대주단이 오픈AI 등 AI 기업들의 반도체 담보 대출 및 리스 계약에 대해 5년 만기를 3년으로 단축하고 리스 만기 전 전액 상환을 요구하는 등 심사 기준을 대폭 강화하고 있다고 보도했습니다.",
@@ -7454,7 +7650,7 @@
               ],
               "date": "2026-12-21",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001393291031",
@@ -7497,7 +7693,7 @@
               ],
               "date": "2026-12-21",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001393291031",
@@ -9229,7 +9425,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001282130134",
@@ -9308,7 +9504,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001157157231",
@@ -9368,7 +9564,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001298416162",
@@ -9415,7 +9611,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1003576755279",
@@ -9494,6 +9690,47 @@
                   "tier": "tier3",
                   "excerpt": "미국채 10년물 금리가 내년 1월 연준 회의 전까지 4% 아래로 떨어지는 상황을 겨냥한 약 22만 계약 규모 콜옵션 거래에 프리미엄 약 340만달러 투입.",
                   "link": "https://t.me/coffeekhan007/5512"
+                }
+              ]
+            },
+            {
+              "id": "it-20261221-3245778d2e",
+              "title": "프랑스 예산안 통과 및 벨기에 연정 붕괴에 따른 유로존 국채 혼조",
+              "summary": "프랑스가 헌법 49.3조를 활용해 2027년 예산안을 확정하며 단기 재정 공백을 피했으나 성장 둔화 우려로 스프레드가 높게 유지됨. 반면 벨기에는 예산 합의 실패로 관리정부 체제로 전환되며 국채 금리가 재상승함.",
+              "bullets": [
+                "프랑스, 헌법 49.3조 활용해 2027년 재정적자 GDP 대비 5.0% 목표 예산안 통과 (10년물 금리 4.52%로 하락)",
+                "프랑스 중앙은행, 2026년 성장률 전망 0.4%→0.2%, 2027년 0.9%→0.5% 하향",
+                "벨기에, 예산 합의 실패 및 총리 사임으로 관리정부 전환, 10년물 금리 재상승"
+              ],
+              "importance": "high",
+              "tier": "tier1",
+              "stance": "flattener",
+              "assets": [
+                "jgb-bund",
+                "ust-10y"
+              ],
+              "is_delta": true,
+              "delta_note": "프랑스 예산 강행 통과 및 벨기에 연정 붕괴에 따른 준코어 유로존 국채시장 재가격",
+              "has_media": false,
+              "tags": [
+                "프랑스예산",
+                "벨기에연정",
+                "유로존국채",
+                "재정적자",
+                "JGB · Bund",
+                "UST 10Y"
+              ],
+              "date": "2026-12-21",
+              "added_at": "2026-12-22T11:55:45.388048+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001350548354",
+                  "room_name": "[하나 매크로/자산배분] 이재만/박승진/이영주/전규연",
+                  "room_type": "channel",
+                  "tier": "tier1",
+                  "excerpt": "프랑스 르코르뉘 정부 헌법 49.3조로 예산 확정. 벨기에는 예산 합의 실패 뒤 관리정부 상태 진입.",
+                  "link": "https://t.me/HANA_Macro/2182"
                 }
               ]
             },
@@ -12195,7 +12432,9 @@
                 "생산자물가 오름세 둔화는 향후 소비자물가(CPI) 상방 압력 완화 및 통화정책 완화에 우호적",
                 "국고채 3년물 3.515%(-1.6bp), 10년물 3.667%(-0.3bp) 등 하락 마감",
                 "원자재 및 에너지 가격 안정세가 반영되며 4개월 만에 마이너스 전환",
-                "국내 물가 상승 압력 둔화 시그널로 작용"
+                "국내 물가 상승 압력 둔화 시그널로 작용",
+                "국제 유가 하락이 주요 하방 요인으로 작용",
+                "한은은 공급 측 물가 상승 압력의 잔존을 경고"
               ],
               "importance": "medium",
               "tier": "tier1",
@@ -12245,6 +12484,14 @@
                   "tier": "tier3",
                   "excerpt": "[한국은행] 2026년 11월 생산자물가지수(잠정) - 전월비 0.4% 하락",
                   "link": "https://t.me/ked_epic_ai/40296"
+                },
+                {
+                  "room_id": "-1001926884456",
+                  "room_name": "[미래에셋증권 시황] 김석환, 김주연",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "11월 생산자물가지수, 넉 달만에 전월 대비 0.4% 하락..유가 하락 영향. 한은 “생산자물가 하락에도 공급 측 물가 상승 압력 여전”",
+                  "link": "https://securities.miraeasset.com/bbs/download/2149146.pdf?attachmentId=2149146"
                 }
               ]
             },
@@ -12977,6 +13224,56 @@
           "label": "달러(DXY)·엔화·주요통화",
           "items": [
             {
+              "id": "it-20261222-e3d0e2c790",
+              "title": "BOJ, 풀링 담보 방식의 미국 달러 자금 공급 개시 및 엔화 동향",
+              "summary": "일본은행(BOJ)이 역내 달러 조달 환경 안정을 위해 풀링 담보를 활용한 미국 달러 자금 공급에 나섰다. 한편 가타야마 일본 재무상은 시장 신뢰 유지를 위해 차기 회계연도 신규 국채 발행 한도를 설정하겠다고 밝혔다.",
+              "bullets": [
+                "일본은행(BOJ): 풀링 담보 기반 미국 달러 자금 공급 프로그램 개시",
+                "가타야마 재무상: 재정 신뢰 유지를 위해 내년도 신규 국채 발행 상한 설정 방침"
+              ],
+              "importance": "medium",
+              "tier": "tier3",
+              "stance": "neutral",
+              "assets": [
+                "usdjpy",
+                "jgb-bund",
+                "central-banks"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "BOJ",
+                "달러유동성",
+                "일본국채",
+                "엔화방어",
+                "USD/JPY (엔화)",
+                "JGB · Bund",
+                "Fed · BOK · BOJ"
+              ],
+              "date": "2026-12-22",
+              "added_at": "2026-12-22T11:55:45.388048+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1003576755279",
+                  "room_name": "김치터미널",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "일본은행(BOJ), 통합 담보를 통한 미국 달러 자금 공급 예정 / 재무상, 신규 국채 발행 한도 제한",
+                  "link": "https://t.me/KimchiTerminal/101562"
+                },
+                {
+                  "room_id": "-1002595233360",
+                  "room_name": "실시간 역외 첩보망 PRO",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "BOJ TO OFFER US DOLLAR FUNDS AGAINST POOLED COLLATERAL",
+                  "link": "https://t.me/hyperspect/421281"
+                }
+              ]
+            },
+            {
               "id": "it-20261222-c546afd151",
               "title": "RBNZ 총재, 키위달러 약세에 따른 인플레이션 압력 경고",
               "summary": "뉴질랜드 중앙은행(RBNZ) 총재가 지속되는 뉴질랜드달러(키위달러) 약세가 수입 물가를 통해 인플레이션 압력을 가중시키고 있다고 경고하며 점진적 통화 긴축 기조 유지 입장을 재확인했습니다.",
@@ -13007,7 +13304,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1003576755279",
@@ -13058,7 +13355,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001362297722",
@@ -13098,7 +13395,7 @@
               ],
               "date": "2026-12-21",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001393291031",
@@ -16943,7 +17240,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001347629401",
@@ -16964,14 +17261,18 @@
                 "기설치 장비 수리 라이선스 요구 및 킬스위치 등 고강도 최종 사용자 검증(KYC) 체계 추진",
                 "어플라이드머티리얼즈, KLA 등 미 주요 장비주에는 단기 하방 압력으로 작용",
                 "Blackwell 등 고성능 AI 칩 대중국 판매 최소 18개월 금지 및 우회 수출 방지 의무화",
-                "ASML 등 동맹국 장비 수출 규제 및 기설치 장비의 원격 유지보수·업데이트 허가제 도입으로 장비사 타격 불가피"
+                "ASML 등 동맹국 장비 수출 규제 및 기설치 장비의 원격 유지보수·업데이트 허가제 도입으로 장비사 타격 불가피",
+                "미 상·하원 대중국 첨단 반도체 및 장비 수출통제 법안 최종 가결",
+                "동맹국의 대중 반도체 장비 수출 규제 조항 포함으로 글로벌 공급망 영향"
               ],
               "importance": "high",
               "tier": "tier2",
               "stance": "neutral",
               "assets": [
                 "central-banks",
-                "liquidity-credit"
+                "liquidity-credit",
+                "usdkrw",
+                "eur-cnh"
               ],
               "is_delta": true,
               "delta_note": "하원 만장일치 통과로 트럼프 대통령 서명 단계 직면",
@@ -17029,6 +17330,46 @@
                   "tier": "tier3",
                   "excerpt": "미국 의회, 대중국 AI 반도체 및 제조장비 수출규제 강화 법안 통과. 트럼프 서명 남음.",
                   "link": "https://t.me/globaletfi/23233"
+                },
+                {
+                  "room_id": "-1001387804752",
+                  "room_name": "[삼성 전종규] 차이나는 투자전략",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "12월 20일과 21일 미국 의회에서 매치법-오버워치법-반도체 보안법 3개 법안이 통과됨에 따라 내년 1분기 중 미-중 분쟁 재격화 가능성",
+                  "link": null
+                },
+                {
+                  "room_id": "-1001926884456",
+                  "room_name": "[미래에셋증권 시황] 김석환, 김주연",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "미 상원 이어 하원도 최첨단 AI반도체 수출 통제 법안 가결..동맹국 대중 반도체 장비 수출 규제 조항도 포함",
+                  "link": "https://securities.miraeasset.com/bbs/download/2149146.pdf?attachmentId=2149146"
+                },
+                {
+                  "room_id": "-1001721051400",
+                  "room_name": "투자자문 와이즈리서치 경제공부방",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "미국 의회가 첨단 AI 반도체 수출규제 강화 법안을 통과시키면서 대중국 수출 제한과 글로벌 반도체 공급망에 미칠 영향 주목",
+                  "link": null
+                },
+                {
+                  "room_id": "-1001936992599",
+                  "room_name": "메모장",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "美 상원, 반도체 수출규제 3법 기습 통과 (AI 오버워치법·칩 보안법·MATCH법 통합)",
+                  "link": "https://t.me/idea_memo/29352"
+                },
+                {
+                  "room_id": "-1002108542103",
+                  "room_name": "GIVME INVEST🤑",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "미국 하원, 대규모 반도체 수출통제 법안 만장일치 통과… 트럼프에게 송부, EU 반발",
+                  "link": "https://t.me/givme23/9651"
                 }
               ]
             },
@@ -17065,7 +17406,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-21T09:43:41.649089+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001490878652",
@@ -17120,7 +17461,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1003576755279",
@@ -21406,7 +21747,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001393291031",
@@ -21447,7 +21788,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002098793993",
@@ -21456,6 +21797,109 @@
                   "tier": "tier05",
                   "excerpt": "UBS Beyond the AI singularity – Seven investment paradoxes for 2027. AI 경제가 성장할수록 기존 강자의 초과 수익 창출은 어려워질 수 있음.",
                   "link": "https://t.me/kkkontemp/2961"
+                }
+              ]
+            },
+            {
+              "id": "it-20261222-ca0661ba90",
+              "title": "한·미 소매판매 디커플링 심화 및 내수 부진 우려",
+              "summary": "한국 소매판매 증가율이 4개월 연속 하락하며 2.68%에 그친 반면, 미국은 6.2%를 기록해 디커플링이 심화됨. 미국 소비는 외식·인터넷 쇼핑 등이 견인한 반면, 한국은 수출 호조가 내수 소비로 전이되지 못하고 성장률 의구심이 지속됨.",
+              "bullets": [
+                "미국 11월 소매판매 증가율 6.2%, 한국 소매판매 증가율 2.68%",
+                "미국은 가솔린 가격 조정 및 추수감사절 효과 반영, 한국은 4개월 연속 증가율 하락",
+                "수출 호조가 내수 소비로 전이되지 않는 디커플링 현상으로 국내 거시 경제 성장률 둔화 우려 확대"
+              ],
+              "importance": "high",
+              "tier": "tier1",
+              "stance": "neutral",
+              "assets": [
+                "usdkrw",
+                "ktb"
+              ],
+              "is_delta": true,
+              "delta_note": "수출 호조와 내수 소비의 명확한 디커플링 출현 및 4개월 연속 한국 소매판매 하락 확인",
+              "has_media": false,
+              "tags": [
+                "소매판매",
+                "디커플링",
+                "내수부진",
+                "한국경제",
+                "USD/KRW",
+                "KTB (국고채)"
+              ],
+              "date": "2026-12-22",
+              "added_at": "2026-12-22T11:55:45.388048+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001524602240",
+                  "room_name": "LS증권 리서치센터 매크로",
+                  "room_type": "channel",
+                  "tier": "tier1",
+                  "excerpt": "미국 소매판매 증가율 6.2%, 한국 소매판매 증가율 2.68%로 유의미한 격차 발생. 한국은 4개월 연속 소매판매 증가율 하락 기록.",
+                  "link": "https://t.me/lssec_macro/2799"
+                }
+              ]
+            },
+            {
+              "id": "it-20261222-335795e407",
+              "title": "대모건스탠리 윌슨: S&P500 2027년 8700선 전망",
+              "summary": "모건스탠리 마이크 윌슨은 금융환경이 이미 충분히 긴축적이고 주식시장 압력이 완화되어 연준이 정책 완화를 시작할 것이라고 전망했습니다. 이에 따라 S&P500의 2027년 목표가를 전략가 평균인 8250선을 웃도는 8700선으로 제시하며 긍정적 시각을 유지했습니다.",
+              "bullets": [
+                "2027년 S&P500 목표가 8700선 제시 (시장 평균 8250선 상회)",
+                "연준이 정책 완화 기조로 선회하며 최근 하락장이 내년 강세장을 위한 기회라고 분석",
+                "충분히 긴축된 금융환경으로 주식시장 부담 완화",
+                "모건스탠리 윌슨: 최근 조정은 2027년 강력한 상승을 위한 기반 마련",
+                "이미 긴축된 금융 여건을 근거로 연준의 통화완화 전환 및 S&P500 8,700pt 전망 유지"
+              ],
+              "importance": "high",
+              "tier": "tier2",
+              "stance": "dovish_rates_down",
+              "assets": [
+                "ust-10y",
+                "central-banks",
+                "ust-curve"
+              ],
+              "is_delta": true,
+              "delta_note": "월가 컨센서스(8250선)를 상회하는 8700선 제시 및 연준의 조기 완화 전환 가능성 강조",
+              "has_media": false,
+              "tags": [
+                "모건스탠리",
+                "미국증시",
+                "통화정책완화",
+                "UST 10Y",
+                "Fed · BOK · BOJ",
+                "마이크윌슨",
+                "연준완화",
+                "커브·텀프리미엄"
+              ],
+              "date": "2026-12-22",
+              "added_at": "2026-12-22T11:55:45.388048+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001250493882",
+                  "room_name": "한투증권 미국/중국전략 정정영",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "모건스탠리 윌슨: 연준이 정책 완화 시작할 것이라는 판단. 2027년 S&P500 목표는 22명 전략가 평균 8250선 웃도는 8700선",
+                  "link": "https://wallstreetcn.com/articles/3788631#from=android"
+                },
+                {
+                  "room_id": "-1001306052516",
+                  "room_name": "하나 중국/신흥국 전략 김경환",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "모건스탠리 Mike Wilson은 최근 미국 증시 하락이 2027년 강력한 상승을 위한 기반을 마련하고 있다고 분석하며 S&P500 2027년말 목표치 8,700pt 제시",
+                  "link": "https://t.me/HANAchina/74394"
+                },
+                {
+                  "room_id": "-1002060626614",
+                  "room_name": "Particle News",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "Mike Wilson — 강세장 재개 판단, 2027년 S&P500 8,700 전망 재확인",
+                  "link": "https://t.me/ParticleNews/4203"
                 }
               ]
             },
@@ -21488,7 +21932,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001250493882",
@@ -21524,7 +21968,7 @@
               ],
               "date": "2026-12-21",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001821932169",
@@ -21561,7 +22005,7 @@
               ],
               "date": "2026-12-21",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001232678782",
@@ -24371,7 +24815,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001393291031",
@@ -24380,6 +24824,44 @@
                   "tier": "tier05",
                   "excerpt": "65년 연속 이어져온 미국 국방수권법 통과 기록 깨져. 이란 전쟁 정책 및 국방비 증액 여부 결렬 요인. 재정적자 압력 지속.",
                   "link": "https://t.me/The_MariTimes/65790"
+                }
+              ]
+            },
+            {
+              "id": "it-20261222-fe4f7481ef",
+              "title": "정부, 2027년 증시 체질 개선: 장기투자 세제혜택 및 코스닥 세그먼트 추진",
+              "summary": "정부가 국내 주식 장기 투자자에 대한 세제 혜택을 확대하고, 2027년 상반기 코스닥 세그먼트 제도를 시행하여 증시 체질 개선에 속도를 냅니다. 고배당기업 배당소득 분리과세 요건에 자사주 소각을 포함하는 등의 주주환원 정책도 강화됩니다.",
+              "bullets": [
+                "국내주식 장기 보유 세제 혜택 및 ISA 평생 자산관리 지원",
+                "2027년 상반기 코스닥 시장 세분화(세그먼트) 및 시총·이익 복합 상폐 요건 개편",
+                "고배당 및 자사주 신규 매입·소각 포함한 '주주환원형' 분리과세 요건 신설"
+              ],
+              "importance": "medium",
+              "tier": "tier2",
+              "stance": "neutral",
+              "assets": [
+                "ktb"
+              ],
+              "is_delta": true,
+              "delta_note": "2027년 코스닥 세그먼트 도입 및 자사주 소각 연계 배당소득 분리과세 구체화",
+              "has_media": false,
+              "tags": [
+                "증시정책",
+                "코스닥세그먼트",
+                "주주환원",
+                "KTB (국고채)"
+              ],
+              "date": "2026-12-22",
+              "added_at": "2026-12-22T11:55:45.388048+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001490878652",
+                  "room_name": "지엘리서치 독립리서치 [총, 균, 쇠]",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "정부 내년 증시 체질개선: 장기투자 세제혜택, 2027년 상반기 코스닥 세그먼트 시행, 자사주 소각 포함 주주환원형 분리과세",
+                  "link": null
                 }
               ]
             },
@@ -24411,7 +24893,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1003576755279",
@@ -26606,7 +27088,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001471585517",
@@ -28412,7 +28894,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001393291031",
@@ -28451,7 +28933,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001124055511",
@@ -28468,6 +28950,44 @@
                   "tier": "tier1",
                   "excerpt": "사우디 지잔항 후티 반군 공격 및 WTI 81.94달러 마감.",
                   "link": "https://t.me/jk_bond/23803"
+                }
+              ]
+            },
+            {
+              "id": "it-20261222-e0fb4f877d",
+              "title": "지정학 리스크 및 RBC 경고: 걸프전 확전 시 브렌트유 120달러 가능성",
+              "summary": "이란의 미사일 발사 주장 등 중동 지정학적 긴장이 고조되는 가운데, RBC는 2027년 원유 공급 과잉 전망을 반박하며 걸프전 확전 시 브렌트유가 120달러까지 치솟을 수 있다고 경고했습니다.",
+              "bullets": [
+                "이란의 미사일 발사 등 중동 공급 차질 우려 심화",
+                "RBC, 일부의 2027년 원유 공급 과잉론 반박",
+                "걸프전 확전 시 브렌트유 120달러 도달 가능성 경고"
+              ],
+              "importance": "high",
+              "tier": "tier2",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "inflation-labor"
+              ],
+              "is_delta": true,
+              "delta_note": "중동 공급 과잉론을 반박하고 극단적 시나리오(120달러) 제시",
+              "has_media": false,
+              "tags": [
+                "원유",
+                "지정학리스크",
+                "브렌트유",
+                "CPI · PCE · 고용"
+              ],
+              "date": "2026-12-22",
+              "added_at": "2026-12-22T11:55:45.388048+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001616157655",
+                  "room_name": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "RBC rejects 2027 oil glut story, warning Brent could reach $120 if Gulf war escalates",
+                  "link": "https://investinglive.com/commodities/rbc-rejects-2027-oil-glut-story-warning-brent-could-reach-120-if-gulf-war-escalates/"
                 }
               ]
             },
@@ -28498,7 +29018,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001250493882",
@@ -28507,6 +29027,52 @@
                   "tier": "tier2",
                   "excerpt": "12/18 주간 미국 전략비축유는 약 370만배럴 감소한 2.594억배럴. 1982년 기록 이래 최저",
                   "link": "https://wallstreetcn.com/articles/3788615#from=android"
+                }
+              ]
+            },
+            {
+              "id": "it-20261222-ae3eb522e2",
+              "title": "구리 가격 톤당 1만2002달러 기록… 공급 차질과 약달러 반영",
+              "summary": "구리 가격이 미국 달러 약세, 주식시장 강세 및 칠레 Anglo American사의 Los Bronces 광산 10일간 가동 중단에 따른 공급 우려로 0.4% 상승한 톤당 12,002달러를 기록했다.",
+              "bullets": [
+                "구리 현물: 톤당 $12,002 기록 (+0.4%)",
+                "상승 배경: 달러 약세, 주식시장 강세 및 칠레 로스브론세스 광산 10일 가동 중단에 따른 공급 차질"
+              ],
+              "importance": "medium",
+              "tier": "tier3",
+              "stance": "usd_bear",
+              "assets": [
+                "dxy"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "구리",
+                "원자재",
+                "공급차질",
+                "달러약세",
+                "DXY (달러)"
+              ],
+              "date": "2026-12-22",
+              "added_at": "2026-12-22T11:55:45.388048+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1003576755279",
+                  "room_name": "김치터미널",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "구리 가격은 미국 달러 약세, 주식 시장 강세 및 칠레 Anglo American사의 Los Bronces 광산 10일간 가동 중단으로 0.4% 상승한 톤당 $12,002 기록",
+                  "link": "https://t.me/KimchiTerminal/101541"
+                },
+                {
+                  "room_id": "-1002595233360",
+                  "room_name": "실시간 역외 첩보망 PRO",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "COPPER ROSE 0.4% TO $12,002 A TON AS A WEAKER US DOLLAR, STRONGER EQUITY MARKETS AND A 10-DAY SHUTDOWN...",
+                  "link": "https://t.me/hyperspect/421261"
                 }
               ]
             },
@@ -28538,7 +29104,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1003576755279",
@@ -28555,6 +29121,44 @@
                   "tier": "tier3",
                   "excerpt": "OIL HOLDS ITS RECENT GAINS, WITH WTI RISING 1.3% TO $81.75 A BARREL; SPOT GOLD FALLS 1.1% TO $3,618 AN OUNCE",
                   "link": null
+                }
+              ]
+            },
+            {
+              "id": "it-20261222-fa3a72bb52",
+              "title": "바클레이즈, 2027년 브렌트유 88달러 전망 및 상승 위험 우세 분석",
+              "summary": "바클레이즈는 2027년 브렌트유 가격 전망치인 88달러에 대해 수요의 견조한 흐름과 미국 전략비축유(SPR) 재충전 가능성으로 인해 상승 위험이 더 크다고 분석했다. 호르무즈 해협을 통한 원유 순수출량도 3주 연속 증가세를 보였다.",
+              "bullets": [
+                "Barclays: 2027년 브렌트유 88달러 전망, 상방 리스크 우세",
+                "근거: 견조한 수요, 미국 SPR 재충전 가능성 및 호르무즈 해협 원유 수출량 증가"
+              ],
+              "importance": "medium",
+              "tier": "tier3",
+              "stance": "hawkish_rates_up",
+              "assets": [
+                "inflation-labor"
+              ],
+              "is_delta": false,
+              "delta_note": "",
+              "has_media": false,
+              "tags": [
+                "브렌트유",
+                "원유전망",
+                "바클레이즈",
+                "SPR재충전",
+                "CPI · PCE · 고용"
+              ],
+              "date": "2026-12-22",
+              "added_at": "2026-12-22T11:55:45.388048+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001306052516",
+                  "room_name": "하나 중국/신흥국 전략 김경환",
+                  "room_type": "channel",
+                  "tier": "tier3",
+                  "excerpt": "Barclays, 2027년 브렌트유 배럴당 88달러 전망… 수요韧性과 미국 SPR 재충전 가능성으로 상승 위험 우세",
+                  "link": "https://t.me/HANAchina/74391"
                 }
               ]
             },
@@ -28585,7 +29189,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001209615760",
@@ -32244,7 +32848,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001250493882",
@@ -34423,7 +35027,7 @@
               ],
               "date": "2026-12-21",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001390138428",
@@ -35309,6 +35913,44 @@
           "label": "반도체·AI 인프라",
           "items": [
             {
+              "id": "it-20261222-d6e3aece2e",
+              "title": "오픈AI '보이저' 프로그램 출시 및 최첨단 AI 모델 유료 우선 접근권 도입",
+              "summary": "오픈AI가 미공개 모델 GPT-Ada 등을 일부 기업과 연구기관에 우선 제공하는 '보이저(Voyager)' 프로그램을 발표했습니다. 최첨단 모델의 사용 순서까지 수익화하며, 일부 기업들은 반도체 설계 및 인프라 비용 절감(최대 72%) 효과를 위해 거액의 계약을 체결하고 있습니다.",
+              "bullets": [
+                "오픈AI, 미공개 모델 우선 제공하는 '보이저' 프로그램 공개",
+                "앤스로픽도 미공개 모델 유료 제공 제안 등 AI 우선 접근권 수익화 본격화",
+                "GPT-Ada 등 신형 모델 활용 시 하드웨어 비용 최대 72% 절감 효과 테스트"
+              ],
+              "importance": "high",
+              "tier": "tier2",
+              "stance": "neutral",
+              "assets": [
+                "liquidity-credit"
+              ],
+              "is_delta": true,
+              "delta_note": "AI 모델 접근 순서 자체를 상품화하여 1억 달러 규모의 계약 추진 등 수익 모델 다변화",
+              "has_media": false,
+              "tags": [
+                "오픈AI",
+                "앤스로픽",
+                "AI인프라",
+                "유동성·크레딧·스왑"
+              ],
+              "date": "2026-12-22",
+              "added_at": "2026-12-22T11:55:45.388048+09:00",
+              "is_new": true,
+              "sources": [
+                {
+                  "room_id": "-1001490878652",
+                  "room_name": "지엘리서치 독립리서치 [총, 균, 쇠]",
+                  "room_type": "channel",
+                  "tier": "tier2",
+                  "excerpt": "오픈AI, 미공개 모델 GPT-Ada를 일부 기업과 연구기관에 우선 제공하는 보이저 프로그램 발표. 하드웨어 비용 최대 72% 절감 가능",
+                  "link": "https://m.newspim.com/news/view/20261222000212"
+                }
+              ]
+            },
+            {
               "id": "it-20261222-0429ffadbe",
               "title": "미 상·하원 반도체 수출통제 현대화법 통과 및 필라델피아 반도체 지수 조정",
               "summary": "미 의회가 동맹국 장비 수출까지 포함하는 강력한 '수출통제 현대화법'을 상하원 만장일치로 통과시키며 트럼프 서명을 앞두고 있습니다. 이로 인해 필라델피아 반도체지수는 4거래일 만에 약세로 전환되었습니다.",
@@ -35335,7 +35977,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001926884456",
@@ -35374,7 +36016,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1002392237719",
@@ -35430,7 +36072,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001716499799",
@@ -35543,7 +36185,7 @@
               ],
               "date": "2026-12-21",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001883361144",
@@ -41895,7 +42537,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001883361144",
@@ -41934,7 +42576,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001250493882",
@@ -45017,7 +45659,7 @@
               ],
               "date": "2026-12-22",
               "added_at": "2026-12-22T08:48:58.496266+09:00",
-              "is_new": true,
+              "is_new": false,
               "sources": [
                 {
                   "room_id": "-1001044908414",
@@ -45521,8 +46163,8 @@
       "name": "리앤리 12월 4주차 (26년)",
       "type": "channel",
       "tier": "tier0",
-      "item_count": 17,
-      "new_count": 17
+      "item_count": 16,
+      "new_count": 15
     },
     {
       "id": "-1001393291031",
@@ -45530,7 +46172,7 @@
       "type": "channel",
       "tier": "tier05",
       "item_count": 93,
-      "new_count": 6
+      "new_count": 0
     },
     {
       "id": "-1001821932169",
@@ -45546,7 +46188,7 @@
       "type": "channel",
       "tier": "tier05",
       "item_count": 45,
-      "new_count": 2
+      "new_count": 0
     },
     {
       "id": "-1001768680053",
@@ -45554,7 +46196,7 @@
       "type": "channel",
       "tier": "tier05",
       "item_count": 8,
-      "new_count": 0
+      "new_count": 1
     },
     {
       "id": "-1002098793993",
@@ -45562,7 +46204,7 @@
       "type": "channel",
       "tier": "tier05",
       "item_count": 8,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001768167577",
@@ -45602,7 +46244,7 @@
       "type": "channel",
       "tier": "tier1",
       "item_count": 66,
-      "new_count": 3
+      "new_count": 0
     },
     {
       "id": "-1001461811362",
@@ -45610,7 +46252,7 @@
       "type": "channel",
       "tier": "tier1",
       "item_count": 57,
-      "new_count": 2
+      "new_count": 1
     },
     {
       "id": "-1001547478059",
@@ -45618,7 +46260,7 @@
       "type": "channel",
       "tier": "tier1",
       "item_count": 35,
-      "new_count": 0
+      "new_count": 1
     },
     {
       "id": "-1001362296697",
@@ -45629,19 +46271,19 @@
       "new_count": 0
     },
     {
+      "id": "-1001350548354",
+      "name": "[하나 매크로/자산배분] 이재만/박승진/이영주/전규연",
+      "type": "channel",
+      "tier": "tier1",
+      "item_count": 12,
+      "new_count": 2
+    },
+    {
       "id": "-1001347629401",
       "name": "[신한 리서치본부] 매크로",
       "type": "channel",
       "tier": "tier1",
       "item_count": 11,
-      "new_count": 1
-    },
-    {
-      "id": "-1001350548354",
-      "name": "[하나 매크로/자산배분] 이재만/박승진/이영주/전규연",
-      "type": "channel",
-      "tier": "tier1",
-      "item_count": 10,
       "new_count": 0
     },
     {
@@ -45665,8 +46307,8 @@
       "name": "LS증권 리서치센터 매크로",
       "type": "channel",
       "tier": "tier1",
-      "item_count": 5,
-      "new_count": 0
+      "item_count": 6,
+      "new_count": 1
     },
     {
       "id": "-1001375730394",
@@ -45701,27 +46343,27 @@
       "new_count": 0
     },
     {
-      "id": "-1001250493882",
-      "name": "한투증권 미국/중국전략 정정영",
-      "type": "channel",
-      "tier": "tier2",
-      "item_count": 79,
-      "new_count": 4
-    },
-    {
       "id": "-1001616157655",
       "name": "📡외신 스크랩(국제 정치 경제 학계 업계 권위자 교수 학자 총동원)",
       "type": "channel",
       "tier": "tier2",
-      "item_count": 79,
-      "new_count": 1
+      "item_count": 82,
+      "new_count": 6
+    },
+    {
+      "id": "-1001250493882",
+      "name": "한투증권 미국/중국전략 정정영",
+      "type": "channel",
+      "tier": "tier2",
+      "item_count": 80,
+      "new_count": 2
     },
     {
       "id": "-1001926884456",
       "name": "[미래에셋증권 시황] 김석환, 김주연",
       "type": "channel",
       "tier": "tier2",
-      "item_count": 47,
+      "item_count": 49,
       "new_count": 2
     },
     {
@@ -45729,8 +46371,8 @@
       "name": "지엘리서치 독립리서치 [총, 균, 쇠]",
       "type": "channel",
       "tier": "tier2",
-      "item_count": 30,
-      "new_count": 1
+      "item_count": 32,
+      "new_count": 2
     },
     {
       "id": "-1001282130134",
@@ -45738,7 +46380,7 @@
       "type": "channel",
       "tier": "tier2",
       "item_count": 27,
-      "new_count": 3
+      "new_count": 0
     },
     {
       "id": "-1001044908414",
@@ -45746,7 +46388,7 @@
       "type": "channel",
       "tier": "tier2",
       "item_count": 27,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1002777059376",
@@ -45754,15 +46396,15 @@
       "type": "channel",
       "tier": "tier2",
       "item_count": 19,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001721051400",
       "name": "투자자문 와이즈리서치 경제공부방",
       "type": "channel",
       "tier": "tier2",
-      "item_count": 14,
-      "new_count": 0
+      "item_count": 15,
+      "new_count": 1
     },
     {
       "id": "-1002101151902",
@@ -45797,16 +46439,16 @@
       "new_count": 0
     },
     {
-      "id": "-1001563539882",
-      "name": "Macrotrader - 금융치료",
+      "id": "-1001387804752",
+      "name": "[삼성 전종규] 차이나는 투자전략",
       "type": "channel",
       "tier": "tier2",
-      "item_count": 8,
+      "item_count": 9,
       "new_count": 1
     },
     {
-      "id": "-1001387804752",
-      "name": "[삼성 전종규] 차이나는 투자전략",
+      "id": "-1001563539882",
+      "name": "Macrotrader - 금융치료",
       "type": "channel",
       "tier": "tier2",
       "item_count": 8,
@@ -45826,7 +46468,7 @@
       "type": "channel",
       "tier": "tier2",
       "item_count": 6,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001798170763",
@@ -45834,7 +46476,7 @@
       "type": "channel",
       "tier": "tier2",
       "item_count": 4,
-      "new_count": 0
+      "new_count": 1
     },
     {
       "id": "-1001447445455",
@@ -45921,24 +46563,24 @@
       "name": "실시간 역외 첩보망 PRO",
       "type": "channel",
       "tier": "tier3",
-      "item_count": 90,
-      "new_count": 6
+      "item_count": 93,
+      "new_count": 4
     },
     {
       "id": "-1003576755279",
       "name": "김치터미널",
       "type": "channel",
       "tier": "tier3",
-      "item_count": 73,
-      "new_count": 6
+      "item_count": 76,
+      "new_count": 4
     },
     {
       "id": "-1001306052516",
       "name": "하나 중국/신흥국 전략 김경환",
       "type": "channel",
       "tier": "tier3",
-      "item_count": 39,
-      "new_count": 0
+      "item_count": 41,
+      "new_count": 2
     },
     {
       "id": "-1002471352838",
@@ -45954,7 +46596,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 30,
-      "new_count": 2
+      "new_count": 0
     },
     {
       "id": "-1003846900067",
@@ -45978,7 +46620,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 16,
-      "new_count": 2
+      "new_count": 0
     },
     {
       "id": "-1002601615988",
@@ -45994,7 +46636,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 15,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001378197756",
@@ -46021,6 +46663,14 @@
       "new_count": 0
     },
     {
+      "id": "-1003622372496",
+      "name": "해탈투자클럽",
+      "type": "channel",
+      "tier": "tier3",
+      "item_count": 13,
+      "new_count": 2
+    },
+    {
       "id": "-1001539173377",
       "name": "Yeezy Invest",
       "type": "channel",
@@ -46042,19 +46692,19 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 12,
+      "new_count": 0
+    },
+    {
+      "id": "-1001124650657",
+      "name": "투자의 빅 픽처를 위한 퍼즐 한 조각",
+      "type": "channel",
+      "tier": "tier3",
+      "item_count": 12,
       "new_count": 1
     },
     {
       "id": "-1001362297722",
       "name": "한국투자증권/기관영업부/이민근",
-      "type": "channel",
-      "tier": "tier3",
-      "item_count": 12,
-      "new_count": 2
-    },
-    {
-      "id": "-1003622372496",
-      "name": "해탈투자클럽",
       "type": "channel",
       "tier": "tier3",
       "item_count": 12,
@@ -46066,7 +46716,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 11,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001976111514",
@@ -46082,15 +46732,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 11,
-      "new_count": 1
-    },
-    {
-      "id": "-1001124650657",
-      "name": "투자의 빅 픽처를 위한 퍼즐 한 조각",
-      "type": "channel",
-      "tier": "tier3",
-      "item_count": 11,
-      "new_count": 2
+      "new_count": 0
     },
     {
       "id": "-1001157157231",
@@ -46098,7 +46740,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 10,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1002477892717",
@@ -46170,7 +46812,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 8,
-      "new_count": 0
+      "new_count": 1
     },
     {
       "id": "-1001688723636",
@@ -46189,8 +46831,24 @@
       "new_count": 0
     },
     {
+      "id": "-1002108542103",
+      "name": "GIVME INVEST🤑",
+      "type": "channel",
+      "tier": "tier3",
+      "item_count": 7,
+      "new_count": 1
+    },
+    {
       "id": "-1001471585517",
       "name": "도널드 J. 트럼프 대통령",
+      "type": "channel",
+      "tier": "tier3",
+      "item_count": 7,
+      "new_count": 0
+    },
+    {
+      "id": "-1001936992599",
+      "name": "메모장",
       "type": "channel",
       "tier": "tier3",
       "item_count": 7,
@@ -46210,7 +46868,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 7,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001603630466",
@@ -46221,20 +46879,20 @@
       "new_count": 0
     },
     {
-      "id": "-1002108542103",
-      "name": "GIVME INVEST🤑",
-      "type": "channel",
-      "tier": "tier3",
-      "item_count": 6,
-      "new_count": 0
-    },
-    {
       "id": "-1001171797194",
       "name": "Rafiki research",
       "type": "channel",
       "tier": "tier3",
       "item_count": 6,
       "new_count": 0
+    },
+    {
+      "id": "-1001343578678",
+      "name": "[정치 모니터링]",
+      "type": "channel",
+      "tier": "tier3",
+      "item_count": 6,
+      "new_count": 1
     },
     {
       "id": "-1001308463830",
@@ -46255,14 +46913,6 @@
     {
       "id": "-1002559933064",
       "name": "딘스티커 Dean's Ticker",
-      "type": "channel",
-      "tier": "tier3",
-      "item_count": 6,
-      "new_count": 0
-    },
-    {
-      "id": "-1001936992599",
-      "name": "메모장",
       "type": "channel",
       "tier": "tier3",
       "item_count": 6,
@@ -46317,14 +46967,6 @@
       "new_count": 0
     },
     {
-      "id": "-1001343578678",
-      "name": "[정치 모니터링]",
-      "type": "channel",
-      "tier": "tier3",
-      "item_count": 5,
-      "new_count": 0
-    },
-    {
       "id": "-1001219549285",
       "name": "미국주식과 투자이야기",
       "type": "channel",
@@ -46354,7 +46996,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 5,
-      "new_count": 2
+      "new_count": 0
     },
     {
       "id": "-1002149526642",
@@ -46379,6 +47021,14 @@
       "tier": "tier3",
       "item_count": 4,
       "new_count": 0
+    },
+    {
+      "id": "-1002060626614",
+      "name": "Particle News",
+      "type": "channel",
+      "tier": "tier3",
+      "item_count": 4,
+      "new_count": 1
     },
     {
       "id": "-1001583786728",
@@ -46410,7 +47060,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 4,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001974102584",
@@ -46450,7 +47100,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 4,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1002005128544",
@@ -46469,20 +47119,12 @@
       "new_count": 0
     },
     {
-      "id": "-1002060626614",
-      "name": "Particle News",
-      "type": "channel",
-      "tier": "tier3",
-      "item_count": 3,
-      "new_count": 0
-    },
-    {
       "id": "-1001998501519",
       "name": "[대신증권 류형근/김진형] 반도체",
       "type": "channel",
       "tier": "tier3",
       "item_count": 3,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1002392237719",
@@ -46490,7 +47132,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 3,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001614920998",
@@ -46650,7 +47292,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 1,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001363248717",
@@ -46746,7 +47388,7 @@
       "type": "channel",
       "tier": "tier3",
       "item_count": 1,
-      "new_count": 1
+      "new_count": 0
     },
     {
       "id": "-1001117483208",
