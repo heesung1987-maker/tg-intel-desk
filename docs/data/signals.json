@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T12:51:27.498166+09:00",
+  "generated_at": "2026-12-28T14:39:24.205685+09:00",
   "window_days": 7,
   "watchlist": [
     {
@@ -214,12 +214,71 @@
   ],
   "consensus_radar": [
     {
+      "asset_id": "liquidity-credit",
+      "label": "유동성·크레딧·스왑",
+      "group": "Credit/Liq",
+      "axis": "rates",
+      "item_count_7d": 121,
+      "prev_count_7d": 207,
+      "unique_rooms": 67,
+      "tier1_rooms": [
+        "AWAKE - 마켓 브리핑",
+        "GIVME INVEST🤑",
+        "KB 채권 - 임재균&박문현&이정욱🙂",
+        "KK Kontemporaries",
+        "LS증권 리서치센터 매크로",
+        "Macrotrader - 금융치료"
+      ],
+      "weighted_score": 306,
+      "stance_counts": {
+        "hawkish_rates_up": 19,
+        "dovish_rates_down": 8,
+        "steepener": 3,
+        "usd_bull": 6,
+        "usd_bear": 1
+      },
+      "top_items": [
+        {
+          "id": "it-20261226-75c3fe623a",
+          "title": "중국 구조적 부진과 PBOC의 유동성 오퍼레이션 분석",
+          "date": "2026-12-26",
+          "tier": "tier0",
+          "stance": "neutral",
+          "room": "리앤리 12월 4주차 (26년)"
+        },
+        {
+          "id": "it-20261226-0c77e2ae64",
+          "title": "베네수엘라 마두로 생포 작전의 에너지 시장 영향",
+          "date": "2026-12-26",
+          "tier": "tier0",
+          "stance": "neutral",
+          "room": "리앤리 12월 4주차 (26년)"
+        },
+        {
+          "id": "it-20261226-893d0bc785",
+          "title": "인민은행(PBOC) 1Y MLF 오퍼레이션 유동성 회수",
+          "date": "2026-12-26",
+          "tier": "tier0",
+          "stance": "hawkish_rates_up",
+          "room": "리앤리 12월 4주차 (26년)"
+        },
+        {
+          "id": "it-20261223-ef11838090",
+          "title": "S&P, 엔비디아(NVDA) 신용등급 'AA-'로 강등 (전망 Negative)",
+          "date": "2026-12-23",
+          "tier": "tier0",
+          "stance": "neutral",
+          "room": "리앤리 12월 4주차 (26년)"
+        }
+      ]
+    },
+    {
       "asset_id": "central-banks",
       "label": "Fed · BOK · BOJ",
       "group": "Policy",
       "axis": "policy",
-      "item_count_7d": 124,
-      "prev_count_7d": 214,
+      "item_count_7d": 126,
+      "prev_count_7d": 210,
       "unique_rooms": 90,
       "tier1_rooms": [
         "AWAKE - 마켓 브리핑",
@@ -240,95 +299,36 @@
       },
       "top_items": [
         {
-          "id": "it-20261226-b4c5dbebeb",
-          "title": "베네수엘라 작전과 에너지 시장의 영향",
+          "id": "it-20261226-75c3fe623a",
+          "title": "중국 구조적 부진과 PBOC의 유동성 오퍼레이션 분석",
           "date": "2026-12-26",
           "tier": "tier0",
           "stance": "neutral",
           "room": "리앤리 12월 4주차 (26년)"
         },
         {
-          "id": "it-20261226-39fbfbbfef",
-          "title": "중국 경제 구조적 한계와 PBOC의 유동성 조작 분석",
-          "date": "2026-12-26",
-          "tier": "tier0",
-          "stance": "neutral",
-          "room": "리앤리 12월 4주차 (26년)"
-        },
-        {
-          "id": "it-20261226-1786566531",
-          "title": "중국 인민은행(PBOC), 장기금리 하락 방지 경고",
+          "id": "it-20261226-d3ef51e5b4",
+          "title": "인민은행(PBOC)의 채권시장 경고와 장기금리 통제",
           "date": "2026-12-26",
           "tier": "tier0",
           "stance": "hawkish_rates_up",
           "room": "리앤리 12월 4주차 (26년)"
         },
         {
-          "id": "it-20261226-dfae3dd286",
-          "title": "PBOC, 1년물 MLF 200억 위안 공급 (-200억 위안 유출)",
-          "date": "2026-12-26",
-          "tier": "tier0",
-          "stance": "hawkish_rates_up",
-          "room": "리앤리 12월 4주차 (26년)"
-        }
-      ]
-    },
-    {
-      "asset_id": "liquidity-credit",
-      "label": "유동성·크레딧·스왑",
-      "group": "Credit/Liq",
-      "axis": "rates",
-      "item_count_7d": 113,
-      "prev_count_7d": 205,
-      "unique_rooms": 67,
-      "tier1_rooms": [
-        "AWAKE - 마켓 브리핑",
-        "GIVME INVEST🤑",
-        "KB 채권 - 임재균&박문현&이정욱🙂",
-        "KK Kontemporaries",
-        "LS증권 리서치센터 매크로",
-        "Macrotrader - 금융치료"
-      ],
-      "weighted_score": 291,
-      "stance_counts": {
-        "hawkish_rates_up": 19,
-        "dovish_rates_down": 8,
-        "steepener": 3,
-        "usd_bull": 6,
-        "usd_bear": 1
-      },
-      "top_items": [
-        {
-          "id": "it-20261226-39fbfbbfef",
-          "title": "중국 경제 구조적 한계와 PBOC의 유동성 조작 분석",
-          "date": "2026-12-26",
-          "tier": "tier0",
-          "stance": "neutral",
-          "room": "리앤리 12월 4주차 (26년)"
-        },
-        {
-          "id": "it-20261226-dfae3dd286",
-          "title": "PBOC, 1년물 MLF 200억 위안 공급 (-200억 위안 유출)",
+          "id": "it-20261226-893d0bc785",
+          "title": "인민은행(PBOC) 1Y MLF 오퍼레이션 유동성 회수",
           "date": "2026-12-26",
           "tier": "tier0",
           "stance": "hawkish_rates_up",
           "room": "리앤리 12월 4주차 (26년)"
         },
         {
-          "id": "it-20261223-cc1de2f27e",
-          "title": "S&P, 엔비디아(NVDA) 신용등급 'AA-'로 강등 (전망 Negative)",
-          "date": "2026-12-23",
-          "tier": "tier0",
-          "stance": "neutral",
-          "room": "리앤리 12월 4주차 (26년)"
-        },
-        {
-          "id": "it-20261223-dd2549b04a",
-          "title": "엔비디아(NVDA) 채권 발행 잔액 및 리프라이싱 분석",
-          "date": "2026-12-23",
-          "tier": "tier0",
-          "stance": "neutral",
-          "room": "리앤리 12월 4주차 (26년)"
+          "id": "it-20261228-7c60ea9ed3",
+          "title": "BOJ 의사록: 엔화 약세의 양날의 검과 추가 인상 필요성",
+          "date": "2026-12-28",
+          "tier": "tier05",
+          "stance": "hawkish_rates_up",
+          "room": "회색인간의 매크로 + 투자"
         }
       ]
     },
@@ -337,8 +337,8 @@
       "label": "UST 10Y",
       "group": "Rates",
       "axis": "rates",
-      "item_count_7d": 89,
-      "prev_count_7d": 164,
+      "item_count_7d": 90,
+      "prev_count_7d": 160,
       "unique_rooms": 68,
       "tier1_rooms": [
         "AWAKE - 마켓 브리핑",
@@ -348,7 +348,7 @@
         "KK Kontemporaries",
         "LS증권 리서치센터 매크로"
       ],
-      "weighted_score": 213,
+      "weighted_score": 215,
       "stance_counts": {
         "steepener": 4,
         "dovish_rates_down": 28,
@@ -357,19 +357,19 @@
       },
       "top_items": [
         {
-          "id": "it-20261222-df9fb53f00",
+          "id": "it-20261223-ef11838090",
+          "title": "S&P, 엔비디아(NVDA) 신용등급 'AA-'로 강등 (전망 Negative)",
+          "date": "2026-12-23",
+          "tier": "tier0",
+          "stance": "neutral",
+          "room": "리앤리 12월 4주차 (26년)"
+        },
+        {
+          "id": "it-20261222-7eb0eaf4a9",
           "title": "개인 포지션 공시: KTB Short 추가",
           "date": "2026-12-22",
           "tier": "tier0",
           "stance": "steepener",
-          "room": "리앤리 12월 4주차 (26년)"
-        },
-        {
-          "id": "it-20261223-dd2549b04a",
-          "title": "엔비디아(NVDA) 채권 발행 잔액 및 리프라이싱 분석",
-          "date": "2026-12-23",
-          "tier": "tier0",
-          "stance": "neutral",
           "room": "리앤리 12월 4주차 (26년)"
         },
         {
@@ -395,8 +395,8 @@
       "label": "CPI · PCE · 고용",
       "group": "Macro",
       "axis": "macro",
-      "item_count_7d": 74,
-      "prev_count_7d": 142,
+      "item_count_7d": 75,
+      "prev_count_7d": 139,
       "unique_rooms": 54,
       "tier1_rooms": [
         "AWAKE - 마켓 브리핑",
@@ -406,7 +406,7 @@
         "KK Kontemporaries",
         "LS증권 리서치센터 매크로"
       ],
-      "weighted_score": 174,
+      "weighted_score": 176,
       "stance_counts": {
         "hawkish_rates_up": 29,
         "dovish_rates_down": 20,
@@ -453,9 +453,9 @@
       "label": "DXY (달러)",
       "group": "FX",
       "axis": "fx",
-      "item_count_7d": 49,
+      "item_count_7d": 50,
       "prev_count_7d": 96,
-      "unique_rooms": 65,
+      "unique_rooms": 66,
       "tier1_rooms": [
         "AWAKE - 마켓 브리핑",
         "BacurasHouse",
@@ -464,7 +464,7 @@
         "GIVME INVEST🤑",
         "Harvey's Macro Story"
       ],
-      "weighted_score": 121,
+      "weighted_score": 124,
       "stance_counts": {
         "hawkish_rates_up": 6,
         "dovish_rates_down": 3,
@@ -473,8 +473,8 @@
       },
       "top_items": [
         {
-          "id": "it-20261226-a70733106d",
-          "title": "쿠바 및 중동(이란) 지정학 리스크 평가",
+          "id": "it-20261226-ab762d1a5b",
+          "title": "미국의 쿠바 및 대외 군사 작전 시나리오 평가",
           "date": "2026-12-26",
           "tier": "tier0",
           "stance": "neutral",
@@ -511,8 +511,8 @@
       "label": "KTB (국고채)",
       "group": "Rates",
       "axis": "rates",
-      "item_count_7d": 42,
-      "prev_count_7d": 62,
+      "item_count_7d": 43,
+      "prev_count_7d": 61,
       "unique_rooms": 49,
       "tier1_rooms": [
         "GIVME INVEST🤑",
@@ -522,7 +522,7 @@
         "Polaristimes",
         "[미래에셋증권 시황] 김석환, 김주연"
       ],
-      "weighted_score": 102,
+      "weighted_score": 103,
       "stance_counts": {
         "steepener": 7,
         "dovish_rates_down": 4,
@@ -531,7 +531,7 @@
       },
       "top_items": [
         {
-          "id": "it-20261222-df9fb53f00",
+          "id": "it-20261222-7eb0eaf4a9",
           "title": "개인 포지션 공시: KTB Short 추가",
           "date": "2026-12-22",
           "tier": "tier0",
@@ -555,12 +555,12 @@
           "room": "KB 채권 - 임재균&박문현&이정욱🙂"
         },
         {
-          "id": "it-20261227-ef1a9c1455",
-          "title": "한국은행, 2027년 통화운용방향서 '인상' 문구 삭제… 완화 기대 속 긴축 유지",
-          "date": "2026-12-27",
+          "id": "it-20261228-112156d5da",
+          "title": "정부, 한국은행 세종 이전 '보복성 조치' 의혹 전면 부인 및 허위사실 강력 대응 경고",
+          "date": "2026-12-28",
           "tier": "tier3",
           "stance": "neutral",
-          "room": "Fact and Truth"
+          "room": "키움증권 해외선물 톡톡"
         }
       ]
     },
@@ -569,9 +569,9 @@
       "label": "USD/KRW",
       "group": "FX",
       "axis": "fx",
-      "item_count_7d": 40,
+      "item_count_7d": 43,
       "prev_count_7d": 88,
-      "unique_rooms": 63,
+      "unique_rooms": 64,
       "tier1_rooms": [
         "AWAKE - 마켓 브리핑",
         "BacurasHouse",
@@ -580,7 +580,7 @@
         "KB 채권 - 임재균&박문현&이정욱🙂",
         "LS증권 리서치센터 매크로"
       ],
-      "weighted_score": 92,
+      "weighted_score": 97,
       "stance_counts": {
         "hawkish_rates_up": 5,
         "dovish_rates_down": 2,
@@ -589,8 +589,8 @@
       },
       "top_items": [
         {
-          "id": "it-20261226-a70733106d",
-          "title": "쿠바 및 중동(이란) 지정학 리스크 평가",
+          "id": "it-20261226-ab762d1a5b",
+          "title": "미국의 쿠바 및 대외 군사 작전 시나리오 평가",
           "date": "2026-12-26",
           "tier": "tier0",
           "stance": "neutral",
@@ -605,20 +605,20 @@
           "room": "KB 채권 - 임재균&박문현&이정욱🙂"
         },
         {
+          "id": "it-20261228-211f64fea2",
+          "title": "한국은행·국민연금, 650억달러 외환스왑 2027년말까지 연장",
+          "date": "2026-12-28",
+          "tier": "tier3",
+          "stance": "neutral",
+          "room": "epic AI - 투자 어시스턴트"
+        },
+        {
           "id": "it-20261224-0e82684427",
           "title": "한국 12월 기대인플레이션율 2.7%로 상승 및 소비자심리 하락",
           "date": "2026-12-24",
           "tier": "tier3",
           "stance": "hawkish_rates_up",
           "room": "실시간 역외 첩보망 PRO"
-        },
-        {
-          "id": "it-20261223-629877e020",
-          "title": "정부, 제2차 공공기관 이전 계획 발표… 한국은행 세종 이전 추진",
-          "date": "2026-12-23",
-          "tier": "tier3",
-          "stance": "neutral",
-          "room": "키움증권 해외선물 톡톡"
         }
       ]
     },
@@ -628,7 +628,7 @@
       "group": "FX",
       "axis": "fx",
       "item_count_7d": 33,
-      "prev_count_7d": 63,
+      "prev_count_7d": 62,
       "unique_rooms": 43,
       "tier1_rooms": [
         "AWAKE - 마켓 브리핑",
@@ -647,24 +647,24 @@
       },
       "top_items": [
         {
-          "id": "it-20261226-39fbfbbfef",
-          "title": "중국 경제 구조적 한계와 PBOC의 유동성 조작 분석",
+          "id": "it-20261226-75c3fe623a",
+          "title": "중국 구조적 부진과 PBOC의 유동성 오퍼레이션 분석",
           "date": "2026-12-26",
           "tier": "tier0",
           "stance": "neutral",
           "room": "리앤리 12월 4주차 (26년)"
         },
         {
-          "id": "it-20261226-1786566531",
-          "title": "중국 인민은행(PBOC), 장기금리 하락 방지 경고",
+          "id": "it-20261226-d3ef51e5b4",
+          "title": "인민은행(PBOC)의 채권시장 경고와 장기금리 통제",
           "date": "2026-12-26",
           "tier": "tier0",
           "stance": "hawkish_rates_up",
           "room": "리앤리 12월 4주차 (26년)"
         },
         {
-          "id": "it-20261226-dfae3dd286",
-          "title": "PBOC, 1년물 MLF 200억 위안 공급 (-200억 위안 유출)",
+          "id": "it-20261226-893d0bc785",
+          "title": "인민은행(PBOC) 1Y MLF 오퍼레이션 유동성 회수",
           "date": "2026-12-26",
           "tier": "tier0",
           "stance": "hawkish_rates_up",
@@ -743,7 +743,7 @@
       "group": "Rates",
       "axis": "curve",
       "item_count_7d": 27,
-      "prev_count_7d": 49,
+      "prev_count_7d": 48,
       "unique_rooms": 27,
       "tier1_rooms": [
         "Harvey's Macro Story",
@@ -762,8 +762,8 @@
       },
       "top_items": [
         {
-          "id": "it-20261226-b4c5dbebeb",
-          "title": "베네수엘라 작전과 에너지 시장의 영향",
+          "id": "it-20261226-0c77e2ae64",
+          "title": "베네수엘라 마두로 생포 작전의 에너지 시장 영향",
           "date": "2026-12-26",
           "tier": "tier0",
           "stance": "neutral",
@@ -858,7 +858,7 @@
       "label": "JGB · Bund",
       "group": "Rates",
       "axis": "rates",
-      "item_count_7d": 24,
+      "item_count_7d": 25,
       "prev_count_7d": 38,
       "unique_rooms": 18,
       "tier1_rooms": [
@@ -869,7 +869,7 @@
         "[하나 매크로/자산배분] 이재만/박승진/이영주/전규연",
         "[하나증권 해외채권] 허성우"
       ],
-      "weighted_score": 63,
+      "weighted_score": 64,
       "stance_counts": {
         "hawkish_rates_up": 12,
         "dovish_rates_down": 4
@@ -1646,15 +1646,15 @@
         "count": 5,
         "points": [
           {
-            "title": "중국 인민은행(PBOC), 장기금리 하락 방지 경고",
-            "summary": "인민은행은 채권시장 정례회의에서 주요 투자자들의 비이성적 거래 행위를 면밀히 주시하겠다고 밝혔습니다. 이는 장기 국채 금리가 지나치게 하락하는 것을 방지하기 위한 경고 메시지로 해석됩니다.",
+            "title": "인민은행(PBOC)의 채권시장 경고와 장기금리 통제",
+            "summary": "인민은행이 채권시장을 지목하며 투자자들의 비이성적 거래 행위를 경고하고 나섰습니다. 이는 지나치게 하락하는 장기 국채 금리를 방어하고 통화정책의 실효성을 확보하기 위한 조치입니다.",
             "room": "리앤리 12월 4주차 (26년)",
             "tier": "tier0",
             "date": "2026-12-26"
           },
           {
-            "title": "PBOC, 1년물 MLF 200억 위안 공급 (-200억 위안 유출)",
-            "summary": "인민은행은 1년물 중기유동성지원창구(MLF)를 통해 200억 위안을 공급했습니다. 전일 만기 도래한 400억 위안 대비 200억 위안 순유출을 기록했습니다.",
+            "title": "인민은행(PBOC) 1Y MLF 오퍼레이션 유동성 회수",
+            "summary": "인민은행은 1년물 MLF 오퍼레이션을 통해 2,000억 위안을 공급했으나, 만기 도래한 400억 위안 대비 200억 위안 순유출을 기록했습니다.",
             "room": "리앤리 12월 4주차 (26년)",
             "tier": "tier0",
             "date": "2026-12-26"
@@ -1768,15 +1768,15 @@
         "count": 43,
         "points": [
           {
-            "title": "중국 인민은행(PBOC), 장기금리 하락 방지 경고",
-            "summary": "인민은행은 채권시장 정례회의에서 주요 투자자들의 비이성적 거래 행위를 면밀히 주시하겠다고 밝혔습니다. 이는 장기 국채 금리가 지나치게 하락하는 것을 방지하기 위한 경고 메시지로 해석됩니다.",
+            "title": "인민은행(PBOC)의 채권시장 경고와 장기금리 통제",
+            "summary": "인민은행이 채권시장을 지목하며 투자자들의 비이성적 거래 행위를 경고하고 나섰습니다. 이는 지나치게 하락하는 장기 국채 금리를 방어하고 통화정책의 실효성을 확보하기 위한 조치입니다.",
             "room": "리앤리 12월 4주차 (26년)",
             "tier": "tier0",
             "date": "2026-12-26"
           },
           {
-            "title": "PBOC, 1년물 MLF 200억 위안 공급 (-200억 위안 유출)",
-            "summary": "인민은행은 1년물 중기유동성지원창구(MLF)를 통해 200억 위안을 공급했습니다. 전일 만기 도래한 400억 위안 대비 200억 위안 순유출을 기록했습니다.",
+            "title": "인민은행(PBOC) 1Y MLF 오퍼레이션 유동성 회수",
+            "summary": "인민은행은 1년물 MLF 오퍼레이션을 통해 2,000억 위안을 공급했으나, 만기 도래한 400억 위안 대비 200억 위안 순유출을 기록했습니다.",
             "room": "리앤리 12월 4주차 (26년)",
             "tier": "tier0",
             "date": "2026-12-26"
@@ -1923,8 +1923,8 @@
         "count": 19,
         "points": [
           {
-            "title": "PBOC, 1년물 MLF 200억 위안 공급 (-200억 위안 유출)",
-            "summary": "인민은행은 1년물 중기유동성지원창구(MLF)를 통해 200억 위안을 공급했습니다. 전일 만기 도래한 400억 위안 대비 200억 위안 순유출을 기록했습니다.",
+            "title": "인민은행(PBOC) 1Y MLF 오퍼레이션 유동성 회수",
+            "summary": "인민은행은 1년물 MLF 오퍼레이션을 통해 2,000억 위안을 공급했으나, 만기 도래한 400억 위안 대비 200억 위안 순유출을 기록했습니다.",
             "room": "리앤리 12월 4주차 (26년)",
             "tier": "tier0",
             "date": "2026-12-26"
@@ -2231,7 +2231,7 @@
       "room_id": "-1005717234802",
       "room_name": "리앤리 12월 4주차 (26년)",
       "tier": "tier0",
-      "item_count": 10,
+      "item_count": 9,
       "latest_date": "2026-12-27",
       "dominant_stance": "hawkish_rates_up",
       "dominant_stance_label": "금리 상승 / Hawkish",
@@ -2247,18 +2247,18 @@
       ],
       "highlights": [
         {
-          "title": "베네수엘라 작전과 에너지 시장의 영향",
+          "title": "영국 정치권 동향: 키어 스타머 전 총리 회고록 출간 추진",
+          "stance": "neutral",
+          "date": "2026-12-27"
+        },
+        {
+          "title": "미국의 쿠바 및 대외 군사 작전 시나리오 평가",
           "stance": "neutral",
           "date": "2026-12-26"
         },
         {
-          "title": "중국 경제 구조적 한계와 PBOC의 유동성 조작 분석",
+          "title": "중국 구조적 부진과 PBOC의 유동성 오퍼레이션 분석",
           "stance": "neutral",
-          "date": "2026-12-26"
-        },
-        {
-          "title": "중국 인민은행(PBOC), 장기금리 하락 방지 경고",
-          "stance": "hawkish_rates_up",
           "date": "2026-12-26"
         }
       ]
@@ -2307,7 +2307,7 @@
       "room_id": "-1001883361144",
       "room_name": "카이에 de market",
       "tier": "tier05",
-      "item_count": 16,
+      "item_count": 17,
       "latest_date": "2026-12-28",
       "dominant_stance": "usd_bull",
       "dominant_stance_label": "달러 강세 / 환율 상승",
@@ -2327,14 +2327,14 @@
           "date": "2026-12-28"
         },
         {
+          "title": "AI 기반 가짜 논문 범람과 단기적 '신뢰'의 희소성 대두",
+          "stance": "neutral",
+          "date": "2026-12-28"
+        },
+        {
           "title": "미중 무역합의 6개월 추가 연장",
           "stance": "neutral",
           "date": "2026-12-24"
-        },
-        {
-          "title": "테크 빅테크·하드웨어 CDS 및 신용스프레드 점검",
-          "stance": "neutral",
-          "date": "2026-12-28"
         }
       ]
     },
@@ -2839,25 +2839,37 @@
   ],
   "catalyst_calendar": [
     {
+      "date": "2027-01-05",
+      "event": "일본 10년물 국채 입찰",
+      "region": "JP",
+      "assets": [
+        "jpn-10y",
+        "jpy"
+      ],
+      "watch_point": "2조 6000억 엔 규모의 10년물 국채 입찰에서 수요 부진 여부 및 장기 금리 반응 주목",
+      "source_room": "키움증권 해외선물 톡톡"
+    },
+    {
+      "date": "2027-01-07",
+      "event": "일본 30년물 국채 입찰",
+      "region": "JP",
+      "assets": [
+        "jpn-30y",
+        "jpy"
+      ],
+      "watch_point": "6000억 엔 규모의 초장기물 국채 입찰 수요와 BOJ의 국채 시장 개입 여부 경계",
+      "source_room": "키움증권 해외선물 톡톡"
+    },
+    {
       "date": "2027-01-13",
       "event": "미국 12월 CPI 발표",
       "region": "US",
       "assets": [
         "ust-10y",
-        "dxy"
+        "dxy",
+        "fed-rate"
       ],
-      "watch_point": "1월 및 3월 FOMC 금리 인상 확률과 맞물린 물가 경로 경계감 반영",
-      "source_room": "Fed Rate Cuts | CPI PPI FOMC"
-    },
-    {
-      "date": "2027-01-14",
-      "event": "미국 12월 PPI 발표",
-      "region": "US",
-      "assets": [
-        "ust-10y",
-        "dxy"
-      ],
-      "watch_point": "생산자물가 압력 확인을 통한 연준 통화정책 프라이싱 점검",
+      "watch_point": "1월 FOMC 금리 인상 확률 프라이싱에 직접적인 영향을 미칠 인플레이션 경로 확인",
       "source_room": "Fed Rate Cuts | CPI PPI FOMC"
     }
   ]
